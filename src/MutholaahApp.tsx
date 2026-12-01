@@ -375,34 +375,34 @@ export function MutholaahApp() {
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col">
       {/* Top Header */}
       <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200/80 shadow-xs">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5">
             <a
               href="./index.html"
-              className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
+              className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
               title="Kembali ke Beranda"
             >
               <Home className="w-4 h-4" />
             </a>
             <div>
-              <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
-                  <Sparkles className="w-3 h-3" />
+              <div className="flex items-center gap-1.5 leading-none">
+                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200 leading-none">
+                  <Sparkles className="w-2.5 h-2.5" />
                   Level 1
                 </span>
-                <span className="text-xs font-mono text-slate-500 hidden sm:inline">
+                <span className="text-[11px] font-mono text-slate-500 hidden sm:inline">
                   Tadribat Mukhtarat Durus al-Lughah
                 </span>
               </div>
-              <h1 className="text-lg sm:text-xl font-bold text-slate-900 leading-tight">
+              <h1 className="text-base sm:text-lg font-bold text-slate-900 leading-tight mt-0.5">
                 Muthola'ah Bahasa Arab
               </h1>
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <span
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold border ${
+              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold border ${
                 dbSyncStatus === 'error'
                   ? 'bg-amber-50 text-amber-800 border-amber-200'
                   : dbSyncStatus === 'saving' || dbSyncStatus === 'loading'
@@ -435,11 +435,11 @@ export function MutholaahApp() {
               )}
             </span>
 
-            <div className="hidden sm:flex flex-col items-end mr-1">
-              <span className="text-xs font-semibold text-slate-700">
+            <div className="hidden sm:flex flex-col items-end mr-0.5">
+              <span className="text-[11px] font-semibold text-slate-700 leading-tight">
                 Progres: {totalCompletedCount}/{totalItemsCount} Teks
               </span>
-              <div className="w-32 h-1.5 bg-slate-200 rounded-full overflow-hidden mt-1">
+              <div className="w-28 h-1 bg-slate-200 rounded-full overflow-hidden mt-0.5">
                 <div
                   className="h-full bg-emerald-600 transition-all duration-300"
                   style={{ width: `${overallProgressPercent}%` }}
@@ -450,7 +450,7 @@ export function MutholaahApp() {
             <button
               type="button"
               onClick={() => setShowTasks((v) => !v)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                 showTasks
                   ? 'bg-amber-50 text-amber-900 border-amber-300'
                   : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
@@ -463,8 +463,8 @@ export function MutholaahApp() {
         </div>
 
         {/* Season Switcher Bar */}
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 pb-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/80">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 pb-1.5 flex flex-wrap items-center justify-between gap-2">
+          <div className="inline-flex p-0.5 rounded-lg bg-slate-100 border border-slate-200/80">
             {MUTHOLAAH_SEASONS.map((s) => {
               const isActive = activeSeason === s.season;
               const sItems = MUTHOLAAH_LEVEL_1_ITEMS.filter(
@@ -478,7 +478,7 @@ export function MutholaahApp() {
                   key={s.season}
                   type="button"
                   onClick={() => setActiveSeason(s.season)}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 ${
+                  className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
                     isActive
                       ? 'bg-white text-emerald-900 shadow-xs border border-slate-200/60'
                       : 'text-slate-600 hover:text-slate-900'
@@ -486,7 +486,7 @@ export function MutholaahApp() {
                 >
                   <span>{s.title}</span>
                   <span
-                    className={`text-[11px] font-mono px-1.5 py-0.5 rounded-md ${
+                    className={`text-[10px] font-mono px-1.5 py-0 rounded ${
                       isActive
                         ? 'bg-emerald-100 text-emerald-800'
                         : 'bg-slate-200/70 text-slate-600'
@@ -499,7 +499,7 @@ export function MutholaahApp() {
             })}
           </div>
 
-          <div className="text-xs text-slate-500 flex items-center gap-2">
+          <div className="text-[11px] text-slate-500 flex items-center gap-1.5">
             <BookOpen className="w-3.5 h-3.5 text-emerald-700" />
             <span>
               <strong className="text-slate-700">{seasonMeta.title}</strong> •{' '}
@@ -511,7 +511,7 @@ export function MutholaahApp() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
+      <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-3.5 sm:py-4 space-y-4">
         {/* Collapsible Panduan Tugas */}
         {showTasks && (
           <section className="bg-amber-50/80 border border-amber-200 rounded-2xl p-4 sm:p-5 space-y-3 shadow-xs">
