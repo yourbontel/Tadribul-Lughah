@@ -47,6 +47,10 @@
     text-wrap: balance;
   }
 
+  button {
+    color: inherit;
+  }
+
   .font-mono,
   .tabular-nums {
     font-variant-numeric: tabular-nums;

@@ -106,8 +106,8 @@ export const StudentAppShell: React.FC<StudentAppShellProps> = ({
       >
         {/* Rail Header */}
         <div
-          className={`h-[72px] flex items-center border-b border-[var(--color-rule)] ${
-            collapsed ? 'justify-center px-2' : 'justify-between px-5'
+          className={`h-[72px] flex items-center gap-2 border-b border-[var(--color-rule)] ${
+            collapsed ? 'justify-center px-2' : 'justify-between px-4'
           }`}
         >
           <a

@@ -640,7 +640,7 @@ export function MutholaahApp() {
                           ? 'Klik untuk sembunyikan harokat kata ini'
                           : 'Klik untuk tampilkan harokat kata ini'
                       }
-                      className={`inline bg-transparent border-0 p-0 font-inherit text-inherit px-0.5 transition-colors cursor-pointer hover:text-[var(--color-accent)] ${
+                      className={`inline bg-transparent border-0 p-0 font-inherit text-[var(--color-primary)] px-0.5 transition-colors cursor-pointer hover:text-[var(--color-accent)] ${
                         wordState === 'none'
                           ? 'underline decoration-dotted decoration-[var(--color-strong)] underline-offset-8'
                           : ''
