@@ -53,17 +53,17 @@ export const LogoutConfirmModal: React.FC<LogoutConfirmModalProps> = ({
         }
       }}
     >
-      <div className="bg-white border border-slate-200 rounded-2xl max-w-md w-full overflow-hidden shadow-2xl animate-in zoom-in-95 duration-150">
+      <div className="bg-white border border-[var(--color-rule)] rounded-none max-w-md w-full overflow-hidden shadow-none animate-in zoom-in-95 duration-150">
         <div className="p-5 sm:p-6">
           <div className="flex items-start justify-between gap-3">
-            <div className="w-11 h-11 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 rounded-none bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center shrink-0">
               <LogOut className="w-5 h-5" />
             </div>
             <button
               type="button"
               onClick={onCancel}
               disabled={isLoading}
-              className="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+              className="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-none transition-colors cursor-pointer disabled:opacity-50"
               title="Tutup"
             >
               <X className="w-4 h-4" />
@@ -81,12 +81,12 @@ export const LogoutConfirmModal: React.FC<LogoutConfirmModalProps> = ({
           </p>
         </div>
 
-        <div className="px-5 sm:px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2.5">
+        <div className="px-5 sm:px-6 py-4 bg-slate-50 border-t border-[var(--color-rule)] flex items-center justify-end gap-2.5">
           <button
             type="button"
             onClick={onCancel}
             disabled={isLoading}
-            className="px-4 py-2 text-xs sm:text-sm font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+            className="px-4 py-2 text-xs sm:text-sm font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-[var(--color-strong)] rounded-none transition-colors cursor-pointer disabled:opacity-50"
           >
             Batal
           </button>
@@ -94,7 +94,7 @@ export const LogoutConfirmModal: React.FC<LogoutConfirmModalProps> = ({
             type="button"
             onClick={onConfirm}
             disabled={isLoading}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-rose-700 hover:bg-rose-800 rounded-lg transition-colors cursor-pointer shadow-xs disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-rose-700 hover:bg-rose-800 rounded-none transition-colors cursor-pointer shadow-xs disabled:opacity-60"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>{isLoading ? 'Sedang keluar...' : confirmLabel}</span>

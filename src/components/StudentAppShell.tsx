@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
+  ArrowUpRight,
   BookOpen,
   BookText,
   ChevronsLeft,
@@ -9,7 +10,7 @@ import {
   Home,
   LogOut,
   Menu,
-  X,
+  X
 } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { ThemeToggle } from './ThemeToggle';
@@ -41,29 +42,29 @@ const PRIMARY_NAV: Array<{
     label: 'Dashboard Portal',
     shortLabel: 'Portal',
     href: './pelajar.html',
-    icon: GraduationCap,
+    icon: GraduationCap
   },
   {
     key: 'materi',
     label: 'Materi & Modul PDF',
     shortLabel: 'Materi',
     href: './materi.html',
-    icon: BookOpen,
+    icon: BookOpen
   },
   {
     key: 'ujian',
     label: 'Ujian & Latihan',
     shortLabel: 'Ujian',
     href: './ujian.html',
-    icon: ClipboardCheck,
+    icon: ClipboardCheck
   },
   {
     key: 'mutolaah',
     label: "Muthola'ah Level 1",
     shortLabel: 'Mutholaah',
     href: './mutolaah.html',
-    icon: BookText,
-  },
+    icon: BookText
+  }
 ];
 
 export const StudentAppShell: React.FC<StudentAppShellProps> = ({
@@ -74,7 +75,7 @@ export const StudentAppShell: React.FC<StudentAppShellProps> = ({
   headerRight,
   sidebarExtra,
   onLogout,
-  children,
+  children
 }) => {
   const [collapsed, setCollapsed] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
@@ -95,18 +96,18 @@ export const StudentAppShell: React.FC<StudentAppShellProps> = ({
   }, [collapsed]);
 
   return (
-    <div className="min-h-screen flex bg-[var(--color-canvas)] text-[var(--color-text-primary)]">
-      {/* Desktop Collapsible Royal Sapphire Sidebar (FigCraft Page 4 Opsi 2) */}
+    <div className="min-h-screen flex bg-[var(--color-canvas)] text-[var(--color-primary)]">
+      {/* Desktop Collapsible Sharjah Atelier Architectural Rail */}
       <aside
         aria-label="Navigasi Ruang Pelajar"
-        className={`hidden lg:flex flex-col shrink-0 sticky top-0 h-screen tl-sapphire-surface border-r border-white/10 transition-[width] duration-200 z-30 ${
-          collapsed ? 'w-[76px]' : 'w-[248px]'
+        className={`hidden lg:flex flex-col shrink-0 sticky top-0 h-screen bg-[var(--color-rail)] border-r border-[var(--color-rule)] transition-[width] duration-200 z-30 ${
+          collapsed ? 'w-[68px]' : 'w-[236px]'
         }`}
       >
-        {/* Sidebar Header */}
+        {/* Rail Header */}
         <div
-          className={`h-16 flex items-center border-b border-white/10 ${
-            collapsed ? 'justify-center px-2' : 'justify-between px-4'
+          className={`h-[72px] flex items-center border-b border-[var(--color-rule)] ${
+            collapsed ? 'justify-center px-2' : 'justify-between px-5'
           }`}
         >
           <a
@@ -116,7 +117,6 @@ export const StudentAppShell: React.FC<StudentAppShellProps> = ({
           >
             <BrandLogo
               size="sm"
-              inverted
               hideWordmark={collapsed}
               subtitle={collapsed ? undefined : 'Ruang Pelajar'}
             />
@@ -125,24 +125,24 @@ export const StudentAppShell: React.FC<StudentAppShellProps> = ({
             <button
               type="button"
               onClick={() => setCollapsed(true)}
-              title="Lipat sidebar untuk area baca lebih luas"
-              aria-label="Lipat sidebar"
-              className="w-7 h-7 rounded-md flex items-center justify-center bg-[var(--color-sidebar-active)] text-[var(--color-gold-bright)] hover:brightness-110 transition cursor-pointer shrink-0"
+              title="Lipat panel navigasi"
+              aria-label="Lipat panel navigasi"
+              className="w-7 h-7 border border-[var(--color-rule)] flex items-center justify-center text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:border-[var(--color-strong)] transition-colors cursor-pointer shrink-0"
             >
               <ChevronsLeft className="w-4 h-4" />
             </button>
           )}
         </div>
 
-        {/* Expand button when collapsed */}
+        {/* Expand Trigger when Collapsed */}
         {collapsed && (
-          <div className="px-2 pt-3 flex justify-center">
+          <div className="py-3 flex justify-center border-b border-[var(--color-rule)]">
             <button
               type="button"
               onClick={() => setCollapsed(false)}
-              title="Buka sidebar"
-              aria-label="Buka sidebar"
-              className="w-10 h-8 rounded-md flex items-center justify-center bg-[var(--color-sidebar-active)] text-[var(--color-gold-bright)] hover:brightness-110 transition cursor-pointer"
+              title="Buka panel navigasi"
+              aria-label="Buka panel navigasi"
+              className="w-9 h-8 border border-[var(--color-rule)] flex items-center justify-center text-[var(--color-accent)] hover:border-[var(--color-accent)] transition-colors cursor-pointer"
             >
               <ChevronsRight className="w-4 h-4" />
             </button>
@@ -150,14 +150,14 @@ export const StudentAppShell: React.FC<StudentAppShellProps> = ({
         )}
 
         {/* Primary Learning Navigation */}
-        <div className="flex-1 overflow-y-auto px-3 py-4 space-y-5">
+        <div className="flex-1 overflow-y-auto py-5 space-y-6">
           <div>
             {!collapsed && (
-              <p className="px-2.5 mb-2 text-[11px] font-bold uppercase tracking-wider text-[var(--color-on-sidebar-muted)]">
+              <p className="px-5 mb-2.5 text-[10px] font-bold uppercase tracking-[0.15em] text-[var(--color-muted)]">
                 Ruang Belajar
               </p>
             )}
-            <nav className="space-y-1">
+            <nav className="space-y-0.5">
               {PRIMARY_NAV.map((item) => {
                 const Icon = item.icon;
                 const isActive = activePage === item.key;
@@ -168,43 +168,46 @@ export const StudentAppShell: React.FC<StudentAppShellProps> = ({
                     title={collapsed ? item.label : undefined}
                     aria-current={isActive ? 'page' : undefined}
                     className={`flex items-center ${
-                      collapsed ? 'justify-center px-2' : 'gap-3 px-3'
-                    } py-2.5 rounded-lg text-sm transition-colors ${
+                      collapsed ? 'justify-center px-2' : 'gap-3 px-5'
+                    } py-2.5 text-[13.5px] transition-colors border-l-[3px] ${
                       isActive
-                        ? 'bg-[var(--color-sidebar-active)] text-white font-semibold border-l-[3px] border-[var(--color-gold-bright)]'
-                        : 'text-[var(--color-on-sidebar-muted)] hover:bg-white/5 hover:text-white font-medium'
+                        ? 'bg-[var(--color-accent-soft)] text-[var(--color-accent)] font-bold border-[var(--color-accent)]'
+                        : 'border-transparent text-[var(--color-secondary)] hover:bg-[var(--color-elevated)] hover:text-[var(--color-primary)] font-medium'
                     }`}
                   >
-                    <Icon
-                      className={`w-4 h-4 shrink-0 ${
-                        isActive ? 'text-[var(--color-gold-bright)]' : ''
-                      }`}
-                    />
-                    {!collapsed && <span className="truncate">{item.label}</span>}
+                    <Icon className="w-4 h-4 shrink-0" />
+                    {!collapsed && (
+                      <span className="truncate">{item.label}</span>
+                    )}
                   </a>
                 );
               })}
             </nav>
           </div>
 
-          {/* Optional Page-Specific Sub-Navigation (e.g., Portal sections) */}
+          {/* Optional Page-Specific Sub-Navigation */}
           {!collapsed && sidebarExtra && (
-            <div className="pt-3 border-t border-white/10">{sidebarExtra}</div>
+            <div className="px-5 pt-4 border-t border-[var(--color-rule)]">
+              {sidebarExtra}
+            </div>
           )}
         </div>
 
-        {/* Sidebar Footer: Theme Toggle + Beranda + Logout */}
-        <div className="p-3 border-t border-white/10 space-y-2">
+        {/* Rail Footer: Theme + Beranda + Logout */}
+        <div className="p-4 border-t border-[var(--color-rule)] space-y-2">
           <ThemeToggle variant="sidebar" collapsed={collapsed} />
           <a
             href="./index.html"
             title={collapsed ? 'Beranda Website' : undefined}
             className={`w-full flex items-center ${
-              collapsed ? 'justify-center px-2' : 'gap-2.5 px-3'
-            } py-2 rounded-lg text-xs font-medium text-[var(--color-on-sidebar-muted)] hover:bg-white/5 hover:text-white transition-colors`}
+              collapsed ? 'justify-center px-2' : 'justify-between px-3'
+            } py-2 text-xs font-medium text-[var(--color-secondary)] hover:text-[var(--color-primary)] hover:bg-[var(--color-elevated)] transition-colors`}
           >
-            <Home className="w-4 h-4 shrink-0" />
-            {!collapsed && <span>Beranda Utama</span>}
+            <span className="inline-flex items-center gap-2">
+              <Home className="w-3.5 h-3.5 shrink-0" />
+              {!collapsed && <span>Beranda Utama</span>}
+            </span>
+            {!collapsed && <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />}
           </a>
           {onLogout && (
             <button
@@ -212,10 +215,10 @@ export const StudentAppShell: React.FC<StudentAppShellProps> = ({
               onClick={onLogout}
               title={collapsed ? 'Keluar Akun' : undefined}
               className={`w-full flex items-center ${
-                collapsed ? 'justify-center px-2' : 'gap-2.5 px-3'
-              } py-2 rounded-lg text-xs font-medium text-rose-300 hover:bg-rose-500/15 hover:text-rose-200 transition-colors cursor-pointer`}
+                collapsed ? 'justify-center px-2' : 'gap-2 px-3'
+              } py-2 text-xs font-semibold text-[var(--color-danger)] hover:bg-[var(--color-danger-soft)] transition-colors cursor-pointer`}
             >
-              <LogOut className="w-4 h-4 shrink-0" />
+              <LogOut className="w-3.5 h-3.5 shrink-0" />
               {!collapsed && <span>Keluar Akun</span>}
             </button>
           )}
@@ -224,56 +227,56 @@ export const StudentAppShell: React.FC<StudentAppShellProps> = ({
 
       {/* Main Content Column */}
       <div className="flex-1 min-w-0 flex flex-col">
-        {/* Topbar — Mobile Royal Sapphire Header / Desktop Crisp Card Topbar */}
-        <header className="sticky top-0 z-20 h-14 lg:h-16 flex items-center justify-between gap-3 px-4 lg:px-8 border-b tl-sapphire-surface lg:!bg-[var(--color-card)] lg:!text-[var(--color-text-primary)] border-white/10 lg:border-[var(--color-subtle)]">
+        {/* Top Architectural Bar */}
+        <header className="sticky top-0 z-20 h-14 lg:h-[72px] flex items-center justify-between gap-3 px-4 lg:px-10 bg-[var(--color-card)] border-b border-[var(--color-rule)]">
           <div className="flex items-center gap-3 min-w-0">
             <a href="./pelajar.html" className="lg:hidden shrink-0">
-              <BrandLogo size="sm" inverted hideWordmark />
+              <BrandLogo size="sm" hideWordmark />
             </a>
             <div className="min-w-0">
-              <h1 className="font-display font-semibold text-base lg:text-xl truncate text-white lg:text-[var(--color-text-primary)]">
+              <h1 className="font-display font-bold text-base lg:text-[21px] tracking-[-0.02em] truncate text-[var(--color-primary)]">
                 {pageTitle}
               </h1>
               {pageSubtitle && (
-                <p className="hidden sm:block text-xs truncate text-[var(--color-on-sidebar-muted)] lg:text-[var(--color-muted)]">
+                <p className="hidden sm:block text-xs truncate text-[var(--color-muted)]">
                   {pageSubtitle}
                 </p>
               )}
             </div>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             {headerRight}
             <div className="hidden sm:block">
-              <ThemeToggle variant="pill" />
+              <ThemeToggle variant="text" />
             </div>
             <div className="sm:hidden">
               <ThemeToggle variant="compact" />
             </div>
             {studentBadge && (
-              <span className="hidden md:inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[var(--color-tint)] text-[var(--color-brand-primary)] max-w-[180px] truncate">
+              <span className="hidden xl:inline-flex items-center px-2.5 py-1 text-[11px] font-semibold bg-[var(--color-elevated)] text-[var(--color-primary)] border border-[var(--color-rule)] tabular-nums">
                 {studentBadge}
               </span>
             )}
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              aria-label="Buka menu navigasi"
-              className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg bg-white/10 text-white hover:bg-white/15 transition cursor-pointer"
+              aria-label="Buka menu ruang pelajar"
+              className="lg:hidden w-9 h-9 border border-[var(--color-rule)] flex items-center justify-center text-[var(--color-primary)] cursor-pointer"
             >
-              <Menu className="w-5 h-5" />
+              <Menu className="w-4 h-4" />
             </button>
           </div>
         </header>
 
-        {/* Main Workspace Body */}
+        {/* Page Body */}
         <main className="flex-1 min-w-0 pb-mobile-nav">{children}</main>
       </div>
 
-      {/* Mobile Fixed 4-Tab Bottom Navigation Bar + Menu (FigCraft Page 4 Mobile) */}
+      {/* Mobile Bottom 4-Tab Architectural Bar */}
       <nav
-        aria-label="Navigasi Cepat Pelajar"
-        className="lg:hidden fixed bottom-0 inset-x-0 z-30 h-16 bg-[var(--color-card)] border-t border-[var(--color-subtle)] px-2 flex items-center justify-around shadow-lg"
+        aria-label="Navigasi Cepat Mobile"
+        className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[var(--color-card)] border-t border-[var(--color-rule)] grid grid-cols-4"
         style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
       >
         {PRIMARY_NAV.map((item) => {
@@ -284,55 +287,46 @@ export const StudentAppShell: React.FC<StudentAppShellProps> = ({
               key={item.key}
               href={item.href}
               aria-current={isActive ? 'page' : undefined}
-              className={`flex flex-col items-center justify-center gap-0.5 px-2.5 py-1.5 rounded-xl text-[11px] transition-colors ${
+              className={`flex flex-col items-center justify-center gap-1 py-2.5 text-[11px] border-t-2 transition-colors ${
                 isActive
-                  ? 'bg-[var(--color-tint)] text-[var(--color-brand-primary)] font-bold'
-                  : 'text-[var(--color-muted)] font-medium'
+                  ? 'border-[var(--color-accent)] text-[var(--color-accent)] font-bold bg-[var(--color-accent-soft)]'
+                  : 'border-transparent text-[var(--color-muted)] font-medium'
               }`}
             >
-              <Icon className="w-4 h-4" />
-              <span>{item.shortLabel}</span>
+              <Icon className="w-4 h-4 shrink-0" />
+              <span className="truncate max-w-[76px]">{item.shortLabel}</span>
             </a>
           );
         })}
-        <button
-          type="button"
-          onClick={() => setDrawerOpen(true)}
-          className="flex flex-col items-center justify-center gap-0.5 px-2.5 py-1.5 rounded-xl text-[11px] font-medium text-[var(--color-muted)] cursor-pointer"
-        >
-          <Menu className="w-4 h-4" />
-          <span>Menu</span>
-        </button>
       </nav>
 
-      {/* Mobile Slide-Over Drawer */}
+      {/* Mobile Slide-Over Architectural Drawer */}
       {drawerOpen && (
-        <div className="lg:hidden fixed inset-0 z-50 flex">
+        <div
+          className="lg:hidden fixed inset-0 z-50 flex"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu Ruang Pelajar"
+        >
           <div
-            className="fixed inset-0 bg-black/60 backdrop-blur-xs"
+            className="fixed inset-0 bg-black/50"
             onClick={() => setDrawerOpen(false)}
           />
-          <div className="relative z-10 w-[280px] max-w-[84vw] h-full tl-sapphire-surface flex flex-col shadow-2xl">
-            <div className="h-14 px-4 flex items-center justify-between border-b border-white/10">
-              <BrandLogo size="sm" inverted subtitle="Ruang Pelajar" />
+          <div className="relative z-10 w-[280px] max-w-[85vw] h-full bg-[var(--color-rail)] border-r border-[var(--color-rule)] flex flex-col">
+            <div className="h-14 px-4 flex items-center justify-between border-b border-[var(--color-rule)]">
+              <BrandLogo size="sm" subtitle="Ruang Pelajar" />
               <button
                 type="button"
                 onClick={() => setDrawerOpen(false)}
                 aria-label="Tutup menu"
-                className="w-8 h-8 rounded-lg flex items-center justify-center bg-white/10 text-white cursor-pointer"
+                className="w-8 h-8 border border-[var(--color-rule)] flex items-center justify-center text-[var(--color-primary)] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-4 space-y-5">
-              {studentBadge && (
-                <div className="px-3 py-2 rounded-lg bg-white/10 text-xs font-semibold text-[var(--color-gold-bright)] truncate">
-                  {studentBadge}
-                </div>
-              )}
-
-              <nav className="space-y-1">
+            <div className="flex-1 overflow-y-auto py-4 space-y-5">
+              <nav className="space-y-0.5">
                 {PRIMARY_NAV.map((item) => {
                   const Icon = item.icon;
                   const isActive = activePage === item.key;
@@ -341,17 +335,13 @@ export const StudentAppShell: React.FC<StudentAppShellProps> = ({
                       key={item.key}
                       href={item.href}
                       onClick={() => setDrawerOpen(false)}
-                      className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm ${
+                      className={`flex items-center gap-3 px-4 py-2.5 text-sm border-l-[3px] ${
                         isActive
-                          ? 'bg-[var(--color-sidebar-active)] text-white font-semibold border-l-[3px] border-[var(--color-gold-bright)]'
-                          : 'text-[var(--color-on-sidebar-muted)] hover:bg-white/5 hover:text-white'
+                          ? 'bg-[var(--color-accent-soft)] text-[var(--color-accent)] font-bold border-[var(--color-accent)]'
+                          : 'border-transparent text-[var(--color-secondary)] font-medium'
                       }`}
                     >
-                      <Icon
-                        className={`w-4 h-4 ${
-                          isActive ? 'text-[var(--color-gold-bright)]' : ''
-                        }`}
-                      />
+                      <Icon className="w-4 h-4 shrink-0" />
                       <span>{item.label}</span>
                     </a>
                   );
@@ -359,23 +349,23 @@ export const StudentAppShell: React.FC<StudentAppShellProps> = ({
               </nav>
 
               {sidebarExtra && (
-                <div
-                  className="pt-3 border-t border-white/10"
-                  onClick={() => setDrawerOpen(false)}
-                >
+                <div className="px-4 pt-4 border-t border-[var(--color-rule)]">
                   {sidebarExtra}
                 </div>
               )}
             </div>
 
-            <div className="p-4 border-t border-white/10 space-y-2">
+            <div className="p-4 border-t border-[var(--color-rule)] space-y-2">
               <ThemeToggle variant="sidebar" />
               <a
                 href="./index.html"
-                className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-[var(--color-on-sidebar-muted)] hover:bg-white/5 hover:text-white"
+                className="w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-[var(--color-secondary)] hover:bg-[var(--color-elevated)]"
               >
-                <Home className="w-4 h-4" />
-                <span>Beranda Utama</span>
+                <span className="inline-flex items-center gap-2">
+                  <Home className="w-3.5 h-3.5" />
+                  <span>Beranda Utama</span>
+                </span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
               {onLogout && (
                 <button
@@ -384,9 +374,9 @@ export const StudentAppShell: React.FC<StudentAppShellProps> = ({
                     setDrawerOpen(false);
                     onLogout();
                   }}
-                  className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-rose-300 hover:bg-rose-500/15 cursor-pointer"
+                  className="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold text-[var(--color-danger)] hover:bg-[var(--color-danger-soft)] cursor-pointer"
                 >
-                  <LogOut className="w-4 h-4" />
+                  <LogOut className="w-3.5 h-3.5" />
                   <span>Keluar Akun</span>
                 </button>
               )}

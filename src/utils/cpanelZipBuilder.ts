@@ -160,13 +160,13 @@ function generateStandaloneCpanelHtml(
   <meta name="description" content="Portal Pendaftaran Program Pembelajaran Bahasa Arab Tadribul Lughah: Level 1–3 Ilmu Nahwu & Level 4 Ilmu Shorof. Kelas Online Malam (20.00 – 22.00 WIB), Rp 510.000 per level (bisa dicicil 6x Rp 85.000/bulan)." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Noto+Naskh+Arabic:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Archivo:wght@600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=Readex+Pro:wght@500;600&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #F8FAFC; color: #0F172A; }
-    .font-display { font-family: 'Fraunces', serif; }
-    .font-mono { font-family: 'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums; }
-    .font-arabic { font-family: 'Noto Naskh Arabic', serif; line-height: 1.8; }
+    body { font-family: 'Hanken Grotesk', sans-serif; background-color: #F8FAFC; color: #0F172A; }
+    .font-display { font-family: 'Archivo', sans-serif; }
+    .font-mono { font-family: 'Hanken Grotesk', sans-serif; font-variant-numeric: tabular-nums; }
+    .font-arabic { font-family: 'Amiri', serif; line-height: 1.8; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -1030,12 +1030,12 @@ export function generateStandaloneLoginHtml(): string {
   <meta name="description" content="Halaman Login Terpisah (login.html): Pelajar terdaftar diarahkan ke pelajar.html, dan Superadmin diarahkan ke superadmin.html." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Noto+Naskh+Arabic:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Archivo:wght@600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=Readex+Pro:wght@500;600&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #F8FAFC; color: #0F172A; }
-    .font-display { font-family: 'Fraunces', serif; }
-    .font-mono { font-family: 'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums; }
+    body { font-family: 'Hanken Grotesk', sans-serif; background-color: #F8FAFC; color: #0F172A; }
+    .font-display { font-family: 'Archivo', sans-serif; }
+    .font-mono { font-family: 'Hanken Grotesk', sans-serif; font-variant-numeric: tabular-nums; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -1237,13 +1237,13 @@ export function generateStandaloneStudentPortalHtml(
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Noto+Naskh+Arabic:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Archivo:wght@600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=Readex+Pro:wght@500;600&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #F8FAFC; color: #0F172A; }
-    .font-display { font-family: 'Fraunces', serif; }
-    .font-mono { font-family: 'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums; }
-    .font-arabic { font-family: 'Noto Naskh Arabic', serif; line-height: 1.8; }
+    body { font-family: 'Hanken Grotesk', sans-serif; background-color: #F8FAFC; color: #0F172A; }
+    .font-display { font-family: 'Archivo', sans-serif; }
+    .font-mono { font-family: 'Hanken Grotesk', sans-serif; font-variant-numeric: tabular-nums; }
+    .font-arabic { font-family: 'Amiri', serif; line-height: 1.8; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -1604,13 +1604,13 @@ export function generateStandaloneMateriHtml(
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Noto+Naskh+Arabic:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Archivo:wght@600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=Readex+Pro:wght@500;600&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #F8FAFC; color: #0F172A; }
-    .font-display { font-family: 'Fraunces', serif; }
-    .font-mono { font-family: 'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums; }
-    .font-arabic { font-family: 'Noto Naskh Arabic', serif; line-height: 1.8; }
+    body { font-family: 'Hanken Grotesk', sans-serif; background-color: #F8FAFC; color: #0F172A; }
+    .font-display { font-family: 'Archivo', sans-serif; }
+    .font-mono { font-family: 'Hanken Grotesk', sans-serif; font-variant-numeric: tabular-nums; }
+    .font-arabic { font-family: 'Amiri', serif; line-height: 1.8; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -1998,13 +1998,13 @@ export function generateStandaloneSuperAdminHtml(
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;600&family=Noto+Naskh+Arabic:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Archivo:wght@600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=Readex+Pro:wght@500;600&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #F8FAFC; color: #0F172A; }
-    .font-display { font-family: 'Fraunces', serif; }
-    .font-mono { font-family: 'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums; }
-    .font-arabic { font-family: 'Noto Naskh Arabic', serif; line-height: 1.8; }
+    body { font-family: 'Hanken Grotesk', sans-serif; background-color: #F8FAFC; color: #0F172A; }
+    .font-display { font-family: 'Archivo', sans-serif; }
+    .font-mono { font-family: 'Hanken Grotesk', sans-serif; font-variant-numeric: tabular-nums; }
+    .font-arabic { font-family: 'Amiri', serif; line-height: 1.8; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">

@@ -1,4 +1,4 @@
-import heroVectorSvg from '../assets/tadribul-lughah-hero.svg';
+import heroLibraryAsset from '../assets/images/hero_arabic_academy_1794208634346.jpg';
 import turatsImageAsset from '../assets/images/program_classical_turats_1794208633759.jpg';
 import hiwarImageAsset from '../assets/images/program_modern_hiwar_1794208635088.jpg';
 
@@ -81,7 +81,7 @@ export interface RegistrationRecord {
   status?: string;
 }
 
-export const HERO_IMAGE_PATH = heroVectorSvg;
+export const HERO_IMAGE_PATH = heroLibraryAsset;
 export const TURATS_IMAGE_PATH = turatsImageAsset;
 export const HIWAR_IMAGE_PATH = hiwarImageAsset;
 

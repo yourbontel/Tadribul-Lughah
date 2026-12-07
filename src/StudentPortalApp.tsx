@@ -778,9 +778,9 @@ export default function StudentPortalApp() {
   // 1. Strict Access Lock Screen if user is not logged in with an Account at all
   if (!studentAccount) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-[#F8FAFC] text-slate-900 px-6">
-        <div className="w-full max-w-md bg-white border border-slate-200 rounded-xl p-8 text-center space-y-5">
-          <div className="w-12 h-12 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center mx-auto text-rose-700">
+      <div className="min-h-screen flex flex-col items-center justify-center bg-[var(--color-canvas)] text-slate-900 px-6">
+        <div className="w-full max-w-md bg-white border border-[var(--color-rule)] rounded-none p-8 text-center space-y-5">
+          <div className="w-12 h-12 rounded-none bg-rose-50 border border-rose-200 flex items-center justify-center mx-auto text-rose-700">
             <ShieldAlert className="w-6 h-6" />
           </div>
           <div className="space-y-2">
@@ -799,14 +799,14 @@ export default function StudentPortalApp() {
           <div className="pt-2 flex flex-col gap-2.5">
             <a
               href="./login.html?role=pelajar"
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-semibold text-white bg-emerald-900 hover:bg-emerald-800 rounded-lg transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-semibold text-white bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] rounded-none transition-colors"
             >
               <Lock className="w-4 h-4" />
               <span>Login / Aktivasi Akun Pelajar (login.html)</span>
             </a>
             <a
               href="./index.html#/pendaftaran"
-              className="w-full inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors"
+              className="w-full inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-none transition-colors"
             >
               Belum Memiliki Akun? Buat Akun & Daftar (index.html)
             </a>
@@ -819,9 +819,9 @@ export default function StudentPortalApp() {
   // 2. Active Account but No Level Selected Yet: Display Level Selection Screen (No Redirect Loop!)
   if (!studentRegistration) {
     return (
-      <div className="min-h-screen bg-[var(--color-canvas)] text-[var(--color-text-primary)] flex flex-col font-sans">
+      <div className="min-h-screen bg-[var(--color-canvas)] text-[var(--color-primary)] flex flex-col font-sans">
         {/* Top Navbar */}
-        <header className="sticky top-0 z-30 bg-[var(--color-card)]/95 backdrop-blur-md border-b border-[var(--color-subtle)]">
+        <header className="sticky top-0 z-30 bg-[var(--color-card)]/95 backdrop-blur-md border-b border-[var(--color-rule)]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
             <a href="./index.html" className="shrink-0">
               <BrandLogo size="sm" subtitle="Portal Pelajar" />
@@ -829,13 +829,13 @@ export default function StudentPortalApp() {
             <div className="flex items-center gap-2.5">
               <ThemeToggle variant="pill" />
               <div className="text-right hidden sm:block">
-                <p className="text-xs font-bold text-[var(--color-text-primary)]">{studentAccount.fullName}</p>
+                <p className="text-xs font-bold text-[var(--color-primary)]">{studentAccount.fullName}</p>
                 <p className="text-[11px] font-mono text-[var(--color-muted)]">ID: {studentAccount.registrationNumber}</p>
               </div>
               <button
                 type="button"
                 onClick={requestLogoutStudent}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:text-rose-800 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:text-rose-800 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-none transition-colors cursor-pointer"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 <span>Keluar</span>
@@ -847,11 +847,11 @@ export default function StudentPortalApp() {
         {/* Main Content Area */}
         <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
           {/* Welcome Alert */}
-          <div className="bg-white border border-emerald-200 rounded-2xl p-6 sm:p-8 shadow-xs relative overflow-hidden">
+          <div className="bg-white border border-emerald-200 rounded-none p-6 sm:p-8 shadow-xs relative overflow-hidden">
             <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-50 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
             <div className="relative flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
               <div className="flex items-start gap-4">
-                <div className="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-900 flex items-center justify-center shrink-0 shadow-xs">
+                <div className="w-14 h-14 rounded-none bg-emerald-100 text-emerald-900 flex items-center justify-center shrink-0 shadow-xs">
                   <GraduationCap className="w-7 h-7" />
                 </div>
                 <div className="space-y-1.5">
@@ -902,7 +902,7 @@ export default function StudentPortalApp() {
                 .filter((prog) => isProgramHasAnyOpenSchedule(prog, schedules));
               if (openPrograms.length === 0) {
                 return (
-                  <div className="p-6 rounded-xl border border-slate-200 bg-white text-center text-xs sm:text-sm text-slate-600">
+                  <div className="p-6 rounded-none border border-[var(--color-rule)] bg-white text-center text-xs sm:text-sm text-slate-600">
                     Saat ini belum ada level pembelajaran yang membuka pendaftaran baru. Silakan cek kembali secara berkala.
                   </div>
                 );
@@ -932,14 +932,14 @@ export default function StudentPortalApp() {
                 return (
                   <div
                     key={prog.id}
-                    className={`rounded-xl border transition-all flex flex-col justify-between relative ${
+                    className={`rounded-none border transition-all flex flex-col justify-between relative ${
                       isSelectedToEnroll
-                        ? 'bg-white border-emerald-900 ring-2 ring-emerald-800 shadow-md'
-                        : 'bg-white border-slate-200 hover:border-slate-300'
+                        ? 'bg-white border-emerald-900 ring-2 ring-emerald-800 shadow-none'
+                        : 'bg-white border-[var(--color-rule)] hover:border-[var(--color-strong)]'
                     }`}
                   >
                     {/* Card Header */}
-                    <div className="p-5 sm:p-6 border-b border-slate-100 space-y-2 rounded-t-xl">
+                    <div className="p-5 sm:p-6 border-b border-[var(--color-rule)] space-y-2 rounded-t-xl">
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-xs font-mono font-bold text-emerald-800 px-2.5 py-0.5 rounded-md bg-emerald-100">
                           {prog.code} · {displayAngkatan}
@@ -993,7 +993,7 @@ export default function StudentPortalApp() {
                           {prog.kitabReference}
                         </span>
                       </div>
-                      <div className="flex items-center justify-between pt-2 border-t border-slate-200">
+                      <div className="flex items-center justify-between pt-2 border-t border-[var(--color-rule)]">
                         <span className="font-semibold text-slate-900">Biaya Level</span>
                         <div className="text-right">
                           <span className="font-mono font-bold text-emerald-900 text-sm">
@@ -1007,15 +1007,15 @@ export default function StudentPortalApp() {
                     </div>
 
                     {/* Card Footer: Status & Interactive Actions */}
-                    <div className="p-5 sm:p-6 bg-white border-t border-slate-100 space-y-3 rounded-b-xl">
+                    <div className="p-5 sm:p-6 bg-white border-t border-[var(--color-rule)] space-y-3 rounded-b-xl">
                       {isClosed ? (
-                        <div className="p-3 bg-rose-50 border border-rose-200 rounded-lg text-xs text-rose-900 flex items-center gap-2 font-medium">
+                        <div className="p-3 bg-rose-50 border border-rose-200 rounded-none text-xs text-rose-900 flex items-center gap-2 font-medium">
                           <AlertCircle className="w-4 h-4 text-rose-700 shrink-0" />
                           <span>Pendaftaran Level Ini Sedang Ditutup (OFF) oleh Superadmin</span>
                         </div>
                       ) : isSelectedToEnroll ? (
                         <div className="space-y-3 pt-1">
-                          <div className="p-2.5 bg-emerald-50/80 border border-emerald-200 rounded-lg text-xs flex items-center justify-between">
+                          <div className="p-2.5 bg-emerald-50/80 border border-emerald-200 rounded-none text-xs flex items-center justify-between">
                             <span className="text-slate-700 font-medium">Angkatan Pembelajaran:</span>
                             <span className="font-bold text-emerald-900 bg-white px-2 py-0.5 rounded border border-emerald-300">
                               {displayAngkatan}
@@ -1051,7 +1051,7 @@ export default function StudentPortalApp() {
                               value={pendingLearningGoal}
                               onChange={(e) => setPendingLearningGoal(e.target.value)}
                               placeholder="Contoh: Menguasai baca kitab gundul..."
-                              className="w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:border-emerald-800"
+                              className="w-full px-3 py-2 text-xs bg-white border border-[var(--color-strong)] rounded-none text-slate-900 focus:outline-none focus:border-emerald-800"
                             />
                           </div>
 
@@ -1061,7 +1061,7 @@ export default function StudentPortalApp() {
                               onClick={() =>
                                 handleRequestDirectEnrollConfirm(prog, displaySchedule, pendingLearningGoal)
                               }
-                              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-emerald-900 hover:bg-emerald-800 rounded-lg transition-colors shadow-xs cursor-pointer"
+                              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] rounded-none transition-colors shadow-xs cursor-pointer"
                             >
                               <span>
                                 Konfirmasi Pendaftaran Level {prog.levelNumber} – {displayAngkatan} ({formatIDR(displaySchedule?.feeIDR || prog.tuitionIDR)})
@@ -1074,7 +1074,7 @@ export default function StudentPortalApp() {
                                 setPendingLevelId('');
                                 setPendingLearningGoal('');
                               }}
-                              className="px-3 py-2.5 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-lg border border-slate-300 cursor-pointer"
+                              className="px-3 py-2.5 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-none border border-[var(--color-strong)] cursor-pointer"
                             >
                               Batal
                             </button>
@@ -1088,7 +1088,7 @@ export default function StudentPortalApp() {
                             setPendingScheduleId(defaultSchedule.id);
                             setPendingLearningGoal('');
                           }}
-                          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-slate-900 hover:bg-emerald-900 rounded-lg transition-colors cursor-pointer"
+                          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[var(--color-obsidian)] hover:bg-[var(--color-accent)] rounded-none transition-colors cursor-pointer"
                         >
                           <span>Pilih &amp; Daftar Level {prog.levelNumber} ({displayAngkatan}) →</span>
                         </button>
@@ -1916,203 +1916,102 @@ export default function StudentPortalApp() {
       studentBadge={`${enrolledProgram.code} · ${studentRegistration.registrationNumber}`}
       onLogout={requestLogoutStudent}
       sidebarExtra={
-        <div className="space-y-1">
-          <p className="px-2.5 mb-2 text-[11px] font-bold uppercase tracking-wider text-[var(--color-on-sidebar-muted)]">
+        <div className="space-y-0.5">
+          <p className="mb-2.5 text-[10px] font-bold uppercase tracking-[0.15em] text-[var(--color-muted)]">
             Menu Portal
           </p>
-          <button
-            type="button"
-            onClick={() => {
-              setActiveTab('dashboard');
-              setMobileNavOpen(false);
-            }}
-            className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs transition-colors cursor-pointer text-left ${
-              activeTab === 'dashboard'
-                ? 'bg-[var(--color-sidebar-active)] text-white font-semibold border-l-2 border-[var(--color-gold-bright)]'
-                : 'text-[var(--color-on-sidebar-muted)] hover:bg-white/5 hover:text-white'
-            }`}
-          >
-            <span className="flex items-center gap-2.5">
-              <Video className="w-3.5 h-3.5 shrink-0" />
-              <span>Kelas Malam &amp; Zoom</span>
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setActiveTab('absensi');
-              setMobileNavOpen(false);
-            }}
-            className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs transition-colors cursor-pointer text-left ${
-              activeTab === 'absensi'
-                ? 'bg-[var(--color-sidebar-active)] text-white font-semibold border-l-2 border-[var(--color-gold-bright)]'
-                : 'text-[var(--color-on-sidebar-muted)] hover:bg-white/5 hover:text-white'
-            }`}
-          >
-            <span className="flex items-center gap-2.5">
-              <CalendarCheck className="w-3.5 h-3.5 shrink-0" />
-              <span>Absensi Online</span>
-            </span>
-            <span className="px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-white/10 text-[var(--color-gold-bright)]">
-              {attendedCount}/{totalMeetingsCount}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setActiveTab('modul');
-              setMobileNavOpen(false);
-            }}
-            className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs transition-colors cursor-pointer text-left ${
-              activeTab === 'modul'
-                ? 'bg-[var(--color-sidebar-active)] text-white font-semibold border-l-2 border-[var(--color-gold-bright)]'
-                : 'text-[var(--color-on-sidebar-muted)] hover:bg-white/5 hover:text-white'
-            }`}
-          >
-            <span className="flex items-center gap-2.5">
-              <BookOpen className="w-3.5 h-3.5 shrink-0" />
-              <span>Progres Modul</span>
-            </span>
-            <span className="px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-white/10 text-white/90">
-              {completedModulesForProgram}/{totalModulesForProgram}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setActiveTab('pembayaran');
-              setMobileNavOpen(false);
-            }}
-            className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs transition-colors cursor-pointer text-left ${
-              activeTab === 'pembayaran'
-                ? 'bg-[var(--color-sidebar-active)] text-white font-semibold border-l-2 border-[var(--color-gold-bright)]'
-                : 'text-[var(--color-on-sidebar-muted)] hover:bg-white/5 hover:text-white'
-            }`}
-          >
-            <span className="flex items-center gap-2.5">
-              <CreditCard className="w-3.5 h-3.5 shrink-0" />
-              <span>Biaya &amp; Cicilan</span>
-            </span>
-            {!isTuitionFullyPaid && (
-              <span className="px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[var(--color-gold-bright)] text-[#0E162B]">
-                {remainingInstallmentsCount}x
-              </span>
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setActiveTab('akun');
-              setMobileNavOpen(false);
-            }}
-            className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs transition-colors cursor-pointer text-left ${
-              activeTab === 'akun'
-                ? 'bg-[var(--color-sidebar-active)] text-white font-semibold border-l-2 border-[var(--color-gold-bright)]'
-                : 'text-[var(--color-on-sidebar-muted)] hover:bg-white/5 hover:text-white'
-            }`}
-          >
-            <span className="flex items-center gap-2.5">
-              <UserCheck className="w-3.5 h-3.5 shrink-0" />
-              <span>Kartu &amp; Akun</span>
-            </span>
-          </button>
+          {[
+            { id: 'dashboard' as PortalTab, label: 'Kelas Malam & Zoom', icon: Video, badge: null as string | null, accentBadge: false },
+            { id: 'absensi' as PortalTab, label: 'Absensi Online', icon: CalendarCheck, badge: `${attendedCount}/${totalMeetingsCount}`, accentBadge: false },
+            { id: 'modul' as PortalTab, label: 'Progres Modul', icon: BookOpen, badge: `${completedModulesForProgram}/${totalModulesForProgram}`, accentBadge: false },
+            { id: 'pembayaran' as PortalTab, label: 'Biaya & Cicilan', icon: CreditCard, badge: !isTuitionFullyPaid ? `${remainingInstallmentsCount}x` : null, accentBadge: true },
+            { id: 'akun' as PortalTab, label: 'Kartu & Akun', icon: UserCheck, badge: null, accentBadge: false }
+          ].map((item) => {
+            const Icon = item.icon;
+            const isCurrent = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  setActiveTab(item.id);
+                  setMobileNavOpen(false);
+                }}
+                className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 text-xs transition-colors cursor-pointer text-left border-l-2 ${
+                  isCurrent
+                    ? 'bg-[var(--color-accent-soft)] text-[var(--color-accent)] font-bold border-[var(--color-accent)]'
+                    : 'border-transparent text-[var(--color-secondary)] hover:bg-[var(--color-elevated)] hover:text-[var(--color-primary)] font-medium'
+                }`}
+              >
+                <span className="flex items-center gap-2 min-w-0">
+                  <Icon className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">{item.label}</span>
+                </span>
+                {item.badge && (
+                  <span
+                    className={`text-[10px] font-bold tabular-nums px-1.5 py-0.5 ${
+                      item.accentBadge
+                        ? 'bg-[var(--color-accent)] text-white'
+                        : 'text-[var(--color-muted)]'
+                    }`}
+                  >
+                    {item.badge}
+                  </span>
+                )}
+              </button>
+            );
+          })}
         </div>
       }
     >
       {/* Toast Notification */}
       {toastMsg && (
-        <div className="fixed top-5 right-5 z-50 tl-sapphire-surface px-4 py-3 rounded-xl shadow-xl text-xs flex items-center gap-2.5 border border-white/15 animate-in fade-in">
-          <Sparkles className="w-4 h-4 text-[var(--color-gold-bright)] shrink-0" />
+        <div className="fixed top-5 right-5 z-50 atelier-obsidian px-4 py-3 text-xs flex items-center gap-2.5 border border-white/15 animate-in fade-in">
+          <Sparkles className="w-4 h-4 text-[#E06D47] shrink-0" />
           <span>{toastMsg}</span>
         </div>
       )}
 
-      {/* Sub-Tabs Quick Strip (visible on Mobile/Tablet & Desktop for fast switching) */}
-      <div className="bg-[var(--color-card)] border-b border-[var(--color-subtle)] px-4 lg:px-8 py-2.5 overflow-x-auto">
-        <div className="max-w-[1200px] mx-auto flex items-center gap-1.5 min-w-max">
-          <button
-            type="button"
-            onClick={() => {
-              setActiveTab('dashboard');
-              setMobileNavOpen(false);
-            }}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-lg whitespace-nowrap cursor-pointer transition-colors ${
-              activeTab === 'dashboard'
-                ? 'bg-emerald-900 text-white'
-                : 'bg-[var(--color-elevated)] text-[var(--color-secondary)] hover:text-[var(--color-text-primary)]'
-            }`}
-          >
-            Kelas Malam &amp; Zoom
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setActiveTab('absensi');
-              setMobileNavOpen(false);
-            }}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-lg whitespace-nowrap flex items-center gap-1.5 cursor-pointer transition-colors ${
-              activeTab === 'absensi'
-                ? 'bg-emerald-900 text-white'
-                : 'bg-[var(--color-elevated)] text-[var(--color-secondary)] hover:text-[var(--color-text-primary)]'
-            }`}
-          >
-            <CalendarCheck className="w-3.5 h-3.5" />
-            <span>Absensi {attendedCount}/{totalMeetingsCount}</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setActiveTab('modul');
-              setMobileNavOpen(false);
-            }}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-lg whitespace-nowrap cursor-pointer transition-colors ${
-              activeTab === 'modul'
-                ? 'bg-emerald-900 text-white'
-                : 'bg-[var(--color-elevated)] text-[var(--color-secondary)] hover:text-[var(--color-text-primary)]'
-            }`}
-          >
-            Modul ({completedModulesForProgram}/{totalModulesForProgram})
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setActiveTab('pembayaran');
-              setMobileNavOpen(false);
-            }}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-lg whitespace-nowrap flex items-center gap-1.5 cursor-pointer transition-colors ${
-              activeTab === 'pembayaran'
-                ? 'bg-emerald-900 text-white'
-                : 'bg-[var(--color-elevated)] text-[var(--color-secondary)] hover:text-[var(--color-text-primary)]'
-            }`}
-          >
-            <CreditCard className="w-3.5 h-3.5" />
-            <span>Cicilan</span>
-            {!isTuitionFullyPaid && (
-              <span className={`px-1.5 rounded-full text-[10px] font-mono font-bold ${
-                activeTab === 'pembayaran' ? 'bg-[var(--color-gold-bright)] text-[#0E162B]' : 'bg-[var(--color-gold-soft)] text-[var(--color-gold)]'
-              }`}>
-                {remainingInstallmentsCount}x
-              </span>
-            )}
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setActiveTab('akun');
-              setMobileNavOpen(false);
-            }}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-lg whitespace-nowrap cursor-pointer transition-colors ${
-              activeTab === 'akun'
-                ? 'bg-emerald-900 text-white'
-                : 'bg-[var(--color-elevated)] text-[var(--color-secondary)] hover:text-[var(--color-text-primary)]'
-            }`}
-          >
-            Kartu &amp; Akun
-          </button>
+      {/* Flat Hairline Sub-Tabs Strip (Zero Pill Soup) */}
+      <div className="bg-[var(--color-card)] border-b border-[var(--color-rule)] px-4 lg:px-10 overflow-x-auto">
+        <div className="max-w-[1200px] mx-auto flex items-center gap-6 min-w-max">
+          {[
+            { id: 'dashboard' as PortalTab, label: 'Kelas Malam & Zoom', meta: null as string | null },
+            { id: 'absensi' as PortalTab, label: 'Absensi', meta: `${attendedCount}/${totalMeetingsCount}` },
+            { id: 'modul' as PortalTab, label: 'Modul', meta: `${completedModulesForProgram}/${totalModulesForProgram}` },
+            { id: 'pembayaran' as PortalTab, label: 'Biaya & Cicilan', meta: !isTuitionFullyPaid ? `${remainingInstallmentsCount}x` : 'Lunas' },
+            { id: 'akun' as PortalTab, label: 'Kartu & Akun', meta: null }
+          ].map((tab) => {
+            const isCurrent = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => {
+                  setActiveTab(tab.id);
+                  setMobileNavOpen(false);
+                }}
+                className={`py-3.5 text-xs font-semibold whitespace-nowrap border-b-2 flex items-center gap-2 cursor-pointer transition-colors ${
+                  isCurrent
+                    ? 'border-[var(--color-accent)] text-[var(--color-primary)]'
+                    : 'border-transparent text-[var(--color-muted)] hover:text-[var(--color-primary)]'
+                }`}
+              >
+                <span>{tab.label}</span>
+                {tab.meta && (
+                  <span
+                    className={`text-[10px] font-bold tabular-nums ${
+                      tab.id === 'pembayaran' && !isTuitionFullyPaid
+                        ? 'text-[var(--color-accent)]'
+                        : 'text-[var(--color-muted)]'
+                    }`}
+                  >
+                    {tab.meta}
+                  </span>
+                )}
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -2121,7 +2020,7 @@ export default function StudentPortalApp() {
         <div className="min-w-0 w-full">
           <div className="space-y-8">
           {/* Multi-Program Level & Batch Selector */}
-          <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="bg-white border border-[var(--color-rule)] rounded-none p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-semibold text-slate-700 uppercase tracking-wider font-mono mr-1">
                 Riwayat & Kelas Terdaftar ({enrolledRegistrations.length}):
@@ -2137,10 +2036,10 @@ export default function StudentPortalApp() {
                     key={reg.registrationNumber}
                     type="button"
                     onClick={() => handleSelectRegistration(reg)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-none transition-colors cursor-pointer ${
                       isActive
-                        ? 'bg-emerald-900 text-white shadow-xs ring-2 ring-emerald-600'
-                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300'
+                        ? 'bg-[var(--color-accent)] text-white shadow-xs ring-2 ring-emerald-600'
+                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-[var(--color-strong)]'
                     }`}
                   >
                     <span>{prog.code}</span>
@@ -2181,7 +2080,7 @@ export default function StudentPortalApp() {
           </div>
 
           {/* Student Hero Summary Banner */}
-          <div className="bg-slate-900 text-white border border-slate-800 rounded-xl p-6 sm:p-8">
+          <div className="bg-[var(--color-obsidian)] text-white border border-slate-800 rounded-none p-6 sm:p-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-8 space-y-3">
                 <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-emerald-400">
@@ -2218,7 +2117,7 @@ export default function StudentPortalApp() {
                 </p>
               </div>
 
-              <div className="lg:col-span-4 bg-slate-800/90 border border-slate-700 rounded-xl p-5 space-y-4">
+              <div className="lg:col-span-4 bg-slate-800/90 border border-slate-700 rounded-none p-5 space-y-4">
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-slate-300 font-medium">
                     Capaian Modul Level {enrolledProgram.levelNumber}
@@ -2251,8 +2150,8 @@ export default function StudentPortalApp() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               {/* Left 8 Cols: Active Class Details & Zoom Access */}
               <div className="lg:col-span-8 space-y-6">
-                <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-6">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+                <div className="bg-white border border-[var(--color-rule)] rounded-none p-6 sm:p-8 space-y-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[var(--color-rule)]">
                     <div>
                       <p className="text-xs font-mono uppercase tracking-wider text-emerald-800 font-semibold">
                         JADWAL KELAS MALAM AKTIF · {enrolledSchedule.batchCode}
@@ -2268,7 +2167,7 @@ export default function StudentPortalApp() {
 
                   {/* 4 Key Academic Metrics */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-lg bg-[#FBF9F5] border border-slate-200 space-y-1">
+                    <div className="p-4 rounded-none bg-[var(--color-canvas)] border border-[var(--color-rule)] space-y-1">
                       <div className="flex items-center justify-between">
                         <p className="text-xs text-slate-500">
                           Hari & Jam Kelas Malam
@@ -2285,7 +2184,7 @@ export default function StudentPortalApp() {
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-lg bg-[#FBF9F5] border border-slate-200 space-y-1">
+                    <div className="p-4 rounded-none bg-[var(--color-canvas)] border border-[var(--color-rule)] space-y-1">
                       <p className="text-xs text-slate-500">
                         Pengajar Pengampu
                       </p>
@@ -2297,7 +2196,7 @@ export default function StudentPortalApp() {
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-lg bg-[#FBF9F5] border border-slate-200 space-y-1">
+                    <div className="p-4 rounded-none bg-[var(--color-canvas)] border border-[var(--color-rule)] space-y-1">
                       <p className="text-xs text-slate-500">
                         Kitab & Modul Pegangan
                       </p>
@@ -2310,7 +2209,7 @@ export default function StudentPortalApp() {
                     </div>
 
                     <div
-                      className="p-4 rounded-lg bg-[#FBF9F5] border border-slate-200 space-y-1 cursor-pointer hover:border-emerald-700 transition-colors"
+                      className="p-4 rounded-none bg-[var(--color-canvas)] border border-[var(--color-rule)] space-y-1 cursor-pointer hover:border-emerald-700 transition-colors"
                       onClick={() => setActiveTab('pembayaran')}
                       title="Klik untuk membuka rincian pembayaran & cicilan"
                     >
@@ -2335,10 +2234,10 @@ export default function StudentPortalApp() {
                   </div>
 
                   {/* Status Biaya & Sisa Cicilan Quick Banner */}
-                  <div className="p-5 rounded-xl bg-gradient-to-br from-emerald-950 to-slate-900 text-white space-y-4 shadow-sm border border-emerald-900/60">
+                  <div className="p-5 rounded-none bg-gradient-to-br from-emerald-950 to-slate-900 text-white space-y-4 shadow-sm border border-emerald-900/60">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-emerald-800/60 pb-3">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 border border-emerald-500/30">
+                        <div className="w-8 h-8 rounded-none bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 border border-emerald-500/30">
                           <CreditCard className="w-4 h-4 text-emerald-300" />
                         </div>
                         <div>
@@ -2361,13 +2260,13 @@ export default function StudentPortalApp() {
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-xs">
-                      <div className="bg-white/5 p-3 rounded-lg border border-white/10 space-y-1">
+                      <div className="bg-white/5 p-3 rounded-none border border-white/10 space-y-1">
                         <span className="text-slate-400 text-[11px] block">Total Biaya Pendidikan:</span>
                         <p className="font-mono font-bold text-white text-base">{formatIDR(totalTuition)}</p>
                         <p className="text-[11px] text-slate-400">Skema cicilan 6x @ {formatIDR(monthlyInstallment)}/bln</p>
                       </div>
 
-                      <div className="bg-white/5 p-3 rounded-lg border border-white/10 space-y-1">
+                      <div className="bg-white/5 p-3 rounded-none border border-white/10 space-y-1">
                         <span className="text-slate-400 text-[11px] block">Jumlah Sudah Dibayar:</span>
                         <p className="font-mono font-bold text-emerald-400 text-base">{formatIDR(paidTuition)}</p>
                         <p className="text-[11px] text-emerald-300/90 font-medium">
@@ -2380,7 +2279,7 @@ export default function StudentPortalApp() {
                         )}
                       </div>
 
-                      <div className="bg-white/5 p-3 rounded-lg border border-white/10 space-y-1">
+                      <div className="bg-white/5 p-3 rounded-none border border-white/10 space-y-1">
                         <span className="text-slate-400 text-[11px] block">Sisa Cicilan Belum Dibayar:</span>
                         <p className={`font-mono font-extrabold text-base ${isTuitionFullyPaid ? 'text-emerald-300' : 'text-amber-400'}`}>
                           {isTuitionFullyPaid ? 'Rp 0 (Tuntas)' : formatIDR(remainingTuition)}
@@ -2416,7 +2315,7 @@ export default function StudentPortalApp() {
                       <button
                         type="button"
                         onClick={() => setActiveTab('pembayaran')}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-slate-950 bg-emerald-400 hover:bg-emerald-300 rounded-lg transition-colors cursor-pointer shrink-0"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-slate-950 bg-emerald-400 hover:bg-emerald-300 rounded-none transition-colors cursor-pointer shrink-0"
                       >
                         <Receipt className="w-3.5 h-3.5" />
                         <span>Buka Rincian Tagihan & Rekening Pembayaran →</span>
@@ -2425,10 +2324,10 @@ export default function StudentPortalApp() {
                   </div>
 
                   {/* Interactive Google Meet / Zoom Classroom Access Box — KHUSUS PESERTA RESMI */}
-                  <div className="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-emerald-950 via-slate-900 to-slate-950 text-white space-y-5 border border-emerald-800/80 shadow-md">
+                  <div className="p-5 sm:p-6 rounded-none bg-gradient-to-br from-emerald-950 via-slate-900 to-slate-950 text-white space-y-5 border border-emerald-800/80 shadow-none">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-emerald-800/60 pb-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 border border-emerald-500/30 shadow-inner">
+                        <div className="w-10 h-10 rounded-none bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 border border-emerald-500/30 shadow-inner">
                           <Video className="w-5 h-5 text-emerald-300 animate-pulse" />
                         </div>
                         <div>
@@ -2436,7 +2335,7 @@ export default function StudentPortalApp() {
                             <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-400 font-bold block">
                               RUANG KELAS TATAP MUKA ONLINE · LIVE INTERAKTIF
                             </span>
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-900/90 text-emerald-200 border border-emerald-700">
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[var(--color-accent)]/90 text-emerald-200 border border-emerald-700">
                               {enrolledSchedule.meetingPlatform || 'Google Meet'}
                             </span>
                           </div>
@@ -2454,12 +2353,12 @@ export default function StudentPortalApp() {
 
                     {/* Instruksi Jadwal & Format Nama */}
                     <p className="text-xs text-emerald-100/90 leading-relaxed">
-                      Ruang kelas tatap muka online dibuka <strong>15 menit sebelum perkuliahan dimulai</strong> (pukul <span className="font-mono font-semibold text-white">19.45 WIB</span>) setiap hari <strong className="text-white">{enrolledSchedule.days}</strong> ({enrolledSchedule.timeWIB}). Mohon gunakan format nama akun Zoom/Meet: <span className="font-mono px-1.5 py-0.5 rounded bg-emerald-900/80 text-emerald-200 border border-emerald-700">{studentRegistration.registrationNumber} - {studentAccount?.fullName || studentRegistration.fullName}</span>.
+                      Ruang kelas tatap muka online dibuka <strong>15 menit sebelum perkuliahan dimulai</strong> (pukul <span className="font-mono font-semibold text-white">19.45 WIB</span>) setiap hari <strong className="text-white">{enrolledSchedule.days}</strong> ({enrolledSchedule.timeWIB}). Mohon gunakan format nama akun Zoom/Meet: <span className="font-mono px-1.5 py-0.5 rounded bg-[var(--color-accent)]/80 text-emerald-200 border border-emerald-700">{studentRegistration.registrationNumber} - {studentAccount?.fullName || studentRegistration.fullName}</span>.
                     </p>
 
                     {/* Area Tautan Google Meet / Zoom */}
                     {enrolledSchedule.meetingLink && enrolledSchedule.meetingLink.trim() ? (
-                      <div className="space-y-3.5 bg-white/5 p-4 sm:p-5 rounded-xl border border-emerald-500/30">
+                      <div className="space-y-3.5 bg-white/5 p-4 sm:p-5 rounded-none border border-emerald-500/30">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                           <div className="min-w-0">
                             <span className="text-[11px] font-mono text-emerald-300 uppercase tracking-wider block font-semibold">
@@ -2480,7 +2379,7 @@ export default function StudentPortalApp() {
                             <button
                               type="button"
                               onClick={() => handleCopyMeetingLink(enrolledSchedule.meetingLink!.trim())}
-                              className="px-3 py-2 text-xs font-semibold rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all flex items-center gap-1.5 cursor-pointer"
+                              className="px-3 py-2 text-xs font-semibold rounded-none bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all flex items-center gap-1.5 cursor-pointer"
                               title="Salin tautan ke clipboard"
                             >
                               {copiedMeetingLink ? (
@@ -2500,7 +2399,7 @@ export default function StudentPortalApp() {
                               href={enrolledSchedule.meetingLink.trim()}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-bold text-slate-950 bg-emerald-400 hover:bg-emerald-300 rounded-lg shadow-md hover:shadow-lg transition-all cursor-pointer whitespace-nowrap"
+                              className="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-bold text-slate-950 bg-emerald-400 hover:bg-emerald-300 rounded-none shadow-none hover:shadow-none transition-all cursor-pointer whitespace-nowrap"
                             >
                               <Video className="w-4 h-4 text-slate-950" />
                               <span>Masuk Ruang Kelas Sekarang</span>
@@ -2511,7 +2410,7 @@ export default function StudentPortalApp() {
 
                         {/* Catatan Tambahan Pengajar / Meeting Passcode jika ada */}
                         {enrolledSchedule.meetingNotes && enrolledSchedule.meetingNotes.trim() && (
-                          <div className="pt-3 border-t border-white/10 flex items-start gap-2 text-xs text-amber-200 bg-amber-500/10 p-2.5 rounded-lg border border-amber-500/20">
+                          <div className="pt-3 border-t border-white/10 flex items-start gap-2 text-xs text-amber-200 bg-amber-500/10 p-2.5 rounded-none border border-amber-500/20">
                             <span className="font-bold text-amber-300 shrink-0">📌 Catatan / Passcode:</span>
                             <span className="leading-relaxed">{enrolledSchedule.meetingNotes.trim()}</span>
                           </div>
@@ -2519,8 +2418,8 @@ export default function StudentPortalApp() {
                       </div>
                     ) : (
                       /* Jika Link Belum Diisi oleh Superadmin */
-                      <div className="bg-white/5 p-4 rounded-xl border border-white/10 flex items-start gap-3 text-xs">
-                        <div className="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0 border border-amber-500/30">
+                      <div className="bg-white/5 p-4 rounded-none border border-white/10 flex items-start gap-3 text-xs">
+                        <div className="w-8 h-8 rounded-none bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0 border border-amber-500/30">
                           <Clock className="w-4 h-4 text-amber-300" />
                         </div>
                         <div className="space-y-1">
@@ -2543,7 +2442,7 @@ export default function StudentPortalApp() {
                         <button
                           type="button"
                           onClick={() => setActiveTab('absensi')}
-                          className="px-3.5 py-2 text-xs font-semibold text-emerald-200 bg-emerald-900/60 hover:bg-emerald-900 border border-emerald-700/60 rounded-lg transition-colors flex items-center gap-1.5"
+                          className="px-3.5 py-2 text-xs font-semibold text-emerald-200 bg-[var(--color-accent)]/60 hover:bg-[var(--color-accent)] border border-emerald-700/60 rounded-none transition-colors flex items-center gap-1.5"
                         >
                           <CalendarCheck className="w-3.5 h-3.5" />
                           <span>Presensi Online ({attendedCount}/{totalMeetingsCount})</span>
@@ -2551,7 +2450,7 @@ export default function StudentPortalApp() {
                         <button
                           type="button"
                           onClick={() => setActiveTab('modul')}
-                          className="px-3.5 py-2 text-xs font-semibold text-white bg-emerald-900/80 hover:bg-emerald-900 border border-emerald-700/60 rounded-lg transition-colors"
+                          className="px-3.5 py-2 text-xs font-semibold text-white bg-[var(--color-accent)]/80 hover:bg-[var(--color-accent)] border border-emerald-700/60 rounded-none transition-colors"
                         >
                           Modul & Silabus →
                         </button>
@@ -2560,10 +2459,10 @@ export default function StudentPortalApp() {
                   </div>
 
                   {/* Status Presensi Live Zoom Kelas Malam */}
-                  <div className="p-5 rounded-xl bg-white border border-slate-200 space-y-4 shadow-xs">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                  <div className="p-5 rounded-none bg-white border border-[var(--color-rule)] space-y-4 shadow-xs">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--color-rule)] pb-3">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-800 flex items-center justify-center shrink-0 border border-emerald-200">
+                        <div className="w-8 h-8 rounded-none bg-emerald-50 text-emerald-800 flex items-center justify-center shrink-0 border border-emerald-200">
                           <CalendarCheck className="w-4 h-4 text-emerald-800" />
                         </div>
                         <div>
@@ -2589,22 +2488,22 @@ export default function StudentPortalApp() {
 
                     {/* Grid Stats Kehadiran Ringkas */}
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                      <div className="bg-[#FBF9F5] p-3 rounded-lg border border-slate-200 space-y-0.5">
+                      <div className="bg-[var(--color-canvas)] p-3 rounded-none border border-[var(--color-rule)] space-y-0.5">
                         <span className="text-slate-500 text-[11px] block">Total Pertemuan:</span>
                         <p className="font-mono font-bold text-slate-900 text-base">{totalMeetingsCount} Sesi</p>
                         <p className="text-[10px] text-slate-500">{enrolledProgram.durationWeeks} Pekan Belajar</p>
                       </div>
-                      <div className="bg-emerald-50/70 p-3 rounded-lg border border-emerald-200 space-y-0.5">
+                      <div className="bg-emerald-50/70 p-3 rounded-none border border-emerald-200 space-y-0.5">
                         <span className="text-emerald-800 text-[11px] block font-medium">Hadir (حاضر):</span>
                         <p className="font-mono font-bold text-emerald-950 text-base">{attendedCount} Kali</p>
                         <p className="text-[10px] text-emerald-800">Tercatat di sistem</p>
                       </div>
-                      <div className="bg-amber-50/70 p-3 rounded-lg border border-amber-200 space-y-0.5">
+                      <div className="bg-amber-50/70 p-3 rounded-none border border-amber-200 space-y-0.5">
                         <span className="text-amber-800 text-[11px] block font-medium">Izin / Sakit:</span>
                         <p className="font-mono font-bold text-amber-950 text-base">{excusedCount} Kali</p>
                         <p className="text-[10px] text-amber-800">Dengan udzur</p>
                       </div>
-                      <div className="bg-slate-50 p-3 rounded-lg border border-slate-200 space-y-0.5">
+                      <div className="bg-slate-50 p-3 rounded-none border border-[var(--color-rule)] space-y-0.5">
                         <span className="text-slate-500 text-[11px] block">Persentase Hadir:</span>
                         <p className={`font-mono font-bold text-base ${isAttendanceQualified ? 'text-emerald-900' : 'text-amber-800'}`}>
                           {attendanceRate}%
@@ -2621,7 +2520,7 @@ export default function StudentPortalApp() {
                           {attendedCount} / {totalMeetingsCount} Pertemuan
                         </span>
                       </div>
-                      <div className="relative w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+                      <div className="relative w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-[var(--color-rule)]">
                         <div
                           className={`h-full transition-all duration-300 ${
                             isAttendanceQualified ? 'bg-emerald-600' : 'bg-amber-500'
@@ -2642,14 +2541,14 @@ export default function StudentPortalApp() {
                     </div>
 
                     {/* Action Links & Quick Attendance Button */}
-                    <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-slate-100">
+                    <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-[var(--color-rule)]">
                       <p className="text-[11px] text-slate-600">
                         Presensi dibuka setiap jadwal perkuliahan online ({enrolledSchedule.days}, pukul {enrolledSchedule.timeWIB}).
                       </p>
                       <button
                         type="button"
                         onClick={() => setActiveTab('absensi')}
-                        className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-emerald-900 hover:bg-emerald-800 rounded-lg transition-colors cursor-pointer"
+                        className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] rounded-none transition-colors cursor-pointer"
                       >
                         <CalendarCheck className="w-3.5 h-3.5" />
                         <span>Buka Halaman Presensi Lengkap →</span>
@@ -2661,8 +2560,8 @@ export default function StudentPortalApp() {
 
               {/* Right 4 Cols: Quick Student Card & Schedule Reminder */}
               <div className="lg:col-span-4 space-y-6">
-                <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
-                  <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+                <div className="bg-white border border-[var(--color-rule)] rounded-none p-6 space-y-4">
+                  <div className="flex items-center justify-between border-b border-[var(--color-rule)] pb-3">
                     <h3 className="text-sm font-bold text-slate-900">
                       Identitas Akun Pelajar
                     </h3>
@@ -2704,7 +2603,7 @@ export default function StudentPortalApp() {
                     <button
                       type="button"
                       onClick={handleDownloadStudentCard}
-                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors"
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[var(--color-obsidian)] hover:bg-slate-800 rounded-none transition-colors"
                     >
                       <Download className="w-3.5 h-3.5" />
                       <span>Unduh Kartu Pelajar (.TXT)</span>
@@ -2721,8 +2620,8 @@ export default function StudentPortalApp() {
           {activeTab === 'absensi' && (
             <div className="space-y-8">
               {/* Absensi Header & Actions */}
-              <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+              <div className="bg-white border border-[var(--color-rule)] rounded-none p-6 sm:p-8 space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[var(--color-rule)]">
                   <div className="space-y-1.5">
                     <p className="text-xs font-mono uppercase tracking-wider text-emerald-800 font-semibold">
                       PRESENSI AKADEMIK RESMI · KELAS ONLINE LIVE ZOOM
@@ -2736,7 +2635,7 @@ export default function StudentPortalApp() {
                           {activeBatchLabel}
                         </span>
                       )}
-                      <span className="text-xs px-2 py-0.5 rounded font-mono text-slate-600 bg-slate-100 border border-slate-200">
+                      <span className="text-xs px-2 py-0.5 rounded font-mono text-slate-600 bg-slate-100 border border-[var(--color-rule)]">
                         No. Reg: {currentRegistration.registrationNumber}
                       </span>
                       <span className={`text-xs px-2.5 py-0.5 rounded-full font-semibold ${
@@ -2756,7 +2655,7 @@ export default function StudentPortalApp() {
                     <button
                       type="button"
                       onClick={handleDownloadAttendanceReport}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-none transition-colors"
                       title="Unduh rekap bukti presensi santri format teks resmi"
                     >
                       <Download className="w-3.5 h-3.5" />
@@ -2765,7 +2664,7 @@ export default function StudentPortalApp() {
                     <button
                       type="button"
                       onClick={() => window.print()}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-[var(--color-strong)] hover:bg-slate-50 rounded-none transition-colors"
                       title="Cetak halaman rekap presensi"
                     >
                       <Printer className="w-3.5 h-3.5" />
@@ -2775,7 +2674,7 @@ export default function StudentPortalApp() {
                 </div>
 
                 {/* Academic Attendance Policy Banner */}
-                <div className="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200/90 text-emerald-950 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div className="p-4 rounded-none bg-emerald-50/70 border border-emerald-200/90 text-emerald-950 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                   <div className="flex items-start gap-3">
                     <ShieldAlert className="w-5 h-5 text-emerald-800 shrink-0 mt-0.5" />
                     <div className="space-y-0.5 text-xs">
@@ -2787,14 +2686,14 @@ export default function StudentPortalApp() {
                       </p>
                     </div>
                   </div>
-                  <span className="text-xs font-mono font-bold text-emerald-900 bg-white px-3 py-1.5 rounded-lg border border-emerald-200 whitespace-nowrap self-stretch sm:self-auto text-center">
+                  <span className="text-xs font-mono font-bold text-emerald-900 bg-white px-3 py-1.5 rounded-none border border-emerald-200 whitespace-nowrap self-stretch sm:self-auto text-center">
                     Batas Minimum: 75%
                   </span>
                 </div>
 
                 {/* 4 Attendance Metrics Cards */}
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
-                  <div className="bg-[#FBF9F5] p-4 rounded-xl border border-slate-200 space-y-1">
+                  <div className="bg-[var(--color-canvas)] p-4 rounded-none border border-[var(--color-rule)] space-y-1">
                     <div className="flex items-center justify-between text-slate-500">
                       <span>Total Pertemuan</span>
                       <Calendar className="w-4 h-4 text-slate-400" />
@@ -2807,7 +2706,7 @@ export default function StudentPortalApp() {
                     </p>
                   </div>
 
-                  <div className="bg-emerald-50/60 p-4 rounded-xl border border-emerald-200 space-y-1">
+                  <div className="bg-emerald-50/60 p-4 rounded-none border border-emerald-200 space-y-1">
                     <div className="flex items-center justify-between text-emerald-800">
                       <span>Hadir (حَاضِرٌ)</span>
                       <CheckCircle2 className="w-4 h-4 text-emerald-700" />
@@ -2820,7 +2719,7 @@ export default function StudentPortalApp() {
                     </p>
                   </div>
 
-                  <div className="bg-amber-50/60 p-4 rounded-xl border border-amber-200 space-y-1">
+                  <div className="bg-amber-50/60 p-4 rounded-none border border-amber-200 space-y-1">
                     <div className="flex items-center justify-between text-amber-800">
                       <span>Izin / Sakit (بِعُذْرٍ)</span>
                       <Clock className="w-4 h-4 text-amber-700" />
@@ -2833,7 +2732,7 @@ export default function StudentPortalApp() {
                     </p>
                   </div>
 
-                  <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1">
+                  <div className="bg-slate-50 p-4 rounded-none border border-[var(--color-rule)] space-y-1">
                     <div className="flex items-center justify-between text-slate-500">
                       <span>Persentase Kehadiran</span>
                       <CalendarCheck className="w-4 h-4 text-emerald-800" />
@@ -2848,7 +2747,7 @@ export default function StudentPortalApp() {
                 </div>
 
                 {/* Progress Bar Kehadiran */}
-                <div className="space-y-1.5 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                <div className="space-y-1.5 bg-slate-50 p-4 rounded-none border border-[var(--color-rule)]">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-medium text-slate-700">
                       Progres Kehadiran Perkuliahan Santri:
@@ -2857,7 +2756,7 @@ export default function StudentPortalApp() {
                       {attendedCount} dari {totalMeetingsCount} Pertemuan ({attendanceRate}%)
                     </span>
                   </div>
-                  <div className="relative w-full h-3 bg-slate-200 rounded-full overflow-hidden border border-slate-300">
+                  <div className="relative w-full h-3 bg-slate-200 rounded-full overflow-hidden border border-[var(--color-strong)]">
                     <div
                       className={`h-full transition-all duration-300 ${
                         isAttendanceQualified ? 'bg-emerald-600' : 'bg-amber-500'
@@ -2879,8 +2778,8 @@ export default function StudentPortalApp() {
               </div>
 
               {/* Form Presensi Cepat Santri */}
-              <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-6">
-                <div className="border-b border-slate-200 pb-4">
+              <div className="bg-white border border-[var(--color-rule)] rounded-none p-6 sm:p-8 space-y-6">
+                <div className="border-b border-[var(--color-rule)] pb-4">
                   <div className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-emerald-800 font-bold mb-1">
                     <CalendarCheck className="w-4 h-4 text-emerald-800" />
                     <span>FORMULIR PRESENSI MANDIRI KELAS LIVE ZOOM</span>
@@ -2894,7 +2793,7 @@ export default function StudentPortalApp() {
                 </div>
 
                 {absenSuccessMsg && (
-                  <div className="p-3.5 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-950 text-xs flex items-center gap-2 animate-in fade-in">
+                  <div className="p-3.5 rounded-none bg-emerald-50 border border-emerald-300 text-emerald-950 text-xs flex items-center gap-2 animate-in fade-in">
                     <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
                     <span className="font-medium">{absenSuccessMsg}</span>
                   </div>
@@ -2909,7 +2808,7 @@ export default function StudentPortalApp() {
                     <select
                       value={selectedSessionForAbsen}
                       onChange={(e) => handleSelectSessionForAbsen(parseInt(e.target.value, 10))}
-                      className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:border-emerald-800 focus:bg-white"
+                      className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-[var(--color-strong)] rounded-none text-slate-900 focus:outline-none focus:border-emerald-800 focus:bg-white"
                     >
                       {programMeetings.map((m) => {
                         const key = `${(currentRegistration.registrationNumber || '').toUpperCase()}_${enrolledProgram.id}_s${m.sessionNumber}`;
@@ -2933,7 +2832,7 @@ export default function StudentPortalApp() {
                       if (!curMeeting) return null;
                       return (
                         <div className="space-y-2">
-                          <div className="p-3 rounded-lg bg-[#FBF9F5] border border-slate-200 text-xs space-y-1">
+                          <div className="p-3 rounded-none bg-[var(--color-canvas)] border border-[var(--color-rule)] text-xs space-y-1">
                             <div className="flex items-center justify-between">
                               <span className="font-semibold text-slate-800">
                                 Pertemuan {curMeeting.sessionNumber} (Pekan {curMeeting.pekanNumber})
@@ -2947,7 +2846,7 @@ export default function StudentPortalApp() {
                                   Status: {rec.status.toUpperCase()}
                                 </span>
                               ) : isSelectedSessionUnlocked ? (
-                                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-slate-100 text-slate-600 border border-slate-200">
+                                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-slate-100 text-slate-600 border border-[var(--color-rule)]">
                                   Belum Absen
                                 </span>
                               ) : (
@@ -2967,14 +2866,14 @@ export default function StudentPortalApp() {
                               {curMeeting.dateStr} · {curMeeting.timeWIB}
                             </p>
                             {rec?.submittedAt && (
-                              <p className="text-[10px] text-emerald-800 font-mono pt-1 border-t border-slate-200">
+                              <p className="text-[10px] text-emerald-800 font-mono pt-1 border-t border-[var(--color-rule)]">
                                 Tercatat: {rec.submittedAt} {rec.notes ? `(${rec.notes})` : ''}
                               </p>
                             )}
                           </div>
 
                           {!isSelectedSessionUnlocked && (
-                            <div className="p-3 rounded-lg bg-amber-50 border border-amber-300 text-amber-950 text-xs flex items-center gap-2">
+                            <div className="p-3 rounded-none bg-amber-50 border border-amber-300 text-amber-950 text-xs flex items-center gap-2">
                               <Lock className="w-4 h-4 text-amber-700 shrink-0" />
                               <div className="leading-tight">
                                 <strong className="block font-semibold">Presensi Belum Diizinkan oleh Superadmin:</strong>
@@ -2997,10 +2896,10 @@ export default function StudentPortalApp() {
                         <button
                           type="button"
                           onClick={() => setAbsenStatus('hadir')}
-                          className={`p-3 rounded-lg border text-left transition-all ${
+                          className={`p-3 rounded-none border text-left transition-all ${
                             absenStatus === 'hadir'
                               ? 'bg-emerald-50 border-emerald-800 text-emerald-950 ring-2 ring-emerald-800/20'
-                              : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                              : 'bg-white border-[var(--color-rule)] text-slate-700 hover:bg-slate-50'
                           }`}
                         >
                           <div className="flex items-center justify-between mb-1">
@@ -3016,10 +2915,10 @@ export default function StudentPortalApp() {
                         <button
                           type="button"
                           onClick={() => setAbsenStatus('izin')}
-                          className={`p-3 rounded-lg border text-left transition-all ${
+                          className={`p-3 rounded-none border text-left transition-all ${
                             absenStatus === 'izin'
                               ? 'bg-amber-50 border-amber-800 text-amber-950 ring-2 ring-amber-800/20'
-                              : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                              : 'bg-white border-[var(--color-rule)] text-slate-700 hover:bg-slate-50'
                           }`}
                         >
                           <div className="flex items-center justify-between mb-1">
@@ -3035,10 +2934,10 @@ export default function StudentPortalApp() {
                         <button
                           type="button"
                           onClick={() => setAbsenStatus('sakit')}
-                          className={`p-3 rounded-lg border text-left transition-all ${
+                          className={`p-3 rounded-none border text-left transition-all ${
                             absenStatus === 'sakit'
                               ? 'bg-sky-50 border-sky-800 text-sky-950 ring-2 ring-sky-800/20'
-                              : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                              : 'bg-white border-[var(--color-rule)] text-slate-700 hover:bg-slate-50'
                           }`}
                         >
                           <div className="flex items-center justify-between mb-1">
@@ -3066,7 +2965,7 @@ export default function StudentPortalApp() {
                             ? 'Contoh: Hadir tepat waktu mengikuti pemaparan materi dari Ustadz'
                             : 'Contoh: Izin tugas dinas luar kota / sedang flu & istirahat'
                         }
-                        className="w-full px-3.5 py-2 text-xs bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:border-emerald-800 focus:bg-white"
+                        className="w-full px-3.5 py-2 text-xs bg-slate-50 border border-[var(--color-strong)] rounded-none text-slate-900 focus:outline-none focus:border-emerald-800 focus:bg-white"
                       />
                     </div>
 
@@ -3080,7 +2979,7 @@ export default function StudentPortalApp() {
                           <button
                             type="button"
                             disabled
-                            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold text-slate-400 bg-slate-100 border border-slate-200 rounded-lg cursor-not-allowed select-none shadow-none"
+                            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold text-slate-400 bg-slate-100 border border-[var(--color-rule)] rounded-none cursor-not-allowed select-none shadow-none"
                             title="Presensi untuk pertemuan ini belum diizinkan oleh Superadmin"
                           >
                             <Lock className="w-4 h-4 text-slate-400" />
@@ -3093,7 +2992,7 @@ export default function StudentPortalApp() {
                         <button
                           type="button"
                           onClick={() => handleOpenAttendanceModal(selectedSessionForAbsen)}
-                          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold text-white bg-emerald-900 hover:bg-emerald-800 rounded-lg transition-colors cursor-pointer shadow-xs"
+                          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold text-white bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] rounded-none transition-colors cursor-pointer shadow-xs"
                         >
                           <CalendarClock className="w-4 h-4" />
                           <span>
@@ -3107,8 +3006,8 @@ export default function StudentPortalApp() {
               </div>
 
               {/* Daftar Seluruh Pertemuan Online */}
-              <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+              <div className="bg-white border border-[var(--color-rule)] rounded-none p-6 sm:p-8 space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--color-rule)]">
                   <div>
                     <h3 className="text-lg font-bold text-slate-900">
                       Daftar Riwayat Presensi Seluruh Pertemuan ({programMeetings.length} Sesi)
@@ -3123,9 +3022,9 @@ export default function StudentPortalApp() {
                     <button
                       type="button"
                       onClick={() => setAttendanceFilter('semua')}
-                      className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors ${
+                      className={`px-3 py-1.5 text-xs font-medium rounded-none transition-colors ${
                         attendanceFilter === 'semua'
-                          ? 'bg-slate-900 text-white font-semibold'
+                          ? 'bg-[var(--color-obsidian)] text-white font-semibold'
                           : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                       }`}
                     >
@@ -3134,9 +3033,9 @@ export default function StudentPortalApp() {
                     <button
                       type="button"
                       onClick={() => setAttendanceFilter('hadir')}
-                      className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors ${
+                      className={`px-3 py-1.5 text-xs font-medium rounded-none transition-colors ${
                         attendanceFilter === 'hadir'
-                          ? 'bg-emerald-900 text-white font-semibold'
+                          ? 'bg-[var(--color-accent)] text-white font-semibold'
                           : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                       }`}
                     >
@@ -3145,7 +3044,7 @@ export default function StudentPortalApp() {
                     <button
                       type="button"
                       onClick={() => setAttendanceFilter('izin-sakit')}
-                      className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors ${
+                      className={`px-3 py-1.5 text-xs font-medium rounded-none transition-colors ${
                         attendanceFilter === 'izin-sakit'
                           ? 'bg-amber-900 text-white font-semibold'
                           : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -3156,7 +3055,7 @@ export default function StudentPortalApp() {
                     <button
                       type="button"
                       onClick={() => setAttendanceFilter('belum')}
-                      className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors ${
+                      className={`px-3 py-1.5 text-xs font-medium rounded-none transition-colors ${
                         attendanceFilter === 'belum'
                           ? 'bg-slate-700 text-white font-semibold'
                           : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -3171,7 +3070,7 @@ export default function StudentPortalApp() {
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
-                      <tr className="border-b border-slate-200 text-[11px] font-semibold text-slate-500 uppercase tracking-wider font-mono">
+                      <tr className="border-b border-[var(--color-rule)] text-[11px] font-semibold text-slate-500 uppercase tracking-wider font-mono">
                         <th className="py-3 pr-4">Sesi & Pekan</th>
                         <th className="py-3 px-4">Topik Pembelajaran</th>
                         <th className="py-3 px-4">Jadwal Perkuliahan</th>
@@ -3180,7 +3079,7 @@ export default function StudentPortalApp() {
                         <th className="py-3 pl-4 text-right">Aksi</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-200 text-xs">
+                    <tbody className="divide-y divide-[var(--color-rule)] text-xs">
                       {programMeetings
                         .filter((m) => {
                           const key = `${(currentRegistration.registrationNumber || '').toUpperCase()}_${enrolledProgram.id}_s${m.sessionNumber}`;
@@ -3248,7 +3147,7 @@ export default function StudentPortalApp() {
                                     )}
                                   </div>
                                 ) : isAttendanceSessionUnlocked(enrolledProgram.id, m.sessionNumber) ? (
-                                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200">
+                                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 border border-[var(--color-rule)]">
                                     ⚪ Belum Absen
                                   </span>
                                 ) : (
@@ -3268,10 +3167,10 @@ export default function StudentPortalApp() {
                                   <button
                                     type="button"
                                     onClick={() => handleOpenAttendanceModal(m.sessionNumber)}
-                                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer shadow-2xs ${
+                                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-none transition-all cursor-pointer shadow-2xs ${
                                       rec
-                                        ? 'bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-900 border border-slate-200'
-                                        : 'bg-emerald-900 hover:bg-emerald-800 text-white shadow-xs'
+                                        ? 'bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-900 border border-[var(--color-rule)]'
+                                        : 'bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white shadow-xs'
                                     }`}
                                     title={rec ? 'Klik untuk mengubah status presensi pertemuan ini' : 'Klik untuk mengisi presensi pertemuan ini'}
                                   >
@@ -3282,7 +3181,7 @@ export default function StudentPortalApp() {
                                   <button
                                     type="button"
                                     disabled
-                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed select-none"
+                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-none bg-slate-100 text-slate-400 border border-[var(--color-rule)] cursor-not-allowed select-none"
                                     title="Pengisian presensi pertemuan ini belum diizinkan oleh Superadmin / Pengajar"
                                   >
                                     <Lock className="w-3.5 h-3.5 text-slate-400" />
@@ -3316,11 +3215,11 @@ export default function StudentPortalApp() {
                       if (e.target === e.currentTarget) setIsAttendanceModalOpen(false);
                     }}
                   >
-                    <div className="bg-white border border-slate-200 rounded-2xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl flex flex-col my-auto animate-in zoom-in-95 duration-150">
+                    <div className="bg-white border border-[var(--color-rule)] rounded-none max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-none flex flex-col my-auto animate-in zoom-in-95 duration-150">
                       {/* Modal Header */}
                       <div className="p-5 sm:p-6 bg-gradient-to-r from-emerald-950 via-slate-900 to-slate-950 text-white border-b border-slate-800 flex items-start justify-between gap-4 sticky top-0 z-10 shadow-sm">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 border border-emerald-500/30">
+                          <div className="w-10 h-10 rounded-none bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 border border-emerald-500/30">
                             <CalendarCheck className="w-5 h-5 text-emerald-300" />
                           </div>
                           <div>
@@ -3328,7 +3227,7 @@ export default function StudentPortalApp() {
                               <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-400 font-bold">
                                 PRESENSI KELAS LIVE ZOOM
                               </span>
-                              <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-900 text-emerald-200 border border-emerald-700">
+                              <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[var(--color-accent)] text-emerald-200 border border-emerald-700">
                                 Pertemuan {String(targetMeeting.sessionNumber).padStart(2, '0')}
                               </span>
                             </div>
@@ -3341,7 +3240,7 @@ export default function StudentPortalApp() {
                         <button
                           type="button"
                           onClick={() => setIsAttendanceModalOpen(false)}
-                          className="p-1.5 text-slate-400 hover:text-white hover:bg-white/10 rounded-lg transition-colors cursor-pointer"
+                          className="p-1.5 text-slate-400 hover:text-white hover:bg-white/10 rounded-none transition-colors cursor-pointer"
                           title="Tutup Popup"
                         >
                           <X className="w-5 h-5" />
@@ -3351,7 +3250,7 @@ export default function StudentPortalApp() {
                       {/* Modal Body */}
                       <div className="p-5 sm:p-6 space-y-5 text-slate-800 text-xs sm:text-sm leading-relaxed flex-1">
                         {/* Card Rincian Pertemuan */}
-                        <div className="p-4 rounded-xl bg-[#FBF9F5] border border-slate-200 space-y-2">
+                        <div className="p-4 rounded-none bg-[var(--color-canvas)] border border-[var(--color-rule)] space-y-2">
                           <div className="flex items-center justify-between text-xs">
                             <span className="font-mono text-emerald-800 font-bold">
                               Pekan ke-{targetMeeting.pekanNumber} · Pertemuan {targetMeeting.sessionNumber}
@@ -3371,7 +3270,7 @@ export default function StudentPortalApp() {
                           )}
 
                           {/* Status Sebelumnya */}
-                          <div className="pt-2 border-t border-slate-200/70 flex flex-wrap items-center justify-between gap-2 text-xs">
+                          <div className="pt-2 border-t border-[var(--color-rule)]/70 flex flex-wrap items-center justify-between gap-2 text-xs">
                             <span className="text-slate-500 text-[11px]">Status Saat Ini:</span>
                             {existingRecord ? (
                               <div className="flex items-center gap-1.5">
@@ -3391,7 +3290,7 @@ export default function StudentPortalApp() {
                                 )}
                               </div>
                             ) : (
-                              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-slate-100 text-slate-600 border border-slate-200">
+                              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-slate-100 text-slate-600 border border-[var(--color-rule)]">
                                 ⚪ Belum Pernah Mengisi
                               </span>
                             )}
@@ -3407,10 +3306,10 @@ export default function StudentPortalApp() {
                             <button
                               type="button"
                               onClick={() => setModalAbsenStatus('hadir')}
-                              className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
+                              className={`p-3.5 rounded-none border text-left transition-all cursor-pointer ${
                                 modalAbsenStatus === 'hadir'
                                   ? 'bg-emerald-50 border-emerald-700 text-emerald-950 ring-2 ring-emerald-700/30 shadow-xs'
-                                  : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                                  : 'bg-white border-[var(--color-rule)] text-slate-700 hover:bg-slate-50'
                               }`}
                             >
                               <div className="flex items-center justify-between mb-1">
@@ -3426,10 +3325,10 @@ export default function StudentPortalApp() {
                             <button
                               type="button"
                               onClick={() => setModalAbsenStatus('izin')}
-                              className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
+                              className={`p-3.5 rounded-none border text-left transition-all cursor-pointer ${
                                 modalAbsenStatus === 'izin'
                                   ? 'bg-amber-50 border-amber-700 text-amber-950 ring-2 ring-amber-700/30 shadow-xs'
-                                  : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                                  : 'bg-white border-[var(--color-rule)] text-slate-700 hover:bg-slate-50'
                               }`}
                             >
                               <div className="flex items-center justify-between mb-1">
@@ -3445,10 +3344,10 @@ export default function StudentPortalApp() {
                             <button
                               type="button"
                               onClick={() => setModalAbsenStatus('sakit')}
-                              className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
+                              className={`p-3.5 rounded-none border text-left transition-all cursor-pointer ${
                                 modalAbsenStatus === 'sakit'
                                   ? 'bg-sky-50 border-sky-700 text-sky-950 ring-2 ring-sky-700/30 shadow-xs'
-                                  : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                                  : 'bg-white border-[var(--color-rule)] text-slate-700 hover:bg-slate-50'
                               }`}
                             >
                               <div className="flex items-center justify-between mb-1">
@@ -3479,12 +3378,12 @@ export default function StudentPortalApp() {
                                   ? 'Contoh: Izin ada tugas kantor luar kota / acara keluarga'
                                   : 'Contoh: Sedang demam & flu, istirahat di rumah'
                             }
-                            className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:outline-none focus:border-emerald-800 focus:bg-white"
+                            className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-[var(--color-strong)] rounded-none text-slate-900 focus:outline-none focus:border-emerald-800 focus:bg-white"
                           />
                         </div>
 
                         {/* Info Syarat Kelulusan */}
-                        <div className="p-3 bg-emerald-50/70 border border-emerald-200 rounded-xl text-[11px] text-emerald-950 flex items-start gap-2">
+                        <div className="p-3 bg-emerald-50/70 border border-emerald-200 rounded-none text-[11px] text-emerald-950 flex items-start gap-2">
                           <GraduationCap className="w-4 h-4 text-emerald-800 shrink-0 mt-0.5" />
                           <p className="leading-relaxed">
                             <strong>Standar Kelulusan Akademik:</strong> Santri diwajibkan memenuhi minimal <strong>75% kehadiran</strong> kelas Live Zoom untuk dapat mengikuti evaluasi akhir dan memperoleh sertifikat resmi.
@@ -3493,11 +3392,11 @@ export default function StudentPortalApp() {
                       </div>
 
                       {/* Modal Footer Actions */}
-                      <div className="p-4 sm:p-5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2.5 sticky bottom-0">
+                      <div className="p-4 sm:p-5 bg-slate-50 border-t border-[var(--color-rule)] flex items-center justify-end gap-2.5 sticky bottom-0">
                         <button
                           type="button"
                           onClick={() => setIsAttendanceModalOpen(false)}
-                          className="px-4 py-2.5 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
+                          className="px-4 py-2.5 text-xs font-semibold text-slate-700 bg-white border border-[var(--color-strong)] hover:bg-slate-100 rounded-none transition-colors cursor-pointer"
                         >
                           Batal
                         </button>
@@ -3505,7 +3404,7 @@ export default function StudentPortalApp() {
                           type="button"
                           disabled={!isAttendanceSessionUnlocked(enrolledProgram.id, targetMeeting.sessionNumber)}
                           onClick={handleSaveAttendanceFromModal}
-                          className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold text-white bg-emerald-900 hover:bg-emerald-800 disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed rounded-lg transition-colors shadow-sm cursor-pointer"
+                          className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold text-white bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed rounded-none transition-colors shadow-sm cursor-pointer"
                         >
                           <CheckCircle2 className="w-4 h-4" />
                           <span>
@@ -3527,8 +3426,8 @@ export default function StudentPortalApp() {
              ===================================================================== */}
           {activeTab === 'modul' && (
             <div className="space-y-8">
-              <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+              <div className="bg-white border border-[var(--color-rule)] rounded-none p-6 sm:p-8 space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[var(--color-rule)]">
                   <div className="space-y-1.5">
                     <p className="text-xs font-mono uppercase tracking-wider text-emerald-800 font-semibold">
                       SILABUS & CEKLIS CAPAIAN BELAJAR MANDIRI
@@ -3542,7 +3441,7 @@ export default function StudentPortalApp() {
                           {activeBatchLabel}
                         </span>
                       )}
-                      <span className="text-xs px-2 py-0.5 rounded font-mono text-slate-600 bg-slate-100 border border-slate-200">
+                      <span className="text-xs px-2 py-0.5 rounded font-mono text-slate-600 bg-slate-100 border border-[var(--color-rule)]">
                         No. Reg: {currentRegistration.registrationNumber}
                       </span>
                       {isBatchGraduated ? (
@@ -3561,7 +3460,7 @@ export default function StudentPortalApp() {
                         : `Klik tombol pada setiap pekan untuk menandai materi yang sudah Anda kuasai di kelas ${enrolledSchedule.days} (${enrolledSchedule.timeWIB}). Anda dapat belajar mandiri dari awal lagi untuk angkatan baru ini.`}
                     </p>
                   </div>
-                  <div className="text-xs font-mono font-semibold text-emerald-900 bg-emerald-50 border border-emerald-200 px-3.5 py-2 rounded-lg shrink-0">
+                  <div className="text-xs font-mono font-semibold text-emerald-900 bg-emerald-50 border border-emerald-200 px-3.5 py-2 rounded-none shrink-0">
                     Selesai: {completedModulesForProgram} / {totalModulesForProgram} Modul ({progressPercentage}%)
                   </div>
                 </div>
@@ -3598,10 +3497,10 @@ export default function StudentPortalApp() {
                     pekanAudioEntries[0];
 
                   return (
-                    <div className="rounded-2xl border-2 border-emerald-200 bg-gradient-to-br from-emerald-50/80 via-[#FBF9F5] to-white p-5 sm:p-6 space-y-4">
+                    <div className="rounded-none border-2 border-emerald-200 bg-gradient-to-br from-emerald-50/80 via-[#FBF9F5] to-white p-5 sm:p-6 space-y-4">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div className="flex items-start gap-3">
-                          <div className="w-10 h-10 rounded-xl bg-emerald-900 text-amber-300 flex items-center justify-center shrink-0 shadow-sm">
+                          <div className="w-10 h-10 rounded-none bg-[var(--color-accent)] text-amber-300 flex items-center justify-center shrink-0 shadow-sm">
                             <Headphones className="w-5 h-5" />
                           </div>
                           <div>
@@ -3618,7 +3517,7 @@ export default function StudentPortalApp() {
                             </p>
                           </div>
                         </div>
-                        <span className="text-[11px] font-mono font-bold px-3 py-1.5 rounded-lg bg-white border border-emerald-200 text-emerald-900 shrink-0 self-start sm:self-center">
+                        <span className="text-[11px] font-mono font-bold px-3 py-1.5 rounded-none bg-white border border-emerald-200 text-emerald-900 shrink-0 self-start sm:self-center">
                           {totalAudioTracks > 0
                             ? `${totalAudioTracks} Audio Tersedia`
                             : 'Menunggu Upload Audio'}
@@ -3635,12 +3534,12 @@ export default function StudentPortalApp() {
                               key={entry.pekanNum}
                               type="button"
                               onClick={() => setSelectedAudioPekan(entry.pekanNum)}
-                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border whitespace-nowrap transition-all shrink-0 ${
+                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold border whitespace-nowrap transition-all shrink-0 ${
                                 isSelected
-                                  ? 'bg-emerald-900 text-white border-emerald-900 shadow-sm'
+                                  ? 'bg-[var(--color-accent)] text-white border-emerald-900 shadow-sm'
                                   : hasAudio
                                     ? 'bg-white text-emerald-950 border-emerald-300 hover:bg-emerald-50'
-                                    : 'bg-slate-50 text-slate-500 border-slate-200 hover:bg-slate-100'
+                                    : 'bg-slate-50 text-slate-500 border-[var(--color-rule)] hover:bg-slate-100'
                               }`}
                             >
                               {!entry.isUnlocked && <Lock className="w-3 h-3 shrink-0 opacity-75" />}
@@ -3676,7 +3575,7 @@ export default function StudentPortalApp() {
                           </div>
 
                           {!activeAudioEntry.isUnlocked ? (
-                            <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs flex items-center gap-2.5">
+                            <div className="p-4 rounded-none bg-amber-50 border border-amber-200 text-amber-950 text-xs flex items-center gap-2.5">
                               <Lock className="w-4 h-4 shrink-0 text-amber-700" />
                               <span>
                                 Audio pelajaran mendengar untuk <strong>Pekan {activeAudioEntry.pekanNum}</strong> saat ini masih dikunci oleh Asatidz/Superadmin. Audio akan otomatis aktif saat pekan ini dibuka.
@@ -3711,10 +3610,10 @@ export default function StudentPortalApp() {
                     return (
                       <div
                         key={mod.weekRange}
-                        className={`p-5 rounded-xl border transition-all flex flex-col justify-between gap-4 ${
+                        className={`p-5 rounded-none border transition-all flex flex-col justify-between gap-4 ${
                           isDone
                             ? 'bg-emerald-50/60 border-emerald-300'
-                            : 'bg-[#FBF9F5] border-slate-200 hover:border-emerald-700 hover:shadow-xs'
+                            : 'bg-[var(--color-canvas)] border-[var(--color-rule)] hover:border-emerald-700 hover:shadow-xs'
                         }`}
                       >
                         <div
@@ -3785,7 +3684,7 @@ export default function StudentPortalApp() {
                             </div>
                           ) : !isUnlocked ? (
                             <div className="pt-1 flex items-center gap-2 text-[11px] font-mono">
-                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded font-semibold text-slate-400 bg-slate-100 border border-slate-200" title="Ujian latihan pekan ini belum dibuka oleh Asatidz">
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded font-semibold text-slate-400 bg-slate-100 border border-[var(--color-rule)]" title="Ujian latihan pekan ini belum dibuka oleh Asatidz">
                                 <span>🔒 Ujian Mandiri Belum Dibuka</span>
                               </span>
                             </div>
@@ -3803,7 +3702,7 @@ export default function StudentPortalApp() {
                           )}
                         </div>
 
-                        <div className="pt-2 border-t border-slate-200 flex items-center gap-2">
+                        <div className="pt-2 border-t border-[var(--color-rule)] flex items-center gap-2">
                           <button
                             type="button"
                             onClick={(e) => {
@@ -3814,10 +3713,10 @@ export default function StudentPortalApp() {
                               }
                               window.location.href = `./materi.html?program=${encodeURIComponent(enrolledProgram.id)}&pekan=${pekanNum}&schedule=${encodeURIComponent(enrolledSchedule.id)}`;
                             }}
-                            className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg transition-colors shadow-xs ${
+                            className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-none transition-colors shadow-xs ${
                               !isUnlocked
-                                ? 'bg-slate-100 text-slate-500 hover:bg-slate-200 border border-slate-300 cursor-not-allowed'
-                                : 'bg-emerald-900 text-white hover:bg-emerald-800 cursor-pointer'
+                                ? 'bg-slate-100 text-slate-500 hover:bg-slate-200 border border-[var(--color-strong)] cursor-not-allowed'
+                                : 'bg-[var(--color-accent)] text-white hover:bg-[var(--color-accent-hover)] cursor-pointer'
                             }`}
                             title={!isUnlocked ? `Materi Pekan ${pekanNum} masih dikunci oleh Asatidz` : `Buka Materi Pekan ${pekanNum}`}
                           >
@@ -3844,10 +3743,10 @@ export default function StudentPortalApp() {
                               handleToggleModuleComplete(idx);
                             }}
                             title={isDone ? 'Sudah Tuntas' : 'Tandai Selesai'}
-                            className={`inline-flex items-center justify-center p-2 text-xs font-semibold rounded-lg transition-colors border ${
+                            className={`inline-flex items-center justify-center p-2 text-xs font-semibold rounded-none transition-colors border ${
                               isDone
                                 ? 'bg-emerald-100 text-emerald-900 border-emerald-300 hover:bg-emerald-200'
-                                : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'
+                                : 'bg-white text-slate-600 border-[var(--color-strong)] hover:bg-slate-100'
                             }`}
                           >
                             <CheckCircle2 className={`w-4 h-4 ${isDone ? 'text-emerald-800' : 'text-slate-400'}`} />
@@ -3872,12 +3771,12 @@ export default function StudentPortalApp() {
                       aria-modal="true"
                       className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/75 backdrop-blur-xs overflow-y-auto"
                     >
-                      <div className="bg-white border border-slate-200 rounded-2xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl flex flex-col my-auto">
+                      <div className="bg-white border border-[var(--color-rule)] rounded-none max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-none flex flex-col my-auto">
                         {/* Modal Header */}
-                        <div className="p-6 bg-slate-900 text-white border-b border-slate-800 flex items-start justify-between gap-4 sticky top-0 z-10">
+                        <div className="p-6 bg-[var(--color-obsidian)] text-white border-b border-slate-800 flex items-start justify-between gap-4 sticky top-0 z-10">
                           <div className="space-y-1">
                             <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-emerald-400">
-                              <span className="px-2 py-0.5 rounded bg-emerald-900 font-bold">
+                              <span className="px-2 py-0.5 rounded bg-[var(--color-accent)] font-bold">
                                 {mod.weekRange}
                               </span>
                               <span>·</span>
@@ -3893,7 +3792,7 @@ export default function StudentPortalApp() {
                           <button
                             type="button"
                             onClick={() => setOpenedModuleIndex(null)}
-                            className="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors shrink-0"
+                            className="p-2 text-slate-400 hover:text-white rounded-none hover:bg-slate-800 transition-colors shrink-0"
                             aria-label="Tutup Modul"
                           >
                             <X className="w-5 h-5" />
@@ -3903,7 +3802,7 @@ export default function StudentPortalApp() {
                         {/* Modal Body */}
                         <div className="p-6 sm:p-8 space-y-6 text-slate-800 text-xs sm:text-sm leading-relaxed flex-1">
                           {!isPekanUnlocked(enrolledProgram.id, openedPekanNum, enrolledSchedule?.id) && (
-                            <div className="p-3.5 bg-amber-50 border border-amber-300 rounded-xl text-amber-950 text-xs flex items-center gap-2.5">
+                            <div className="p-3.5 bg-amber-50 border border-amber-300 rounded-none text-amber-950 text-xs flex items-center gap-2.5">
                               <Lock className="w-4 h-4 shrink-0 text-amber-800" />
                               <span>
                                 <strong>Pemberitahuan Asatidz:</strong> Materi untuk modul {mod.weekRange} ini saat ini berstatus <strong>TERKUNCI</strong> untuk kelas {enrolledSchedule.batchCode}. Asatidz akan membuka akses materi sesuai jadwal perkuliahan berjalan.
@@ -3911,7 +3810,7 @@ export default function StudentPortalApp() {
                             </div>
                           )}
                           {/* Target Box */}
-                          <div className="p-4 rounded-xl bg-[#FBF9F5] border border-slate-200 space-y-1.5">
+                          <div className="p-4 rounded-none bg-[var(--color-canvas)] border border-[var(--color-rule)] space-y-1.5">
                             <div className="flex items-center gap-2 font-mono text-xs font-bold text-emerald-900 uppercase">
                               <BookOpen className="w-4 h-4 text-emerald-800" />
                               <span>Kitab Rujukan: {details.kitabChapter}</span>
@@ -3932,7 +3831,7 @@ export default function StudentPortalApp() {
                             if (openedAudioItems.length === 0) return null;
                             return (
                               <div className="space-y-2.5">
-                                <h3 className="text-sm font-bold text-slate-900 uppercase font-mono tracking-wider text-emerald-900 border-b border-slate-200 pb-2 flex items-center gap-2">
+                                <h3 className="text-sm font-bold text-slate-900 uppercase font-mono tracking-wider text-emerald-900 border-b border-[var(--color-rule)] pb-2 flex items-center gap-2">
                                   <Headphones className="w-4 h-4 text-emerald-800" />
                                   <span>Pelajaran Mendengar (Istima&apos; — Google Drive)</span>
                                 </h3>
@@ -3947,14 +3846,14 @@ export default function StudentPortalApp() {
 
                           {/* Pekanan Syllabus Breakdown */}
                           <div className="space-y-3">
-                            <h3 className="text-sm font-bold text-slate-900 uppercase font-mono tracking-wider text-emerald-900 border-b border-slate-200 pb-2">
+                            <h3 className="text-sm font-bold text-slate-900 uppercase font-mono tracking-wider text-emerald-900 border-b border-[var(--color-rule)] pb-2">
                               Materi Perkuliahan Kelas Malam ({mod.weekRange})
                             </h3>
                             <div className="space-y-2.5">
                               {details.lessons.map((lesson, lIdx) => (
                                 <div
                                   key={lIdx}
-                                  className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1"
+                                  className="p-3.5 rounded-none bg-slate-50 border border-[var(--color-rule)] space-y-1"
                                 >
                                   <p className="font-semibold text-slate-900 text-xs sm:text-sm">
                                     {lesson.title}
@@ -3969,7 +3868,7 @@ export default function StudentPortalApp() {
 
                           {/* Qawa'id / Rules */}
                           <div className="space-y-3">
-                            <h3 className="text-sm font-bold text-slate-900 uppercase font-mono tracking-wider text-emerald-900 border-b border-slate-200 pb-2">
+                            <h3 className="text-sm font-bold text-slate-900 uppercase font-mono tracking-wider text-emerald-900 border-b border-[var(--color-rule)] pb-2">
                               Kaidah Nahwu & Shorof Penting (الْقَوَاعِدُ)
                             </h3>
                             <ul className="space-y-2 list-disc list-inside text-xs sm:text-sm text-slate-700">
@@ -3983,14 +3882,14 @@ export default function StudentPortalApp() {
 
                           {/* Examples (Al-Amtsilah) */}
                           <div className="space-y-3">
-                            <h3 className="text-sm font-bold text-slate-900 uppercase font-mono tracking-wider text-emerald-900 border-b border-slate-200 pb-2">
+                            <h3 className="text-sm font-bold text-slate-900 uppercase font-mono tracking-wider text-emerald-900 border-b border-[var(--color-rule)] pb-2">
                               Contoh Kalimat Ber-harokat & Terjemah (الأَمْثِلَةُ)
                             </h3>
                             <div className="space-y-2.5">
                               {details.examples.map((ex, exIdx) => (
                                 <div
                                   key={exIdx}
-                                  className="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200 space-y-1.5"
+                                  className="p-4 rounded-none bg-emerald-50/60 border border-emerald-200 space-y-1.5"
                                 >
                                   <p
                                     dir="rtl"
@@ -4007,7 +3906,7 @@ export default function StudentPortalApp() {
                           </div>
 
                           {/* Classroom Schedule Notice */}
-                          <div className="p-4 rounded-xl bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                          <div className="p-4 rounded-none bg-[var(--color-obsidian)] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                             <div>
                               <span className="font-mono text-emerald-400 font-semibold block">
                                 KELAS LIVE ZOOM ({enrolledSchedule.days}, {enrolledSchedule.timeWIB})
@@ -4023,11 +3922,11 @@ export default function StudentPortalApp() {
                         </div>
 
                         {/* Modal Footer Actions */}
-                        <div className="p-5 sm:p-6 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 sticky bottom-0">
+                        <div className="p-5 sm:p-6 bg-slate-50 border-t border-[var(--color-rule)] flex flex-wrap items-center justify-between gap-3 sticky bottom-0">
                           <button
                             type="button"
                             onClick={() => handleDownloadModuleContent(mod)}
-                            className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-slate-800 bg-white border border-slate-300 hover:bg-slate-100 rounded-lg transition-colors"
+                            className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-slate-800 bg-white border border-[var(--color-strong)] hover:bg-slate-100 rounded-none transition-colors"
                           >
                             <Download className="w-4 h-4 text-emerald-800" />
                             <span>Unduh Ringkasan Modul (.TXT)</span>
@@ -4039,10 +3938,10 @@ export default function StudentPortalApp() {
                               onClick={() => {
                                 handleToggleModuleComplete(openedModuleIndex);
                               }}
-                              className={`inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold rounded-lg transition-colors ${
+                              className={`inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold rounded-none transition-colors ${
                                 isDone
                                   ? 'bg-emerald-100 text-emerald-900 border border-emerald-300'
-                                  : 'bg-emerald-900 text-white hover:bg-emerald-800'
+                                  : 'bg-[var(--color-accent)] text-white hover:bg-[var(--color-accent-hover)]'
                               }`}
                             >
                               <CheckCircle2 className="w-4 h-4" />
@@ -4053,7 +3952,7 @@ export default function StudentPortalApp() {
                             <button
                               type="button"
                               onClick={() => setOpenedModuleIndex(null)}
-                              className="px-4 py-2.5 text-xs font-semibold text-slate-700 hover:text-slate-900 bg-white border border-slate-300 rounded-lg hover:bg-slate-100 transition-colors"
+                              className="px-4 py-2.5 text-xs font-semibold text-slate-700 hover:text-slate-900 bg-white border border-[var(--color-strong)] rounded-none hover:bg-slate-100 transition-colors"
                             >
                               Tutup
                             </button>
@@ -4066,7 +3965,7 @@ export default function StudentPortalApp() {
               </div>
 
               {/* Switch / Enroll Next Level Directly with Existing Student Account */}
-              <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-5">
+              <div className="bg-white border border-[var(--color-rule)] rounded-none p-6 sm:p-8 space-y-5">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-800 font-semibold">
                     <Sparkles className="w-4 h-4 shrink-0" />
@@ -4082,14 +3981,14 @@ export default function StudentPortalApp() {
                 </div>
 
                 {upgradeBanner && (
-                  <div className="p-4 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs font-medium flex items-center gap-2">
+                  <div className="p-4 rounded-none bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs font-medium flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-800 shrink-0" />
                     <span>{upgradeBanner}</span>
                   </div>
                 )}
 
                 {upgradeErrorBanner && (
-                  <div className="p-4 rounded-lg bg-rose-50 border border-rose-200 text-rose-950 text-xs font-medium flex items-center gap-2">
+                  <div className="p-4 rounded-none bg-rose-50 border border-rose-200 text-rose-950 text-xs font-medium flex items-center gap-2">
                     <AlertCircle className="w-4 h-4 text-rose-700 shrink-0" />
                     <span>{upgradeErrorBanner}</span>
                   </div>
@@ -4130,12 +4029,12 @@ export default function StudentPortalApp() {
                     return (
                       <div
                         key={prog.id}
-                        className={`p-4 rounded-xl border flex flex-col justify-between gap-4 ${
+                        className={`p-4 rounded-none border flex flex-col justify-between gap-4 ${
                           isCurrent
                             ? 'bg-emerald-50/70 border-emerald-800 shadow-xs'
                             : isAlreadyEnrolled
                               ? 'bg-emerald-50/30 border-emerald-300'
-                              : 'bg-white border-slate-200'
+                              : 'bg-white border-[var(--color-rule)]'
                         }`}
                       >
                         <div className="space-y-1.5">
@@ -4171,7 +4070,7 @@ export default function StudentPortalApp() {
                             <button
                               type="button"
                               disabled
-                              className="w-full px-3 py-2 text-xs font-semibold rounded-lg bg-emerald-900 text-white cursor-default"
+                              className="w-full px-3 py-2 text-xs font-semibold rounded-none bg-[var(--color-accent)] text-white cursor-default"
                             >
                               Sedang Dibuka
                             </button>
@@ -4182,7 +4081,7 @@ export default function StudentPortalApp() {
                                   key={oReg.registrationNumber}
                                   type="button"
                                   onClick={() => handleSelectRegistration(oReg)}
-                                  className="w-full px-3 py-1.5 text-[11px] font-semibold rounded-lg bg-emerald-100/70 text-emerald-900 hover:bg-emerald-200 transition-colors border border-emerald-300 flex items-center justify-center gap-1 cursor-pointer"
+                                  className="w-full px-3 py-1.5 text-[11px] font-semibold rounded-none bg-emerald-100/70 text-emerald-900 hover:bg-emerald-200 transition-colors border border-emerald-300 flex items-center justify-center gap-1 cursor-pointer"
                                   title={`Buka ${oBatch} (${oReg.registrationNumber})`}
                                 >
                                   <span>Buka {oBatch} ({oReg.registrationNumber}) →</span>
@@ -4195,14 +4094,14 @@ export default function StudentPortalApp() {
                                 onClick={() =>
                                   handleRequestAdditionalEnrollConfirm(prog, true, nextAvailableSchedule)
                                 }
-                                className="w-full px-3 py-1.5 text-[11px] font-semibold rounded-lg text-emerald-950 bg-white hover:bg-emerald-50 border border-emerald-300 transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
+                                className="w-full px-3 py-1.5 text-[11px] font-semibold rounded-none text-emerald-950 bg-white hover:bg-emerald-50 border border-emerald-300 transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
                                 title="Daftar ulang untuk mengikuti kelas Live Zoom di angkatan baru tanpa menghapus data sebelumnya"
                               >
                                 <RotateCcw className="w-3 h-3 text-emerald-700" />
                                 <span>Daftar Ulang ({nextAvailableSchedule.angkatan?.trim() || prog.angkatan || 'Angkatan Baru'})</span>
                               </button>
                             ) : (
-                              <div className="w-full px-3 py-1.5 text-[11px] font-medium rounded-lg text-emerald-900 bg-emerald-50 border border-emerald-200 text-center">
+                              <div className="w-full px-3 py-1.5 text-[11px] font-medium rounded-none text-emerald-900 bg-emerald-50 border border-emerald-200 text-center">
                                 {hasAnyOpenSchedule
                                   ? `✓ Sudah Terdaftar (${displayBatchLabel})`
                                   : 'Pendaftaran Angkatan Baru Ditutup (OFF)'}
@@ -4216,7 +4115,7 @@ export default function StudentPortalApp() {
                               onClick={() => {
                                 handleSelectRegistration(existingReg);
                               }}
-                              className="w-full px-3 py-2 text-xs font-semibold rounded-lg bg-emerald-100 text-emerald-900 hover:bg-emerald-200 transition-colors border border-emerald-300"
+                              className="w-full px-3 py-2 text-xs font-semibold rounded-none bg-emerald-100 text-emerald-900 hover:bg-emerald-200 transition-colors border border-emerald-300"
                             >
                               Buka Kelas Ini →
                             </button>
@@ -4226,14 +4125,14 @@ export default function StudentPortalApp() {
                                 onClick={() =>
                                   handleRequestAdditionalEnrollConfirm(prog, true, nextAvailableSchedule)
                                 }
-                                className="w-full px-3 py-1.5 text-[11px] font-semibold rounded-lg text-emerald-950 bg-white hover:bg-emerald-50 border border-emerald-300 transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
+                                className="w-full px-3 py-1.5 text-[11px] font-semibold rounded-none text-emerald-950 bg-white hover:bg-emerald-50 border border-emerald-300 transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
                                 title="Daftar ulang untuk mengikuti kelas Live Zoom di angkatan baru tanpa menghapus data sebelumnya"
                               >
                                 <RotateCcw className="w-3 h-3 text-emerald-700" />
                                 <span>Daftar Ulang ({nextAvailableSchedule.angkatan?.trim() || prog.angkatan || 'Angkatan Baru'})</span>
                               </button>
                             ) : (
-                              <div className="w-full px-3 py-1.5 text-[11px] font-medium rounded-lg text-emerald-900 bg-emerald-50 border border-emerald-200 text-center">
+                              <div className="w-full px-3 py-1.5 text-[11px] font-medium rounded-none text-emerald-900 bg-emerald-50 border border-emerald-200 text-center">
                                 {hasAnyOpenSchedule
                                   ? `✓ Sudah Terdaftar (${displayBatchLabel})`
                                   : 'Pendaftaran Angkatan Baru Ditutup (OFF)'}
@@ -4247,10 +4146,10 @@ export default function StudentPortalApp() {
                             onClick={() =>
                               handleRequestAdditionalEnrollConfirm(prog, false, preferredSchedule)
                             }
-                            className={`w-full px-3 py-2 text-xs font-semibold rounded-lg transition-colors ${
+                            className={`w-full px-3 py-2 text-xs font-semibold rounded-none transition-colors ${
                               !hasAnyOpenSchedule
                                 ? 'bg-rose-100 text-rose-900 border border-rose-300 cursor-not-allowed'
-                                : 'bg-slate-900 text-white hover:bg-emerald-900 cursor-pointer'
+                                : 'bg-[var(--color-obsidian)] text-white hover:bg-[var(--color-accent)] cursor-pointer'
                             }`}
                           >
                             {!hasAnyOpenSchedule
@@ -4273,7 +4172,7 @@ export default function StudentPortalApp() {
             <div className="space-y-8">
               {/* Toast banner */}
               {toastMsg && (
-                <div className="bg-emerald-900 text-white text-xs px-4 py-2.5 rounded-lg flex items-center justify-between shadow-md">
+                <div className="bg-[var(--color-accent)] text-white text-xs px-4 py-2.5 rounded-none flex items-center justify-between shadow-none">
                   <div className="flex items-center gap-2">
                     <Check className="w-4 h-4 text-emerald-300" />
                     <span>{toastMsg}</span>
@@ -4289,7 +4188,7 @@ export default function StudentPortalApp() {
               )}
 
               {/* Header Box */}
-              <div className="bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-sm">
+              <div className="bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 text-white rounded-none p-6 sm:p-8 shadow-sm">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div>
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-white/10 text-emerald-200 border border-white/15 mb-3">
@@ -4308,7 +4207,7 @@ export default function StudentPortalApp() {
                       href={getConfirmationWaUrl(remainingTuition > 0 ? monthlyInstallment : totalTuition)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition-colors shadow"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-none bg-emerald-600 hover:bg-emerald-500 text-white transition-colors shadow"
                     >
                       <MessageCircle className="w-4 h-4" />
                       <span>Konfirmasi Pembayaran via WA</span>
@@ -4318,7 +4217,7 @@ export default function StudentPortalApp() {
 
                 {/* 3 Metric Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6 pt-6 border-t border-white/15">
-                  <div className="bg-white/5 border border-white/10 rounded-xl p-4">
+                  <div className="bg-white/5 border border-white/10 rounded-none p-4">
                     <div className="flex items-center justify-between text-xs text-slate-300 mb-1">
                       <span>Total Biaya Level Ini</span>
                       <Receipt className="w-4 h-4 text-slate-400" />
@@ -4331,7 +4230,7 @@ export default function StudentPortalApp() {
                     </div>
                   </div>
 
-                  <div className="bg-white/5 border border-white/10 rounded-xl p-4">
+                  <div className="bg-white/5 border border-white/10 rounded-none p-4">
                     <div className="flex items-center justify-between text-xs text-emerald-300 mb-1">
                       <span>Sudah Dibayarkan</span>
                       <Wallet className="w-4 h-4 text-emerald-400" />
@@ -4350,7 +4249,7 @@ export default function StudentPortalApp() {
                     )}
                   </div>
 
-                  <div className={`border rounded-xl p-4 ${
+                  <div className={`border rounded-none p-4 ${
                     isTuitionFullyPaid
                       ? 'bg-emerald-950/40 border-emerald-500/30'
                       : 'bg-amber-950/30 border-amber-500/30'
@@ -4399,8 +4298,8 @@ export default function StudentPortalApp() {
               {/* Grid 2 Kolom: Jadwal Cicilan (Kiri) & Info Transfer Bank + Panduan (Kanan) */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 {/* Kolom Kiri: Rincian Jadwal 6 Bulan Cicilan */}
-                <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-6 space-y-5">
-                  <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div className="lg:col-span-7 bg-white border border-[var(--color-rule)] rounded-none p-6 space-y-5">
+                  <div className="flex items-center justify-between pb-3 border-b border-[var(--color-rule)]">
                     <div>
                       <h3 className="text-sm font-bold text-slate-900">
                         Jadwal & Riwayat Cicilan 6 Bulan
@@ -4424,12 +4323,12 @@ export default function StudentPortalApp() {
                       return (
                         <div
                           key={item.monthIndex}
-                          className={`p-4 rounded-xl border transition-all ${
+                          className={`p-4 rounded-none border transition-all ${
                             isPaid
                               ? 'bg-emerald-50/50 border-emerald-200'
                               : isNextDue
                               ? 'bg-amber-50/70 border-amber-300 ring-1 ring-amber-200'
-                              : 'bg-slate-50/50 border-slate-200 opacity-80'
+                              : 'bg-slate-50/50 border-[var(--color-rule)] opacity-80'
                           }`}
                         >
                           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -4475,7 +4374,7 @@ export default function StudentPortalApp() {
                               </div>
                             </div>
 
-                            <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-200">
+                            <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-[var(--color-rule)]">
                               <div className="text-right">
                                 <span className="text-xs font-mono font-bold text-slate-900">
                                   {formatIDR(monthDisplayTotal)}
@@ -4496,7 +4395,7 @@ export default function StudentPortalApp() {
                                   href={getConfirmationWaUrl(monthlyInstallment, item.monthIndex)}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold rounded-md bg-emerald-800 hover:bg-emerald-900 text-white transition-colors"
+                                  className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold rounded-md bg-emerald-800 hover:bg-[var(--color-accent)] text-white transition-colors"
                                 >
                                   <span>Bayar / Konfirmasi</span>
                                   <ExternalLink className="w-3 h-3" />
@@ -4510,7 +4409,7 @@ export default function StudentPortalApp() {
                   </div>
 
                   {/* Catatan Muamalah */}
-                  <div className="p-3.5 bg-slate-50 rounded-lg border border-slate-200 text-xs text-slate-600 space-y-1">
+                  <div className="p-3.5 bg-slate-50 rounded-none border border-[var(--color-rule)] text-xs text-slate-600 space-y-1">
                     <div className="font-semibold text-slate-800 flex items-center gap-1.5">
                       <AlertCircle className="w-3.5 h-3.5 text-emerald-800" />
                       <span>Akad & Kebijakan Cicilan Syar'i:</span>
@@ -4527,8 +4426,8 @@ export default function StudentPortalApp() {
                 {/* Kolom Kanan: Rekening Resmi Pembayaran & Tata Cara */}
                 <div className="lg:col-span-5 space-y-6">
                   {/* Rekening Pembayaran Card */}
-                  <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4 shadow-sm">
-                    <div className="pb-3 border-b border-slate-100">
+                  <div className="bg-white border border-[var(--color-rule)] rounded-none p-6 space-y-4 shadow-sm">
+                    <div className="pb-3 border-b border-[var(--color-rule)]">
                       <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
                         <Wallet className="w-4 h-4 text-emerald-800" />
                         <span>Rekening Resmi Ma'had</span>
@@ -4539,7 +4438,7 @@ export default function StudentPortalApp() {
                     </div>
 
                     {/* Bank 1: BSI */}
-                    <div className="p-4 bg-emerald-50/70 border border-emerald-200 rounded-xl space-y-2">
+                    <div className="p-4 bg-emerald-50/70 border border-emerald-200 rounded-none space-y-2">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <span className="font-bold text-xs text-emerald-950 px-2 py-0.5 rounded bg-emerald-200/80">
@@ -4551,7 +4450,7 @@ export default function StudentPortalApp() {
                         </div>
                         <span className="text-[10px] font-mono text-slate-500">Kode: 451</span>
                       </div>
-                      <div className="flex items-center justify-between bg-white px-3 py-2 rounded-lg border border-emerald-200">
+                      <div className="flex items-center justify-between bg-white px-3 py-2 rounded-none border border-emerald-200">
                         <div>
                           <p className="text-[10px] text-slate-400 font-medium">Nomor Rekening</p>
                           <p className="text-sm font-mono font-bold text-slate-900 tracking-wider">
@@ -4561,7 +4460,7 @@ export default function StudentPortalApp() {
                         <button
                           type="button"
                           onClick={() => handleCopyText('7198234551', 'No. Rekening BSI')}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded bg-emerald-800 text-white hover:bg-emerald-900 transition-colors"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded bg-emerald-800 text-white hover:bg-[var(--color-accent)] transition-colors"
                         >
                           <Copy className="w-3 h-3" />
                           <span>Salin</span>
@@ -4573,7 +4472,7 @@ export default function StudentPortalApp() {
                     </div>
 
                     {/* Bank 2: BCA */}
-                    <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
+                    <div className="p-4 bg-slate-50 border border-[var(--color-rule)] rounded-none space-y-2">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <span className="font-bold text-xs text-blue-900 px-2 py-0.5 rounded bg-blue-100">
@@ -4585,7 +4484,7 @@ export default function StudentPortalApp() {
                         </div>
                         <span className="text-[10px] font-mono text-slate-500">Kode: 014</span>
                       </div>
-                      <div className="flex items-center justify-between bg-white px-3 py-2 rounded-lg border border-slate-200">
+                      <div className="flex items-center justify-between bg-white px-3 py-2 rounded-none border border-[var(--color-rule)]">
                         <div>
                           <p className="text-[10px] text-slate-400 font-medium">Nomor Rekening</p>
                           <p className="text-sm font-mono font-bold text-slate-900 tracking-wider">
@@ -4595,7 +4494,7 @@ export default function StudentPortalApp() {
                         <button
                           type="button"
                           onClick={() => handleCopyText('8410294821', 'No. Rekening BCA')}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded bg-slate-800 text-white hover:bg-slate-900 transition-colors"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded bg-slate-800 text-white hover:bg-[var(--color-obsidian)] transition-colors"
                         >
                           <Copy className="w-3 h-3" />
                           <span>Salin</span>
@@ -4608,7 +4507,7 @@ export default function StudentPortalApp() {
                   </div>
 
                   {/* Panduan Konfirmasi */}
-                  <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+                  <div className="bg-white border border-[var(--color-rule)] rounded-none p-6 space-y-4">
                     <h3 className="text-sm font-bold text-slate-900">
                       Cara Konfirmasi Setelah Transfer:
                     </h3>
@@ -4634,7 +4533,7 @@ export default function StudentPortalApp() {
                       href={getConfirmationWaUrl(remainingTuition > 0 ? monthlyInstallment : totalTuition)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-emerald-800 hover:bg-emerald-900 rounded-lg transition-colors shadow-sm"
+                      className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-emerald-800 hover:bg-[var(--color-accent)] rounded-none transition-colors shadow-sm"
                     >
                       <MessageCircle className="w-4 h-4" />
                       <span>Kirim Bukti Pembayaran ke WhatsApp Admin</span>
@@ -4651,8 +4550,8 @@ export default function StudentPortalApp() {
           {activeTab === 'akun' && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               {/* Digital Student ID Card */}
-              <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-6">
-                <div className="flex items-center justify-between pb-4 border-b border-slate-200">
+              <div className="lg:col-span-7 bg-white border border-[var(--color-rule)] rounded-none p-6 sm:p-8 space-y-6">
+                <div className="flex items-center justify-between pb-4 border-b border-[var(--color-rule)]">
                   <div>
                     <p className="text-xs font-mono text-emerald-800 font-semibold">
                       DOKUMEN AKADEMIK RESMI
@@ -4664,7 +4563,7 @@ export default function StudentPortalApp() {
                   <BookOpen className="w-5 h-5 text-emerald-800" />
                 </div>
 
-                <div className="p-6 rounded-xl bg-slate-900 text-white space-y-5 border border-slate-800">
+                <div className="p-6 rounded-none bg-[var(--color-obsidian)] text-white space-y-5 border border-slate-800">
                   <div className="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
                     <div>
                       <p className="text-xs font-mono text-emerald-400">
@@ -4677,7 +4576,7 @@ export default function StudentPortalApp() {
                         {studentAccount.email} · {formatWhatsAppNumber(studentAccount.whatsapp) || studentAccount.whatsapp}
                       </p>
                     </div>
-                    <span className="px-3 py-1 rounded-md bg-emerald-900 text-emerald-200 font-mono text-xs font-semibold shrink-0">
+                    <span className="px-3 py-1 rounded-md bg-[var(--color-accent)] text-emerald-200 font-mono text-xs font-semibold shrink-0">
                       {studentRegistration.registrationNumber}
                     </span>
                   </div>
@@ -4718,7 +4617,7 @@ export default function StudentPortalApp() {
                   <button
                     type="button"
                     onClick={handleDownloadStudentCard}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-white bg-emerald-900 hover:bg-emerald-800 rounded-lg transition-colors"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-white bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] rounded-none transition-colors"
                   >
                     <Download className="w-4 h-4" />
                     <span>Unduh Kartu Pelajar (.TXT)</span>
@@ -4726,7 +4625,7 @@ export default function StudentPortalApp() {
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-none transition-colors"
                   >
                     <Printer className="w-4 h-4" />
                     <span>Cetak Kartu Pelajar</span>
@@ -4735,8 +4634,8 @@ export default function StudentPortalApp() {
               </div>
 
               {/* Account Security & Password Settings */}
-              <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-5">
-                <div className="flex items-center gap-2.5 pb-4 border-b border-slate-200">
+              <div className="lg:col-span-5 bg-white border border-[var(--color-rule)] rounded-none p-6 sm:p-8 space-y-5">
+                <div className="flex items-center gap-2.5 pb-4 border-b border-[var(--color-rule)]">
                   <KeyRound className="w-5 h-5 text-emerald-800 shrink-0" />
                   <div>
                     <h3 className="text-base font-bold text-slate-900">
@@ -4750,7 +4649,7 @@ export default function StudentPortalApp() {
 
                 {passwordBanner && (
                   <div
-                    className={`p-3.5 rounded-lg text-xs font-medium border ${
+                    className={`p-3.5 rounded-none text-xs font-medium border ${
                       passwordBanner.type === 'success'
                         ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
                         : 'bg-rose-50 border-rose-200 text-rose-900'
@@ -4769,7 +4668,7 @@ export default function StudentPortalApp() {
                       type="text"
                       disabled
                       value={`${studentAccount.email} (${studentRegistration.registrationNumber})`}
-                      className="w-full px-3.5 py-2 text-xs font-mono bg-slate-100 text-slate-600 border border-slate-200 rounded-lg"
+                      className="w-full px-3.5 py-2 text-xs font-mono bg-slate-100 text-slate-600 border border-[var(--color-rule)] rounded-none"
                     />
                   </div>
 
@@ -4787,7 +4686,7 @@ export default function StudentPortalApp() {
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
                       placeholder="Masukkan kata sandi baru"
-                      className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-emerald-800"
+                      className="w-full px-3.5 py-2.5 text-sm bg-white border border-[var(--color-strong)] rounded-none focus:outline-none focus:border-emerald-800"
                     />
                   </div>
 
@@ -4805,13 +4704,13 @@ export default function StudentPortalApp() {
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="Ketik ulang kata sandi baru"
-                      className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-emerald-800"
+                      className="w-full px-3.5 py-2.5 text-sm bg-white border border-[var(--color-strong)] rounded-none focus:outline-none focus:border-emerald-800"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-semibold text-white bg-[var(--color-obsidian)] hover:bg-slate-800 rounded-none transition-colors"
                   >
                     Simpan Kata Sandi Akun Pelajar
                   </button>

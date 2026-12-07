@@ -47,7 +47,7 @@ export const ScheduleClassSelector: React.FC<ScheduleClassSelectorProps> = ({
 
   if (!activeSchedule) {
     return (
-      <div className="p-3 rounded-xl border border-rose-200 bg-rose-50 text-xs text-rose-800">
+      <div className="p-3 rounded-none border border-rose-200 bg-rose-50 text-xs text-rose-800">
         Belum ada jadwal kelas yang dibuka saat ini.
       </div>
     );
@@ -66,7 +66,7 @@ export const ScheduleClassSelector: React.FC<ScheduleClassSelectorProps> = ({
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         onClick={() => setIsOpen((prev) => !prev)}
-        className={`w-full text-left px-3.5 py-2.5 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-3 ${
+        className={`w-full text-left px-3.5 py-2.5 rounded-none border transition-all cursor-pointer flex items-center justify-between gap-3 ${
           isOpen
             ? 'bg-emerald-50/70 border-emerald-700 ring-2 ring-emerald-200 shadow-xs'
             : 'bg-white border-emerald-700/60 hover:border-emerald-800 hover:bg-emerald-50/30 shadow-2xs'
@@ -89,22 +89,22 @@ export const ScheduleClassSelector: React.FC<ScheduleClassSelectorProps> = ({
 
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-800">
             <span className="inline-flex items-center gap-1 font-semibold text-slate-900">
-              <Clock className="w-3.5 h-3.5 text-emerald-800 shrink-0" />
+              <Clock className="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" />
               <span>
                 Hari {activeSchedule.days} ({activeSchedule.timeWIB})
               </span>
             </span>
             <span className="inline-flex items-center gap-1 font-medium text-emerald-900">
-              <Calendar className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+              <Calendar className="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" />
               <span>Mulai {activeSchedule.startDate}</span>
             </span>
           </div>
         </div>
 
         <span
-          className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-all ${
+          className={`w-7 h-7 rounded-none flex items-center justify-center shrink-0 transition-all ${
             isOpen
-              ? 'bg-emerald-900 text-white rotate-180'
+              ? 'bg-[var(--color-accent)] text-white rotate-180'
               : 'bg-emerald-50 text-emerald-900 border border-emerald-200'
           }`}
         >
@@ -116,7 +116,7 @@ export const ScheduleClassSelector: React.FC<ScheduleClassSelectorProps> = ({
         <div
           role="listbox"
           aria-labelledby={id}
-          className="absolute left-0 right-0 mt-1.5 z-30 bg-white border border-emerald-200 rounded-xl shadow-xl p-1.5 space-y-1 max-h-64 overflow-y-auto"
+          className="absolute left-0 right-0 mt-1.5 z-30 bg-white border border-emerald-200 rounded-none shadow-none p-1.5 space-y-1 max-h-64 overflow-y-auto"
         >
           {schedules.map((sch) => {
             const schAngkatan = sch.angkatan?.trim() || programAngkatan;
@@ -137,11 +137,11 @@ export const ScheduleClassSelector: React.FC<ScheduleClassSelectorProps> = ({
                   onSelect(sch.id);
                   setIsOpen(false);
                 }}
-                className={`w-full text-left px-3 py-2.5 rounded-lg border transition-all flex items-center justify-between gap-3 ${
+                className={`w-full text-left px-3 py-2.5 rounded-none border transition-all flex items-center justify-between gap-3 ${
                   isEnrolled
-                    ? 'bg-slate-50 border-slate-200 opacity-60 cursor-not-allowed'
+                    ? 'bg-slate-50 border-[var(--color-rule)] opacity-60 cursor-not-allowed'
                     : isSelected
-                      ? 'bg-emerald-900 text-white border-emerald-900 shadow-xs cursor-pointer'
+                      ? 'bg-[var(--color-accent)] text-white border-emerald-900 shadow-xs cursor-pointer'
                       : 'bg-white border-transparent hover:bg-emerald-50 hover:border-emerald-200 text-slate-800 cursor-pointer'
                 }`}
               >
@@ -178,7 +178,7 @@ export const ScheduleClassSelector: React.FC<ScheduleClassSelectorProps> = ({
                     <span className="inline-flex items-center gap-1 font-semibold">
                       <Clock
                         className={`w-3.5 h-3.5 shrink-0 ${
-                          isSelected && !isEnrolled ? 'text-emerald-300' : 'text-emerald-700'
+                          isSelected && !isEnrolled ? 'text-[#E06D47]' : 'text-[var(--color-accent)]'
                         }`}
                       />
                       <span>
@@ -187,12 +187,12 @@ export const ScheduleClassSelector: React.FC<ScheduleClassSelectorProps> = ({
                     </span>
                     <span
                       className={`inline-flex items-center gap-1 font-medium ${
-                        isSelected && !isEnrolled ? 'text-emerald-200' : 'text-emerald-800'
+                        isSelected && !isEnrolled ? 'text-emerald-200' : 'text-[var(--color-accent)]'
                       }`}
                     >
                       <Calendar
                         className={`w-3.5 h-3.5 shrink-0 ${
-                          isSelected && !isEnrolled ? 'text-emerald-300' : 'text-emerald-700'
+                          isSelected && !isEnrolled ? 'text-[#E06D47]' : 'text-[var(--color-accent)]'
                         }`}
                       />
                       <span>Mulai {sch.startDate}</span>

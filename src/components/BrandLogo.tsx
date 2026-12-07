@@ -1,39 +1,89 @@
 import React from 'react';
-import logoSvg from '../assets/tadribul-lughah-logo.svg';
+import markSvg from '../assets/tadribul-lughah-mark.svg';
 
 interface BrandLogoProps {
   size?: 'sm' | 'md' | 'lg';
+  stacked?: boolean;
   inverted?: boolean;
   subtitle?: string;
+  arabicSubtitle?: string;
   hideWordmark?: boolean;
   className?: string;
 }
 
 export const BrandLogo: React.FC<BrandLogoProps> = ({
   size = 'md',
+  stacked = false,
   inverted = false,
   subtitle,
+  arabicSubtitle,
   hideWordmark = false,
   className = '',
 }) => {
   const iconDim =
-    size === 'sm' ? 'w-7 h-7' : size === 'lg' ? 'w-11 h-11' : 'w-9 h-9';
-  const titleSize =
-    size === 'sm' ? 'text-base' : size === 'lg' ? 'text-xl' : 'text-lg';
+    size === 'sm' ? 'w-7 h-7' : size === 'lg' ? 'w-10 h-10' : 'w-8 h-8';
+
+  if (stacked) {
+    return (
+      <div className={`flex flex-col items-start gap-3 ${className}`}>
+        <img
+          src={markSvg}
+          alt="Monogram Tadribul Lughah"
+          className={`${iconDim} shrink-0 block`}
+        />
+        {!hideWordmark && (
+          <div className="space-y-1">
+            <div
+              className={`font-display font-bold uppercase tracking-[0.09em] leading-[1.12] text-[15px] ${
+                inverted ? 'text-white' : 'text-[var(--color-primary)]'
+              }`}
+            >
+              Tadribul
+              <br />
+              Lughah
+            </div>
+            {arabicSubtitle && (
+              <div
+                dir="rtl"
+                className={`font-arabic-ui text-xs ${
+                  inverted
+                    ? 'text-[var(--color-on-obsidian-muted)]'
+                    : 'text-[var(--color-muted)]'
+                }`}
+              >
+                {arabicSubtitle}
+              </div>
+            )}
+            {subtitle && (
+              <div
+                className={`text-[11px] font-medium ${
+                  inverted
+                    ? 'text-[var(--color-on-obsidian-muted)]'
+                    : 'text-[var(--color-muted)]'
+                }`}
+              >
+                {subtitle}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    );
+  }
 
   return (
     <span className={`inline-flex items-center gap-2.5 min-w-0 ${className}`}>
       <img
-        src={logoSvg}
-        alt="Logo Tadribul Lughah"
-        className={`${iconDim} rounded-lg shrink-0 shadow-xs`}
+        src={markSvg}
+        alt="Monogram Tadribul Lughah"
+        className={`${iconDim} shrink-0 block`}
       />
       {!hideWordmark && (
         <span className="flex flex-col min-w-0 leading-tight">
           <span
-            className={`font-display font-semibold tracking-tight truncate ${titleSize} ${
-              inverted ? 'text-white' : 'text-[var(--color-text-primary)]'
-            }`}
+            className={`font-display font-bold uppercase tracking-[0.08em] truncate ${
+              size === 'sm' ? 'text-xs' : size === 'lg' ? 'text-base' : 'text-[13px]'
+            } ${inverted ? 'text-white' : 'text-[var(--color-primary)]'}`}
           >
             Tadribul Lughah
           </span>
@@ -41,7 +91,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
             <span
               className={`text-[11px] font-medium truncate ${
                 inverted
-                  ? 'text-[var(--color-gold-bright)]'
+                  ? 'text-[var(--color-on-obsidian-muted)]'
                   : 'text-[var(--color-muted)]'
               }`}
             >

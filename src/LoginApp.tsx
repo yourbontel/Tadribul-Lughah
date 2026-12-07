@@ -17,13 +17,11 @@ import {
   syncRegistrationsFromServer
 } from './utils/studentAccountStore';
 import {
-  ShieldCheck,
-  Lock,
   ArrowLeft,
+  ArrowRight,
   AlertCircle,
   CheckCircle2,
   LogOut,
-  GraduationCap,
   Eye,
   EyeOff,
   ChevronDown,
@@ -31,6 +29,7 @@ import {
 } from 'lucide-react';
 import { BrandLogo } from './components/BrandLogo';
 import { ThemeToggle } from './components/ThemeToggle';
+import { TURATS_IMAGE_PATH } from './data/arabicAcademyData';
 
 export const SUPERADMIN_SESSION_KEY = 'tl_superadmin_verified_session_v1';
 
@@ -70,9 +69,12 @@ export default function LoginApp() {
       if (
         redirectParam &&
         !redirectParam.startsWith('http') &&
-        (redirectParam.includes('edit-jadwal.html') || redirectParam.includes('superadmin.html'))
+        (redirectParam.includes('edit-jadwal.html') ||
+          redirectParam.includes('superadmin.html'))
       ) {
-        target = redirectParam.startsWith('./') ? redirectParam : `./${redirectParam}`;
+        target = redirectParam.startsWith('./')
+          ? redirectParam
+          : `./${redirectParam}`;
       }
     }
     setRedirectTarget(target.replace(/^\.\//, ''));
@@ -94,8 +96,14 @@ export default function LoginApp() {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
       const redirectParam = params.get('redirect');
-      if (redirectParam && !redirectParam.startsWith('http') && redirectParam.includes('pelajar.html')) {
-        target = redirectParam.startsWith('./') ? redirectParam : `./${redirectParam}`;
+      if (
+        redirectParam &&
+        !redirectParam.startsWith('http') &&
+        redirectParam.includes('pelajar.html')
+      ) {
+        target = redirectParam.startsWith('./')
+          ? redirectParam
+          : `./${redirectParam}`;
       }
     }
     setRedirectTarget(target);
@@ -109,11 +117,9 @@ export default function LoginApp() {
   };
 
   useEffect(() => {
-    // Sinkronkan akun & registrasi santri dari server cPanel di latar belakang
     syncStudentAccountsFromServer().catch(() => {});
     syncRegistrationsFromServer().catch(() => {});
 
-    // Check if Superadmin session is already active when on superadmin tab
     try {
       const savedSuperSession =
         localStorage.getItem(SUPERADMIN_SESSION_KEY) ||
@@ -169,7 +175,6 @@ export default function LoginApp() {
     const cleanedId = studentIdentifier.trim();
     const cleanedPass = studentPassword.trim();
 
-    // Auto-detect if Superadmin logs in via the student login form!
     if (
       cleanedId.toLowerCase() === SUPERADMIN_EMAIL.toLowerCase() &&
       cleanedPass.length >= 4
@@ -237,84 +242,94 @@ export default function LoginApp() {
   const sampleAccounts = getStudentAccounts().slice(0, 3);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--color-canvas)] text-[var(--color-text-primary)]">
-      {/* Top Bar — FigCraft Andalusia Royal Sapphire */}
-      <header className="sticky top-0 z-30 bg-[var(--color-card)]/95 backdrop-blur-md border-b border-[var(--color-subtle)]">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <a href="./index.html" className="shrink-0">
-            <BrandLogo size="md" />
-          </a>
+    <div className="min-h-screen flex flex-col bg-[var(--color-canvas)] text-[var(--color-primary)]">
+      {/* Top Architectural Bar */}
+      <header className="sticky top-0 z-30 h-[60px] bg-[var(--color-card)] border-b border-[var(--color-rule)] px-5 sm:px-8 lg:px-12 flex items-center justify-between gap-4">
+        <a href="./index.html" className="shrink-0">
+          <BrandLogo size="sm" />
+        </a>
 
-          <div className="flex items-center gap-2.5 shrink-0">
-            <ThemeToggle variant="pill" />
-            <a
-              href="./index.html"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[var(--color-text-primary)] bg-[var(--color-elevated)] hover:bg-[var(--color-subtle)] rounded-lg transition-colors whitespace-nowrap shrink-0"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Kembali ke Beranda</span>
-              <span className="sm:hidden">Beranda</span>
-            </a>
-          </div>
+        <div className="flex items-center gap-3 shrink-0">
+          <ThemeToggle variant="text" />
+          <a
+            href="./index.html"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold border border-[var(--color-rule)] bg-[var(--color-card)] text-[var(--color-primary)] hover:border-[var(--color-primary)] transition-colors whitespace-nowrap"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Kembali ke Beranda</span>
+            <span className="sm:hidden">Beranda</span>
+          </a>
         </div>
       </header>
 
-      {/* Main Split Login Workspace — FigCraft Page 3 */}
-      <main className="flex-1 flex items-center justify-center py-8 sm:py-12 px-4 sm:px-6">
-        <div className="w-full max-w-[980px] grid grid-cols-1 lg:grid-cols-12 rounded-2xl overflow-hidden border border-[var(--color-subtle)] bg-[var(--color-card)] shadow-lg">
-          {/* Left Royal Sapphire Brand Panel (5 cols) */}
-          <div className="lg:col-span-5 tl-sapphire-surface p-7 sm:p-10 flex flex-col justify-between gap-6">
-            <div className="space-y-5">
-              <BrandLogo size="lg" inverted hideWordmark />
+      {/* Full-Height Sharjah Atelier Split Architectural Login */}
+      <main className="flex-1 grid grid-cols-1 lg:grid-cols-12">
+        {/* Left 5 Cols: Stark Obsidian Editorial Brand Column + Kitab Photo Strip */}
+        <section className="lg:col-span-5 atelier-obsidian flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
+          <div className="p-8 sm:p-12 lg:p-14 space-y-8">
+            <BrandLogo
+              stacked
+              inverted
+              size="md"
+              arabicSubtitle="تدريب اللغة العربية"
+            />
+
+            <div className="space-y-4 pt-2">
               <p
                 dir="rtl"
-                className="font-arabic text-2xl sm:text-3xl text-[var(--color-gold-bright)] text-right lg:text-left"
+                className="font-arabic-ui text-2xl sm:text-3xl font-semibold text-[#E06D47] text-right lg:text-left"
               >
                 أَهْلًا وَسَهْلًا فِي تَدْرِيبِ اللُّغَةِ
               </p>
-              <div className="space-y-2.5">
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold uppercase tracking-wider text-[var(--color-gold-bright)]">
-                  <Lock className="w-3.5 h-3.5 shrink-0" />
-                  <span>
-                    {portalRole === 'pelajar'
-                      ? 'AKUN PELAJAR TERDAFTAR'
-                      : 'OTENTIKASI SUPERADMIN'}
-                  </span>
-                </span>
-                <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white leading-snug">
-                  Portal Resmi Pelajar &amp; Pengelola Akademik
-                </h1>
-                <p className="text-xs sm:text-sm text-[var(--color-on-sidebar-muted)] leading-relaxed">
-                  {portalRole === 'pelajar'
-                    ? 'Masuk untuk mengakses modul pekanan, rekaman kelas malam 20.00–22.00 WIB, ruang Mutholaah, absensi, dan nilai ujian.'
-                    : 'Masukkan kredensial Superadmin resmi untuk mengelola jadwal kelas, angkatan, peserta, keuangan, dan materi.'}
-                </p>
-              </div>
-            </div>
-
-            <div className="hidden lg:block pt-5 border-t border-white/10 text-xs text-[var(--color-on-sidebar-muted)]">
-              Kelas Online Malam · Level 1–3 Nahwu &amp; Level 4 Shorof
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--color-on-obsidian-muted)]">
+                {portalRole === 'pelajar'
+                  ? 'OTENTIKASI AKUN PELAJAR'
+                  : 'OTENTIKASI PENGELOLA SUPERADMIN'}
+              </p>
+              <h1 className="font-display font-bold text-3xl sm:text-4xl tracking-[-0.025em] leading-[1.1] text-white">
+                Portal Akademik &amp; Ruang Belajar Daring.
+              </h1>
+              <p className="text-sm text-[var(--color-on-obsidian-muted)] leading-relaxed max-w-md">
+                {portalRole === 'pelajar'
+                  ? "Masuk untuk mengakses modul PDF pekanan, rekaman kelas malam 20.00–22.00 WIB, ruang Muthola'ah berharokat adaptif, absensi, dan nilai ujian."
+                  : 'Masuk menggunakan akun Superadmin resmi untuk mengelola jadwal, angkatan, peserta terdaftar, materi, dan keuangan.'}
+              </p>
             </div>
           </div>
 
-          {/* Right Form Panel (7 cols) */}
-          <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center space-y-6 bg-[var(--color-card)]">
-            {/* Role Switcher Segmented Pill */}
-            <div className="grid grid-cols-2 rounded-xl bg-[var(--color-elevated)] p-1 gap-1 border border-[var(--color-subtle)]">
+          <div className="hidden lg:block">
+            <div className="h-48 w-full overflow-hidden border-t border-white/10 opacity-85">
+              <img
+                src={TURATS_IMAGE_PATH}
+                alt="Kitab Klasik Bahasa Arab Tadribul Lughah"
+                className="w-full h-full object-cover block"
+              />
+            </div>
+            <div className="px-14 py-4 border-t border-white/10 text-[11px] text-[var(--color-on-obsidian-muted)] tabular-nums">
+              Kelas Online Malam 20.00–22.00 WIB · Level 1–3 Nahwu &amp; Level 4
+              Shorof
+            </div>
+          </div>
+        </section>
+
+        {/* Right 7 Cols: Crisp Minimal Architectural Form Workspace */}
+        <section className="lg:col-span-7 flex items-center justify-center p-6 sm:p-12 lg:p-16 bg-[var(--color-canvas)]">
+          <div className="w-full max-w-[460px] space-y-8">
+            {/* Sharp 0px Architectural Role Switcher */}
+            <div className="grid grid-cols-2 border-b border-[var(--color-rule)]">
               <button
                 type="button"
                 onClick={() => {
                   setPortalRole('pelajar');
                   setErrorMsg(null);
                 }}
-                className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                className={`py-3.5 text-xs font-bold uppercase tracking-[0.12em] border-b-2 transition-colors cursor-pointer ${
                   portalRole === 'pelajar'
-                    ? 'bg-[var(--color-card)] text-[var(--color-brand-primary)] shadow-xs'
-                    : 'text-[var(--color-muted)] hover:text-[var(--color-text-primary)]'
+                    ? 'border-[var(--color-accent)] text-[var(--color-primary)]'
+                    : 'border-transparent text-[var(--color-muted)] hover:text-[var(--color-primary)]'
                 }`}
               >
-                <GraduationCap className="w-4 h-4 shrink-0" />
-                <span>Masuk Pelajar</span>
+                Masuk Pelajar
               </button>
 
               <button
@@ -323,85 +338,83 @@ export default function LoginApp() {
                   setPortalRole('superadmin');
                   setErrorMsg(null);
                 }}
-                className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                className={`py-3.5 text-xs font-bold uppercase tracking-[0.12em] border-b-2 transition-colors cursor-pointer ${
                   portalRole === 'superadmin'
-                    ? 'bg-[var(--color-card)] text-[var(--color-brand-primary)] shadow-xs'
-                    : 'text-[var(--color-muted)] hover:text-[var(--color-text-primary)]'
+                    ? 'border-[var(--color-accent)] text-[var(--color-primary)]'
+                    : 'border-transparent text-[var(--color-muted)] hover:text-[var(--color-primary)]'
                 }`}
               >
-                <ShieldCheck className="w-4 h-4 shrink-0" />
-                <span>Masuk Superadmin</span>
+                Masuk Superadmin
               </button>
             </div>
 
-            <div>
-              <h2 className="text-xl sm:text-2xl font-semibold text-[var(--color-text-primary)] tracking-tight">
+            <div className="space-y-1">
+              <h2 className="font-display font-bold text-2xl sm:text-3xl tracking-[-0.02em] text-[var(--color-primary)]">
                 {portalRole === 'pelajar'
                   ? 'Masuk ke Portal Pelajar'
                   : 'Masuk ke Panel Superadmin'}
               </h2>
+              <p className="text-xs text-[var(--color-muted)]">
+                {portalRole === 'pelajar'
+                  ? 'Gunakan email terdaftar atau nomor registrasi Anda.'
+                  : 'Khusus pengelola resmi Tadribul Lughah.'}
+              </p>
             </div>
 
-            <div className="space-y-6">
             {redirectTarget ? (
-              <div className="p-6 rounded-xl bg-emerald-50 border border-emerald-200 text-center space-y-3">
-                <CheckCircle2 className="w-8 h-8 text-emerald-800 mx-auto" />
-                <h2 className="text-base font-semibold text-slate-900">
-                  Otentikasi Akun Berhasil
-                </h2>
-                <p className="text-xs text-slate-600">
+              <div className="p-6 border border-[var(--color-rule)] bg-[var(--color-success-soft)] text-center space-y-2">
+                <CheckCircle2 className="w-7 h-7 text-[var(--color-success)] mx-auto" />
+                <h3 className="font-display font-bold text-base text-[var(--color-primary)]">
+                  Otentikasi Berhasil
+                </h3>
+                <p className="text-xs text-[var(--color-secondary)]">
                   Mengarahkan Anda secara otomatis ke portal tujuan...
                 </p>
               </div>
             ) : (
-              <>
+              <div className="space-y-6">
                 {errorMsg && (
                   <div
                     role="alert"
-                    className="p-4 rounded-lg bg-rose-50 border border-rose-200 text-rose-950 flex items-start gap-2.5 text-xs"
+                    className="p-4 border-l-2 border-[var(--color-danger)] bg-[var(--color-danger-soft)] text-[var(--color-danger)] flex items-start gap-2.5 text-xs"
                   >
-                    <AlertCircle className="w-4 h-4 text-rose-700 shrink-0 mt-0.5" />
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                     <span className="leading-relaxed font-medium">
                       {errorMsg}
                     </span>
                   </div>
                 )}
 
-                {/* =========================================================
-                    PORTAL 1: PELAJAR TERDAFTAR (pelajar.html)
-                   ========================================================= */}
                 {portalRole === 'pelajar' && (
-                  <div className="space-y-5">
+                  <div className="space-y-6">
                     <form
                       onSubmit={handleStudentLoginSubmit}
-                      className="space-y-4"
+                      className="space-y-5"
                     >
-                      <div>
+                      <div className="space-y-1.5">
                         <label
                           htmlFor="student-id-input"
-                          className="block text-xs font-semibold text-slate-800 mb-1"
+                          className="block text-xs font-bold uppercase tracking-[0.08em] text-[var(--color-secondary)]"
                         >
-                          Email Pelajar Terdaftar / Nomor Registrasi *
+                          Email Pelajar / Nomor Registrasi *
                         </label>
                         <input
                           id="student-id-input"
                           type="text"
                           required
                           value={studentIdentifier}
-                          onChange={(e) =>
-                            setStudentIdentifier(e.target.value)
-                          }
-                          placeholder="Contoh: TL-2026-8419 atau email Anda"
-                          className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-emerald-800"
+                          onChange={(e) => setStudentIdentifier(e.target.value)}
+                          placeholder="TL-2026-8419 atau email Anda"
+                          className="w-full h-11 px-3.5 text-sm bg-[var(--color-card)] text-[var(--color-primary)] border border-[var(--color-strong)] focus:outline-none focus:border-[var(--color-accent)]"
                         />
                       </div>
 
-                      <div>
+                      <div className="space-y-1.5">
                         <label
                           htmlFor="student-pass-input"
-                          className="block text-xs font-semibold text-slate-800 mb-1"
+                          className="block text-xs font-bold uppercase tracking-[0.08em] text-[var(--color-secondary)]"
                         >
-                          Kata Sandi Akun Pelajar *
+                          Kata Sandi Akun *
                         </label>
                         <div className="relative">
                           <input
@@ -409,17 +422,19 @@ export default function LoginApp() {
                             type={showStudentPassword ? 'text' : 'password'}
                             required
                             value={studentPassword}
-                            onChange={(e) =>
-                              setStudentPassword(e.target.value)
-                            }
+                            onChange={(e) => setStudentPassword(e.target.value)}
                             placeholder="Masukkan kata sandi akun pelajar"
-                            className="w-full px-3.5 py-2.5 pr-10 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-emerald-800"
+                            className="w-full h-11 px-3.5 pr-11 text-sm bg-[var(--color-card)] text-[var(--color-primary)] border border-[var(--color-strong)] focus:outline-none focus:border-[var(--color-accent)]"
                           />
                           <button
                             type="button"
                             onClick={() => setShowStudentPassword((v) => !v)}
-                            aria-label={showStudentPassword ? 'Sembunyikan kata sandi' : 'Lihat kata sandi'}
-                            className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
+                            aria-label={
+                              showStudentPassword
+                                ? 'Sembunyikan kata sandi'
+                                : 'Lihat kata sandi'
+                            }
+                            className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-[var(--color-muted)] hover:text-[var(--color-primary)] cursor-pointer"
                           >
                             {showStudentPassword ? (
                               <EyeOff className="w-4 h-4" />
@@ -433,35 +448,39 @@ export default function LoginApp() {
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-semibold text-white bg-emerald-900 hover:bg-emerald-800 rounded-lg transition-colors disabled:opacity-50 cursor-pointer"
+                        className="atelier-btn-accent w-full h-12 px-5 inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.12em] disabled:opacity-50 cursor-pointer"
                       >
-                        <GraduationCap className="w-4 h-4" />
                         <span>
-                          {isSubmitting ? 'Memverifikasi Akun...' : 'Masuk ke Portal Pelajar'}
+                          {isSubmitting
+                            ? 'Memverifikasi Akun...'
+                            : 'Masuk ke Portal Pelajar'}
                         </span>
+                        <ArrowRight className="w-4 h-4" />
                       </button>
                     </form>
 
-                    {/* Collapsible Demo Accounts for Easy Testing */}
-                    <div className="rounded-lg bg-[#FBF9F5] border border-slate-200 overflow-hidden">
+                    {/* Demo Accounts Accordion */}
+                    <div className="border border-[var(--color-rule)] bg-[var(--color-card)]">
                       <button
                         type="button"
                         onClick={() => setShowDemoAccounts((v) => !v)}
-                        className="w-full px-3.5 py-2.5 flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-slate-600 font-semibold hover:bg-slate-100/70 transition-colors cursor-pointer"
+                        className="w-full px-4 py-3 flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-secondary)] hover:bg-[var(--color-elevated)] transition-colors cursor-pointer"
                       >
                         <span>Akun Demo / Uji Coba</span>
                         {showDemoAccounts ? (
-                          <ChevronUp className="w-3.5 h-3.5 text-slate-500" />
+                          <ChevronUp className="w-3.5 h-3.5" />
                         ) : (
-                          <ChevronDown className="w-3.5 h-3.5 text-slate-500" />
+                          <ChevronDown className="w-3.5 h-3.5" />
                         )}
                       </button>
 
                       {showDemoAccounts && (
-                        <div className="px-3.5 pb-3.5 pt-1 space-y-2.5 border-t border-slate-200">
-                          <div className="flex flex-wrap gap-1.5 pt-1">
+                        <div className="px-4 py-3.5 border-t border-[var(--color-rule)] space-y-3">
+                          <div className="flex flex-wrap gap-2">
                             {sampleAccounts.map((acc) => {
-                              const isMulti = (acc.enrolledRegistrationNumbers?.length || 0) > 1;
+                              const isMulti =
+                                (acc.enrolledRegistrationNumbers?.length || 0) >
+                                1;
                               return (
                                 <button
                                   key={acc.registrationNumber}
@@ -471,72 +490,71 @@ export default function LoginApp() {
                                     setStudentPassword(acc.password);
                                     setErrorMsg(null);
                                   }}
-                                  className={`px-2.5 py-1.5 text-[11px] font-mono rounded-md transition-all cursor-pointer ${
+                                  className={`px-2.5 py-1.5 text-[11px] tabular-nums border transition-colors cursor-pointer ${
                                     isMulti
-                                      ? 'bg-emerald-100 border border-emerald-400 text-emerald-950 font-bold hover:bg-emerald-200 shadow-2xs'
-                                      : 'bg-white border border-slate-300 hover:border-emerald-800 text-slate-800'
+                                      ? 'bg-[var(--color-accent-soft)] border-[var(--color-accent)] text-[var(--color-accent)] font-bold'
+                                      : 'bg-[var(--color-canvas)] border-[var(--color-rule)] hover:border-[var(--color-primary)] text-[var(--color-primary)]'
                                   }`}
-                                  title={isMulti ? 'Akun Demo: Sudah pernah menyelesaikan Level 1 di Angkatan 1 & terdaftar kembali di Angkatan 2' : undefined}
                                 >
-                                  {acc.registrationNumber} ({acc.fullName.split(' ')[0]}{isMulti ? ' · Demo Lv 1 2x' : ''})
+                                  {acc.registrationNumber} (
+                                  {acc.fullName.split(' ')[0]}
+                                  {isMulti ? ' · Demo Lv 1 2x' : ''})
                                 </button>
                               );
                             })}
                           </div>
-                          <p className="text-[11px] text-slate-500 leading-normal pt-1 border-t border-slate-200">
-                            💡 <strong>Akun Demo 2x Lv 1:</strong> Pilih <strong>TL-2026-8452 (Siti · Demo Lv 1 2x)</strong> untuk melihat akun yang sudah lunas & tuntas di Angkatan 1, serta terdaftar aktif di Angkatan 2.
+                          <p className="text-[11px] text-[var(--color-muted)] leading-normal pt-2 border-t border-[var(--color-rule)]">
+                            Pilih <strong>TL-2026-8452 (Siti)</strong> untuk
+                            uji akun yang telah lulus Angkatan 1 dan terdaftar
+                            di Angkatan 2.
                           </p>
                         </div>
                       )}
                     </div>
 
-                    <div className="pt-2 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
-                      <span>Belum mendaftar program?</span>
+                    <div className="pt-4 border-t border-[var(--color-rule)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--color-secondary)]">
+                      <span>Belum memiliki akun pelajar?</span>
                       <a
                         href="./index.html#/pendaftaran"
-                        className="font-semibold text-emerald-900 hover:underline"
+                        className="font-bold text-[var(--color-accent)] hover:underline"
                       >
-                        Daftar & Buat Akun Pelajar Baru →
+                        Daftar Angkatan Baru →
                       </a>
                     </div>
                   </div>
                 )}
 
-                {/* =========================================================
-                    PORTAL 2: SUPERADMIN (superadmin.html)
-                   ========================================================= */}
                 {portalRole === 'superadmin' && (
                   <div className="space-y-5">
                     {currentUser && !isUserSuperAdmin(currentUser) && (
-                      <div className="p-4 rounded-lg bg-amber-50 border border-amber-200 text-amber-950 space-y-3 text-xs">
-                        <p className="font-semibold">
-                          Anda sedang login sebagai:{' '}
-                          <span className="font-mono">{currentUser.email}</span>
+                      <div className="p-4 border-l-2 border-[var(--color-warning)] bg-[var(--color-warning-soft)] space-y-2.5 text-xs">
+                        <p className="font-semibold text-[var(--color-primary)]">
+                          Sesi aktif: {currentUser.email}
                         </p>
-                        <p className="leading-relaxed">
-                          Akun ini tidak memiliki hak akses Superadmin. Hanya akun Superadmin resmi yang dapat mengakses halaman ini.
+                        <p className="text-[var(--color-secondary)] leading-relaxed">
+                          Akun ini tidak memiliki hak akses Superadmin.
                         </p>
                         <button
                           type="button"
                           onClick={handleSwitchAccount}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-md"
+                          className="atelier-btn-obsidian px-3 py-1.5 inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer"
                         >
                           <LogOut className="w-3.5 h-3.5" />
-                          Keluar & Ganti Akun Superadmin
+                          <span>Keluar &amp; Ganti Akun</span>
                         </button>
                       </div>
                     )}
 
                     <form
                       onSubmit={handleSuperadminFormLogin}
-                      className="space-y-4"
+                      className="space-y-5"
                     >
-                      <div>
+                      <div className="space-y-1.5">
                         <label
                           htmlFor="superadmin-email"
-                          className="block text-xs font-semibold text-slate-800 mb-1"
+                          className="block text-xs font-bold uppercase tracking-[0.08em] text-[var(--color-secondary)]"
                         >
-                          Email Superadmin Terdaftar *
+                          Email Superadmin *
                         </label>
                         <input
                           id="superadmin-email"
@@ -545,16 +563,16 @@ export default function LoginApp() {
                           value={emailInput}
                           onChange={(e) => setEmailInput(e.target.value)}
                           placeholder="Masukkan email Superadmin"
-                          className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-emerald-800"
+                          className="w-full h-11 px-3.5 text-sm bg-[var(--color-card)] text-[var(--color-primary)] border border-[var(--color-strong)] focus:outline-none focus:border-[var(--color-accent)]"
                         />
                       </div>
 
-                      <div>
+                      <div className="space-y-1.5">
                         <label
                           htmlFor="superadmin-pass"
-                          className="block text-xs font-semibold text-slate-800 mb-1"
+                          className="block text-xs font-bold uppercase tracking-[0.08em] text-[var(--color-secondary)]"
                         >
-                          Kata Sandi / Kode Akses Superadmin *
+                          Kode Akses / Kata Sandi *
                         </label>
                         <div className="relative">
                           <input
@@ -564,13 +582,19 @@ export default function LoginApp() {
                             value={passwordInput}
                             onChange={(e) => setPasswordInput(e.target.value)}
                             placeholder="••••••••"
-                            className="w-full px-3.5 py-2.5 pr-10 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-emerald-800"
+                            className="w-full h-11 px-3.5 pr-11 text-sm bg-[var(--color-card)] text-[var(--color-primary)] border border-[var(--color-strong)] focus:outline-none focus:border-[var(--color-accent)]"
                           />
                           <button
                             type="button"
-                            onClick={() => setShowSuperadminPassword((v) => !v)}
-                            aria-label={showSuperadminPassword ? 'Sembunyikan kata sandi' : 'Lihat kata sandi'}
-                            className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
+                            onClick={() =>
+                              setShowSuperadminPassword((v) => !v)
+                            }
+                            aria-label={
+                              showSuperadminPassword
+                                ? 'Sembunyikan kata sandi'
+                                : 'Lihat kata sandi'
+                            }
+                            className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-[var(--color-muted)] hover:text-[var(--color-primary)] cursor-pointer"
                           >
                             {showSuperadminPassword ? (
                               <EyeOff className="w-4 h-4" />
@@ -583,34 +607,19 @@ export default function LoginApp() {
 
                       <button
                         type="submit"
-                        className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
+                        className="atelier-btn-obsidian w-full h-12 px-5 inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.12em] cursor-pointer"
                       >
-                        <ShieldCheck className="w-4 h-4" />
-                        Masuk ke Panel Superadmin
+                        <span>Masuk ke Panel Superadmin</span>
+                        <ArrowRight className="w-4 h-4" />
                       </button>
                     </form>
                   </div>
                 )}
-              </>
+              </div>
             )}
-            </div>
           </div>
-        </div>
+        </section>
       </main>
-
-      <footer className="tl-sapphire-surface py-6 border-t border-white/10 text-xs">
-        <div className="max-w-[1200px] mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[var(--color-on-sidebar-muted)]">
-          <p>
-            Portal Resmi Tadribul Lughah — Masuk Pelajar &amp; Superadmin
-          </p>
-          <a
-            href="./index.html"
-            className="text-[var(--color-gold-bright)] hover:underline font-medium"
-          >
-            ← Kembali ke Beranda
-          </a>
-        </div>
-      </footer>
     </div>
   );
 }

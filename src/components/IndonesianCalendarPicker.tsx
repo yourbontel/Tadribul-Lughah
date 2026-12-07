@@ -218,7 +218,7 @@ export const IndonesianCalendarPicker: React.FC<IndonesianCalendarPickerProps> =
   }, []);
 
   return (
-    <div className="bg-emerald-50/70 p-4.5 rounded-xl border border-emerald-300 space-y-4">
+    <div className="bg-emerald-50/70 p-4.5 rounded-none border border-emerald-300 space-y-4">
       {/* Header with Title and Selected Date Preview */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div>
@@ -232,7 +232,7 @@ export const IndonesianCalendarPicker: React.FC<IndonesianCalendarPickerProps> =
         {/* Selected Date Summary Badge */}
         {value && (
           <div className="flex flex-wrap items-center gap-1.5 self-start sm:self-auto">
-            <span className="text-xs font-mono font-bold text-emerald-950 bg-white px-3 py-1.5 rounded-lg border border-emerald-300 shadow-2xs flex items-center gap-1.5">
+            <span className="text-xs font-mono font-bold text-emerald-950 bg-white px-3 py-1.5 rounded-none border border-emerald-300 shadow-2xs flex items-center gap-1.5">
               <CalendarIcon className="w-3.5 h-3.5 text-emerald-700" />
               <span>{formatIndonesianFullDate(value)}</span>
             </span>
@@ -270,7 +270,7 @@ export const IndonesianCalendarPicker: React.FC<IndonesianCalendarPickerProps> =
           <button
             type="button"
             onClick={() => setIsOpen((prev) => !prev)}
-            className={`w-full px-3 py-2 text-xs font-semibold rounded-lg border flex items-center justify-between transition-all shadow-2xs ${
+            className={`w-full px-3 py-2 text-xs font-semibold rounded-none border flex items-center justify-between transition-all shadow-2xs ${
               isOpen
                 ? 'bg-emerald-800 text-white border-emerald-800 ring-2 ring-emerald-600/30'
                 : 'bg-white text-emerald-950 border-emerald-300 hover:bg-emerald-50 hover:border-emerald-400'
@@ -305,7 +305,7 @@ export const IndonesianCalendarPicker: React.FC<IndonesianCalendarPickerProps> =
               const ymd = dateStringToYMD(val);
               onChange(val, ymd);
             }}
-            className="w-full px-3 py-2 text-xs font-semibold text-emerald-950 bg-white border border-emerald-300 rounded-lg focus:outline-none focus:border-emerald-800 focus:ring-2 focus:ring-emerald-800/20 shadow-2xs"
+            className="w-full px-3 py-2 text-xs font-semibold text-emerald-950 bg-white border border-emerald-300 rounded-none focus:outline-none focus:border-emerald-800 focus:ring-2 focus:ring-emerald-800/20 shadow-2xs"
           />
         </div>
       </div>
@@ -327,16 +327,16 @@ export const IndonesianCalendarPicker: React.FC<IndonesianCalendarPickerProps> =
 
       {/* EXPANDABLE FULL VISUAL CALENDAR WITH TANGGAL MERAH SINKRONISASI */}
       {isOpen && (
-        <div className="bg-white border-2 border-emerald-300 rounded-xl p-4 shadow-sm space-y-4 transition-all">
+        <div className="bg-white border-2 border-emerald-300 rounded-none p-4 shadow-sm space-y-4 transition-all">
           {/* Calendar Top Bar: Navigation, Selectors & Sync Button */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-[var(--color-rule)]">
             {/* Prev / Next & Month-Year Picker */}
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={handlePrevMonth}
                 title="Bulan Sebelumnya"
-                className="p-1.5 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-colors"
+                className="p-1.5 rounded-none border border-[var(--color-rule)] text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-colors"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -346,7 +346,7 @@ export const IndonesianCalendarPicker: React.FC<IndonesianCalendarPickerProps> =
                 <select
                   value={viewMonth}
                   onChange={(e) => setViewMonth(parseInt(e.target.value, 10))}
-                  className="px-2.5 py-1.5 text-xs font-bold text-slate-800 bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:border-emerald-800 cursor-pointer"
+                  className="px-2.5 py-1.5 text-xs font-bold text-slate-800 bg-slate-50 border border-[var(--color-strong)] rounded-none focus:outline-none focus:border-emerald-800 cursor-pointer"
                 >
                   {INDO_MONTH_NAMES.map((m, idx) => (
                     <option key={`m-${idx}`} value={idx}>
@@ -359,7 +359,7 @@ export const IndonesianCalendarPicker: React.FC<IndonesianCalendarPickerProps> =
                 <select
                   value={viewYear}
                   onChange={(e) => setViewYear(parseInt(e.target.value, 10))}
-                  className="px-2.5 py-1.5 text-xs font-bold text-slate-800 bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:border-emerald-800 cursor-pointer"
+                  className="px-2.5 py-1.5 text-xs font-bold text-slate-800 bg-slate-50 border border-[var(--color-strong)] rounded-none focus:outline-none focus:border-emerald-800 cursor-pointer"
                 >
                   {[2024, 2025, 2026, 2027, 2028].map((y) => (
                     <option key={`y-${y}`} value={y}>
@@ -373,7 +373,7 @@ export const IndonesianCalendarPicker: React.FC<IndonesianCalendarPickerProps> =
                 type="button"
                 onClick={handleNextMonth}
                 title="Bulan Berikutnya"
-                className="p-1.5 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-colors"
+                className="p-1.5 rounded-none border border-[var(--color-rule)] text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-colors"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -382,7 +382,7 @@ export const IndonesianCalendarPicker: React.FC<IndonesianCalendarPickerProps> =
               <button
                 type="button"
                 onClick={handleGoToday}
-                className="ml-1 px-2.5 py-1.5 text-[11px] font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 rounded-lg border border-emerald-200 transition-colors"
+                className="ml-1 px-2.5 py-1.5 text-[11px] font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 rounded-none border border-emerald-200 transition-colors"
               >
                 Hari Ini
               </button>
@@ -390,7 +390,7 @@ export const IndonesianCalendarPicker: React.FC<IndonesianCalendarPickerProps> =
 
             {/* Sync Status Badge */}
             <div className="flex items-center gap-2 self-start md:self-auto">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-600 bg-slate-50 px-2.5 py-1 rounded-md border border-slate-200">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-600 bg-slate-50 px-2.5 py-1 rounded-md border border-[var(--color-rule)]">
                 <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
                 <span>Sinkron SKB 3 Menteri ({viewYear})</span>
               </span>
@@ -399,7 +399,7 @@ export const IndonesianCalendarPicker: React.FC<IndonesianCalendarPickerProps> =
                 onClick={handleManualSync}
                 disabled={isSyncing}
                 title="Sinkronkan ulang data libur nasional dari server"
-                className="p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:text-emerald-800 hover:bg-slate-100 transition-colors"
+                className="p-1.5 rounded-none border border-[var(--color-rule)] text-slate-600 hover:text-emerald-800 hover:bg-slate-100 transition-colors"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin text-emerald-600' : ''}`} />
               </button>
@@ -436,13 +436,13 @@ export const IndonesianCalendarPicker: React.FC<IndonesianCalendarPickerProps> =
 
               // Cell color & style logic
               let cellClasses =
-                'relative flex flex-col items-center justify-center p-2 rounded-lg text-xs font-semibold transition-all cursor-pointer select-none min-h-[46px] ';
+                'relative flex flex-col items-center justify-center p-2 rounded-none text-xs font-semibold transition-all cursor-pointer select-none min-h-[46px] ';
 
               if (!cell.isCurrentMonth) {
                 cellClasses += 'text-slate-300 hover:text-slate-500 hover:bg-slate-50/70 ';
               } else if (isSelected) {
                 cellClasses +=
-                  'bg-emerald-800 text-white font-extrabold ring-2 ring-emerald-500 shadow-sm hover:bg-emerald-900 ';
+                  'bg-emerald-800 text-white font-extrabold ring-2 ring-emerald-500 shadow-sm hover:bg-[var(--color-accent)] ';
               } else if (hasHoliday) {
                 // National Holiday or Cuti Bersama
                 cellClasses +=
@@ -504,7 +504,7 @@ export const IndonesianCalendarPicker: React.FC<IndonesianCalendarPickerProps> =
           </div>
 
           {/* Legend / Keterangan Warna */}
-          <div className="flex flex-wrap items-center gap-3 pt-2 text-[11px] text-slate-600 border-t border-slate-100">
+          <div className="flex flex-wrap items-center gap-3 pt-2 text-[11px] text-slate-600 border-t border-[var(--color-rule)]">
             <span className="font-semibold text-slate-700">Keterangan:</span>
             <span className="flex items-center gap-1.5">
               <span className="w-3.5 h-3.5 rounded bg-emerald-800 text-white flex items-center justify-center text-[9px] font-bold">✓</span>
@@ -525,7 +525,7 @@ export const IndonesianCalendarPicker: React.FC<IndonesianCalendarPickerProps> =
           </div>
 
           {/* Daftar Tanggal Merah & Libur Nasional di Bulan Ini */}
-          <div className="bg-slate-50 rounded-xl p-3 border border-slate-200 space-y-1.5">
+          <div className="bg-slate-50 rounded-none p-3 border border-[var(--color-rule)] space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
                 <Info className="w-3.5 h-3.5 text-slate-600" />
@@ -547,10 +547,10 @@ export const IndonesianCalendarPicker: React.FC<IndonesianCalendarPickerProps> =
                       key={`holiday-item-${h.ymd}`}
                       type="button"
                       onClick={() => handleSelectDay(h.day)}
-                      className={`text-left p-2 rounded-lg border text-xs transition-colors flex items-start gap-2 ${
+                      className={`text-left p-2 rounded-none border text-xs transition-colors flex items-start gap-2 ${
                         isCurrentSelected
                           ? 'bg-rose-100 border-rose-400 font-bold text-rose-900 shadow-2xs'
-                          : 'bg-white border-slate-200 hover:border-rose-300 text-slate-800'
+                          : 'bg-white border-[var(--color-rule)] hover:border-rose-300 text-slate-800'
                       }`}
                     >
                       <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-600 text-white shrink-0 mt-0.5">
@@ -578,7 +578,7 @@ export const IndonesianCalendarPicker: React.FC<IndonesianCalendarPickerProps> =
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="px-3.5 py-1.5 text-xs font-semibold bg-emerald-800 hover:bg-emerald-900 text-white rounded-lg transition-colors shadow-2xs"
+              className="px-3.5 py-1.5 text-xs font-semibold bg-emerald-800 hover:bg-[var(--color-accent)] text-white rounded-none transition-colors shadow-2xs"
             >
               Selesai & Gunakan Tanggal Ini
             </button>

@@ -410,7 +410,7 @@ export default function LatihanApp() {
 
   if (authChecking) {
     return (
-      <div className="min-h-screen bg-[#FBF9F5] flex items-center justify-center p-6 text-xs text-slate-500 font-mono">
+      <div className="min-h-screen bg-[var(--color-canvas)] flex items-center justify-center p-6 text-xs text-slate-500 font-mono">
         Memverifikasi akun santri...
       </div>
     );
@@ -418,9 +418,9 @@ export default function LatihanApp() {
 
   if (!isCurrentPekanUnlocked && !isSuperAdmin) {
     return (
-      <div className="min-h-screen bg-[#FBF9F5] flex items-center justify-center p-6 text-slate-800 font-sans">
-        <div className="max-w-md w-full bg-white border border-amber-300 rounded-2xl p-8 space-y-6 text-center shadow-lg">
-          <div className="w-14 h-14 rounded-2xl bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center mx-auto">
+      <div className="min-h-screen bg-[var(--color-canvas)] flex items-center justify-center p-6 text-slate-800 font-sans">
+        <div className="max-w-md w-full bg-white border border-amber-300 rounded-none p-8 space-y-6 text-center shadow-none">
+          <div className="w-14 h-14 rounded-none bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center mx-auto">
             <Lock className="w-7 h-7" />
           </div>
           <div className="space-y-2">
@@ -437,13 +437,13 @@ export default function LatihanApp() {
           <div className="space-y-2">
             <a
               href={`./materi.html?program=${encodeURIComponent(activeProgram.id)}&pekan=1${activeScheduleId ? `&schedule=${encodeURIComponent(activeScheduleId)}` : ''}`}
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-semibold text-white bg-emerald-900 hover:bg-emerald-800 rounded-xl transition-colors shadow-xs"
+              className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-semibold text-white bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] rounded-none transition-colors shadow-xs"
             >
               <span>← Buka Materi Pekan 1 (Muqaddimah)</span>
             </a>
             <a
               href="./pelajar.html"
-              className="w-full inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold text-slate-600 hover:text-slate-900 rounded-xl transition-colors"
+              className="w-full inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold text-slate-600 hover:text-slate-900 rounded-none transition-colors"
             >
               Ke Portal Pelajar (pelajar.html)
             </a>
@@ -462,7 +462,7 @@ export default function LatihanApp() {
       headerRight={
         <a
           href={`./materi.html?program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}${activeScheduleId ? `&schedule=${encodeURIComponent(activeScheduleId)}` : ''}`}
-          className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--color-elevated)] hover:bg-[var(--color-subtle)] text-xs font-semibold text-[var(--color-text-primary)] transition-colors border border-[var(--color-subtle)]"
+          className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-[var(--color-elevated)] hover:bg-[var(--color-rule)] text-xs font-semibold text-[var(--color-primary)] transition-colors border border-[var(--color-rule)]"
           title="Kembali ke halaman materi pembelajaran"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
@@ -472,15 +472,15 @@ export default function LatihanApp() {
     >
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed top-5 right-5 z-50 tl-sapphire-surface px-4 py-3 rounded-xl shadow-xl text-xs flex items-center gap-2.5 border border-white/15 animate-in fade-in">
-          <Sparkles className="w-4 h-4 text-[var(--color-gold-bright)] shrink-0" />
+        <div className="fixed top-5 right-5 z-50 atelier-obsidian px-4 py-3 rounded-none shadow-none text-xs flex items-center gap-2.5 border border-white/15 animate-in fade-in">
+          <Sparkles className="w-4 h-4 text-[var(--color-accent)] shrink-0" />
           <span>{toastMessage}</span>
         </div>
       )}
 
       {/* Banner Peringatan Superadmin Jika Pekan Sedang Dikunci */}
       {isSuperAdmin && !isCurrentPekanUnlocked && (
-        <div className="bg-[var(--color-gold-soft)] border-b border-[var(--color-subtle)] text-[var(--color-gold)] px-4 py-2.5 text-xs">
+        <div className="bg-[var(--color-accent-soft)] border-b border-[var(--color-rule)] text-[var(--color-accent)] px-4 py-2.5 text-xs">
           <div className="max-w-[960px] mx-auto flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <Lock className="w-4 h-4 shrink-0" />
@@ -506,10 +506,10 @@ export default function LatihanApp() {
         {isAlreadySubmitted ? (
           <div className="space-y-6">
             {/* Banner Kunci Ujian */}
-            <div className="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 border border-slate-800 shadow-md space-y-4">
+            <div className="bg-[var(--color-obsidian)] text-white rounded-none p-6 sm:p-8 border border-slate-800 shadow-none space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/30 flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-none bg-amber-500/20 text-amber-400 border border-amber-500/30 flex items-center justify-center shrink-0">
                     <Lock className="w-5 h-5 text-amber-400" />
                   </div>
                   <div>
@@ -527,7 +527,7 @@ export default function LatihanApp() {
                 </span>
               </div>
 
-              <div className="p-4 bg-amber-500/10 border border-amber-500/20 rounded-xl text-xs text-amber-200/90 leading-relaxed">
+              <div className="p-4 bg-amber-500/10 border border-amber-500/20 rounded-none text-xs text-amber-200/90 leading-relaxed">
                 <p>
                   <strong>Catatan Akademik:</strong> Anda telah menyelesaikan latihan mandiri ini{' '}
                   {recordedSubmissionTime ? `pada ${recordedSubmissionTime}` : 'sebelumnya'}.
@@ -536,9 +536,9 @@ export default function LatihanApp() {
               </div>
 
               {/* Scorecard Besar */}
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center bg-slate-800/80 rounded-xl p-5 border border-slate-700">
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center bg-slate-800/80 rounded-none p-5 border border-slate-700">
                 <div className="md:col-span-5 flex items-center gap-4 border-b md:border-b-0 md:border-r border-slate-700 pb-4 md:pb-0 md:pr-4">
-                  <div className="w-16 h-16 rounded-2xl bg-white flex items-center justify-center shrink-0 shadow-sm">
+                  <div className="w-16 h-16 rounded-none bg-white flex items-center justify-center shrink-0 shadow-sm">
                     {isPassed ? (
                       <Trophy className="w-9 h-9 text-amber-500" />
                     ) : (
@@ -587,7 +587,7 @@ export default function LatihanApp() {
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <a
                   href={`./materi.html?program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}${activeScheduleId ? `&schedule=${encodeURIComponent(activeScheduleId)}` : ''}`}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-emerald-900 hover:bg-emerald-800 rounded-xl transition-colors shadow-xs"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] rounded-none transition-colors shadow-xs"
                 >
                   <BookOpen className="w-4 h-4" />
                   <span>Kembali ke Uraian Materi Pekan {selectedPekan}</span>
@@ -595,7 +595,7 @@ export default function LatihanApp() {
 
                 <a
                   href="./pelajar.html"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-slate-300 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-slate-300 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-none transition-colors"
                 >
                   <span>Ke Portal Pelajar (Semua Modul) →</span>
                 </a>
@@ -603,13 +603,13 @@ export default function LatihanApp() {
             </div>
 
             {/* Review Jawaban & Pembahasan (Read-Only Mode) */}
-            <div className="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 space-y-6 shadow-2xs">
-              <div className="border-b border-slate-200 pb-4">
+            <div className="bg-white rounded-none p-6 sm:p-8 border border-[var(--color-rule)] space-y-6 shadow-2xs">
+              <div className="border-b border-[var(--color-rule)] pb-4">
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-900">
                     TINJAUAN JAWABAN & PEMBAHASAN LATIHAN
                   </span>
-                  <span className="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200 font-semibold">
+                  <span className="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-[var(--color-rule)] font-semibold">
                     Read-Only (Terkunci)
                   </span>
                 </div>
@@ -631,15 +631,15 @@ export default function LatihanApp() {
                   return (
                     <div
                       key={q.id}
-                      className={`p-5 rounded-2xl border transition-all ${
+                      className={`p-5 rounded-none border transition-all ${
                         isCorrect
                           ? 'bg-emerald-50/50 border-emerald-300'
                           : 'bg-rose-50/50 border-rose-300'
                       } space-y-4 shadow-2xs`}
                     >
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200/80 pb-3">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--color-rule)]/80 pb-3">
                         <div className="flex items-center gap-2">
-                          <span className="w-6 h-6 rounded-md bg-slate-900 text-white font-mono text-xs font-bold flex items-center justify-center">
+                          <span className="w-6 h-6 rounded-md bg-[var(--color-obsidian)] text-white font-mono text-xs font-bold flex items-center justify-center">
                             #{qIdx + 1}
                           </span>
                           <span className="text-xs font-mono font-semibold text-slate-900">
@@ -648,7 +648,7 @@ export default function LatihanApp() {
                         </div>
 
                         <div className="flex items-center gap-2">
-                          <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-white text-slate-700 border border-slate-200 font-semibold shadow-2xs">
+                          <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-white text-slate-700 border border-[var(--color-rule)] font-semibold shadow-2xs">
                             Bobot: {questionWeight} Poin
                           </span>
                           <span
@@ -688,21 +688,21 @@ export default function LatihanApp() {
                           return (
                             <div
                               key={optIdx}
-                              className={`p-3 text-xs rounded-xl border flex items-center gap-2.5 ${
+                              className={`p-3 text-xs rounded-none border flex items-center gap-2.5 ${
                                 isOptionCorrect
                                   ? 'bg-emerald-100 text-emerald-950 border-emerald-500 font-bold ring-1 ring-emerald-400'
                                   : isStudentSelected && !isOptionCorrect
                                     ? 'bg-rose-100 text-rose-950 border-rose-400 font-semibold'
-                                    : 'bg-white/80 text-slate-600 border-slate-200 opacity-80'
+                                    : 'bg-white/80 text-slate-600 border-[var(--color-rule)] opacity-80'
                               }`}
                             >
                               <span
-                                className={`w-6 h-6 rounded-lg font-mono text-xs font-bold flex items-center justify-center shrink-0 border ${
+                                className={`w-6 h-6 rounded-none font-mono text-xs font-bold flex items-center justify-center shrink-0 border ${
                                   isOptionCorrect
                                     ? 'bg-emerald-700 text-white border-emerald-700'
                                     : isStudentSelected
                                       ? 'bg-rose-600 text-white border-rose-600'
-                                      : 'bg-slate-100 text-slate-600 border-slate-300'
+                                      : 'bg-slate-100 text-slate-600 border-[var(--color-strong)]'
                                 }`}
                               >
                                 {String.fromCharCode(65 + optIdx)}
@@ -725,7 +725,7 @@ export default function LatihanApp() {
 
                       {/* Pembahasan */}
                       <div
-                        className={`p-3.5 rounded-xl text-xs leading-relaxed border ${
+                        className={`p-3.5 rounded-none text-xs leading-relaxed border ${
                           isCorrect
                             ? 'bg-emerald-50 border-emerald-300 text-emerald-950'
                             : 'bg-rose-50 border-rose-200 text-rose-950'
@@ -749,11 +749,11 @@ export default function LatihanApp() {
           /* =====================================================================
               KONDISI 2: BELUM DIKERJAKAN & BELUM MULAI -> PANDUAN & KONFIRMASI
              ===================================================================== */
-          <div className="bg-white rounded-2xl p-6 sm:p-10 border border-slate-200 space-y-8 shadow-xs">
+          <div className="bg-white rounded-none p-6 sm:p-10 border border-[var(--color-rule)] space-y-8 shadow-xs">
             {/* Header Briefing */}
-            <div className="border-b border-slate-200 pb-6 space-y-2">
+            <div className="border-b border-[var(--color-rule)] pb-6 space-y-2">
               <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
-                <span className="px-2.5 py-1 rounded bg-slate-900 text-white font-bold">
+                <span className="px-2.5 py-1 rounded bg-[var(--color-obsidian)] text-white font-bold">
                   {activeProgram.title}
                 </span>
                 <span className="text-slate-300">·</span>
@@ -775,7 +775,7 @@ export default function LatihanApp() {
 
             {/* Detail Ketentuan Ujian */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="p-4 rounded-xl bg-[#FBF9F5] border border-slate-200 space-y-1">
+              <div className="p-4 rounded-none bg-[var(--color-canvas)] border border-[var(--color-rule)] space-y-1">
                 <span className="text-[11px] font-mono text-slate-500 uppercase tracking-wider block">
                   Jumlah Soal
                 </span>
@@ -785,7 +785,7 @@ export default function LatihanApp() {
                 <p className="text-xs text-slate-600">Pilihan Ganda (A, B, C, D)</p>
               </div>
 
-              <div className="p-4 rounded-xl bg-[#FBF9F5] border border-slate-200 space-y-1">
+              <div className="p-4 rounded-none bg-[var(--color-canvas)] border border-[var(--color-rule)] space-y-1">
                 <span className="text-[11px] font-mono text-slate-500 uppercase tracking-wider block">
                   Standar Kelulusan (KKM)
                 </span>
@@ -795,7 +795,7 @@ export default function LatihanApp() {
                 <p className="text-xs text-slate-600">Otomatis tuntas jika lulus</p>
               </div>
 
-              <div className="p-4 rounded-xl bg-[#FBF9F5] border border-slate-200 space-y-1">
+              <div className="p-4 rounded-none bg-[var(--color-canvas)] border border-[var(--color-rule)] space-y-1">
                 <span className="text-[11px] font-mono text-slate-500 uppercase tracking-wider block">
                   Batas Pengerjaan
                 </span>
@@ -807,7 +807,7 @@ export default function LatihanApp() {
             </div>
 
             {/* Kotak Peringatan Penting (Single Attempt) */}
-            <div className="p-5 rounded-2xl bg-amber-50 border border-amber-300 space-y-3">
+            <div className="p-5 rounded-none bg-amber-50 border border-amber-300 space-y-3">
               <div className="flex items-center gap-2.5 text-amber-950 font-bold text-sm">
                 <AlertTriangle className="w-5 h-5 text-amber-700 shrink-0" />
                 <span>PERINGATAN PENTING SEBELUM MEMULAI LATIHAN:</span>
@@ -829,10 +829,10 @@ export default function LatihanApp() {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-200">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-[var(--color-rule)]">
               <a
                 href={`./materi.html?program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}${activeScheduleId ? `&schedule=${encodeURIComponent(activeScheduleId)}` : ''}`}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-none border border-[var(--color-strong)] text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Belum Siap, Kembali ke Materi</span>
@@ -841,7 +841,7 @@ export default function LatihanApp() {
               <button
                 type="button"
                 onClick={() => setShowStartConfirmModal(true)}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white text-xs font-bold shadow-md transition-all cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-none bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white text-xs font-bold shadow-none transition-all cursor-pointer"
               >
                 <span>Mulai Kerjakan Latihan Sekarang →</span>
                 <ChevronRight className="w-4 h-4" />
@@ -854,7 +854,7 @@ export default function LatihanApp() {
              ===================================================================== */
           <div className="space-y-6">
             {/* Sticky Header Kemajuan Ujian */}
-            <div className="bg-slate-900 text-white rounded-2xl p-4 sm:p-5 border border-slate-800 sticky top-16 z-20 shadow-md flex flex-wrap items-center justify-between gap-3">
+            <div className="bg-[var(--color-obsidian)] text-white rounded-none p-4 sm:p-5 border border-slate-800 sticky top-16 z-20 shadow-none flex flex-wrap items-center justify-between gap-3">
               <div>
                 <span className="text-[11px] font-mono text-emerald-400 font-bold block">
                   SESI PENGERJAAN UJIAN AKTIF (PEKAN {pekanData.pekanNumber})
@@ -877,7 +877,7 @@ export default function LatihanApp() {
                 <button
                   type="button"
                   onClick={() => setShowSubmitConfirmModal(true)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white shadow-xs transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold rounded-none bg-emerald-600 hover:bg-emerald-500 text-white shadow-xs transition-colors cursor-pointer"
                 >
                   <Check className="w-3.5 h-3.5" />
                   <span>Kirim Jawaban</span>
@@ -895,15 +895,15 @@ export default function LatihanApp() {
                 return (
                   <div
                     key={q.id}
-                    className={`p-6 rounded-2xl border transition-all ${
+                    className={`p-6 rounded-none border transition-all ${
                       hasSelected
                         ? 'bg-white border-emerald-300 shadow-sm'
-                        : 'bg-white border-slate-200'
+                        : 'bg-white border-[var(--color-rule)]'
                     } space-y-4`}
                   >
-                    <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <div className="flex items-center justify-between border-b border-[var(--color-rule)] pb-3">
                       <div className="flex items-center gap-2">
-                        <span className="w-7 h-7 rounded-lg bg-emerald-950 text-white font-mono text-xs font-bold flex items-center justify-center">
+                        <span className="w-7 h-7 rounded-none bg-emerald-950 text-white font-mono text-xs font-bold flex items-center justify-center">
                           #{qIdx + 1}
                         </span>
                         <span className="text-xs font-mono font-semibold text-slate-900">
@@ -911,7 +911,7 @@ export default function LatihanApp() {
                         </span>
                       </div>
 
-                      <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 font-semibold border border-slate-200">
+                      <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 font-semibold border border-[var(--color-rule)]">
                         Bobot: {questionWeight} Poin
                       </span>
                     </div>
@@ -955,17 +955,17 @@ export default function LatihanApp() {
                                 return next;
                               });
                             }}
-                            className={`p-3.5 text-xs text-left rounded-xl border transition-all cursor-pointer flex items-center gap-3 ${
+                            className={`p-3.5 text-xs text-left rounded-none border transition-all cursor-pointer flex items-center gap-3 ${
                               isChosen
                                 ? 'bg-emerald-950 text-white border-emerald-950 font-semibold shadow-xs ring-2 ring-emerald-300/60'
-                                : 'bg-[#FBF9F5] text-slate-700 border-slate-200 hover:bg-slate-100 hover:border-slate-300'
+                                : 'bg-[var(--color-canvas)] text-slate-700 border-[var(--color-rule)] hover:bg-slate-100 hover:border-[var(--color-strong)]'
                             }`}
                           >
                             <span
-                              className={`w-6 h-6 rounded-lg font-mono text-xs font-bold flex items-center justify-center shrink-0 border ${
+                              className={`w-6 h-6 rounded-none font-mono text-xs font-bold flex items-center justify-center shrink-0 border ${
                                 isChosen
                                   ? 'bg-white text-emerald-950 border-white'
-                                  : 'bg-white text-slate-700 border-slate-300'
+                                  : 'bg-white text-slate-700 border-[var(--color-strong)]'
                               }`}
                             >
                               {String.fromCharCode(65 + optIdx)}
@@ -981,7 +981,7 @@ export default function LatihanApp() {
             </div>
 
             {/* Bottom Final Submit Bar */}
-            <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="bg-white rounded-none p-6 border border-[var(--color-rule)] shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
               <div>
                 <p className="text-xs font-semibold text-slate-900">
                   {allAnswered ? (
@@ -1004,7 +1004,7 @@ export default function LatihanApp() {
               <button
                 type="button"
                 onClick={() => setShowSubmitConfirmModal(true)}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white text-xs font-bold shadow-md transition-all cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-none bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white text-xs font-bold shadow-none transition-all cursor-pointer"
               >
                 <Check className="w-4 h-4" />
                 <span>Selesaikan & Kumpulkan Jawaban Ujian</span>
@@ -1023,9 +1023,9 @@ export default function LatihanApp() {
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-xs animate-in fade-in"
         >
-          <div className="bg-white border border-slate-200 rounded-2xl max-w-md w-full p-6 sm:p-7 space-y-5 shadow-2xl">
+          <div className="bg-white border border-[var(--color-rule)] rounded-none max-w-md w-full p-6 sm:p-7 space-y-5 shadow-none">
             <div className="flex items-start gap-3.5">
-              <div className="w-11 h-11 rounded-2xl bg-amber-100 text-amber-800 border border-amber-300 flex items-center justify-center shrink-0">
+              <div className="w-11 h-11 rounded-none bg-amber-100 text-amber-800 border border-amber-300 flex items-center justify-center shrink-0">
                 <AlertTriangle className="w-6 h-6 text-amber-700" />
               </div>
               <div>
@@ -1040,7 +1040,7 @@ export default function LatihanApp() {
               </div>
             </div>
 
-            <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 space-y-1">
+            <div className="p-3.5 bg-slate-50 border border-[var(--color-rule)] rounded-none text-xs text-slate-700 space-y-1">
               <p>
                 ✓ Jumlah Soal: <strong>{totalQuestions} Butir Pilihan Ganda</strong>
               </p>
@@ -1052,11 +1052,11 @@ export default function LatihanApp() {
               </p>
             </div>
 
-            <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-200">
+            <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-[var(--color-rule)]">
               <button
                 type="button"
                 onClick={() => setShowStartConfirmModal(false)}
-                className="px-4 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors cursor-pointer"
+                className="px-4 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-none transition-colors cursor-pointer"
               >
                 Batal / Pelajari Lagi
               </button>
@@ -1064,7 +1064,7 @@ export default function LatihanApp() {
               <button
                 type="button"
                 onClick={handleStartExam}
-                className="px-5 py-2 text-xs font-bold text-white bg-emerald-900 hover:bg-emerald-800 rounded-lg shadow-xs transition-colors cursor-pointer"
+                className="px-5 py-2 text-xs font-bold text-white bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] rounded-none shadow-xs transition-colors cursor-pointer"
               >
                 ✓ Ya, Saya Yakin Mulai Sekarang
               </button>
@@ -1082,9 +1082,9 @@ export default function LatihanApp() {
           aria-modal="true"
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-xs animate-in fade-in"
         >
-          <div className="bg-white border border-slate-200 rounded-2xl max-w-md w-full p-6 sm:p-7 space-y-5 shadow-2xl">
+          <div className="bg-white border border-[var(--color-rule)] rounded-none max-w-md w-full p-6 sm:p-7 space-y-5 shadow-none">
             <div className="flex items-start gap-3.5">
-              <div className="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-900 border border-emerald-300 flex items-center justify-center shrink-0">
+              <div className="w-11 h-11 rounded-none bg-emerald-100 text-emerald-900 border border-emerald-300 flex items-center justify-center shrink-0">
                 <CheckCircle2 className="w-6 h-6 text-emerald-700" />
               </div>
               <div>
@@ -1103,11 +1103,11 @@ export default function LatihanApp() {
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-200">
+            <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-[var(--color-rule)]">
               <button
                 type="button"
                 onClick={() => setShowSubmitConfirmModal(false)}
-                className="px-4 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors cursor-pointer"
+                className="px-4 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-none transition-colors cursor-pointer"
               >
                 Periksa Kembali Jawaban
               </button>
@@ -1115,7 +1115,7 @@ export default function LatihanApp() {
               <button
                 type="button"
                 onClick={handleSubmitExam}
-                className="px-5 py-2 text-xs font-bold text-white bg-emerald-900 hover:bg-emerald-800 rounded-lg shadow-xs transition-colors cursor-pointer"
+                className="px-5 py-2 text-xs font-bold text-white bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] rounded-none shadow-xs transition-colors cursor-pointer"
               >
                 ✓ Ya, Kumpulkan Jawaban Sekarang
               </button>

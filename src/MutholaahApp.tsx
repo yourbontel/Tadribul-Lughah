@@ -2,21 +2,15 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowLeft,
   ArrowRight,
-  BookOpen,
-  CheckCircle2,
-  Circle,
+  Check,
   Cloud,
   CloudOff,
-  Eye,
-  EyeOff,
   Grid,
   HelpCircle,
-  Home,
   Languages,
   Loader2,
   RotateCcw,
-  Shuffle,
-  Sparkles
+  Shuffle
 } from 'lucide-react';
 import {
   MUTHOLAAH_LEVEL_1_ITEMS,
@@ -32,7 +26,8 @@ const MUTHOLAAH_API_URL = './api.php?entity=mutolaah_progress';
 
 function resolveProgressOwnerKey(): string {
   const session = getActiveStudentSession();
-  const identifier = session?.email?.trim() || session?.registrationNumber?.trim();
+  const identifier =
+    session?.email?.trim() || session?.registrationNumber?.trim();
   if (identifier) {
     return `student:${identifier.toLowerCase()}`;
   }
@@ -44,23 +39,15 @@ type HarakatLevel = 100 | 50 | 0;
 type WordHarakatState = 'full' | 'partial' | 'none';
 
 const ARABIC_SIZE_CLASSES: Record<ArabicFontSize, string> = {
-  md: 'text-2xl sm:text-[1.75rem]',
-  lg: 'text-3xl sm:text-[2.1rem]',
-  xl: 'text-3xl sm:text-[2.5rem]'
+  md: 'text-2xl sm:text-[1.9rem]',
+  lg: 'text-3xl sm:text-[2.35rem]',
+  xl: 'text-3xl sm:text-[2.8rem]'
 };
 
-/**
- * Menghapus tanda baca/harakat Arab (fathah, kasrah, dhammah, sukun, syaddah, tanwin, dll.)
- * agar siswa dapat berlatih membaca teks Arab gundul.
- */
 function stripArabicHarakat(text: string): string {
   return text.replace(/[\u064B-\u065F\u0670]/g, '');
 }
 
-/**
- * Menghapus sebagian harokat di dalam satu kata (misal tersisa 1-2 harokat per kata),
- * dengan mengelompokkan tanda baca pada satu huruf agar tidak terpecah janggal.
- */
 function stripPartialWordHarakat(word: string, rng: () => number): string {
   const clusterRegex = /[\u064B-\u065F\u0670]+/g;
   const matches: Array<{ index: number; text: string }> = [];
@@ -70,7 +57,6 @@ function stripPartialWordHarakat(word: string, rng: () => number): string {
   }
   if (matches.length === 0) return word;
   if (matches.length === 1) {
-    // Kata dengan 1 harokat: kadang tampil kadang hilang sesuai acakan
     return rng() < 0.5 ? word : stripArabicHarakat(word);
   }
 
@@ -94,6 +80,7 @@ function stripPartialWordHarakat(word: string, rng: () => number): string {
   result += word.slice(cursor);
   return result;
 }
+
 function seededRandom(seedStr: string): () => number {
   let h = 2166136261;
   for (let i = 0; i < seedStr.length; i++) {
@@ -117,26 +104,28 @@ export function MutholaahApp() {
         if (parsed.season === 1 || parsed.season === 2) return parsed.season;
       }
     } catch {
-      // ignore storage errors
+      // ignore
     }
     return 1;
   });
 
-  const [seasonIndices, setSeasonIndices] = useState<Record<1 | 2, number>>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_STATE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        return {
-          1: typeof parsed.idx1 === 'number' ? parsed.idx1 : 0,
-          2: typeof parsed.idx2 === 'number' ? parsed.idx2 : 0
-        };
+  const [seasonIndices, setSeasonIndices] = useState<Record<1 | 2, number>>(
+    () => {
+      try {
+        const saved = localStorage.getItem(STORAGE_STATE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return {
+            1: typeof parsed.idx1 === 'number' ? parsed.idx1 : 0,
+            2: typeof parsed.idx2 === 'number' ? parsed.idx2 : 0
+          };
+        }
+      } catch {
+        // ignore
       }
-    } catch {
-      // ignore storage errors
+      return { 1: 0, 2: 0 };
     }
-    return { 1: 0, 2: 0 };
-  });
+  );
 
   const progressOwnerKey = useMemo(() => resolveProgressOwnerKey(), []);
   const ownerStorageKey = `${STORAGE_COMPLETED_KEY}:${progressOwnerKey}`;
@@ -153,7 +142,7 @@ export function MutholaahApp() {
         if (Array.isArray(parsed)) return parsed;
       }
     } catch {
-      // ignore storage errors
+      // ignore
     }
     return [];
   });
@@ -175,7 +164,8 @@ export function MutholaahApp() {
   const [fontSize, setFontSize] = useState<ArabicFontSize>('lg');
 
   const seasonItems = useMemo(
-    () => MUTHOLAAH_LEVEL_1_ITEMS.filter((item) => item.season === activeSeason),
+    () =>
+      MUTHOLAAH_LEVEL_1_ITEMS.filter((item) => item.season === activeSeason),
     [activeSeason]
   );
 
@@ -194,7 +184,7 @@ export function MutholaahApp() {
         localStorage.setItem(STORAGE_COMPLETED_KEY, JSON.stringify(completedIds));
       }
     } catch {
-      // ignore storage errors
+      // ignore
     }
   }, [completedIds, ownerStorageKey, progressOwnerKey]);
 
@@ -212,9 +202,7 @@ export function MutholaahApp() {
             }
           })
         });
-        if (!res.ok) {
-          throw new Error(`HTTP ${res.status}`);
-        }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const json = await res.json();
         if (json?.status !== 'ok') {
           throw new Error(json?.message || 'Gagal menyimpan ke database');
@@ -227,7 +215,6 @@ export function MutholaahApp() {
     [progressOwnerKey]
   );
 
-  // Load saved completion progress from database on mount
   useEffect(() => {
     let cancelled = false;
     async function loadFromDatabase() {
@@ -240,7 +227,8 @@ export function MutholaahApp() {
         const data = await res.json();
         if (cancelled) return;
 
-        const remoteEntry = data && typeof data === 'object' ? data[progressOwnerKey] : null;
+        const remoteEntry =
+          data && typeof data === 'object' ? data[progressOwnerKey] : null;
         if (remoteEntry && Array.isArray(remoteEntry.completedIds)) {
           setCompletedIds(remoteEntry.completedIds);
           setDbSyncStatus('saved');
@@ -250,9 +238,7 @@ export function MutholaahApp() {
           setDbSyncStatus('saved');
         }
       } catch {
-        if (!cancelled) {
-          setDbSyncStatus('error');
-        }
+        if (!cancelled) setDbSyncStatus('error');
       }
     }
     loadFromDatabase();
@@ -272,17 +258,15 @@ export function MutholaahApp() {
         })
       );
     } catch {
-      // ignore storage errors
+      // ignore
     }
   }, [activeSeason, seasonIndices]);
 
-  // Reset translation visibility & per-word overrides when switching number
   useEffect(() => {
     setShowTranslation(false);
     setWordHarakatOverrides({});
   }, [activeSeason, currentIndex]);
 
-  // Keyboard navigation (Left / Right arrow)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (
@@ -324,13 +308,11 @@ export function MutholaahApp() {
   const seasonCompletedCount = seasonItems.filter((item) =>
     completedIds.includes(item.id)
   ).length;
-
   const totalCompletedCount = completedIds.length;
   const totalItemsCount = MUTHOLAAH_LEVEL_1_ITEMS.length;
   const overallProgressPercent = Math.round(
     (totalCompletedCount / totalItemsCount) * 100
   );
-
   const isCurrentCompleted = currentItem
     ? completedIds.includes(currentItem.id)
     : false;
@@ -376,50 +358,53 @@ export function MutholaahApp() {
     <StudentAppShell
       activePage="mutolaah"
       pageTitle="Muthola'ah Bahasa Arab — Level 1"
-      pageSubtitle="Tadribat Mukhtarat Durus al-Lughah"
+      pageSubtitle={`${seasonMeta.title} · ${seasonMeta.pages} (${seasonCompletedCount}/${seasonItems.length} selesai)`}
       headerRight={
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3 text-xs">
           <span
-            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold border ${
+            className={`inline-flex items-center gap-1.5 font-medium ${
               dbSyncStatus === 'error'
-                ? 'bg-amber-50 text-amber-800 border-amber-200'
+                ? 'text-[var(--color-warning)]'
                 : dbSyncStatus === 'saving' || dbSyncStatus === 'loading'
-                ? 'bg-sky-50 text-sky-800 border-sky-200'
-                : 'bg-[var(--color-success-soft)] text-[var(--color-success)] border-[var(--color-subtle)]'
+                ? 'text-[var(--color-muted)]'
+                : 'text-[var(--color-success)]'
             }`}
             title={
               dbSyncStatus === 'error'
-                ? 'Gagal terhubung ke server, tersimpan sementara di browser'
-                : 'Progres tersinkronisasi dengan database server'
+                ? 'Tersimpan sementara di browser'
+                : 'Tersinkronisasi dengan database server'
             }
           >
             {dbSyncStatus === 'loading' || dbSyncStatus === 'saving' ? (
-              <>
-                <Loader2 className="w-3 h-3 animate-spin" />
-                <span className="hidden md:inline">
-                  {dbSyncStatus === 'loading' ? 'Memuat DB...' : 'Menyimpan...'}
-                </span>
-              </>
+              <Loader2 className="w-3.5 h-3.5 animate-spin" />
             ) : dbSyncStatus === 'error' ? (
-              <>
-                <CloudOff className="w-3 h-3" />
-                <span className="hidden md:inline">Lokal</span>
-              </>
+              <CloudOff className="w-3.5 h-3.5" />
             ) : (
-              <>
-                <Cloud className="w-3 h-3" />
-                <span className="hidden md:inline">Tersimpan DB</span>
-              </>
+              <Cloud className="w-3.5 h-3.5" />
             )}
+            <span className="hidden md:inline">
+              {dbSyncStatus === 'loading'
+                ? 'Memuat DB'
+                : dbSyncStatus === 'saving'
+                ? 'Menyimpan'
+                : dbSyncStatus === 'error'
+                ? 'Lokal'
+                : 'Tersimpan DB'}
+            </span>
           </span>
+
+          <span
+            aria-hidden="true"
+            className="hidden sm:inline-block w-px h-4 bg-[var(--color-rule)]"
+          />
 
           <button
             type="button"
             onClick={() => setShowTasks((v) => !v)}
-            className={`hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
+            className={`hidden sm:inline-flex items-center gap-1.5 font-semibold transition-colors cursor-pointer ${
               showTasks
-                ? 'bg-[var(--color-gold-soft)] text-[var(--color-gold)] border-[var(--color-gold)]/40'
-                : 'bg-[var(--color-card)] text-[var(--color-text-primary)] border-[var(--color-subtle)] hover:bg-[var(--color-elevated)]'
+                ? 'text-[var(--color-accent)]'
+                : 'text-[var(--color-secondary)] hover:text-[var(--color-primary)]'
             }`}
           >
             <HelpCircle className="w-3.5 h-3.5" />
@@ -428,10 +413,10 @@ export function MutholaahApp() {
         </div>
       }
     >
-      {/* Season Switcher & Progress Sub-Bar */}
-      <div className="bg-[var(--color-card)] border-b border-[var(--color-subtle)]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
-          <div className="inline-flex p-0.5 rounded-lg bg-[var(--color-elevated)] border border-[var(--color-subtle)]">
+      {/* Flat Hairline Season Tabs & Progress Bar (Zero Pill Soup) */}
+      <div className="bg-[var(--color-card)] border-b border-[var(--color-rule)]">
+        <div className="max-w-5xl mx-auto px-4 sm:px-8 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-6">
             {MUTHOLAAH_SEASONS.map((s) => {
               const isActive = activeSeason === s.season;
               const sItems = MUTHOLAAH_LEVEL_1_ITEMS.filter(
@@ -445,20 +430,14 @@ export function MutholaahApp() {
                   key={s.season}
                   type="button"
                   onClick={() => setActiveSeason(s.season)}
-                  className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                  className={`py-3.5 text-xs font-semibold border-b-2 transition-colors cursor-pointer flex items-center gap-2 ${
                     isActive
-                      ? 'bg-[var(--color-card)] text-[var(--color-brand-primary)] shadow-xs border border-[var(--color-subtle)]'
-                      : 'text-[var(--color-secondary)] hover:text-[var(--color-text-primary)]'
+                      ? 'border-[var(--color-accent)] text-[var(--color-primary)]'
+                      : 'border-transparent text-[var(--color-muted)] hover:text-[var(--color-primary)]'
                   }`}
                 >
                   <span>{s.title}</span>
-                  <span
-                    className={`text-[10px] font-mono px-1.5 py-0 rounded ${
-                      isActive
-                        ? 'bg-[var(--color-tint)] text-[var(--color-brand-primary)]'
-                        : 'bg-[var(--color-subtle)] text-[var(--color-secondary)]'
-                    }`}
-                  >
+                  <span className="tabular-nums text-[11px] text-[var(--color-muted)]">
                     {sDone}/{sItems.length}
                   </span>
                 </button>
@@ -466,141 +445,94 @@ export function MutholaahApp() {
             })}
           </div>
 
-          <div className="flex items-center gap-3 text-[11px] text-[var(--color-muted)]">
-            <span className="inline-flex items-center gap-1.5">
-              <BookOpen className="w-3.5 h-3.5 text-[var(--color-brand-primary)]" />
-              <span>
-                <strong className="text-[var(--color-text-primary)]">{seasonMeta.title}</strong> •{' '}
-                {seasonMeta.pages} ({seasonCompletedCount}/{seasonItems.length} selesai)
-              </span>
+          <div className="flex items-center gap-3 py-2 text-xs text-[var(--color-muted)] tabular-nums">
+            <span>
+              Total:{' '}
+              <strong className="text-[var(--color-primary)]">
+                {totalCompletedCount}/{totalItemsCount}
+              </strong>{' '}
+              ({overallProgressPercent}%)
             </span>
-            <div className="hidden md:flex items-center gap-2">
-              <span className="font-mono font-semibold text-[var(--color-brand-primary)]">
-                {totalCompletedCount}/{totalItemsCount} ({overallProgressPercent}%)
-              </span>
-              <div className="w-20 h-1.5 bg-[var(--color-subtle)] rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-[var(--color-brand-primary)] transition-all duration-300"
-                  style={{ width: `${overallProgressPercent}%` }}
-                />
-              </div>
+            <div className="hidden sm:block w-24 h-1 bg-[var(--color-rule)] overflow-hidden">
+              <div
+                className="h-full bg-[var(--color-accent)] transition-all duration-300"
+                style={{ width: `${overallProgressPercent}%` }}
+              />
             </div>
           </div>
         </div>
       </div>
 
-      {/* Main Content */}
-      <div className="max-w-4xl w-full mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-4">
-        {/* Collapsible Panduan Tugas */}
+      {/* Main Architectural Reading Folio */}
+      <div className="max-w-5xl w-full mx-auto px-4 sm:px-8 py-6 sm:py-8 space-y-6">
+        {/* Collapsible Panduan */}
         {showTasks && (
-          <section className="bg-amber-50/80 border border-amber-200 rounded-2xl p-4 sm:p-5 space-y-3 shadow-xs">
+          <section className="border-l-2 border-[var(--color-accent)] border-y border-r border-y-[var(--color-rule)] border-r-[var(--color-rule)] bg-[var(--color-card)] p-5 space-y-3">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h2 className="text-base font-bold text-amber-950">
-                  {seasonMeta.title} — {seasonMeta.subtitle} ({seasonMeta.pages})
+                <h2 className="font-display font-bold text-base text-[var(--color-primary)]">
+                  {seasonMeta.title} — {seasonMeta.subtitle} ({seasonMeta.pages}
+                  )
                 </h2>
-                <p className="text-xs sm:text-sm text-amber-900/85 mt-1 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[var(--color-secondary)] mt-1 leading-relaxed">
                   {seasonMeta.description}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setShowTasks(false)}
-                className="text-xs font-semibold text-amber-800 hover:text-amber-950 px-2 py-1 rounded-lg hover:bg-amber-100 cursor-pointer"
+                className="text-xs font-semibold text-[var(--color-muted)] hover:text-[var(--color-primary)] cursor-pointer"
               >
                 Tutup
               </button>
             </div>
-            <div className="pt-2 border-t border-amber-200/80">
-              <p className="text-xs font-bold uppercase tracking-wider text-amber-900 mb-2">
-                Tugas Belajar:
-              </p>
-              <ol className="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-amber-950/90">
-                {seasonMeta.tasks.map((task, idx) => (
-                  <li key={idx} className="leading-relaxed">
-                    {task}
-                  </li>
-                ))}
-              </ol>
-            </div>
+            <ol className="list-decimal list-inside pt-3 border-t border-[var(--color-rule)] space-y-1.5 text-xs sm:text-sm text-[var(--color-secondary)]">
+              {seasonMeta.tasks.map((task, idx) => (
+                <li key={idx} className="leading-relaxed">
+                  {task}
+                </li>
+              ))}
+            </ol>
           </section>
         )}
 
-        {/* Per-Number Reader Card */}
+        {/* Sharjah Atelier Reading Sheet (0px Sharp Frame) */}
         {currentItem && (
-          <article className="bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
-            {/* Card Toolbar */}
-            <div className="px-4 sm:px-6 py-4 bg-slate-50/70 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <span className="inline-flex items-center justify-center px-3 py-1 rounded-xl bg-emerald-700 text-white font-bold text-sm shadow-xs">
+          <article className="bg-[var(--color-card)] border border-[var(--color-rule)]">
+            {/* Editorial Control Bar (No Pill Soup!) */}
+            <div className="px-5 sm:px-8 py-4 border-b border-[var(--color-rule)] flex flex-wrap items-center justify-between gap-4">
+              <div className="flex items-baseline gap-3">
+                <span className="font-display font-bold text-sm uppercase tracking-[0.12em] text-[var(--color-accent)] tabular-nums">
                   Nomor {currentItem.numberLabel}
                 </span>
-                <span className="text-xs font-mono text-slate-500">
-                  Urutan {currentIndex + 1} dari {seasonItems.length}
+                <span className="text-xs text-[var(--color-muted)] tabular-nums">
+                  {currentIndex + 1} / {seasonItems.length}
                 </span>
-                {currentItem.numberLabel.includes('*') && (
-                  <span className="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md hidden sm:inline">
-                    Penomoran buku berulang
-                  </span>
-                )}
               </div>
 
-              {/* Action Controls: Harakat, Font Size, Mark Done */}
-              <div className="flex flex-wrap items-center gap-2">
-                {/* Font Size */}
-                <div className="inline-flex items-center rounded-xl border border-slate-200 bg-white p-0.5">
-                  {(['md', 'lg', 'xl'] as ArabicFontSize[]).map((sz) => (
-                    <button
-                      key={sz}
-                      type="button"
-                      onClick={() => setFontSize(sz)}
-                      className={`px-2 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
-                        fontSize === sz
-                          ? 'bg-slate-900 text-white'
-                          : 'text-slate-600 hover:text-slate-900'
-                      }`}
-                      title={`Ukuran huruf ${sz.toUpperCase()}`}
-                    >
-                      {sz === 'md' ? 'A-' : sz === 'lg' ? 'A' : 'A+'}
-                    </button>
-                  ))}
-                </div>
-
-                {/* Tombol Penampil Harokat (100% / 50% / 0%) */}
-                <div className="inline-flex items-center rounded-xl border border-slate-200 bg-white p-0.5">
-                  <span className="inline-flex items-center gap-1 px-2 text-[11px] font-semibold text-slate-500">
-                    {harakatLevel === 0 ? (
-                      <EyeOff className="w-3.5 h-3.5 text-slate-700" />
-                    ) : (
-                      <Eye className="w-3.5 h-3.5 text-emerald-700" />
-                    )}
-                    <span className="hidden sm:inline">Harokat:</span>
+              {/* Clean Hairline-Separated Reading Controls */}
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
+                {/* Harokat Switch */}
+                <div className="flex items-center gap-2">
+                  <span className="text-[var(--color-muted)] font-medium">
+                    Harokat:
                   </span>
-                  {([100, 50, 0] as HarakatLevel[]).map((lvl) => (
-                    <button
-                      key={lvl}
-                      type="button"
-                      onClick={() => handleSelectHarakatLevel(lvl)}
-                      className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
-                        harakatLevel === lvl
-                          ? lvl === 100
-                            ? 'bg-emerald-600 text-white'
-                            : lvl === 50
-                            ? 'bg-amber-600 text-white'
-                            : 'bg-slate-800 text-white'
-                          : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
-                      }`}
-                      title={
-                        lvl === 100
-                          ? 'Tampilkan semua harokat (100%)'
-                          : lvl === 50
-                          ? 'Hilangkan harokat setengah kata (50%)'
-                          : 'Sembunyikan semua harokat / gundul (0%)'
-                      }
-                    >
-                      {lvl}%
-                    </button>
-                  ))}
+                  <div className="flex items-center gap-2">
+                    {([100, 50, 0] as HarakatLevel[]).map((lvl) => (
+                      <button
+                        key={lvl}
+                        type="button"
+                        onClick={() => handleSelectHarakatLevel(lvl)}
+                        className={`pb-0.5 tabular-nums transition-colors cursor-pointer border-b-2 ${
+                          harakatLevel === lvl
+                            ? 'border-[var(--color-accent)] text-[var(--color-accent)] font-bold'
+                            : 'border-transparent text-[var(--color-secondary)] hover:text-[var(--color-primary)] font-medium'
+                        }`}
+                      >
+                        {lvl}%
+                      </button>
+                    ))}
+                  </div>
                   {harakatLevel === 50 && (
                     <button
                       type="button"
@@ -608,56 +540,82 @@ export function MutholaahApp() {
                         setShuffleSeed((s) => s + 1);
                         setWordHarakatOverrides({});
                       }}
-                      className="ml-0.5 inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-semibold text-amber-800 bg-amber-50 hover:bg-amber-100 transition-colors cursor-pointer"
+                      className="ml-1 inline-flex items-center gap-1 text-[var(--color-accent)] hover:underline font-semibold cursor-pointer"
                       title="Acak ulang kata yang digundulkan"
                     >
                       <Shuffle className="w-3 h-3" />
-                      <span className="hidden md:inline">Acak</span>
+                      <span>Acak</span>
                     </button>
                   )}
                 </div>
 
-                {/* Tombol Tandai Selesai */}
+                <span
+                  aria-hidden="true"
+                  className="hidden sm:inline-block w-px h-4 bg-[var(--color-rule)]"
+                />
+
+                {/* Font Size Switch */}
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[var(--color-muted)] font-medium hidden md:inline">
+                    Ukuran:
+                  </span>
+                  {(['md', 'lg', 'xl'] as ArabicFontSize[]).map((sz) => (
+                    <button
+                      key={sz}
+                      type="button"
+                      onClick={() => setFontSize(sz)}
+                      className={`px-1.5 py-0.5 transition-colors cursor-pointer ${
+                        fontSize === sz
+                          ? 'text-[var(--color-primary)] font-bold underline decoration-2 decoration-[var(--color-accent)] underline-offset-4'
+                          : 'text-[var(--color-muted)] hover:text-[var(--color-primary)] font-medium'
+                      }`}
+                    >
+                      {sz === 'md' ? 'A-' : sz === 'lg' ? 'A' : 'A+'}
+                    </button>
+                  ))}
+                </div>
+
+                <span
+                  aria-hidden="true"
+                  className="hidden sm:inline-block w-px h-4 bg-[var(--color-rule)]"
+                />
+
+                {/* Mark Completed Action */}
                 <button
                   type="button"
                   onClick={() => toggleCompleted(currentItem.id)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 font-semibold transition-colors cursor-pointer ${
                     isCurrentCompleted
-                      ? 'bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700 shadow-xs'
-                      : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+                      ? 'text-[var(--color-success)]'
+                      : 'text-[var(--color-secondary)] hover:text-[var(--color-primary)]'
                   }`}
                 >
-                  {isCurrentCompleted ? (
-                    <>
-                      <CheckCircle2 className="w-3.5 h-3.5" />
-                      Selesai
-                    </>
-                  ) : (
-                    <>
-                      <Circle className="w-3.5 h-3.5" />
-                      Tandai Selesai
-                    </>
-                  )}
+                  <Check
+                    className={`w-3.5 h-3.5 ${
+                      isCurrentCompleted ? 'opacity-100' : 'opacity-40'
+                    }`}
+                  />
+                  <span>{isCurrentCompleted ? 'Selesai' : 'Tandai Selesai'}</span>
                 </button>
               </div>
             </div>
 
-            {/* Instruction Banner */}
-            <div className="px-5 sm:px-7 pt-5 pb-2">
-              <div className="px-4 py-2.5 rounded-xl bg-slate-100/80 border border-slate-200/80 text-xs sm:text-sm text-slate-700 font-medium">
-                <span className="text-emerald-800 font-bold mr-1.5">
+            {/* Quiet Hairline Instruction Note */}
+            <div className="px-5 sm:px-8 pt-6">
+              <p className="border-l-2 border-[var(--color-accent)] pl-3.5 text-xs sm:text-sm text-[var(--color-secondary)] leading-relaxed">
+                <strong className="font-semibold text-[var(--color-primary)] mr-1.5">
                   Petunjuk:
-                </span>
+                </strong>
                 {currentItem.instruction}
-              </div>
+              </p>
             </div>
 
-            {/* Arabic Reading Area */}
-            <div className="px-5 sm:px-8 py-6">
+            {/* Classical Amiri Arabic Reading Folio */}
+            <div className="px-5 sm:px-8 py-6 sm:py-8">
               <div
                 dir="rtl"
                 lang="ar"
-                className={`font-arabic ${ARABIC_SIZE_CLASSES[fontSize]} text-[var(--color-text-primary)] bg-[var(--color-elevated)] border border-[var(--color-subtle)] rounded-2xl p-6 sm:p-8 whitespace-pre-line text-right shadow-inner`}
+                className={`font-arabic ${ARABIC_SIZE_CLASSES[fontSize]} text-[var(--color-primary)] bg-[var(--color-elevated)] border border-[var(--color-rule)] px-6 py-10 sm:px-12 sm:py-14 whitespace-pre-line text-center leading-[2.2]`}
               >
                 {arabicTokens.map((tok, idx) => {
                   const isArabicWord =
@@ -680,10 +638,12 @@ export function MutholaahApp() {
                       title={
                         wordState === 'full'
                           ? 'Klik untuk sembunyikan harokat kata ini'
-                          : 'Klik untuk tampilkan semua harokat kata ini'
+                          : 'Klik untuk tampilkan harokat kata ini'
                       }
-                      className={`inline bg-transparent border-0 p-0 font-inherit text-inherit rounded-md px-0.5 transition-colors cursor-pointer hover:bg-amber-200/45 ${
-                        wordState === 'none' ? 'text-slate-800' : ''
+                      className={`inline bg-transparent border-0 p-0 font-inherit text-inherit px-0.5 transition-colors cursor-pointer hover:text-[var(--color-accent)] ${
+                        wordState === 'none'
+                          ? 'underline decoration-dotted decoration-[var(--color-strong)] underline-offset-8'
+                          : ''
                       }`}
                     >
                       {displayWord}
@@ -691,35 +651,36 @@ export function MutholaahApp() {
                   );
                 })}
               </div>
-              <div className="mt-2.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] text-slate-500">
-                <span>
-                  {harakatLevel === 0
-                    ? 'Mode gundul (0%) aktif — klik kata tertentu jika ingin melihat harokatnya.'
-                    : harakatLevel === 50
-                    ? 'Mode sebagian (50%) aktif — klik kata mana saja untuk tampil/sembunyikan harokatnya.'
-                    : 'Klik kata mana saja untuk menyembunyikan harokat kata tersebut.'}
-                </span>
-              </div>
+
+              <p className="mt-3 text-center text-[11px] text-[var(--color-muted)]">
+                {harakatLevel === 0
+                  ? 'Mode gundul (0%) aktif — klik kata tertentu untuk menampilkan harokatnya.'
+                  : harakatLevel === 50
+                  ? 'Mode sebagian (50%) aktif — klik kata mana saja untuk mengubah harokatnya.'
+                  : 'Klik kata mana saja untuk menyembunyikan harokat pada kata tersebut.'}
+              </p>
             </div>
 
-            {/* Translation Toggle & Panel */}
-            <div className="px-5 sm:px-8 pb-6 space-y-3">
+            {/* Translation Toggle & Editorial Drawer */}
+            <div className="px-5 sm:px-8 pb-7 space-y-4">
               <button
                 type="button"
                 onClick={() => setShowTranslation((v) => !v)}
-                className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all cursor-pointer ${
+                className={`inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold border transition-colors cursor-pointer ${
                   showTranslation
-                    ? 'bg-sky-50 text-sky-900 border-sky-300 hover:bg-sky-100'
-                    : 'bg-white text-slate-800 border-slate-300 hover:bg-slate-50'
+                    ? 'border-[var(--color-accent)] bg-[var(--color-accent-soft)] text-[var(--color-accent)]'
+                    : 'border-[var(--color-strong)] bg-[var(--color-card)] text-[var(--color-primary)] hover:bg-[var(--color-elevated)]'
                 }`}
               >
-                <Languages className="w-4 h-4 text-sky-700" />
-                {showTranslation ? 'Tutup Terjemahan' : 'Buka Terjemahan'}
+                <Languages className="w-4 h-4" />
+                <span>
+                  {showTranslation ? 'Tutup Terjemahan' : 'Buka Terjemahan'}
+                </span>
               </button>
 
               {showTranslation && (
-                <div className="rounded-2xl bg-sky-50/70 border border-sky-200/90 p-4 sm:p-5 text-sm sm:text-base text-slate-800 leading-relaxed whitespace-pre-line">
-                  <p className="text-xs font-bold uppercase tracking-wider text-sky-800 mb-1.5">
+                <div className="border-l-2 border-[var(--color-primary)] bg-[var(--color-canvas)] border-y border-r border-y-[var(--color-rule)] border-r-[var(--color-rule)] p-5 text-sm sm:text-[15px] text-[var(--color-primary)] leading-relaxed whitespace-pre-line">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-muted)] mb-2">
                     Terjemahan Bahasa Indonesia
                   </p>
                   {currentItem.translation}
@@ -727,49 +688,51 @@ export function MutholaahApp() {
               )}
             </div>
 
-            {/* Bottom Navigation */}
-            <div className="px-4 sm:px-6 py-4 bg-slate-50 border-t border-slate-200/80 flex items-center justify-between gap-2">
+            {/* Bottom Pagination Footer */}
+            <div className="px-5 sm:px-8 py-4 border-t border-[var(--color-rule)] bg-[var(--color-canvas)] flex items-center justify-between gap-3">
               <button
                 type="button"
                 onClick={() => goToIndex(currentIndex - 1)}
                 disabled={currentIndex === 0}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 h-10 px-4 text-xs font-semibold border border-[var(--color-strong)] bg-[var(--color-card)] text-[var(--color-primary)] hover:bg-[var(--color-elevated)] disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
               >
-                <ArrowLeft className="w-4 h-4" />
+                <ArrowLeft className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Sebelumnya</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setShowNumberGrid((v) => !v)}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-2 h-10 px-4 text-xs font-semibold border transition-colors cursor-pointer tabular-nums ${
                   showNumberGrid
-                    ? 'bg-slate-900 text-white border-slate-900'
-                    : 'bg-white text-slate-800 border-slate-300 hover:bg-slate-100'
+                    ? 'atelier-btn-obsidian border-transparent'
+                    : 'border-[var(--color-rule)] bg-[var(--color-card)] text-[var(--color-primary)] hover:border-[var(--color-strong)]'
                 }`}
               >
-                <Grid className="w-4 h-4" />
-                Pilih Nomor ({currentIndex + 1}/{seasonItems.length})
+                <Grid className="w-3.5 h-3.5" />
+                <span>
+                  Indeks Nomor ({currentIndex + 1}/{seasonItems.length})
+                </span>
               </button>
 
               <button
                 type="button"
                 onClick={() => goToIndex(currentIndex + 1)}
                 disabled={currentIndex >= seasonItems.length - 1}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold bg-emerald-700 text-white hover:bg-emerald-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer shadow-xs"
+                className="atelier-btn-obsidian inline-flex items-center gap-2 h-10 px-5 text-xs font-semibold disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
               >
                 <span className="hidden sm:inline">Selanjutnya</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
           </article>
         )}
 
-        {/* Quick Number Picker Grid */}
+        {/* Quick Index Grid */}
         {showNumberGrid && (
-          <section className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <h3 className="text-sm font-bold text-slate-900">
+          <section className="bg-[var(--color-card)] border border-[var(--color-rule)] p-5 sm:p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--color-rule)]">
+              <h3 className="font-display font-bold text-sm text-[var(--color-primary)]">
                 Daftar Nomor — {seasonMeta.title} ({seasonItems.length} Materi)
               </h3>
               {seasonCompletedCount > 0 && (
@@ -781,14 +744,14 @@ export function MutholaahApp() {
                       prev.filter((id) => !seasonIds.has(id))
                     );
                   }}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-rose-600 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-muted)] hover:text-[var(--color-danger)] cursor-pointer"
                 >
                   <RotateCcw className="w-3 h-3" />
-                  Reset Selesai Season Ini
+                  <span>Reset Selesai Season Ini</span>
                 </button>
               )}
             </div>
-            <div className="grid grid-cols-5 sm:grid-cols-9 md:grid-cols-11 gap-2">
+            <div className="grid grid-cols-5 sm:grid-cols-9 md:grid-cols-11 gap-1.5">
               {seasonItems.map((item, idx) => {
                 const isCurrent = idx === currentIndex;
                 const isDone = completedIds.includes(item.id);
@@ -800,20 +763,15 @@ export function MutholaahApp() {
                       goToIndex(idx);
                       setShowNumberGrid(false);
                     }}
-                    className={`relative h-10 rounded-xl text-xs font-bold border transition-all cursor-pointer flex items-center justify-center ${
+                    className={`relative h-10 text-xs font-bold tabular-nums border transition-colors cursor-pointer flex items-center justify-center ${
                       isCurrent
-                        ? 'bg-slate-900 text-white border-slate-900 ring-2 ring-slate-300'
+                        ? 'atelier-btn-obsidian border-transparent'
                         : isDone
-                        ? 'bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100'
-                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                        ? 'bg-[var(--color-success-soft)] text-[var(--color-success)] border-[var(--color-success)]/40'
+                        : 'bg-[var(--color-canvas)] text-[var(--color-primary)] border-[var(--color-rule)] hover:border-[var(--color-primary)]'
                     }`}
                   >
                     {item.numberLabel}
-                    {isDone && !isCurrent && (
-                      <span className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-600 text-white text-[9px] flex items-center justify-center">
-                        ✓
-                      </span>
-                    )}
                   </button>
                 );
               })}
@@ -828,12 +786,10 @@ export function MutholaahApp() {
           onClick={() => setWordHarakatOverrides({})}
           title="Reset pilihan kata"
           aria-label="Reset pilihan kata"
-          className="fixed bottom-20 right-4 lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2 lg:right-5 z-40 inline-flex items-center justify-center gap-2 p-3 sm:px-4 sm:py-2.5 rounded-full bg-[var(--color-card)]/95 backdrop-blur-md text-[var(--color-brand-primary)] border border-[var(--color-strong)] shadow-lg hover:bg-[var(--color-tint)] active:scale-95 transition-all cursor-pointer text-xs sm:text-sm font-semibold"
+          className="fixed bottom-20 right-4 lg:bottom-6 lg:right-8 z-40 atelier-btn-accent inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold cursor-pointer"
         >
-          <RotateCcw className="w-4 h-4 shrink-0" />
-          <span className="hidden sm:inline whitespace-nowrap">
-            Reset pilihan kata
-          </span>
+          <RotateCcw className="w-3.5 h-3.5 shrink-0" />
+          <span>Reset pilihan kata</span>
         </button>
       )}
     </StudentAppShell>

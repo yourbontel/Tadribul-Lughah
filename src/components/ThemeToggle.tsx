@@ -3,13 +3,13 @@ import { Moon, Sun } from 'lucide-react';
 import { useThemeMode } from '../utils/themeStore';
 
 interface ThemeToggleProps {
-  variant?: 'pill' | 'compact' | 'sidebar';
+  variant?: 'pill' | 'compact' | 'sidebar' | 'text';
   collapsed?: boolean;
   className?: string;
 }
 
 export const ThemeToggle: React.FC<ThemeToggleProps> = ({
-  variant = 'pill',
+  variant = 'text',
   collapsed = false,
   className = '',
 }) => {
@@ -20,25 +20,25 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
       <button
         type="button"
         onClick={toggle}
-        title={isDark ? 'Pindah ke Mode Siang (Andalusia Sapphire)' : 'Pindah ke Mode Malam (Midnight Sapphire)'}
+        title={isDark ? 'Pindah ke Mode Siang' : 'Pindah ke Mode Malam'}
         aria-label={isDark ? 'Pindah ke Mode Siang' : 'Pindah ke Mode Malam'}
         className={`w-full flex items-center ${
           collapsed ? 'justify-center px-2' : 'justify-between px-3'
-        } py-2.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer bg-[var(--color-sidebar-active)] text-[var(--color-on-sidebar)] hover:brightness-110 border border-white/10 ${className}`}
+        } py-2.5 text-xs font-medium transition-colors cursor-pointer border border-[var(--color-rule)] bg-[var(--color-canvas)] text-[var(--color-primary)] hover:border-[var(--color-strong)] ${className}`}
       >
-        <span className="flex items-center gap-2.5 min-w-0">
+        <span className="flex items-center gap-2 min-w-0">
           {isDark ? (
-            <Sun className="w-4 h-4 text-[var(--color-gold-bright)] shrink-0" />
+            <Sun className="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" />
           ) : (
-            <Moon className="w-4 h-4 text-[var(--color-gold-bright)] shrink-0" />
+            <Moon className="w-3.5 h-3.5 text-[var(--color-secondary)] shrink-0" />
           )}
           {!collapsed && (
             <span className="truncate">{isDark ? 'Mode Siang' : 'Mode Malam'}</span>
           )}
         </span>
         {!collapsed && (
-          <span className="text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/10 text-[var(--color-gold-bright)]">
-            {isDark ? 'Dark' : 'Light'}
+          <span className="text-[10px] uppercase tracking-[0.12em] text-[var(--color-muted)]">
+            {isDark ? 'Gelap' : 'Terang'}
           </span>
         )}
       </button>
@@ -52,12 +52,12 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
         onClick={toggle}
         title={isDark ? 'Pindah ke Mode Siang' : 'Pindah ke Mode Malam'}
         aria-label={isDark ? 'Pindah ke Mode Siang' : 'Pindah ke Mode Malam'}
-        className={`inline-flex items-center justify-center w-9 h-9 rounded-full border border-[var(--color-subtle)] bg-[var(--color-elevated)] text-[var(--color-text-primary)] hover:border-[var(--color-strong)] transition-colors cursor-pointer shrink-0 ${className}`}
+        className={`inline-flex items-center justify-center w-9 h-9 border border-[var(--color-rule)] bg-[var(--color-card)] text-[var(--color-primary)] hover:border-[var(--color-primary)] transition-colors cursor-pointer shrink-0 ${className}`}
       >
         {isDark ? (
-          <Sun className="w-4 h-4 text-[var(--color-gold-bright)]" />
+          <Sun className="w-4 h-4 text-[var(--color-accent)]" />
         ) : (
-          <Moon className="w-4 h-4 text-[var(--color-brand-primary)]" />
+          <Moon className="w-4 h-4 text-[var(--color-secondary)]" />
         )}
       </button>
     );
@@ -67,18 +67,18 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
     <button
       type="button"
       onClick={toggle}
-      title={isDark ? 'Pindah ke Mode Siang (Andalusia Sapphire)' : 'Pindah ke Mode Malam (Midnight Sapphire)'}
+      title={isDark ? 'Pindah ke Mode Siang' : 'Pindah ke Mode Malam'}
       aria-label={isDark ? 'Pindah ke Mode Siang' : 'Pindah ke Mode Malam'}
-      className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--color-subtle)] bg-[var(--color-elevated)] text-[var(--color-text-primary)] hover:border-[var(--color-strong)] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${className}`}
+      className={`inline-flex items-center gap-2 px-3 py-1.5 border border-[var(--color-rule)] bg-[var(--color-card)] text-[var(--color-secondary)] hover:text-[var(--color-primary)] hover:border-[var(--color-strong)] text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${className}`}
     >
       {isDark ? (
         <>
-          <Sun className="w-3.5 h-3.5 text-[var(--color-gold-bright)]" />
+          <Sun className="w-3.5 h-3.5 text-[var(--color-accent)]" />
           <span>Mode Siang</span>
         </>
       ) : (
         <>
-          <Moon className="w-3.5 h-3.5 text-[var(--color-brand-primary)]" />
+          <Moon className="w-3.5 h-3.5 text-[var(--color-secondary)]" />
           <span>Mode Malam</span>
         </>
       )}

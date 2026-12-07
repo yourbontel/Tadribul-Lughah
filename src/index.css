@@ -1,30 +1,32 @@
-/* FigCraft Master Design Tokens (exported directly via variable.export) */
+/* FigCraft Master Design Tokens — Sharjah Atelier (exported directly via variable.export) */
 @import "./figcraft-tokens.css";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: "Fraunces", Georgia, serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
-  --font-arabic: "Noto Naskh Arabic", "Traditional Arabic", serif;
+  --font-sans: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Archivo", "Hanken Grotesk", sans-serif;
+  --font-serif: "Archivo", "Hanken Grotesk", sans-serif;
+  --font-mono: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-arabic-ui: "Readex Pro", "Amiri", sans-serif;
+  --font-arabic: "Amiri", "Readex Pro", "Traditional Arabic", serif;
 
-  /* Map legacy brand emerald scale to Andalusia Royal Sapphire from FigCraft */
-  --color-emerald-50: #E8EFFB;
-  --color-emerald-100: #D8E4FA;
-  --color-emerald-200: #B5CBF5;
-  --color-emerald-300: #8BB0EE;
-  --color-emerald-400: #60A5FA;
-  --color-emerald-500: #3567CC;
-  --color-emerald-600: #224BA3;
-  --color-emerald-700: #1C3E87;
-  --color-emerald-800: #173270;
-  --color-emerald-900: #112554;
-  --color-emerald-950: #111E42;
+  /* Map legacy emerald palette scale to Sharjah Atelier Obsidian & Terracotta neutrals so inner forms/modals stay cohesive */
+  --color-emerald-50: #F8ECE7;
+  --color-emerald-100: #F1DCD3;
+  --color-emerald-200: #E2BEB0;
+  --color-emerald-300: #D09A85;
+  --color-emerald-400: #E06D47;
+  --color-emerald-500: #C85630;
+  --color-emerald-600: #AE4220;
+  --color-emerald-700: #8E3317;
+  --color-emerald-800: #2A2825;
+  --color-emerald-900: #111111;
+  --color-emerald-950: #090908;
 }
 
 @layer base {
   html {
     background-color: var(--color-canvas);
-    color: var(--color-text-primary);
+    color: var(--color-primary);
     color-scheme: light;
   }
 
@@ -35,28 +37,86 @@
   body {
     font-family: var(--font-sans);
     background-color: var(--color-canvas);
-    color: var(--color-text-primary);
-    transition: background-color 180ms ease, color 180ms ease;
+    color: var(--color-primary);
+    font-feature-settings: "ss01" 1, "cv01" 1;
+    transition: background-color 160ms ease, color 160ms ease;
   }
 
   h1, h2, h3, .font-display {
-    font-family: var(--font-serif);
+    font-family: var(--font-display);
     text-wrap: balance;
+  }
+
+  .font-mono,
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
   }
 }
 
 .font-arabic {
   font-family: var(--font-arabic);
-  line-height: 1.9;
+  line-height: 1.95;
+}
+
+.font-arabic-ui {
+  font-family: var(--font-arabic-ui);
+  line-height: 1.5;
+}
+
+/* Sharjah Atelier Architectural Discipline: Crisp 0px-2px Geometry & Hairline Rules */
+.atelier-panel {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-rule);
+  border-radius: 0px;
+}
+
+.atelier-obsidian {
+  background-color: var(--color-obsidian) !important;
+  color: var(--color-on-obsidian) !important;
+}
+
+.atelier-btn-accent {
+  background-color: var(--color-accent);
+  color: #ffffff;
+  border-radius: 0px;
+  transition: background-color 150ms ease;
+}
+
+.atelier-btn-accent:hover {
+  background-color: var(--color-accent-hover);
+}
+
+.atelier-btn-obsidian {
+  background-color: var(--color-obsidian);
+  color: var(--color-on-obsidian);
+  border-radius: 0px;
+  transition: background-color 150ms ease, opacity 150ms ease;
+}
+
+.atelier-btn-obsidian:hover {
+  opacity: 0.9;
+}
+
+.atelier-btn-outline {
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  border-radius: 0px;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.atelier-btn-outline:hover {
+  background-color: var(--color-primary);
+  color: var(--color-canvas);
 }
 
 /* ==========================================================================
-   FigCraft Midnight Sapphire Dark Mode ([data-theme="Dark"])
-   Driven strictly by variables exported in src/figcraft-tokens.css
+   Sharjah Atelier Nocturne Dark Mode ([data-theme="Dark"])
+   Matte Obsidian (#0E0E0D), Architectural Slate (#161614), Desert Terracotta (#E06D47)
    ========================================================================== */
 [data-theme="Dark"] body {
   background-color: var(--color-canvas) !important;
-  color: var(--color-text-primary) !important;
+  color: var(--color-primary) !important;
 }
 
 [data-theme="Dark"] .bg-white,
@@ -66,6 +126,7 @@
   background-color: var(--color-card) !important;
 }
 
+[data-theme="Dark"] .bg-\[\#F9F8F6\],
 [data-theme="Dark"] .bg-\[\#F8FAFC\],
 [data-theme="Dark"] .bg-\[\#FAF8F5\],
 [data-theme="Dark"] .bg-\[\#FBF9F5\],
@@ -81,18 +142,23 @@
   background-color: var(--color-elevated) !important;
 }
 
-[data-theme="Dark"] .bg-slate-200 {
-  background-color: var(--color-subtle) !important;
+[data-theme="Dark"] .bg-slate-200,
+[data-theme="Dark"] .bg-stone-200 {
+  background-color: var(--color-rule) !important;
 }
 
 [data-theme="Dark"] [class*="bg-emerald-50"],
-[data-theme="Dark"] [class*="bg-emerald-100"] {
-  background-color: var(--color-tint) !important;
+[data-theme="Dark"] [class*="bg-emerald-100"],
+[data-theme="Dark"] [class*="bg-blue-50"],
+[data-theme="Dark"] [class*="bg-blue-100"],
+[data-theme="Dark"] [class*="bg-sky-50"],
+[data-theme="Dark"] [class*="bg-indigo-50"] {
+  background-color: var(--color-accent-soft) !important;
 }
 
 [data-theme="Dark"] [class*="bg-amber-50"],
 [data-theme="Dark"] [class*="bg-amber-100"] {
-  background-color: var(--color-gold-soft) !important;
+  background-color: var(--color-warning-soft) !important;
 }
 
 [data-theme="Dark"] [class*="bg-green-50"],
@@ -103,30 +169,21 @@
 [data-theme="Dark"] [class*="bg-rose-50"],
 [data-theme="Dark"] [class*="bg-rose-100"],
 [data-theme="Dark"] [class*="bg-red-50"] {
-  background-color: #2B141A !important;
-}
-
-[data-theme="Dark"] [class*="bg-blue-50"],
-[data-theme="Dark"] [class*="bg-blue-100"],
-[data-theme="Dark"] [class*="bg-sky-50"],
-[data-theme="Dark"] [class*="bg-sky-100"],
-[data-theme="Dark"] [class*="bg-indigo-50"],
-[data-theme="Dark"] [class*="bg-indigo-100"] {
-  background-color: var(--color-tint) !important;
+  background-color: var(--color-danger-soft) !important;
 }
 
 /* Dark Mode Text Hierarchy */
 [data-theme="Dark"] .text-slate-950,
 [data-theme="Dark"] .text-slate-900,
 [data-theme="Dark"] .text-stone-900 {
-  color: var(--color-text-primary) !important;
+  color: var(--color-primary) !important;
 }
 
 [data-theme="Dark"] .text-slate-800,
 [data-theme="Dark"] .text-slate-700,
 [data-theme="Dark"] .text-stone-800,
 [data-theme="Dark"] .text-stone-700 {
-  color: #D6E0F5 !important;
+  color: var(--color-secondary) !important;
 }
 
 [data-theme="Dark"] .text-slate-600,
@@ -135,21 +192,24 @@
 }
 
 [data-theme="Dark"] .text-slate-500,
-[data-theme="Dark"] .text-slate-400 {
+[data-theme="Dark"] .text-slate-400,
+[data-theme="Dark"] .text-stone-500 {
   color: var(--color-muted) !important;
 }
 
 [data-theme="Dark"] .text-emerald-950,
 [data-theme="Dark"] .text-emerald-900,
 [data-theme="Dark"] .text-emerald-800,
-[data-theme="Dark"] .text-emerald-700 {
-  color: var(--color-brand-primary) !important;
+[data-theme="Dark"] .text-emerald-700,
+[data-theme="Dark"] .text-blue-700,
+[data-theme="Dark"] .text-indigo-700 {
+  color: var(--color-accent) !important;
 }
 
 [data-theme="Dark"] .text-amber-900,
 [data-theme="Dark"] .text-amber-800,
 [data-theme="Dark"] .text-amber-700 {
-  color: var(--color-gold-bright) !important;
+  color: var(--color-warning) !important;
 }
 
 [data-theme="Dark"] .text-green-900,
@@ -158,6 +218,7 @@
   color: var(--color-success) !important;
 }
 
+[data-theme="Dark"] .text-rose-900,
 [data-theme="Dark"] .text-rose-800,
 [data-theme="Dark"] .text-rose-700,
 [data-theme="Dark"] .text-red-800,
@@ -170,7 +231,7 @@
 [data-theme="Dark"] .border-slate-200\/80,
 [data-theme="Dark"] .border-slate-100,
 [data-theme="Dark"] .border-stone-200 {
-  border-color: var(--color-subtle) !important;
+  border-color: var(--color-rule) !important;
 }
 
 [data-theme="Dark"] .border-slate-300,
@@ -181,22 +242,19 @@
 
 [data-theme="Dark"] .border-amber-200,
 [data-theme="Dark"] .border-amber-300 {
-  border-color: #5C451C !important;
+  border-color: #54411C !important;
 }
 
 [data-theme="Dark"] .divide-slate-200 > :not(:last-child),
 [data-theme="Dark"] .divide-slate-100 > :not(:last-child) {
-  border-color: var(--color-subtle) !important;
+  border-color: var(--color-rule) !important;
 }
 
 /* Dark Mode Hover Surfaces */
 [data-theme="Dark"] .hover\:bg-slate-50:hover,
-[data-theme="Dark"] .hover\:bg-slate-100:hover {
-  background-color: var(--color-elevated) !important;
-}
-
+[data-theme="Dark"] .hover\:bg-slate-100:hover,
 [data-theme="Dark"] .hover\:bg-emerald-50:hover {
-  background-color: var(--color-tint) !important;
+  background-color: var(--color-elevated) !important;
 }
 
 /* Dark Mode Form Inputs & Controls */
@@ -204,7 +262,7 @@
 [data-theme="Dark"] select,
 [data-theme="Dark"] textarea {
   background-color: var(--color-canvas);
-  color: var(--color-text-primary);
+  color: var(--color-primary);
   border-color: var(--color-strong);
 }
 
@@ -213,34 +271,34 @@
   color: var(--color-muted);
 }
 
-/* Preserve high-contrast white text on filled Sapphire brand buttons in Dark Mode */
+/* High-contrast filled brand buttons in Dark Mode -> Terracotta Accent or Crisp Light */
 [data-theme="Dark"] .bg-emerald-900,
 [data-theme="Dark"] .bg-emerald-800,
 [data-theme="Dark"] .bg-emerald-700,
 [data-theme="Dark"] .bg-slate-900 {
-  background-color: #1E3E8A !important;
-  color: #FFFFFF !important;
+  background-color: var(--color-accent) !important;
+  color: #ffffff !important;
 }
 
 [data-theme="Dark"] .bg-emerald-900 *,
 [data-theme="Dark"] .bg-emerald-800 *,
-[data-theme="Dark"] .bg-emerald-700 * {
+[data-theme="Dark"] .bg-emerald-700 *,
+[data-theme="Dark"] .bg-slate-900 * {
   color: inherit;
 }
 
-/* Explicit protection for permanently dark Royal Sapphire surfaces (Sidebars, Hero Vector, Footer) */
-.tl-sapphire-surface {
-  background-color: var(--color-sidebar) !important;
-  color: var(--color-on-sidebar) !important;
+[data-theme="Dark"] .atelier-btn-obsidian {
+  background-color: var(--color-primary);
+  color: var(--color-canvas);
 }
 
 /* Mobile bottom navigation safe-area padding helper */
 .pb-mobile-nav {
-  padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
 }
 
 @media (min-width: 1024px) {
   .pb-mobile-nav {
-    padding-bottom: 2rem;
+    padding-bottom: 2.5rem;
   }
 }
