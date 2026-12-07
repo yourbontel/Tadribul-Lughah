@@ -77,7 +77,7 @@ export const EnrollmentConfirmModal: React.FC<EnrollmentConfirmModalProps> = ({
             <ShieldCheck className="w-5 h-5" />
           </div>
           <div className="flex-1">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#E06D47]">
+            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#DFBE7D]">
               {isReEnrollment
                 ? 'VERIFIKASI DAFTAR ULANG PROGRAM'
                 : 'VERIFIKASI PENDAFTARAN PROGRAM'}

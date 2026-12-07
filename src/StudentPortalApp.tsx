@@ -1967,7 +1967,7 @@ export default function StudentPortalApp() {
       {/* Toast Notification */}
       {toastMsg && (
         <div className="fixed top-5 right-5 z-50 atelier-obsidian px-4 py-3 text-xs flex items-center gap-2.5 border border-white/15 animate-in fade-in">
-          <Sparkles className="w-4 h-4 text-[#E06D47] shrink-0" />
+          <Sparkles className="w-4 h-4 text-[#DFBE7D] shrink-0" />
           <span>{toastMsg}</span>
         </div>
       )}

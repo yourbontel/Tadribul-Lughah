@@ -653,7 +653,7 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
                 <div className="lg:col-span-7 bg-[var(--color-obsidian)] text-white rounded-none p-6 sm:p-8 flex flex-col justify-between">
                   <div className="flex items-start justify-between gap-4 pb-6 border-b border-slate-800">
                     <div>
-                      <p className="text-xs text-[#E06D47] font-mono uppercase tracking-wider">
+                      <p className="text-xs text-[#DFBE7D] font-mono uppercase tracking-wider">
                         Bithaqah Thullabiyyah · Kartu Peserta Resmi
                       </p>
                       <h3 className="text-xl font-semibold mt-1">
@@ -662,7 +662,7 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
                     </div>
                     <p
                       dir="rtl"
-                      className="font-arabic text-2xl text-[#E06D47] shrink-0"
+                      className="font-arabic text-2xl text-[#DFBE7D] shrink-0"
                     >
                       تَدْرِيبُ اللُّغَةِ
                     </p>
@@ -676,7 +676,7 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
                       <p className="text-base font-semibold mt-0.5">
                         {submittedRecord.fullName}
                       </p>
-                      <p className="text-xs text-[#E06D47] mt-0.5">
+                      <p className="text-xs text-[#DFBE7D] mt-0.5">
                         {submittedRecord.gender || 'Laki-laki'}
                       </p>
                     </div>
@@ -684,7 +684,7 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
                       <p className="text-xs text-slate-400">
                         Nomor Registrasi Level Ini
                       </p>
-                      <p className="text-base font-mono tabular-nums font-semibold text-[#E06D47] mt-0.5">
+                      <p className="text-base font-mono tabular-nums font-semibold text-[#DFBE7D] mt-0.5">
                         {submittedRecord.registrationNumber}
                       </p>
                     </div>
@@ -700,7 +700,7 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
                       <p className="text-xs text-slate-400">
                         Angkatan Pembelajaran
                       </p>
-                      <p className="text-sm font-semibold text-[#E06D47] mt-0.5">
+                      <p className="text-sm font-semibold text-[#DFBE7D] mt-0.5">
                         {submittedRecord.selectedProgramName.match(/(Angkatan\s*\d+)/i)?.[1] || 'Angkatan 1'}
                       </p>
                     </div>
@@ -862,7 +862,7 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
                 <div className="bg-white border border-[var(--color-rule)] rounded-none overflow-hidden shadow-xs">
                   {/* Account Gate Top Notice */}
                   <div className="p-6 sm:p-8 bg-[var(--color-obsidian)] text-white space-y-2">
-                    <div className="flex items-center gap-2 text-xs font-mono text-[#E06D47]">
+                    <div className="flex items-center gap-2 text-xs font-mono text-[#DFBE7D]">
                       <Lock className="w-4 h-4 shrink-0" />
                       <span>LANGKAH 1 · WAJIB MEMILIKI AKUN SEBELUM MENDAFTAR</span>
                     </div>
@@ -1315,7 +1315,7 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
                   <div className="bg-white border border-emerald-300 rounded-none p-5 sm:p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div className="flex items-start sm:items-center gap-4">
                       <div className="w-12 h-12 rounded-none bg-[var(--color-accent)] text-white flex items-center justify-center shrink-0">
-                        <UserCheck className="w-6 h-6 text-[#E06D47]" />
+                        <UserCheck className="w-6 h-6 text-[#DFBE7D]" />
                       </div>
                       <div className="space-y-0.5">
                         <div className="flex flex-wrap items-center gap-2">
@@ -1356,7 +1356,7 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
                   {/* 1 Account for 4 Programs Banner */}
                   <div className="bg-emerald-950 text-white rounded-none p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-6">
                     <div className="space-y-2 max-w-2xl">
-                      <div className="flex items-center gap-2 text-xs font-mono text-[#E06D47]">
+                      <div className="flex items-center gap-2 text-xs font-mono text-[#DFBE7D]">
                         <Sparkles className="w-4 h-4 shrink-0" />
                         <span>1 AKUN UNTUK 4 PROGRAM LEVEL SEKALIGUS</span>
                       </div>
@@ -1372,7 +1372,7 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
                       <p className="text-xl font-bold text-white font-mono mt-0.5">
                         {formatIDR(programs[0]?.tuitionIDR || 510000)}
                       </p>
-                      <p className="text-[11px] font-mono text-[#E06D47] mt-0.5">
+                      <p className="text-[11px] font-mono text-[#DFBE7D] mt-0.5">
                         Cicilan 6x: {formatIDR(Math.round((programs[0]?.tuitionIDR || 510000) / 6))} / bulan
                       </p>
                     </div>

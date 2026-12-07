@@ -2,51 +2,59 @@
 
 /* Theme · Light */
 @theme static {
-  --color-canvas: #F9F8F6;
+  --color-canvas: #F7F8FA;
   --color-card: #FFFFFF;
-  --color-elevated: #F1EFEA;
+  --color-elevated: #EEF1F5;
   --color-rail: #FFFFFF;
-  --color-obsidian: #111111;
-  --color-primary: #111111;
-  --color-secondary: #4B4944;
-  --color-muted: #63605A;
+  --color-obsidian: #1F334D;
+  --color-primary: #152233;
+  --color-secondary: #4A596D;
+  --color-muted: #5B6B80;
   --color-on-obsidian: #FFFFFF;
-  --color-on-obsidian-muted: #A3A097;
-  --color-accent: #AE4220;
-  --color-accent-hover: #8E3317;
-  --color-accent-soft: #F8ECE7;
-  --color-rule: #DDD9D0;
-  --color-strong: #B8B3A8;
+  --color-on-obsidian-muted: #A7B7CC;
+  --color-accent: #8A6523;
+  --color-accent-hover: #72531B;
+  --color-accent-soft: #F6F0E4;
+  --color-rule: #DDE2EA;
+  --color-strong: #B7C2D1;
   --color-success: #1E6B43;
   --color-success-soft: #E8F4ED;
   --color-warning: #9A6311;
   --color-warning-soft: #FAF2E4;
   --color-danger: #A62424;
   --color-danger-soft: #FAEAEA;
+  --color-navy: #1F334D;
+  --color-navy-hover: #17263B;
+  --color-navy-soft: #EBF0F7;
+  --color-ochre-display: #A67C37;
 }
 /* Theme · Dark */
 [data-theme="Dark"] {
-  --color-canvas: #0E0E0D;
-  --color-card: #161614;
-  --color-elevated: #1F1F1C;
-  --color-rail: #131311;
-  --color-obsidian: #090908;
-  --color-primary: #F4F3EF;
-  --color-secondary: #C4C1B8;
-  --color-muted: #8F8C83;
-  --color-on-obsidian: #F4F3EF;
-  --color-on-obsidian-muted: #A3A097;
-  --color-accent: #E06D47;
-  --color-accent-hover: #EC835F;
-  --color-accent-soft: #2B1A14;
-  --color-rule: #2A2926;
-  --color-strong: #45433E;
+  --color-canvas: #101722;
+  --color-card: #16202F;
+  --color-elevated: #1D293B;
+  --color-rail: #131C29;
+  --color-obsidian: #0C121B;
+  --color-primary: #F1F4F8;
+  --color-secondary: #BAC5D4;
+  --color-muted: #8898AE;
+  --color-on-obsidian: #F1F4F8;
+  --color-on-obsidian-muted: #9BAAC0;
+  --color-accent: #DFBE7D;
+  --color-accent-hover: #E9CE99;
+  --color-accent-soft: #24282E;
+  --color-rule: #253245;
+  --color-strong: #3B4D66;
   --color-success: #6BBF8A;
   --color-success-soft: #13261B;
   --color-warning: #E5B45B;
   --color-warning-soft: #292011;
   --color-danger: #EB7070;
   --color-danger-soft: #2B1414;
+  --color-navy: #87ACD6;
+  --color-navy-hover: #A2C1E4;
+  --color-navy-soft: #1B2B40;
+  --color-ochre-display: #DFBE7D;
 }
 /* Scale · Default */
 @theme static {

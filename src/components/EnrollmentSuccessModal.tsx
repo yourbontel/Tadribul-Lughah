@@ -71,7 +71,7 @@ export const EnrollmentSuccessModal: React.FC<EnrollmentSuccessModalProps> = ({
             <X className="w-4 h-4" />
           </button>
 
-          <div className="w-14 h-14 rounded-none bg-emerald-500/20 border border-emerald-400/40 text-[#E06D47] flex items-center justify-center mx-auto mb-3 shadow-inner">
+          <div className="w-14 h-14 rounded-none bg-emerald-500/20 border border-emerald-400/40 text-[#DFBE7D] flex items-center justify-center mx-auto mb-3 shadow-inner">
             <CheckCircle2 className="w-8 h-8" />
           </div>
 

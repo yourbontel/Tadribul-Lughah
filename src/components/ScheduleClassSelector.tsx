@@ -178,7 +178,7 @@ export const ScheduleClassSelector: React.FC<ScheduleClassSelectorProps> = ({
                     <span className="inline-flex items-center gap-1 font-semibold">
                       <Clock
                         className={`w-3.5 h-3.5 shrink-0 ${
-                          isSelected && !isEnrolled ? 'text-[#E06D47]' : 'text-[var(--color-accent)]'
+                          isSelected && !isEnrolled ? 'text-[#DFBE7D]' : 'text-[var(--color-accent)]'
                         }`}
                       />
                       <span>
@@ -192,7 +192,7 @@ export const ScheduleClassSelector: React.FC<ScheduleClassSelectorProps> = ({
                     >
                       <Calendar
                         className={`w-3.5 h-3.5 shrink-0 ${
-                          isSelected && !isEnrolled ? 'text-[#E06D47]' : 'text-[var(--color-accent)]'
+                          isSelected && !isEnrolled ? 'text-[#DFBE7D]' : 'text-[var(--color-accent)]'
                         }`}
                       />
                       <span>Mulai {sch.startDate}</span>

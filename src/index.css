@@ -9,18 +9,18 @@
   --font-arabic-ui: "Readex Pro", "Amiri", sans-serif;
   --font-arabic: "Amiri", "Readex Pro", "Traditional Arabic", serif;
 
-  /* Map legacy emerald palette scale to Sharjah Atelier Obsidian & Terracotta neutrals so inner forms/modals stay cohesive */
-  --color-emerald-50: #F8ECE7;
-  --color-emerald-100: #F1DCD3;
-  --color-emerald-200: #E2BEB0;
-  --color-emerald-300: #D09A85;
-  --color-emerald-400: #E06D47;
-  --color-emerald-500: #C85630;
-  --color-emerald-600: #AE4220;
-  --color-emerald-700: #8E3317;
-  --color-emerald-800: #2A2825;
-  --color-emerald-900: #111111;
-  --color-emerald-950: #090908;
+  /* Map legacy emerald palette scale to Calm Navy & Sand Ochre neutrals so inner forms/modals stay cohesive */
+  --color-emerald-50: #EBF0F7;
+  --color-emerald-100: #DCE5F2;
+  --color-emerald-200: #B9CBE3;
+  --color-emerald-300: #8FAED2;
+  --color-emerald-400: #DFBE7D;
+  --color-emerald-500: #4B6E99;
+  --color-emerald-600: #2C4A6E;
+  --color-emerald-700: #243D5C;
+  --color-emerald-800: #1F334D;
+  --color-emerald-900: #1F334D;
+  --color-emerald-950: #152233;
 }
 
 @layer base {
@@ -80,14 +80,14 @@
 }
 
 .atelier-btn-accent {
-  background-color: var(--color-accent);
+  background-color: var(--color-navy);
   color: #ffffff;
   border-radius: 0px;
-  transition: background-color 150ms ease;
+  transition: background-color 150ms ease, color 150ms ease;
 }
 
 .atelier-btn-accent:hover {
-  background-color: var(--color-accent-hover);
+  background-color: var(--color-navy-hover);
 }
 
 .atelier-btn-obsidian {
@@ -98,19 +98,19 @@
 }
 
 .atelier-btn-obsidian:hover {
-  opacity: 0.9;
+  opacity: 0.92;
 }
 
 .atelier-btn-outline {
   background-color: transparent;
-  color: var(--color-primary);
-  border: 1px solid var(--color-primary);
+  color: var(--color-navy);
+  border: 1px solid var(--color-navy);
   border-radius: 0px;
   transition: background-color 150ms ease, color 150ms ease;
 }
 
 .atelier-btn-outline:hover {
-  background-color: var(--color-primary);
+  background-color: var(--color-navy);
   color: var(--color-canvas);
 }
 
@@ -275,12 +275,12 @@
   color: var(--color-muted);
 }
 
-/* High-contrast filled brand buttons in Dark Mode -> Terracotta Accent or Crisp Light */
+/* High-contrast filled brand buttons in Dark Mode -> Calm Slate Navy & Warm Sand Ochre */
 [data-theme="Dark"] .bg-emerald-900,
 [data-theme="Dark"] .bg-emerald-800,
 [data-theme="Dark"] .bg-emerald-700,
 [data-theme="Dark"] .bg-slate-900 {
-  background-color: var(--color-accent) !important;
+  background-color: #274060 !important;
   color: #ffffff !important;
 }
 
@@ -291,9 +291,22 @@
   color: inherit;
 }
 
+[data-theme="Dark"] .atelier-btn-accent {
+  background-color: var(--color-accent);
+  color: #101722;
+}
+
+[data-theme="Dark"] .atelier-btn-accent:hover {
+  background-color: var(--color-accent-hover);
+}
+
 [data-theme="Dark"] .atelier-btn-obsidian {
-  background-color: var(--color-primary);
-  color: var(--color-canvas);
+  background-color: #274060;
+  color: #F1F4F8;
+}
+
+[data-theme="Dark"] .atelier-btn-obsidian:hover {
+  background-color: #325178;
 }
 
 /* Mobile bottom navigation safe-area padding helper */

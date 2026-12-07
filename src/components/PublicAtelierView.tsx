@@ -429,7 +429,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                   <div className="xl:col-span-5 xl:pt-1 space-y-4">
                     <p
                       dir="rtl"
-                      className="font-arabic-ui text-2xl sm:text-3xl lg:text-[32px] font-semibold text-[var(--color-accent)] text-right xl:text-right leading-snug"
+                      className="font-arabic-ui text-2xl sm:text-3xl lg:text-[32px] font-semibold text-[var(--color-ochre-display)] text-right xl:text-right leading-snug"
                     >
                       تَدْرِيبُ اللُّغَةِ العَرَبِيَّةِ
                     </p>
@@ -492,7 +492,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                   </div>
 
                   <div className="px-6 lg:px-8 py-5 space-y-1">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#E06D47]">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#DFBE7D]">
                       Muthola&apos;ah Adaptif
                     </p>
                     <p className="text-sm font-semibold text-white tabular-nums">
@@ -522,7 +522,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                             className={`text-[11px] font-bold uppercase tracking-[0.13em] tabular-nums ${
                               isHighlighted
                                 ? 'text-[var(--color-accent)]'
-                                : 'text-[var(--color-muted)]'
+                                : 'text-[var(--color-navy)]'
                             }`}
                           >
                             LEVEL 0{prog.levelNumber} ·{' '}
@@ -565,7 +565,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                             <button
                               type="button"
                               onClick={() => handleChooseProgram(prog.id)}
-                              className="inline-flex items-center gap-2 text-[13px] font-bold text-[var(--color-primary)] hover:text-[var(--color-accent)] transition-colors cursor-pointer"
+                              className="inline-flex items-center gap-2 text-[13px] font-bold text-[var(--color-navy)] hover:text-[var(--color-accent)] transition-colors cursor-pointer"
                             >
                               <span>Daftar Level {prog.levelNumber}</span>
                               <ArrowRight className="w-3.5 h-3.5" />

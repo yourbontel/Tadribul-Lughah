@@ -277,7 +277,7 @@ export default function LoginApp() {
             <div className="space-y-4 pt-2">
               <p
                 dir="rtl"
-                className="font-arabic-ui text-2xl sm:text-3xl font-semibold text-[#E06D47] text-right lg:text-left"
+                className="font-arabic-ui text-2xl sm:text-3xl font-semibold text-[#DFBE7D] text-right lg:text-left"
               >
                 أَهْلًا وَسَهْلًا فِي تَدْرِيبِ اللُّغَةِ
               </p>
