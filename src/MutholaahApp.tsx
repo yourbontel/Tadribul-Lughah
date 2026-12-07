@@ -657,7 +657,7 @@ export function MutholaahApp() {
               <div
                 dir="rtl"
                 lang="ar"
-                className={`font-arabic ${ARABIC_SIZE_CLASSES[fontSize]} text-slate-900 bg-[#FCFBF7] border border-amber-200/60 rounded-2xl p-6 sm:p-8 whitespace-pre-line text-right shadow-inner`}
+                className={`font-arabic ${ARABIC_SIZE_CLASSES[fontSize]} text-[var(--color-text-primary)] bg-[var(--color-elevated)] border border-[var(--color-subtle)] rounded-2xl p-6 sm:p-8 whitespace-pre-line text-right shadow-inner`}
               >
                 {arabicTokens.map((tok, idx) => {
                   const isArabicWord =

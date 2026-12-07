@@ -68,14 +68,16 @@
 
 [data-theme="Dark"] .bg-\[\#F8FAFC\],
 [data-theme="Dark"] .bg-\[\#FAF8F5\],
-[data-theme="Dark"] .bg-slate-50,
-[data-theme="Dark"] .bg-stone-50 {
+[data-theme="Dark"] .bg-\[\#FBF9F5\],
+[data-theme="Dark"] .bg-\[\#FCFBF7\],
+[data-theme="Dark"] .bg-\[\#F4F1EA\],
+[data-theme="Dark"] [class*="bg-slate-50"],
+[data-theme="Dark"] [class*="bg-stone-50"] {
   background-color: var(--color-canvas) !important;
 }
 
-[data-theme="Dark"] .bg-slate-100,
-[data-theme="Dark"] .bg-slate-100\/80,
-[data-theme="Dark"] .bg-stone-100 {
+[data-theme="Dark"] [class*="bg-slate-100"],
+[data-theme="Dark"] [class*="bg-stone-100"] {
   background-color: var(--color-elevated) !important;
 }
 
@@ -83,31 +85,33 @@
   background-color: var(--color-subtle) !important;
 }
 
-[data-theme="Dark"] .bg-emerald-50,
-[data-theme="Dark"] .bg-emerald-50\/70,
-[data-theme="Dark"] .bg-emerald-50\/60,
-[data-theme="Dark"] .bg-emerald-100 {
+[data-theme="Dark"] [class*="bg-emerald-50"],
+[data-theme="Dark"] [class*="bg-emerald-100"] {
   background-color: var(--color-tint) !important;
 }
 
-[data-theme="Dark"] .bg-amber-50,
-[data-theme="Dark"] .bg-amber-100 {
+[data-theme="Dark"] [class*="bg-amber-50"],
+[data-theme="Dark"] [class*="bg-amber-100"] {
   background-color: var(--color-gold-soft) !important;
 }
 
-[data-theme="Dark"] .bg-green-50,
-[data-theme="Dark"] .bg-green-100 {
+[data-theme="Dark"] [class*="bg-green-50"],
+[data-theme="Dark"] [class*="bg-green-100"] {
   background-color: var(--color-success-soft) !important;
 }
 
-[data-theme="Dark"] .bg-rose-50,
-[data-theme="Dark"] .bg-red-50 {
+[data-theme="Dark"] [class*="bg-rose-50"],
+[data-theme="Dark"] [class*="bg-rose-100"],
+[data-theme="Dark"] [class*="bg-red-50"] {
   background-color: #2B141A !important;
 }
 
-[data-theme="Dark"] .bg-blue-50,
-[data-theme="Dark"] .bg-sky-50,
-[data-theme="Dark"] .bg-indigo-50 {
+[data-theme="Dark"] [class*="bg-blue-50"],
+[data-theme="Dark"] [class*="bg-blue-100"],
+[data-theme="Dark"] [class*="bg-sky-50"],
+[data-theme="Dark"] [class*="bg-sky-100"],
+[data-theme="Dark"] [class*="bg-indigo-50"],
+[data-theme="Dark"] [class*="bg-indigo-100"] {
   background-color: var(--color-tint) !important;
 }
 
