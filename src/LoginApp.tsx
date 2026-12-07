@@ -29,6 +29,8 @@ import {
   ChevronDown,
   ChevronUp
 } from 'lucide-react';
+import { BrandLogo } from './components/BrandLogo';
+import { ThemeToggle } from './components/ThemeToggle';
 
 export const SUPERADMIN_SESSION_KEY = 'tl_superadmin_verified_session_v1';
 
@@ -235,94 +237,112 @@ export default function LoginApp() {
   const sampleAccounts = getStudentAccounts().slice(0, 3);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900">
-      {/* Top Bar Contract: 3 Zones Separated by gap-8 */}
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-xs border-b border-slate-200">
-        <div className="max-w-[1200px] mx-auto px-6 py-4 flex items-center justify-between gap-8">
-          <a
-            href="./index.html"
-            className="text-lg font-bold tracking-tight text-slate-900 font-display whitespace-nowrap shrink-0"
-          >
-            Tadribul Lughah
+    <div className="min-h-screen flex flex-col bg-[var(--color-canvas)] text-[var(--color-text-primary)]">
+      {/* Top Bar — FigCraft Andalusia Royal Sapphire */}
+      <header className="sticky top-0 z-30 bg-[var(--color-card)]/95 backdrop-blur-md border-b border-[var(--color-subtle)]">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+          <a href="./index.html" className="shrink-0">
+            <BrandLogo size="md" />
           </a>
 
-          <div className="hidden md:flex items-center gap-4 text-xs font-mono text-slate-500">
-            <span>PORTAL MASUK RESMI</span>
-            <span>·</span>
-            <span>PELAJAR & SUPERADMIN</span>
+          <div className="flex items-center gap-2.5 shrink-0">
+            <ThemeToggle variant="pill" />
+            <a
+              href="./index.html"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[var(--color-text-primary)] bg-[var(--color-elevated)] hover:bg-[var(--color-subtle)] rounded-lg transition-colors whitespace-nowrap shrink-0"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Kembali ke Beranda</span>
+              <span className="sm:hidden">Beranda</span>
+            </a>
           </div>
-
-          <a
-            href="./index.html"
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Kembali ke Beranda</span>
-          </a>
         </div>
       </header>
 
-      {/* Main Login Workspace */}
-      <main className="flex-1 flex items-center justify-center py-10 px-6">
-        <div className="w-full max-w-lg bg-white border border-slate-200 rounded-xl overflow-hidden">
-          {/* Role Switcher Header (Pelajar Terdaftar vs Superadmin) */}
-          <div className="grid grid-cols-2 border-b border-slate-200 bg-slate-100 p-1.5 gap-1.5">
-            <button
-              type="button"
-              onClick={() => {
-                setPortalRole('pelajar');
-                setErrorMsg(null);
-              }}
-              className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
-                portalRole === 'pelajar'
-                  ? 'bg-emerald-900 text-white'
-                  : 'text-slate-700 hover:bg-white/60'
-              }`}
-            >
-              <GraduationCap className="w-4 h-4 shrink-0" />
-              <span>Login Pelajar</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setPortalRole('superadmin');
-                setErrorMsg(null);
-              }}
-              className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
-                portalRole === 'superadmin'
-                  ? 'bg-slate-900 text-white'
-                  : 'text-slate-700 hover:bg-white/60'
-              }`}
-            >
-              <ShieldCheck className="w-4 h-4 shrink-0" />
-              <span>Login Superadmin</span>
-            </button>
-          </div>
-
-          {/* Dark Institutional Header Banner */}
-          <div className="bg-slate-900 text-white p-6 sm:p-7 border-b border-slate-800 space-y-2">
-            <div className="flex items-center gap-2 text-xs font-mono text-emerald-400">
-              <Lock className="w-4 h-4 shrink-0" />
-              <span>
-                {portalRole === 'pelajar'
-                  ? 'AKUN PELAJAR TERDAFTAR'
-                  : 'OTENTIKASI SUPERADMIN'}
-              </span>
+      {/* Main Split Login Workspace — FigCraft Page 3 */}
+      <main className="flex-1 flex items-center justify-center py-8 sm:py-12 px-4 sm:px-6">
+        <div className="w-full max-w-[980px] grid grid-cols-1 lg:grid-cols-12 rounded-2xl overflow-hidden border border-[var(--color-subtle)] bg-[var(--color-card)] shadow-lg">
+          {/* Left Royal Sapphire Brand Panel (5 cols) */}
+          <div className="lg:col-span-5 tl-sapphire-surface p-7 sm:p-10 flex flex-col justify-between gap-6">
+            <div className="space-y-5">
+              <BrandLogo size="lg" inverted hideWordmark />
+              <p
+                dir="rtl"
+                className="font-arabic text-2xl sm:text-3xl text-[var(--color-gold-bright)] text-right lg:text-left"
+              >
+                أَهْلًا وَسَهْلًا فِي تَدْرِيبِ اللُّغَةِ
+              </p>
+              <div className="space-y-2.5">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold uppercase tracking-wider text-[var(--color-gold-bright)]">
+                  <Lock className="w-3.5 h-3.5 shrink-0" />
+                  <span>
+                    {portalRole === 'pelajar'
+                      ? 'AKUN PELAJAR TERDAFTAR'
+                      : 'OTENTIKASI SUPERADMIN'}
+                  </span>
+                </span>
+                <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white leading-snug">
+                  Portal Resmi Pelajar &amp; Pengelola Akademik
+                </h1>
+                <p className="text-xs sm:text-sm text-[var(--color-on-sidebar-muted)] leading-relaxed">
+                  {portalRole === 'pelajar'
+                    ? 'Masuk untuk mengakses modul pekanan, rekaman kelas malam 20.00–22.00 WIB, ruang Mutholaah, absensi, dan nilai ujian.'
+                    : 'Masukkan kredensial Superadmin resmi untuk mengelola jadwal kelas, angkatan, peserta, keuangan, dan materi.'}
+                </p>
+              </div>
             </div>
-            <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-white">
-              {portalRole === 'pelajar'
-                ? 'Masuk ke Portal Pelajar'
-                : 'Masuk ke Panel Superadmin'}
-            </h1>
-            <p className="text-xs text-slate-300 leading-relaxed">
-              {portalRole === 'pelajar'
-                ? 'Halaman ini khusus untuk pelajar yang sudah terdaftar dan memiliki akun aktif Tadribul Lughah.'
-                : 'Masukkan kredensial Superadmin resmi untuk mengelola jadwal kelas, materi, dan data peserta.'}
-            </p>
+
+            <div className="hidden lg:block pt-5 border-t border-white/10 text-xs text-[var(--color-on-sidebar-muted)]">
+              Kelas Online Malam · Level 1–3 Nahwu &amp; Level 4 Shorof
+            </div>
           </div>
 
-          <div className="p-6 sm:p-7 space-y-6">
+          {/* Right Form Panel (7 cols) */}
+          <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center space-y-6 bg-[var(--color-card)]">
+            {/* Role Switcher Segmented Pill */}
+            <div className="grid grid-cols-2 rounded-xl bg-[var(--color-elevated)] p-1 gap-1 border border-[var(--color-subtle)]">
+              <button
+                type="button"
+                onClick={() => {
+                  setPortalRole('pelajar');
+                  setErrorMsg(null);
+                }}
+                className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                  portalRole === 'pelajar'
+                    ? 'bg-[var(--color-card)] text-[var(--color-brand-primary)] shadow-xs'
+                    : 'text-[var(--color-muted)] hover:text-[var(--color-text-primary)]'
+                }`}
+              >
+                <GraduationCap className="w-4 h-4 shrink-0" />
+                <span>Masuk Pelajar</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setPortalRole('superadmin');
+                  setErrorMsg(null);
+                }}
+                className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                  portalRole === 'superadmin'
+                    ? 'bg-[var(--color-card)] text-[var(--color-brand-primary)] shadow-xs'
+                    : 'text-[var(--color-muted)] hover:text-[var(--color-text-primary)]'
+                }`}
+              >
+                <ShieldCheck className="w-4 h-4 shrink-0" />
+                <span>Masuk Superadmin</span>
+              </button>
+            </div>
+
+            <div>
+              <h2 className="text-xl sm:text-2xl font-semibold text-[var(--color-text-primary)] tracking-tight">
+                {portalRole === 'pelajar'
+                  ? 'Masuk ke Portal Pelajar'
+                  : 'Masuk ke Panel Superadmin'}
+              </h2>
+            </div>
+
+            <div className="space-y-6">
             {redirectTarget ? (
               <div className="p-6 rounded-xl bg-emerald-50 border border-emerald-200 text-center space-y-3">
                 <CheckCircle2 className="w-8 h-8 text-emerald-800 mx-auto" />
@@ -573,18 +593,19 @@ export default function LoginApp() {
                 )}
               </>
             )}
+            </div>
           </div>
         </div>
       </main>
 
-      <footer className="bg-slate-950 text-slate-400 py-8 border-t border-slate-800 text-xs">
-        <div className="max-w-[1200px] mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <footer className="tl-sapphire-surface py-6 border-t border-white/10 text-xs">
+        <div className="max-w-[1200px] mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[var(--color-on-sidebar-muted)]">
           <p>
-            Portal Resmi Tadribul Lughah — Masuk Pelajar & Superadmin
+            Portal Resmi Tadribul Lughah — Masuk Pelajar &amp; Superadmin
           </p>
           <a
             href="./index.html"
-            className="text-emerald-400 hover:text-emerald-300 font-medium"
+            className="text-[var(--color-gold-bright)] hover:underline font-medium"
           >
             ← Kembali ke Beranda
           </a>

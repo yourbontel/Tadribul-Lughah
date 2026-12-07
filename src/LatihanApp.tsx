@@ -4,6 +4,8 @@
  */
 
 import React, { useState, useEffect, useMemo } from 'react';
+import { StudentAppShell } from './components/StudentAppShell';
+
 import {
   PROGRAM_TRACKS,
   CLASS_SCHEDULES,
@@ -452,80 +454,52 @@ export default function LatihanApp() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F4F1EA] text-slate-800 flex flex-col font-sans">
+    <StudentAppShell
+      activePage="ujian"
+      pageTitle={`Ruang Ujian & Latihan — ${activeProgram.code} Pekan ${pekanData.pekanNumber}`}
+      pageSubtitle={activeProgram.title}
+      studentBadge={studentSession?.fullName || studentSession?.registrationNumber || 'Pelajar'}
+      headerRight={
+        <a
+          href={`./materi.html?program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}${activeScheduleId ? `&schedule=${encodeURIComponent(activeScheduleId)}` : ''}`}
+          className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--color-elevated)] hover:bg-[var(--color-subtle)] text-xs font-semibold text-[var(--color-text-primary)] transition-colors border border-[var(--color-subtle)]"
+          title="Kembali ke halaman materi pembelajaran"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>Ke Materi</span>
+        </a>
+      }
+    >
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed top-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl text-xs flex items-center gap-2.5 border border-slate-700 animate-in fade-in">
-          <Sparkles className="w-4 h-4 text-emerald-400 shrink-0" />
+        <div className="fixed top-5 right-5 z-50 tl-sapphire-surface px-4 py-3 rounded-xl shadow-xl text-xs flex items-center gap-2.5 border border-white/15 animate-in fade-in">
+          <Sparkles className="w-4 h-4 text-[var(--color-gold-bright)] shrink-0" />
           <span>{toastMessage}</span>
         </div>
       )}
 
       {/* Banner Peringatan Superadmin Jika Pekan Sedang Dikunci */}
       {isSuperAdmin && !isCurrentPekanUnlocked && (
-        <div className="bg-amber-100 border-b border-amber-300 text-amber-950 px-4 py-2.5 text-xs">
-          <div className="max-w-[1200px] mx-auto flex items-center justify-between gap-3">
+        <div className="bg-[var(--color-gold-soft)] border-b border-[var(--color-subtle)] text-[var(--color-gold)] px-4 py-2.5 text-xs">
+          <div className="max-w-[960px] mx-auto flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <Lock className="w-4 h-4 text-amber-800 shrink-0" />
+              <Lock className="w-4 h-4 shrink-0" />
               <span>
                 <strong>Pratinjau Superadmin:</strong> Pekan {selectedPekan} ({activeProgram.code}) saat ini berstatus <strong>TERKUNCI</strong> untuk santri. Santri tidak dapat membuka atau mengerjakan kuis ini.
               </span>
             </div>
             <a
               href={`./materi.html?program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}${activeScheduleId ? `&schedule=${encodeURIComponent(activeScheduleId)}` : ''}`}
-              className="font-bold underline text-amber-900 shrink-0 hover:text-amber-800"
+              className="font-bold underline shrink-0"
             >
-              Buka Kunci di materi.html →
+              Buka Kunci di Materi →
             </a>
           </div>
         </div>
       )}
 
-      {/* Header Bar */}
-      <header className="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 shadow-xs">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <a
-              href={`./materi.html?program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}${activeScheduleId ? `&schedule=${encodeURIComponent(activeScheduleId)}` : ''}`}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition-colors border border-slate-700"
-              title="Kembali ke halaman materi pembelajaran (materi.html)"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>← Kembali ke Materi</span>
-            </a>
-
-            <div className="hidden sm:block h-4 w-px bg-slate-700" />
-
-            <div className="flex items-center gap-2 text-xs">
-              <span className="font-mono text-emerald-400 font-bold">
-                {activeProgram.code}
-              </span>
-              <span className="text-slate-500">·</span>
-              <span className="font-semibold text-slate-200">
-                Pekan ke-{pekanData.pekanNumber}
-              </span>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2.5 text-xs">
-            <span className="hidden md:inline text-slate-400">
-              Pelajar: <strong className="text-white">{studentSession?.fullName || 'Akun Santri'}</strong>
-            </span>
-            <span className="font-mono px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 text-[11px]">
-              {studentSession?.registrationNumber || 'Terdaftar'}
-            </span>
-            <a
-              href="./pelajar.html"
-              className="text-slate-400 hover:text-white transition-colors text-[11px] font-semibold underline underline-offset-2 ml-1"
-            >
-              Portal Pelajar ↗
-            </a>
-          </div>
-        </div>
-      </header>
-
       {/* Main Container */}
-      <main className="flex-1 max-w-[960px] w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
+      <div className="max-w-[960px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
         {/* =====================================================================
             KONDISI 1: SUDAH PERNAH DIKERJAKAN -> TERKUNCI & TIDAK BISA DIULANG
            ===================================================================== */}
@@ -1038,7 +1012,7 @@ export default function LatihanApp() {
             </div>
           </div>
         )}
-      </main>
+      </div>
 
       {/* =====================================================================
           MODAL 1: KONFIRMASI MULAI UJIAN (YAKIN INGIN MENGERJAKAN?)
@@ -1149,6 +1123,6 @@ export default function LatihanApp() {
           </div>
         </div>
       )}
-    </div>
+    </StudentAppShell>
   );
 }

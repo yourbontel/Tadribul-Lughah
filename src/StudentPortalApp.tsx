@@ -1,4 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { BrandLogo } from './components/BrandLogo';
+import { ThemeToggle } from './components/ThemeToggle';
+import { StudentAppShell } from './components/StudentAppShell';
 import {
   PROGRAM_TRACKS,
   CLASS_SCHEDULES,
@@ -816,30 +819,26 @@ export default function StudentPortalApp() {
   // 2. Active Account but No Level Selected Yet: Display Level Selection Screen (No Redirect Loop!)
   if (!studentRegistration) {
     return (
-      <div className="min-h-screen bg-[#FBF9F5] text-slate-800 flex flex-col font-sans">
+      <div className="min-h-screen bg-[var(--color-canvas)] text-[var(--color-text-primary)] flex flex-col font-sans">
         {/* Top Navbar */}
-        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <a href="./index.html" className="font-display font-bold text-lg text-emerald-950 tracking-tight">
-                Tadribul Lughah
-              </a>
-              <span className="hidden sm:inline-block text-xs font-mono text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                PORTAL PELAJAR (pelajar.html)
-              </span>
-            </div>
-            <div className="flex items-center gap-3">
+        <header className="sticky top-0 z-30 bg-[var(--color-card)]/95 backdrop-blur-md border-b border-[var(--color-subtle)]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <a href="./index.html" className="shrink-0">
+              <BrandLogo size="sm" subtitle="Portal Pelajar" />
+            </a>
+            <div className="flex items-center gap-2.5">
+              <ThemeToggle variant="pill" />
               <div className="text-right hidden sm:block">
-                <p className="text-xs font-bold text-slate-900">{studentAccount.fullName}</p>
-                <p className="text-[11px] font-mono text-slate-500">ID: {studentAccount.registrationNumber}</p>
+                <p className="text-xs font-bold text-[var(--color-text-primary)]">{studentAccount.fullName}</p>
+                <p className="text-[11px] font-mono text-[var(--color-muted)]">ID: {studentAccount.registrationNumber}</p>
               </div>
               <button
                 type="button"
                 onClick={requestLogoutStudent}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:text-rose-800 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:text-rose-800 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg transition-colors cursor-pointer"
               >
                 <LogOut className="w-3.5 h-3.5" />
-                <span>Keluar Akun</span>
+                <span>Keluar</span>
               </button>
             </div>
           </div>
@@ -1910,65 +1909,144 @@ export default function StudentPortalApp() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900">
-      {/* Toast Notification */}
-      {toastMsg && (
-        <div className="fixed top-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl text-xs flex items-center gap-2.5 border border-slate-700 animate-in fade-in">
-          <Sparkles className="w-4 h-4 text-emerald-400 shrink-0" />
-          <span>{toastMsg}</span>
-        </div>
-      )}
-
-      {/* Top Brand Header Bar */}
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-xs border-b border-slate-200">
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={() => setMobileNavOpen((prev) => !prev)}
-              className="md:hidden p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
-              aria-label="Buka atau tutup menu navigasi"
-            >
-              {mobileNavOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-            </button>
-            <a
-              href="./pelajar.html"
-              className="text-lg font-bold tracking-tight text-slate-900 font-display whitespace-nowrap"
-            >
-              Tadribul Lughah
-            </a>
-            <span className="hidden sm:inline-block text-xs font-mono text-emerald-800 border-l border-slate-200 pl-3">
-              PORTAL PELAJAR (pelajar.html)
-            </span>
-          </div>
-
-          <div className="flex items-center gap-3 text-xs">
-            <a
-              href="./index.html"
-              className="font-medium text-slate-600 hover:text-slate-900 transition-colors whitespace-nowrap"
-            >
-              ← Ke Halaman Publik (index.html)
-            </a>
-          </div>
-        </div>
-      </header>
-
-      {/* Mobile Quick Tabs Strip */}
-      <div className="md:hidden bg-white border-b border-slate-200 px-4 py-2 overflow-x-auto">
-        <div className="flex items-center gap-1.5 min-w-max">
+    <StudentAppShell
+      activePage="portal"
+      pageTitle="Dashboard Portal Pelajar"
+      pageSubtitle={`${studentRegistration.fullName} · ${studentAccount.email}`}
+      studentBadge={`${enrolledProgram.code} · ${studentRegistration.registrationNumber}`}
+      onLogout={requestLogoutStudent}
+      sidebarExtra={
+        <div className="space-y-1">
+          <p className="px-2.5 mb-2 text-[11px] font-bold uppercase tracking-wider text-[var(--color-on-sidebar-muted)]">
+            Menu Portal
+          </p>
           <button
             type="button"
             onClick={() => {
               setActiveTab('dashboard');
               setMobileNavOpen(false);
             }}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-lg whitespace-nowrap ${
+            className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs transition-colors cursor-pointer text-left ${
               activeTab === 'dashboard'
-                ? 'bg-emerald-900 text-white'
-                : 'bg-slate-100 text-slate-700'
+                ? 'bg-[var(--color-sidebar-active)] text-white font-semibold border-l-2 border-[var(--color-gold-bright)]'
+                : 'text-[var(--color-on-sidebar-muted)] hover:bg-white/5 hover:text-white'
             }`}
           >
-            Kelas Malam & Zoom
+            <span className="flex items-center gap-2.5">
+              <Video className="w-3.5 h-3.5 shrink-0" />
+              <span>Kelas Malam &amp; Zoom</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('absensi');
+              setMobileNavOpen(false);
+            }}
+            className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs transition-colors cursor-pointer text-left ${
+              activeTab === 'absensi'
+                ? 'bg-[var(--color-sidebar-active)] text-white font-semibold border-l-2 border-[var(--color-gold-bright)]'
+                : 'text-[var(--color-on-sidebar-muted)] hover:bg-white/5 hover:text-white'
+            }`}
+          >
+            <span className="flex items-center gap-2.5">
+              <CalendarCheck className="w-3.5 h-3.5 shrink-0" />
+              <span>Absensi Online</span>
+            </span>
+            <span className="px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-white/10 text-[var(--color-gold-bright)]">
+              {attendedCount}/{totalMeetingsCount}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('modul');
+              setMobileNavOpen(false);
+            }}
+            className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs transition-colors cursor-pointer text-left ${
+              activeTab === 'modul'
+                ? 'bg-[var(--color-sidebar-active)] text-white font-semibold border-l-2 border-[var(--color-gold-bright)]'
+                : 'text-[var(--color-on-sidebar-muted)] hover:bg-white/5 hover:text-white'
+            }`}
+          >
+            <span className="flex items-center gap-2.5">
+              <BookOpen className="w-3.5 h-3.5 shrink-0" />
+              <span>Progres Modul</span>
+            </span>
+            <span className="px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-white/10 text-white/90">
+              {completedModulesForProgram}/{totalModulesForProgram}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('pembayaran');
+              setMobileNavOpen(false);
+            }}
+            className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs transition-colors cursor-pointer text-left ${
+              activeTab === 'pembayaran'
+                ? 'bg-[var(--color-sidebar-active)] text-white font-semibold border-l-2 border-[var(--color-gold-bright)]'
+                : 'text-[var(--color-on-sidebar-muted)] hover:bg-white/5 hover:text-white'
+            }`}
+          >
+            <span className="flex items-center gap-2.5">
+              <CreditCard className="w-3.5 h-3.5 shrink-0" />
+              <span>Biaya &amp; Cicilan</span>
+            </span>
+            {!isTuitionFullyPaid && (
+              <span className="px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[var(--color-gold-bright)] text-[#0E162B]">
+                {remainingInstallmentsCount}x
+              </span>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('akun');
+              setMobileNavOpen(false);
+            }}
+            className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs transition-colors cursor-pointer text-left ${
+              activeTab === 'akun'
+                ? 'bg-[var(--color-sidebar-active)] text-white font-semibold border-l-2 border-[var(--color-gold-bright)]'
+                : 'text-[var(--color-on-sidebar-muted)] hover:bg-white/5 hover:text-white'
+            }`}
+          >
+            <span className="flex items-center gap-2.5">
+              <UserCheck className="w-3.5 h-3.5 shrink-0" />
+              <span>Kartu &amp; Akun</span>
+            </span>
+          </button>
+        </div>
+      }
+    >
+      {/* Toast Notification */}
+      {toastMsg && (
+        <div className="fixed top-5 right-5 z-50 tl-sapphire-surface px-4 py-3 rounded-xl shadow-xl text-xs flex items-center gap-2.5 border border-white/15 animate-in fade-in">
+          <Sparkles className="w-4 h-4 text-[var(--color-gold-bright)] shrink-0" />
+          <span>{toastMsg}</span>
+        </div>
+      )}
+
+      {/* Sub-Tabs Quick Strip (visible on Mobile/Tablet & Desktop for fast switching) */}
+      <div className="bg-[var(--color-card)] border-b border-[var(--color-subtle)] px-4 lg:px-8 py-2.5 overflow-x-auto">
+        <div className="max-w-[1200px] mx-auto flex items-center gap-1.5 min-w-max">
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('dashboard');
+              setMobileNavOpen(false);
+            }}
+            className={`px-3 py-1.5 text-xs font-semibold rounded-lg whitespace-nowrap cursor-pointer transition-colors ${
+              activeTab === 'dashboard'
+                ? 'bg-emerald-900 text-white'
+                : 'bg-[var(--color-elevated)] text-[var(--color-secondary)] hover:text-[var(--color-text-primary)]'
+            }`}
+          >
+            Kelas Malam &amp; Zoom
           </button>
           <button
             type="button"
@@ -1976,10 +2054,10 @@ export default function StudentPortalApp() {
               setActiveTab('absensi');
               setMobileNavOpen(false);
             }}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-lg whitespace-nowrap flex items-center gap-1 ${
+            className={`px-3 py-1.5 text-xs font-semibold rounded-lg whitespace-nowrap flex items-center gap-1.5 cursor-pointer transition-colors ${
               activeTab === 'absensi'
                 ? 'bg-emerald-900 text-white'
-                : 'bg-slate-100 text-slate-700'
+                : 'bg-[var(--color-elevated)] text-[var(--color-secondary)] hover:text-[var(--color-text-primary)]'
             }`}
           >
             <CalendarCheck className="w-3.5 h-3.5" />
@@ -1991,10 +2069,10 @@ export default function StudentPortalApp() {
               setActiveTab('modul');
               setMobileNavOpen(false);
             }}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-lg whitespace-nowrap ${
+            className={`px-3 py-1.5 text-xs font-semibold rounded-lg whitespace-nowrap cursor-pointer transition-colors ${
               activeTab === 'modul'
                 ? 'bg-emerald-900 text-white'
-                : 'bg-slate-100 text-slate-700'
+                : 'bg-[var(--color-elevated)] text-[var(--color-secondary)] hover:text-[var(--color-text-primary)]'
             }`}
           >
             Modul ({completedModulesForProgram}/{totalModulesForProgram})
@@ -2005,17 +2083,17 @@ export default function StudentPortalApp() {
               setActiveTab('pembayaran');
               setMobileNavOpen(false);
             }}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-lg whitespace-nowrap flex items-center gap-1 ${
+            className={`px-3 py-1.5 text-xs font-semibold rounded-lg whitespace-nowrap flex items-center gap-1.5 cursor-pointer transition-colors ${
               activeTab === 'pembayaran'
                 ? 'bg-emerald-900 text-white'
-                : 'bg-slate-100 text-slate-700'
+                : 'bg-[var(--color-elevated)] text-[var(--color-secondary)] hover:text-[var(--color-text-primary)]'
             }`}
           >
             <CreditCard className="w-3.5 h-3.5" />
             <span>Cicilan</span>
             {!isTuitionFullyPaid && (
               <span className={`px-1.5 rounded-full text-[10px] font-mono font-bold ${
-                activeTab === 'pembayaran' ? 'bg-amber-400 text-slate-950' : 'bg-amber-200 text-amber-950'
+                activeTab === 'pembayaran' ? 'bg-[var(--color-gold-bright)] text-[#0E162B]' : 'bg-[var(--color-gold-soft)] text-[var(--color-gold)]'
               }`}>
                 {remainingInstallmentsCount}x
               </span>
@@ -2027,189 +2105,20 @@ export default function StudentPortalApp() {
               setActiveTab('akun');
               setMobileNavOpen(false);
             }}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-lg whitespace-nowrap ${
+            className={`px-3 py-1.5 text-xs font-semibold rounded-lg whitespace-nowrap cursor-pointer transition-colors ${
               activeTab === 'akun'
                 ? 'bg-emerald-900 text-white'
-                : 'bg-slate-100 text-slate-700'
+                : 'bg-[var(--color-elevated)] text-[var(--color-secondary)] hover:text-[var(--color-text-primary)]'
             }`}
           >
-            Kartu & Akun
+            Kartu &amp; Akun
           </button>
         </div>
       </div>
 
-      {/* Portal Layout: Left Sidebar Navigation + Main Content */}
-      <div className="flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col md:flex-row gap-6 lg:gap-8 items-start">
-        {/* Left Sidebar Navigation */}
-        <aside
-          className={`w-full md:w-72 shrink-0 md:sticky md:top-24 ${
-            mobileNavOpen ? 'block' : 'hidden md:block'
-          }`}
-        >
-          <div className="bg-white border border-slate-200 rounded-2xl shadow-2xs overflow-hidden">
-            {/* Student Account Summary */}
-            <div className="p-4 sm:p-5 bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-900 text-white space-y-2 border-b border-emerald-800">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-800/80 text-emerald-200 border border-emerald-600/40">
-                  Pelajar Terdaftar
-                </span>
-                <span className="text-[11px] font-mono font-semibold text-emerald-300">
-                  {studentRegistration.registrationNumber}
-                </span>
-              </div>
-              <div>
-                <p className="text-sm font-bold text-white leading-snug">
-                  {studentRegistration.fullName}
-                </p>
-                <p className="text-[11px] font-mono text-emerald-200/90 truncate">
-                  {studentAccount.email}
-                </p>
-              </div>
-            </div>
-
-            {/* Vertical Navigation Links */}
-            <nav
-              aria-label="Navigasi Portal Pelajar"
-              className="p-2.5 space-y-1 text-xs font-medium"
-            >
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveTab('dashboard');
-                  setMobileNavOpen(false);
-                }}
-                className={`w-full flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl transition-colors cursor-pointer text-left ${
-                  activeTab === 'dashboard'
-                    ? 'bg-emerald-900 text-white font-semibold shadow-xs'
-                    : 'text-slate-700 hover:bg-slate-100 hover:text-slate-950'
-                }`}
-              >
-                <span className="flex items-center gap-2.5">
-                  <Video className={`w-4 h-4 shrink-0 ${activeTab === 'dashboard' ? 'text-emerald-300' : 'text-emerald-800'}`} />
-                  <span>Kelas Malam & Zoom</span>
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveTab('absensi');
-                  setMobileNavOpen(false);
-                }}
-                className={`w-full flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl transition-colors cursor-pointer text-left ${
-                  activeTab === 'absensi'
-                    ? 'bg-emerald-900 text-white font-semibold shadow-xs'
-                    : 'text-slate-700 hover:bg-slate-100 hover:text-slate-950'
-                }`}
-              >
-                <span className="flex items-center gap-2.5">
-                  <CalendarCheck className={`w-4 h-4 shrink-0 ${activeTab === 'absensi' ? 'text-emerald-300' : 'text-emerald-800'}`} />
-                  <span>Absensi Online</span>
-                </span>
-                <span
-                  className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${
-                    activeTab === 'absensi'
-                      ? 'bg-emerald-800 text-emerald-100 border border-emerald-600'
-                      : isAttendanceQualified
-                        ? 'bg-emerald-100 text-emerald-900 border border-emerald-300'
-                        : 'bg-slate-100 text-slate-700 border border-slate-300'
-                  }`}
-                >
-                  {attendedCount}/{totalMeetingsCount}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveTab('modul');
-                  setMobileNavOpen(false);
-                }}
-                className={`w-full flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl transition-colors cursor-pointer text-left ${
-                  activeTab === 'modul'
-                    ? 'bg-emerald-900 text-white font-semibold shadow-xs'
-                    : 'text-slate-700 hover:bg-slate-100 hover:text-slate-950'
-                }`}
-              >
-                <span className="flex items-center gap-2.5">
-                  <BookOpen className={`w-4 h-4 shrink-0 ${activeTab === 'modul' ? 'text-emerald-300' : 'text-emerald-800'}`} />
-                  <span>Progres Modul</span>
-                </span>
-                <span
-                  className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${
-                    activeTab === 'modul'
-                      ? 'bg-emerald-800 text-emerald-100 border border-emerald-600'
-                      : 'bg-slate-100 text-slate-700 border border-slate-300'
-                  }`}
-                >
-                  {completedModulesForProgram}/{totalModulesForProgram}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveTab('pembayaran');
-                  setMobileNavOpen(false);
-                }}
-                className={`w-full flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl transition-colors cursor-pointer text-left ${
-                  activeTab === 'pembayaran'
-                    ? 'bg-emerald-900 text-white font-semibold shadow-xs'
-                    : 'text-slate-700 hover:bg-slate-100 hover:text-slate-950'
-                }`}
-              >
-                <span className="flex items-center gap-2.5">
-                  <CreditCard className={`w-4 h-4 shrink-0 ${activeTab === 'pembayaran' ? 'text-emerald-300' : 'text-emerald-800'}`} />
-                  <span>Biaya & Sisa Cicilan</span>
-                </span>
-                {!isTuitionFullyPaid && (
-                  <span
-                    className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${
-                      activeTab === 'pembayaran'
-                        ? 'bg-amber-400 text-slate-950'
-                        : 'bg-amber-100 text-amber-900 border border-amber-300'
-                    }`}
-                  >
-                    {remainingInstallmentsCount}x
-                  </span>
-                )}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveTab('akun');
-                  setMobileNavOpen(false);
-                }}
-                className={`w-full flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl transition-colors cursor-pointer text-left ${
-                  activeTab === 'akun'
-                    ? 'bg-emerald-900 text-white font-semibold shadow-xs'
-                    : 'text-slate-700 hover:bg-slate-100 hover:text-slate-950'
-                }`}
-              >
-                <span className="flex items-center gap-2.5">
-                  <UserCheck className={`w-4 h-4 shrink-0 ${activeTab === 'akun' ? 'text-emerald-300' : 'text-emerald-800'}`} />
-                  <span>Kartu & Akun Pelajar</span>
-                </span>
-              </button>
-            </nav>
-
-            {/* Sidebar Bottom Logout */}
-            <div className="p-3 bg-slate-50 border-t border-slate-200 space-y-2">
-              <button
-                type="button"
-                onClick={requestLogoutStudent}
-                className="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 text-xs font-semibold text-white bg-rose-700 hover:bg-rose-800 rounded-xl transition-colors cursor-pointer shadow-2xs"
-              >
-                <LogOut className="w-3.5 h-3.5" />
-                <span>Keluar Akun</span>
-              </button>
-            </div>
-          </div>
-        </aside>
-
-        {/* Main Student Portal Content */}
-        <main className="flex-1 min-w-0 w-full">
+      {/* Main Student Portal Content */}
+      <div className="max-w-[1200px] w-full mx-auto px-4 lg:px-8 py-6 sm:py-8">
+        <div className="min-w-0 w-full">
           <div className="space-y-8">
           {/* Multi-Program Level & Batch Selector */}
           <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -4911,32 +4820,8 @@ export default function StudentPortalApp() {
             </div>
           )}
           </div>
-        </main>
-      </div>
-
-      {/* Institutional Footer */}
-      <footer className="bg-slate-950 text-slate-400 py-8 border-t border-slate-800 text-xs">
-        <div className="max-w-[1380px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p>
-            File Terpisah Portal Pelajar (<span className="font-mono text-slate-200">pelajar.html</span>) — Khusus Pelajar Terdaftar Tadribul Lughah
-          </p>
-          <div className="flex items-center gap-4">
-            <a
-              href="./index.html"
-              className="text-slate-300 hover:text-white transition-colors"
-            >
-              Beranda Publik (index.html)
-            </a>
-            <button
-              type="button"
-              onClick={requestLogoutStudent}
-              className="text-rose-400 hover:text-rose-300 font-medium"
-            >
-              Keluar Akun Pelajar
-            </button>
-          </div>
         </div>
-      </footer>
+      </div>
 
       <EnrollmentConfirmModal
         pending={pendingEnrollVerify}
@@ -4960,6 +4845,6 @@ export default function StudentPortalApp() {
         onCancel={() => setShowLogoutConfirm(false)}
         onConfirm={handleLogoutStudent}
       />
-    </div>
+    </StudentAppShell>
   );
 }

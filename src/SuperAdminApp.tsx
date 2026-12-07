@@ -16,6 +16,8 @@ import {
   syncProgramStatesFromServer
 } from './data/arabicAcademyData';
 import { SuperAdminPanel } from './components/SuperAdminPanel';
+import { BrandLogo } from './components/BrandLogo';
+import { ThemeToggle } from './components/ThemeToggle';
 import { CpanelDbConfig } from './utils/cpanelSqlGenerator';
 import { SUPERADMIN_SESSION_KEY } from './LoginApp';
 import {
@@ -600,13 +602,13 @@ export default function SuperAdminApp({
     } as User);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900">
-      {/* Top Bar Contract for superadmin.html / edit-jadwal.html */}
-      <header className="sticky top-0 z-30 bg-slate-950 text-white border-b border-slate-800">
+    <div className="min-h-screen flex flex-col bg-[var(--color-canvas)] text-[var(--color-text-primary)]">
+      {/* Top Bar — FigCraft Page 5 Superadmin Royal Sapphire */}
+      <header className="sticky top-0 z-30 tl-sapphire-surface border-b border-white/10">
         <div
           className={`${
             pageMode === 'edit-jadwal' ? 'max-w-[1200px]' : 'max-w-[1380px]'
-          } mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4 sm:gap-8`}
+          } mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3 sm:gap-6`}
         >
           <div className="flex items-center gap-2.5 min-w-0">
             {pageMode !== 'edit-jadwal' && (
@@ -616,56 +618,67 @@ export default function SuperAdminApp({
                 aria-label={isNavHidden ? 'Tampilkan navigasi superadmin' : 'Sembunyikan navigasi superadmin'}
                 aria-pressed={!isNavHidden}
                 title={isNavHidden ? 'Tampilkan Navigasi' : 'Sembunyikan Navigasi'}
-                className="p-1.5 -ml-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
+                className="w-8 h-8 rounded-lg flex items-center justify-center bg-[var(--color-sidebar-active)] text-[var(--color-gold-bright)] hover:brightness-110 transition cursor-pointer shrink-0"
               >
-                <Menu className="w-5 h-5" />
+                <Menu className="w-4 h-4" />
               </button>
             )}
-            <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0" />
-            <span className="text-sm sm:text-base font-bold tracking-tight font-display truncate">
-              {pageMode === 'edit-jadwal'
-                ? 'Tadribul Lughah · Edit Jadwal Kelas'
-                : 'Tadribul Lughah · Panel Superadmin'}
-            </span>
+            <BrandLogo
+              size="sm"
+              inverted
+              subtitle={
+                pageMode === 'edit-jadwal'
+                  ? 'Edit Jadwal Kelas'
+                  : 'Panel Superadmin'
+              }
+            />
           </div>
 
-          <div className="hidden md:flex items-center gap-4 text-xs font-mono text-slate-400 shrink-0">
-            <span className="inline-flex items-center gap-1.5 text-emerald-400">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+          <div className="hidden lg:flex items-center gap-3 text-xs font-mono text-[var(--color-on-sidebar-muted)] shrink-0">
+            <span className="inline-flex items-center gap-1.5 text-[var(--color-gold-bright)] font-semibold">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-gold-bright)]" />
               SESI SUPERADMIN AKTIF
             </span>
             <span>·</span>
             <span>PROTEKSI TERKUNCI</span>
           </div>
 
-          {pageMode === 'edit-jadwal' ? (
-            <a
-              href="./superadmin.html?tab=schedules"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-emerald-800 hover:bg-emerald-700 rounded-lg transition-colors whitespace-nowrap shrink-0"
-            >
-              <span>← Kembali ke Daftar Jadwal</span>
-            </a>
-          ) : (
-            <div className="flex items-center gap-2 shrink-0">
-              <a
-                href="./mutolaah.html"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-amber-950 bg-amber-300 hover:bg-amber-200 rounded-lg transition-colors whitespace-nowrap shrink-0"
-              >
-                <BookOpen className="w-3.5 h-3.5" />
-                <span>Muthola'ah Lv.1</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
-              <a
-                href="./index.html"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-emerald-800 hover:bg-emerald-700 rounded-lg transition-colors whitespace-nowrap shrink-0"
-              >
-                <span>Lihat Beranda</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
+          <div className="flex items-center gap-2 shrink-0">
+            <div className="hidden sm:block">
+              <ThemeToggle variant="pill" />
             </div>
-          )}
+            <div className="sm:hidden">
+              <ThemeToggle variant="compact" />
+            </div>
+            {pageMode === 'edit-jadwal' ? (
+              <a
+                href="./superadmin.html?tab=schedules"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#0E162B] bg-[var(--color-gold-bright)] hover:brightness-105 rounded-lg transition whitespace-nowrap shrink-0"
+              >
+                <span>← Daftar Jadwal</span>
+              </a>
+            ) : (
+              <>
+                <a
+                  href="./mutolaah.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-[#0E162B] bg-[var(--color-gold-bright)] hover:brightness-105 rounded-lg transition whitespace-nowrap shrink-0"
+                >
+                  <BookOpen className="w-3.5 h-3.5" />
+                  <span>Muthola&apos;ah Lv.1</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+                <a
+                  href="./index.html"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-[var(--color-sidebar-active)] hover:brightness-110 border border-white/15 rounded-lg transition whitespace-nowrap shrink-0"
+                >
+                  <span>Beranda</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              </>
+            )}
+          </div>
         </div>
       </header>
 

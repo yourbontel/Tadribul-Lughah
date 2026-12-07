@@ -24,6 +24,7 @@ import {
   MutholaahItem
 } from './data/mutolaahLevel1';
 import { getActiveStudentSession } from './utils/studentAccountStore';
+import { StudentAppShell } from './components/StudentAppShell';
 
 const STORAGE_COMPLETED_KEY = 'tl_mutolaah_lv1_completed_v1';
 const STORAGE_STATE_KEY = 'tl_mutolaah_lv1_state_v1';
@@ -372,99 +373,65 @@ export function MutholaahApp() {
   const hasWordOverrides = Object.keys(wordHarakatOverrides).length > 0;
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col">
-      {/* Top Header */}
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200/80 shadow-xs">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5">
-            <a
-              href="./index.html"
-              className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
-              title="Kembali ke Beranda"
-            >
-              <Home className="w-4 h-4" />
-            </a>
-            <div>
-              <div className="flex items-center gap-1.5 leading-none">
-                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200 leading-none">
-                  <Sparkles className="w-2.5 h-2.5" />
-                  Level 1
+    <StudentAppShell
+      activePage="mutolaah"
+      pageTitle="Muthola'ah Bahasa Arab — Level 1"
+      pageSubtitle="Tadribat Mukhtarat Durus al-Lughah"
+      headerRight={
+        <div className="flex items-center gap-2">
+          <span
+            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold border ${
+              dbSyncStatus === 'error'
+                ? 'bg-amber-50 text-amber-800 border-amber-200'
+                : dbSyncStatus === 'saving' || dbSyncStatus === 'loading'
+                ? 'bg-sky-50 text-sky-800 border-sky-200'
+                : 'bg-[var(--color-success-soft)] text-[var(--color-success)] border-[var(--color-subtle)]'
+            }`}
+            title={
+              dbSyncStatus === 'error'
+                ? 'Gagal terhubung ke server, tersimpan sementara di browser'
+                : 'Progres tersinkronisasi dengan database server'
+            }
+          >
+            {dbSyncStatus === 'loading' || dbSyncStatus === 'saving' ? (
+              <>
+                <Loader2 className="w-3 h-3 animate-spin" />
+                <span className="hidden md:inline">
+                  {dbSyncStatus === 'loading' ? 'Memuat DB...' : 'Menyimpan...'}
                 </span>
-                <span className="text-[11px] font-mono text-slate-500 hidden sm:inline">
-                  Tadribat Mukhtarat Durus al-Lughah
-                </span>
-              </div>
-              <h1 className="text-base sm:text-lg font-bold text-slate-900 leading-tight mt-0.5">
-                Muthola'ah Bahasa Arab
-              </h1>
-            </div>
-          </div>
+              </>
+            ) : dbSyncStatus === 'error' ? (
+              <>
+                <CloudOff className="w-3 h-3" />
+                <span className="hidden md:inline">Lokal</span>
+              </>
+            ) : (
+              <>
+                <Cloud className="w-3 h-3" />
+                <span className="hidden md:inline">Tersimpan DB</span>
+              </>
+            )}
+          </span>
 
-          <div className="flex items-center gap-2">
-            <span
-              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold border ${
-                dbSyncStatus === 'error'
-                  ? 'bg-amber-50 text-amber-800 border-amber-200'
-                  : dbSyncStatus === 'saving' || dbSyncStatus === 'loading'
-                  ? 'bg-sky-50 text-sky-800 border-sky-200'
-                  : 'bg-emerald-50 text-emerald-800 border-emerald-200'
-              }`}
-              title={
-                dbSyncStatus === 'error'
-                  ? 'Gagal terhubung ke server, tersimpan sementara di browser'
-                  : 'Progres tersinkronisasi dengan database server'
-              }
-            >
-              {dbSyncStatus === 'loading' || dbSyncStatus === 'saving' ? (
-                <>
-                  <Loader2 className="w-3 h-3 animate-spin" />
-                  <span className="hidden md:inline">
-                    {dbSyncStatus === 'loading' ? 'Memuat DB...' : 'Menyimpan...'}
-                  </span>
-                </>
-              ) : dbSyncStatus === 'error' ? (
-                <>
-                  <CloudOff className="w-3 h-3" />
-                  <span className="hidden md:inline">Lokal</span>
-                </>
-              ) : (
-                <>
-                  <Cloud className="w-3 h-3" />
-                  <span className="hidden md:inline">Tersimpan DB</span>
-                </>
-              )}
-            </span>
-
-            <div className="hidden sm:flex flex-col items-end mr-0.5">
-              <span className="text-[11px] font-semibold text-slate-700 leading-tight">
-                Progres: {totalCompletedCount}/{totalItemsCount} Teks
-              </span>
-              <div className="w-28 h-1 bg-slate-200 rounded-full overflow-hidden mt-0.5">
-                <div
-                  className="h-full bg-emerald-600 transition-all duration-300"
-                  style={{ width: `${overallProgressPercent}%` }}
-                />
-              </div>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setShowTasks((v) => !v)}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
-                showTasks
-                  ? 'bg-amber-50 text-amber-900 border-amber-300'
-                  : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
-              }`}
-            >
-              <HelpCircle className="w-3.5 h-3.5" />
-              Panduan Tugas
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setShowTasks((v) => !v)}
+            className={`hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
+              showTasks
+                ? 'bg-[var(--color-gold-soft)] text-[var(--color-gold)] border-[var(--color-gold)]/40'
+                : 'bg-[var(--color-card)] text-[var(--color-text-primary)] border-[var(--color-subtle)] hover:bg-[var(--color-elevated)]'
+            }`}
+          >
+            <HelpCircle className="w-3.5 h-3.5" />
+            <span>Panduan</span>
+          </button>
         </div>
-
-        {/* Season Switcher Bar */}
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 pb-1.5 flex flex-wrap items-center justify-between gap-2">
-          <div className="inline-flex p-0.5 rounded-lg bg-slate-100 border border-slate-200/80">
+      }
+    >
+      {/* Season Switcher & Progress Sub-Bar */}
+      <div className="bg-[var(--color-card)] border-b border-[var(--color-subtle)]">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+          <div className="inline-flex p-0.5 rounded-lg bg-[var(--color-elevated)] border border-[var(--color-subtle)]">
             {MUTHOLAAH_SEASONS.map((s) => {
               const isActive = activeSeason === s.season;
               const sItems = MUTHOLAAH_LEVEL_1_ITEMS.filter(
@@ -480,16 +447,16 @@ export function MutholaahApp() {
                   onClick={() => setActiveSeason(s.season)}
                   className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
                     isActive
-                      ? 'bg-white text-emerald-900 shadow-xs border border-slate-200/60'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-[var(--color-card)] text-[var(--color-brand-primary)] shadow-xs border border-[var(--color-subtle)]'
+                      : 'text-[var(--color-secondary)] hover:text-[var(--color-text-primary)]'
                   }`}
                 >
                   <span>{s.title}</span>
                   <span
                     className={`text-[10px] font-mono px-1.5 py-0 rounded ${
                       isActive
-                        ? 'bg-emerald-100 text-emerald-800'
-                        : 'bg-slate-200/70 text-slate-600'
+                        ? 'bg-[var(--color-tint)] text-[var(--color-brand-primary)]'
+                        : 'bg-[var(--color-subtle)] text-[var(--color-secondary)]'
                     }`}
                   >
                     {sDone}/{sItems.length}
@@ -499,19 +466,31 @@ export function MutholaahApp() {
             })}
           </div>
 
-          <div className="text-[11px] text-slate-500 flex items-center gap-1.5">
-            <BookOpen className="w-3.5 h-3.5 text-emerald-700" />
-            <span>
-              <strong className="text-slate-700">{seasonMeta.title}</strong> •{' '}
-              {seasonMeta.pages} ({seasonCompletedCount}/{seasonItems.length}{' '}
-              selesai)
+          <div className="flex items-center gap-3 text-[11px] text-[var(--color-muted)]">
+            <span className="inline-flex items-center gap-1.5">
+              <BookOpen className="w-3.5 h-3.5 text-[var(--color-brand-primary)]" />
+              <span>
+                <strong className="text-[var(--color-text-primary)]">{seasonMeta.title}</strong> •{' '}
+                {seasonMeta.pages} ({seasonCompletedCount}/{seasonItems.length} selesai)
+              </span>
             </span>
+            <div className="hidden md:flex items-center gap-2">
+              <span className="font-mono font-semibold text-[var(--color-brand-primary)]">
+                {totalCompletedCount}/{totalItemsCount} ({overallProgressPercent}%)
+              </span>
+              <div className="w-20 h-1.5 bg-[var(--color-subtle)] rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-[var(--color-brand-primary)] transition-all duration-300"
+                  style={{ width: `${overallProgressPercent}%` }}
+                />
+              </div>
+            </div>
           </div>
         </div>
-      </header>
+      </div>
 
       {/* Main Content */}
-      <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-3.5 sm:py-4 space-y-4">
+      <div className="max-w-4xl w-full mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-4">
         {/* Collapsible Panduan Tugas */}
         {showTasks && (
           <section className="bg-amber-50/80 border border-amber-200 rounded-2xl p-4 sm:p-5 space-y-3 shadow-xs">
@@ -841,7 +820,7 @@ export function MutholaahApp() {
             </div>
           </section>
         )}
-      </main>
+      </div>
 
       {hasWordOverrides && (
         <button
@@ -849,7 +828,7 @@ export function MutholaahApp() {
           onClick={() => setWordHarakatOverrides({})}
           title="Reset pilihan kata"
           aria-label="Reset pilihan kata"
-          className="fixed bottom-5 right-4 lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2 lg:right-5 z-40 inline-flex items-center justify-center gap-2 p-3 sm:px-4 sm:py-2.5 rounded-full bg-white/95 backdrop-blur-md text-emerald-800 border border-emerald-300 shadow-lg hover:bg-emerald-50 hover:border-emerald-400 hover:text-emerald-950 active:scale-95 transition-all cursor-pointer text-xs sm:text-sm font-semibold"
+          className="fixed bottom-20 right-4 lg:bottom-auto lg:top-1/2 lg:-translate-y-1/2 lg:right-5 z-40 inline-flex items-center justify-center gap-2 p-3 sm:px-4 sm:py-2.5 rounded-full bg-[var(--color-card)]/95 backdrop-blur-md text-[var(--color-brand-primary)] border border-[var(--color-strong)] shadow-lg hover:bg-[var(--color-tint)] active:scale-95 transition-all cursor-pointer text-xs sm:text-sm font-semibold"
         >
           <RotateCcw className="w-4 h-4 shrink-0" />
           <span className="hidden sm:inline whitespace-nowrap">
@@ -857,6 +836,6 @@ export function MutholaahApp() {
           </span>
         </button>
       )}
-    </div>
+    </StudentAppShell>
   );
 }

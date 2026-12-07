@@ -1,23 +1,27 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portal Pelajar Terdaftar (pelajar.html) — Tadribul Lughah</title>
-    <meta
-      name="description"
-      content="Halaman khusus pelajar yang sudah terdaftar dan memiliki akun pada Program Pembelajaran Bahasa Arab Tadribul Lughah (Level 1–4 Online Malam 20.00 – 22.00 WIB)."
-    />
-    <meta
-      property="og:title"
-      content="Portal Pelajar Terdaftar (pelajar.html) — Tadribul Lughah"
-    />
-    <meta
-      property="og:description"
-      content="Halaman terpisah khusus pelajar terdaftar yang telah memiliki akun resmi Tadribul Lughah."
-    />
+    <title>Portal Pelajar — Tadribul Lughah</title>
+    <meta name="description" content="Halaman khusus pelajar terdaftar pada Program Pembelajaran Bahasa Arab Tadribul Lughah (Level 1–4 Online Malam 20.00 – 22.00 WIB)." />
+    <meta property="og:title" content="Portal Pelajar — Tadribul Lughah" />
+    <meta property="og:description" content="Portal resmi pelajar terdaftar Program Pembelajaran Bahasa Arab Tadribul Lughah." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('tl_theme_mode_v1') === 'Dark') {
+            document.documentElement.setAttribute('data-theme', 'Dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
-  <body>
+  <body class="bg-canvas text-text-primary antialiased selection:bg-brand-primary selection:text-on-brand">
     <div id="pelajar-root"></div>
     <script type="module" src="/src/pelajar.tsx"></script>
   </body>

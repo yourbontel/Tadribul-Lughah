@@ -28,6 +28,8 @@ import {
 } from './data/arabicAcademyData';
 import { RegistrationWorkspace } from './components/RegistrationWorkspace';
 import { SuperAdminPanel } from './components/SuperAdminPanel';
+import { BrandLogo } from './components/BrandLogo';
+import { ThemeToggle } from './components/ThemeToggle';
 import { CpanelDbConfig } from './utils/cpanelSqlGenerator';
 import {
   cleanupStudentAccountAfterRegistrationDelete,
@@ -612,26 +614,26 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900">
-      {/* Top Bar Contract: Strictly 1 row, 3 zones separated by gap-8 */}
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-xs border-b border-slate-200">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-3.5 sm:py-4 flex flex-wrap items-center justify-between gap-3 sm:gap-8">
-          {/* Zone 1: Single text element wordmark */}
+    <div className="min-h-screen flex flex-col bg-[var(--color-canvas)] text-[var(--color-text-primary)]">
+      {/* Top Bar — FigCraft Page 3 Andalusia Royal Sapphire */}
+      <header className="sticky top-0 z-30 bg-[var(--color-card)]/95 backdrop-blur-md border-b border-[var(--color-subtle)]">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-[68px] flex items-center justify-between gap-3 sm:gap-6">
+          {/* Zone 1: VectorCraft Brand Lockup */}
           <a
             href="#/beranda"
             onClick={(e) => {
               e.preventDefault();
               navigateToPage('beranda');
             }}
-            className="text-lg font-bold tracking-tight text-slate-900 font-display whitespace-nowrap shrink-0"
+            className="shrink-0 focus:outline-none"
           >
-            Tadribul Lughah
+            <BrandLogo size="md" />
           </a>
 
-          {/* Zone 2: 5 concise single-line text navigation links */}
+          {/* Zone 2: Concise single-line navigation links */}
           <nav
             aria-label="Navigasi Halaman Utama"
-            className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600"
+            className="hidden md:flex items-center gap-7 text-sm font-medium"
           >
             {navItems.map((item) => {
               const isCurrent = activePage === item.id;
@@ -646,8 +648,8 @@ export default function App() {
                   }}
                   className={`transition-colors whitespace-nowrap shrink-0 underline-offset-8 ${
                     isCurrent
-                      ? 'text-emerald-900 font-semibold underline decoration-2 decoration-emerald-800'
-                      : 'text-slate-600 hover:text-slate-900 hover:underline'
+                      ? 'text-[var(--color-brand-primary)] font-semibold underline decoration-2 decoration-[var(--color-gold-bright)]'
+                      : 'text-[var(--color-secondary)] hover:text-[var(--color-text-primary)]'
                   }`}
                 >
                   {item.label}
@@ -656,19 +658,25 @@ export default function App() {
             })}
           </nav>
 
-          {/* Zone 3: Primary actions */}
+          {/* Zone 3: Theme Switch + Portal + Primary CTA */}
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            <div className="hidden sm:block">
+              <ThemeToggle variant="pill" />
+            </div>
+            <div className="sm:hidden">
+              <ThemeToggle variant="compact" />
+            </div>
             <a
-              href={isSuperAdmin ? '/superadmin.html' : '/login.html'}
-              className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 text-xs font-semibold rounded-lg border bg-emerald-50 text-emerald-900 border-emerald-200 hover:bg-emerald-100 transition-colors whitespace-nowrap shrink-0"
+              href={isSuperAdmin ? './superadmin.html' : './login.html'}
+              className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 text-xs font-semibold rounded-lg border bg-[var(--color-card)] text-[var(--color-text-primary)] border-[var(--color-strong)] hover:bg-[var(--color-elevated)] transition-colors whitespace-nowrap shrink-0"
             >
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>{isSuperAdmin ? 'Panel Superadmin' : 'Login Akun'}</span>
+              <ShieldCheck className="w-3.5 h-3.5 text-[var(--color-brand-primary)]" />
+              <span>{isSuperAdmin ? 'Panel Superadmin' : 'Portal Pelajar'}</span>
             </a>
             <button
               type="button"
               onClick={() => navigateToPage('pendaftaran')}
-              className="px-3.5 sm:px-4 py-2 text-xs font-semibold text-white bg-emerald-900 rounded-lg hover:bg-emerald-800 transition-colors whitespace-nowrap shrink-0"
+              className="hidden sm:inline-flex items-center px-4 py-2 text-xs font-semibold text-white bg-emerald-900 rounded-lg hover:bg-emerald-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               Daftar Program
             </button>
@@ -678,22 +686,22 @@ export default function App() {
 
       {/* Sub-Header Mobile Page Switcher + Active Page Breadcrumb (hidden on desktop Beranda) */}
       <div
-        className={`bg-white border-b border-slate-200 ${
+        className={`bg-[var(--color-card)] border-b border-[var(--color-subtle)] ${
           activePage === 'beranda' ? 'md:hidden' : ''
         }`}
       >
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-3">
           {/* Mobile Horizontal Page Links (visible on small viewports) */}
-          <div className="flex md:hidden items-center gap-1 overflow-x-auto py-1">
+          <div className="flex md:hidden items-center gap-1.5 overflow-x-auto py-0.5 w-full">
             {navItems.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => navigateToPage(item.id)}
-                className={`px-2.5 py-1 text-xs font-medium rounded-md whitespace-nowrap shrink-0 ${
+                className={`px-3 py-1.5 text-xs font-semibold rounded-full whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   activePage === item.id
-                    ? 'bg-slate-900 text-white'
-                    : 'text-slate-600 hover:bg-slate-100'
+                    ? 'bg-emerald-900 text-white'
+                    : 'text-[var(--color-secondary)] bg-[var(--color-elevated)] hover:text-[var(--color-text-primary)]'
                 }`}
               >
                 {item.label}
@@ -702,10 +710,10 @@ export default function App() {
           </div>
 
           {/* Desktop Page Context Indicator */}
-          <div className="hidden md:flex items-center gap-2 text-xs text-slate-500">
+          <div className="hidden md:flex items-center gap-2 text-xs text-[var(--color-muted)]">
             <span>Tadribul Lughah</span>
             <span aria-hidden="true">/</span>
-            <span className="font-semibold text-slate-900">
+            <span className="font-semibold text-[var(--color-text-primary)]">
               {activePage === 'beranda' && 'Halaman Beranda'}
               {activePage === 'kurikulum' &&
                 'Halaman Kurikulum Level 1–4 (Nahwu & Shorof)'}
@@ -723,54 +731,49 @@ export default function App() {
       {/* MULTI-PAGE VIEWPORT CONTENT */}
       <main className="flex-1">
         {/* =====================================================================
-            HALAMAN 1: BERANDA (HOME PAGE)
+            HALAMAN 1: BERANDA (HOME PAGE) — FigCraft Andalusia Royal Sapphire
            ===================================================================== */}
         {activePage === 'beranda' && (
           <>
-            {/* Hero Section: 2-Column Split with items-stretch + Full-Width 4-Column Pillar Strip Below */}
-            <section className="py-12 sm:py-16 lg:py-20 bg-white border-b border-slate-200">
-              <div className="max-w-[1200px] mx-auto px-6">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-                  {/* Left Column: Editorial Value Proposition (6 cols) */}
-                  <div className="lg:col-span-6 flex flex-col justify-between py-2">
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600 mb-4">
-                        <span className="font-semibold text-emerald-900">
-                          Program Pembelajaran Bahasa Arab Tadribul Lughah
-                        </span>
-                        <span aria-hidden="true">·</span>
-                        <span>Kelas Malam 20.00 – 22.00 WIB</span>
-                        <span aria-hidden="true">·</span>
-                        <span>Live Interaktif & Rekaman</span>
+            {/* Hero Section: 2-Column Split with VectorCraft Andalusian Illustration + 4-Column Bento Strip */}
+            <section className="py-10 sm:py-14 lg:py-16 bg-[var(--color-canvas)] border-b border-[var(--color-subtle)]">
+              <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                  {/* Left Column: Editorial Value Proposition (7 cols) */}
+                  <div className="lg:col-span-7 flex flex-col justify-between space-y-6 order-2 lg:order-1">
+                    <div className="space-y-4">
+                      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--color-tint)] text-[var(--color-brand-primary)] text-xs font-semibold tracking-wide w-fit">
+                        <span className="w-2 h-2 rounded-full bg-[var(--color-gold-bright)] shrink-0" />
+                        <span>KELAS MALAM ONLINE • 20.00–22.00 WIB • LIVE &amp; REKAMAN</span>
                       </div>
 
                       <p
                         dir="rtl"
-                        className="font-arabic text-2xl sm:text-3xl text-emerald-900 mb-3 text-left"
+                        className="font-arabic text-2xl sm:text-3xl text-[var(--color-brand-primary)] text-right sm:text-left"
                       >
                         بَرْنَامَجُ تَدْرِيبِ اللُّغَةِ العَرَبِيَّةِ — النَّحْوُ وَالصَّرْفُ التَّطْبِيقِيّ
                       </p>
 
-                      <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-semibold text-slate-900 tracking-tight leading-[1.15]">
-                        Program Tadribul Lughah: Belajar Nahwu (Level 1–3) & Shorof (Level 4) secara Online
+                      <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold text-[var(--color-text-primary)] tracking-tight leading-[1.16]">
+                        Belajar Nahwu (Level 1–3) &amp; Shorof (Level 4) secara Terstruktur
                       </h1>
 
-                      <p className="mt-5 text-base text-slate-600 leading-relaxed max-w-xl">
-                        Kurikulum bahasa Arab berjenjang yang dilaksanakan secara{' '}
-                        <strong>Online Live Interaktif</strong> khusus di{' '}
-                        <strong>malam hari pukul 20.00 – 22.00 WIB</strong>. Menuntaskan kaidah kalimat pada{' '}
-                        <strong>Level 1–3 (Nahwu)</strong> dan perubahan bentuk kata pada <strong>Level 4 (Shorof)</strong>. Rincian biaya pendidikan dan opsi cicilan dapat dilihat langsung pada bagian pendaftaran.
+                      <p className="text-sm sm:text-base text-[var(--color-secondary)] leading-relaxed max-w-xl">
+                        Kurikulum bahasa Arab online berjenjang khusus{' '}
+                        <strong className="text-[var(--color-text-primary)]">malam hari pukul 20.00 – 22.00 WIB</strong>. Menuntaskan kaidah kalimat pada{' '}
+                        <strong className="text-[var(--color-text-primary)]">Level 1–3 (Nahwu)</strong> dan perubahan bentuk kata pada{' '}
+                        <strong className="text-[var(--color-text-primary)]">Level 4 (Shorof)</strong>, dilengkapi modul digital, ujian pekanan, dan ruang Muthola&apos;ah berharokat adaptif.
                       </p>
                     </div>
 
-                    {/* Single Dominant CTA + Secondary Page Exploration Links */}
-                    <div className="mt-8 pt-6 border-t border-slate-200">
-                      <div className="flex flex-wrap items-center gap-4">
+                    {/* Primary + Secondary CTA */}
+                    <div className="pt-2 space-y-3">
+                      <div className="flex flex-wrap items-center gap-3">
                         {programs[0] && !isProgramHasAnyOpenSchedule(programs[0], schedules) ? (
                           <button
                             type="button"
                             onClick={() => navigateToPage('pendaftaran')}
-                            className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-slate-900 rounded-lg hover:bg-emerald-900 transition-colors whitespace-nowrap shrink-0"
+                            className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-emerald-900 rounded-xl hover:bg-emerald-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-sm"
                           >
                             {programs.some((p) => isProgramHasAnyOpenSchedule(p, schedules))
                               ? 'Pilih Level Pendaftaran Tersedia'
@@ -781,9 +784,9 @@ export default function App() {
                           <button
                             type="button"
                             onClick={() => navigateToPage('pendaftaran')}
-                            className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-emerald-900 rounded-lg hover:bg-emerald-800 transition-colors whitespace-nowrap shrink-0"
+                            className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-emerald-900 rounded-xl hover:bg-emerald-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-sm"
                           >
-                            Daftar Sekarang
+                            Daftar Angkatan Baru
                             <ArrowRight className="w-4 h-4" />
                           </button>
                         )}
@@ -791,108 +794,88 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => navigateToPage('kurikulum')}
-                          className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-medium text-slate-800 bg-slate-100 rounded-lg hover:bg-slate-200 transition-colors whitespace-nowrap shrink-0"
+                          className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-[var(--color-text-primary)] bg-[var(--color-card)] border border-[var(--color-strong)] rounded-xl hover:bg-[var(--color-elevated)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                         >
-                          Buka Halaman Kurikulum
+                          Eksplorasi Kurikulum
                         </button>
                       </div>
 
-                      <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--color-muted)]">
                         <span>
                           Level 1:{' '}
-                          {programs[0]?.scheduleDays || 'Kamis & Jumat'} (
-                          {programs[0]?.scheduleTime || '20.00 – 22.00 WIB'})
+                          <strong className="text-[var(--color-secondary)]">
+                            {programs[0]?.scheduleDays || 'Kamis & Jumat'} ({programs[0]?.scheduleTime || '20.00 – 22.00 WIB'})
+                          </strong>
                         </span>
                         <span aria-hidden="true">·</span>
                         <span>
                           Level 2:{' '}
-                          {programs[1]?.scheduleDays || 'Selasa & Rabu'} (
-                          {programs[1]?.scheduleTime || '20.00 – 22.00 WIB'})
+                          <strong className="text-[var(--color-secondary)]">
+                            {programs[1]?.scheduleDays || 'Selasa & Rabu'} ({programs[1]?.scheduleTime || '20.00 – 22.00 WIB'})
+                          </strong>
                         </span>
                       </div>
                     </div>
                   </div>
 
-                  {/* Right Column: High-Impact Architectural Photography (6 cols) */}
-                  <div className="lg:col-span-6 relative rounded-xl overflow-hidden border border-slate-200 min-h-[340px] lg:min-h-[460px] bg-slate-900 flex flex-col justify-end">
-                    {!brokenImages['hero'] ? (
+                  {/* Right Column: Bespoke VectorCraft Andalusian Arch & Kitab SVG (5 cols) */}
+                  <div className="lg:col-span-5 order-1 lg:order-2">
+                    <div className="tl-sapphire-surface relative rounded-2xl overflow-hidden border border-[#24376A] shadow-xl">
                       <img
                         src={HERO_IMAGE_PATH}
-                        alt="Suasana pembelajaran Program Tadribul Lughah"
-                        referrerPolicy="no-referrer"
-                        onError={() =>
-                          setBrokenImages((prev) => ({ ...prev, hero: true }))
-                        }
-                        className="absolute inset-0 w-full h-full lg:h-full object-cover"
+                        alt="Ilustrasi Lengkungan Andalusia, Rub el Hizb, dan Kitab Terbuka Tadribul Lughah"
+                        className="w-full h-auto block"
                       />
-                    ) : (
-                      <div className="absolute inset-0 bg-gradient-to-br from-emerald-950 via-slate-900 to-slate-950 flex items-center justify-center p-8 text-center">
-                        <div>
-                          <BookOpen className="w-12 h-12 text-emerald-400 mx-auto mb-3" />
-                          <p className="font-arabic text-3xl text-white">
-                            بَرْنَامَجُ تَدْرِيبِ اللُّغَةِ
-                          </p>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Measured Contrast Scrim for Media Overlay */}
-                    <div className="relative z-10 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-6 sm:p-8 pt-20 text-white">
-                      <p className="text-xs font-mono text-emerald-300">
-                        KELAS MALAM ONLINE (20.00 – 22.00 WIB) · LIVE INTERAKTIF
-                      </p>
-                      <p className="text-base sm:text-lg font-medium mt-1 leading-snug">
-                        Waktu belajar malam hari yang kondusif melalui sesi live interaktif beserta modul PDF dan rekaman ulang setiap pertemuan.
-                      </p>
                     </div>
                   </div>
                 </div>
 
-                {/* Full-Width 4-Column Curriculum Pillar Strip Below Hero Split */}
-                <div className="mt-12 pt-10 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                  {programs.slice(0, 4).map((prog) => (
-                    <div
-                      key={prog.id}
-                      className="flex flex-col justify-between space-y-3"
-                    >
-                      <div>
-                        <p
-                          className={`text-2xl sm:text-3xl font-bold font-mono tabular-nums ${
-                            prog.category === 'shorof'
-                              ? 'text-emerald-900'
-                              : 'text-slate-900'
-                          }`}
-                        >
-                          Level {prog.levelNumber} ·{' '}
-                          {prog.category === 'shorof' ? 'Shorof' : 'Nahwu'}
-                        </p>
-                        <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
-                          <strong className="text-emerald-900">
-                            {prog.angkatan || 'Angkatan 1'}
-                          </strong>{' '}
-                          ·{' '}
-                          <strong>
-                            {prog.scheduleDays} ({prog.scheduleTime})
-                          </strong>{' '}
-                          · {prog.title}
-                        </p>
+                {/* Full-Width 4-Column Curriculum Bento Cards (FigCraft Page 3) */}
+                <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {programs.slice(0, 4).map((prog) => {
+                    const isGoldAccent = prog.levelNumber === 1 || prog.category === 'shorof';
+                    return (
+                      <div
+                        key={prog.id}
+                        className="rounded-xl bg-[var(--color-card)] border border-[var(--color-subtle)] p-5 flex flex-col justify-between gap-4 hover:border-[var(--color-strong)] transition-colors shadow-2xs"
+                      >
+                        <div className="space-y-1.5">
+                          <p
+                            className={`text-[11px] font-bold uppercase tracking-wider font-mono ${
+                              isGoldAccent
+                                ? 'text-[var(--color-gold)]'
+                                : 'text-[var(--color-brand-primary)]'
+                            }`}
+                          >
+                            LEVEL 0{prog.levelNumber} • {prog.category === 'shorof' ? 'SHOROF' : prog.scheduleDays.toUpperCase()}
+                          </p>
+                          <h2 className="text-lg font-semibold text-[var(--color-text-primary)] leading-snug">
+                            {prog.title}
+                          </h2>
+                          <p className="text-xs text-[var(--color-secondary)] leading-relaxed">
+                            <strong className="text-[var(--color-brand-primary)]">
+                              {prog.angkatan || 'Angkatan 1'}
+                            </strong>{' '}
+                            · {prog.scheduleDays} ({prog.scheduleTime})
+                          </p>
+                        </div>
+                        {!isProgramHasAnyOpenSchedule(prog, schedules) ? (
+                          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-danger)]">
+                            Pendaftaran Level {prog.levelNumber} Ditutup (OFF)
+                          </span>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => handleChooseProgram(prog.id)}
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-brand-primary)] hover:underline underline-offset-4 w-fit cursor-pointer"
+                          >
+                            Daftar Level {prog.levelNumber}
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </button>
+                        )}
                       </div>
-                      {!isProgramHasAnyOpenSchedule(prog, schedules) ? (
-                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-700">
-                          Pendaftaran Level {prog.levelNumber} Ditutup (OFF)
-                        </span>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => handleChooseProgram(prog.id)}
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-900 hover:underline underline-offset-4 w-fit"
-                        >
-                          Daftar Level {prog.levelNumber}
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </button>
-                      )}
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             </section>
@@ -1639,23 +1622,21 @@ export default function App() {
           ))}
       </main>
 
-      {/* Quiet Institutional Footer with Multi-Page Links */}
-      <footer className="bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
+      {/* Royal Sapphire Institutional Footer */}
+      <footer className="tl-sapphire-surface py-12 border-t border-white/10">
         <div className="max-w-[1200px] mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-800">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/10">
             <div className="md:col-span-5 space-y-3">
-              <p className="text-lg font-bold text-white font-display">
-                Program Pembelajaran Bahasa Arab Tadribul Lughah
-              </p>
-              <p className="font-arabic text-xl text-emerald-400">
+              <BrandLogo size="md" inverted subtitle="Program Pembelajaran Bahasa Arab" />
+              <p className="font-arabic text-xl text-[var(--color-gold-bright)]">
                 بَرْنَامَجُ تَدْرِيبِ اللُّغَةِ العَرَبِيَّةِ — النَّحْوُ وَالصَّرْفُ
               </p>
-              <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
+              <p className="text-xs text-[var(--color-on-sidebar-muted)] leading-relaxed max-w-sm">
                 Kurikulum Pembelajaran Bahasa Arab Online Terstruktur: Level 1–3 Ilmu Nahwu dan Level 4 Ilmu Shorof. Rincian biaya pendidikan diinformasikan pada formulir pendaftaran.
               </p>
             </div>
 
-            <div className="md:col-span-4 space-y-2 text-xs">
+            <div className="md:col-span-4 space-y-2 text-xs text-[var(--color-on-sidebar-muted)]">
               <p className="font-semibold text-white">
                 Jadwal Kelas Malam Online (20.00 – 22.00 WIB)
               </p>
@@ -1670,16 +1651,16 @@ export default function App() {
                 {programs[1]?.scheduleTime || '20.00 – 22.00 WIB'})
               </p>
               <p>
-                Level 3 (Nahwu) & Level 4 (Shorof):{' '}
+                Level 3 (Nahwu) &amp; Level 4 (Shorof):{' '}
                 {programs[2]?.scheduleDays || 'Sabtu & Ahad'} (
                 {programs[2]?.scheduleTime || '20.00 – 22.00 WIB'})
               </p>
-              <p className="font-mono text-slate-300 pt-1">
+              <p className="font-mono text-white/90 pt-1">
                 Email: admisi@tadribullughah.or.id · WhatsApp Admin: 0812-7918-4402
               </p>
             </div>
 
-            <div className="md:col-span-3 space-y-2 text-xs">
+            <div className="md:col-span-3 space-y-2 text-xs text-[var(--color-on-sidebar-muted)]">
               <p className="font-semibold text-white">Daftar Halaman Website</p>
               <ul className="space-y-1.5">
                 {navItems.map((item) => (
@@ -1687,7 +1668,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => navigateToPage(item.id)}
-                      className={`hover:text-white transition-colors ${
+                      className={`hover:text-white transition-colors cursor-pointer ${
                         activePage === item.id ? 'text-white font-semibold' : ''
                       }`}
                     >
@@ -1697,8 +1678,8 @@ export default function App() {
                 ))}
                 <li className="pt-1">
                   <a
-                    href="/pelajar.html"
-                    className="inline-flex items-center gap-1.5 font-medium text-emerald-400 hover:text-emerald-300 transition-colors"
+                    href="./pelajar.html"
+                    className="inline-flex items-center gap-1.5 font-medium text-[var(--color-gold-bright)] hover:underline transition-colors"
                   >
                     <BookOpen className="w-3.5 h-3.5" />
                     Portal Pelajar
@@ -1706,8 +1687,8 @@ export default function App() {
                 </li>
                 <li>
                   <a
-                    href="/login.html"
-                    className="inline-flex items-center gap-1.5 font-medium text-emerald-400 hover:text-emerald-300 transition-colors"
+                    href="./login.html"
+                    className="inline-flex items-center gap-1.5 font-medium text-[var(--color-gold-bright)] hover:underline transition-colors"
                   >
                     <ShieldCheck className="w-3.5 h-3.5" />
                     Login Akun
@@ -1717,12 +1698,12 @@ export default function App() {
             </div>
           </div>
 
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--color-on-sidebar-muted)]">
             <p>
               © {new Date().getFullYear()} Program Tadribul Lughah. Seluruh hak cipta dilindungi undang-undang.
             </p>
             <p>
-              Kelas Online Malam (20.00 – 22.00 WIB) · Level 1–3 Ilmu Nahwu & Level 4 Ilmu Shorof
+              Kelas Online Malam (20.00 – 22.00 WIB) · Level 1–3 Ilmu Nahwu &amp; Level 4 Ilmu Shorof
             </p>
           </div>
         </div>

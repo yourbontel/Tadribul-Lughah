@@ -4,6 +4,8 @@
  */
 
 import React, { useState, useEffect } from 'react';
+import { StudentAppShell } from './components/StudentAppShell';
+
 import {
   PROGRAM_TRACKS,
   CLASS_SCHEDULES,
@@ -741,76 +743,55 @@ export default function ModuleReaderApp() {
   const nextPekan = selectedPekan < allPekanList.length ? selectedPekan + 1 : null;
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col font-sans">
+    <StudentAppShell
+      activePage="materi"
+      pageTitle={`Materi & Modul — ${activeProgram.code} Pekan ${pekanData.pekanNumber}`}
+      pageSubtitle={`${activeProgram.title} (${activeProgram.category === 'shorof' ? 'Shorof' : 'Nahwu'})`}
+      headerRight={
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={handleToggleComplete}
+            className={`hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors cursor-pointer ${
+              isPekanDone
+                ? 'bg-[var(--color-success-soft)] text-[var(--color-success)] border-[var(--color-subtle)]'
+                : 'bg-[var(--color-card)] text-[var(--color-text-primary)] border-[var(--color-strong)] hover:bg-[var(--color-elevated)]'
+            }`}
+          >
+            <CheckCircle2 className="w-3.5 h-3.5" />
+            <span>{isPekanDone ? 'Pekan Tuntas ✓' : 'Tandai Tuntas'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleDownloadNotes}
+            className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-emerald-900 hover:bg-emerald-800 rounded-lg transition-colors cursor-pointer"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>Unduh (.TXT)</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="hidden md:inline-flex p-1.5 text-[var(--color-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-elevated)] rounded-lg transition-colors cursor-pointer"
+            title="Cetak Halaman Materi"
+          >
+            <Printer className="w-4 h-4" />
+          </button>
+        </div>
+      }
+    >
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed top-5 right-5 z-50 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-xl text-xs flex items-center gap-3 border border-slate-700 animate-in fade-in slide-in-from-top-2">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+        <div className="fixed top-5 right-5 z-50 tl-sapphire-surface px-5 py-3 rounded-xl shadow-xl text-xs flex items-center gap-3 border border-white/15 animate-in fade-in slide-in-from-top-2">
+          <CheckCircle2 className="w-4 h-4 text-[var(--color-gold-bright)] shrink-0" />
           <span>{toastMessage}</span>
         </div>
       )}
 
-      {/* Header Halaman Terpisah: materi.html */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
-        <div className="max-w-[1240px] mx-auto px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <a
-              href="./pelajar.html"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-emerald-950 bg-emerald-100/80 hover:bg-emerald-200 rounded-lg transition-colors shrink-0"
-              title="Kembali ke Portal Pelajar"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>← Kembali ke Portal Pelajar (pelajar.html)</span>
-            </a>
-            <span className="hidden md:inline text-slate-300">|</span>
-            <div className="hidden md:flex items-center gap-2 text-xs font-mono text-slate-600">
-              <span className="font-semibold text-slate-900">materi.html</span>
-              <span>·</span>
-              <span className="text-emerald-900 font-semibold">{activeProgram.code} ({activeProgram.category === 'shorof' ? 'Shorof' : 'Nahwu'})</span>
-              <span>·</span>
-              <span className="text-emerald-900 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                Pekan {pekanData.pekanNumber}
-              </span>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={handleToggleComplete}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors ${
-                isPekanDone
-                  ? 'bg-emerald-100 text-emerald-900 border-emerald-300 hover:bg-emerald-200'
-                  : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
-              }`}
-            >
-              <CheckCircle2 className={`w-3.5 h-3.5 ${isPekanDone ? 'text-emerald-800' : 'text-slate-400'}`} />
-              <span>{isPekanDone ? 'Pekan Ini Tuntas ✓' : 'Tandai Tuntas'}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={handleDownloadNotes}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Unduh Rangkuman (.TXT)</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => window.print()}
-              className="p-1.5 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors"
-              title="Cetak Halaman Materi"
-            >
-              <Printer className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-      </header>
-
       {/* Sub-Header: Level Switcher & Pekan Selector */}
-      <section className="bg-white border-b border-slate-200 py-3 shadow-2xs">
+      <section className="bg-[var(--color-card)] border-b border-[var(--color-subtle)] py-3 shadow-2xs">
         <div className="max-w-[1240px] mx-auto px-6 space-y-3">
           {/* Level Switcher */}
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -2076,6 +2057,6 @@ export default function ModuleReaderApp() {
           </div>
         </div>
       )}
-    </div>
+    </StudentAppShell>
   );
 }

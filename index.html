@@ -3,19 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ma'had Al-Bayan — Pendaftaran Pembelajaran Bahasa Arab</title>
-    <meta name="description" content="Portal pendaftaran resmi, tes penempatan (placement test) interaktif, dan informasi kurikulum pembelajaran Bahasa Arab Fusha, Turats, dan Percakapan." />
-    <meta property="og:title" content="Ma'had Al-Bayan — Pendaftaran Pembelajaran Bahasa Arab" />
-    <meta property="og:description" content="Portal pendaftaran resmi, tes penempatan (placement test) interaktif, dan informasi kurikulum pembelajaran Bahasa Arab Fusha, Turats, dan Percakapan." />
+    <title>Tadribul Lughah — Program Pembelajaran Bahasa Arab Online</title>
+    <meta name="description" content="Portal pendaftaran resmi, informasi kurikulum, jadwal kelas malam, dan ruang belajar Program Pembelajaran Bahasa Arab Tadribul Lughah (Level 1–4 Nahwu & Shorof)." />
+    <meta property="og:title" content="Tadribul Lughah — Program Pembelajaran Bahasa Arab Online" />
+    <meta property="og:description" content="Portal pendaftaran resmi, informasi kurikulum, jadwal kelas malam, dan ruang belajar Program Pembelajaran Bahasa Arab Tadribul Lughah (Level 1–4 Nahwu & Shorof)." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('tl_theme_mode_v1') === 'Dark') {
+            document.documentElement.setAttribute('data-theme', 'Dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
-  <body class="bg-[#FAF8F5] text-stone-900 antialiased selection:bg-emerald-900 selection:text-stone-50">
+  <body class="bg-canvas text-text-primary antialiased selection:bg-brand-primary selection:text-on-brand">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-
