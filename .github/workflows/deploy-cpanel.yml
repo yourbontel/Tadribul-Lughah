@@ -1,0 +1,155 @@
+name: Deploy to cPanel (SSH)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-cpanel-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    name: Build & Deploy ke cPanel via SSH
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check (TypeScript)
+        run: npm run lint
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Prepare dist/ (ensure .htaccess & preserve live JSON data)
+        run: node scripts/deploy-to-cpanel.js --skip-build --prepare-only
+
+      - name: Deploy dist/ ke cPanel via SSH (rsync)
+        shell: bash
+        env:
+          CPANEL_SSH_HOST: ${{ secrets.CPANEL_SSH_HOST || vars.CPANEL_SSH_HOST }}
+          CPANEL_SSH_USER: ${{ secrets.CPANEL_SSH_USER || vars.CPANEL_SSH_USER }}
+          CPANEL_SSH_KEY: ${{ secrets.CPANEL_SSH_KEY }}
+          CPANEL_SSH_PORT: ${{ secrets.CPANEL_SSH_PORT || vars.CPANEL_SSH_PORT || '22' }}
+          CPANEL_REMOTE_DIR: ${{ secrets.CPANEL_REMOTE_DIR || vars.CPANEL_REMOTE_DIR || 'public_html' }}
+        run: |
+          set -euo pipefail
+
+          # 1. Validasi GitHub Secrets wajib
+          MISSING=""
+          [ -z "${CPANEL_SSH_HOST:-}" ] && MISSING="$MISSING CPANEL_SSH_HOST"
+          [ -z "${CPANEL_SSH_USER:-}" ] && MISSING="$MISSING CPANEL_SSH_USER"
+          [ -z "${CPANEL_SSH_KEY:-}" ] && MISSING="$MISSING CPANEL_SSH_KEY"
+          if [ -n "$MISSING" ]; then
+            echo "::error::GitHub Secrets SSH belum lengkap:$MISSING"
+            echo "Tambahkan di Repository Settings -> Secrets and variables -> Actions:"
+            echo "  Wajib   : CPANEL_SSH_HOST, CPANEL_SSH_USER, CPANEL_SSH_KEY"
+            echo "  Opsional: CPANEL_SSH_PORT (default 22), CPANEL_REMOTE_DIR (default public_html)"
+            exit 1
+          fi
+
+          # 2. Siapkan SSH private key dengan aman (normalisasi CRLF & trailing newline)
+          mkdir -p "$HOME/.ssh"
+          chmod 700 "$HOME/.ssh"
+          KEY_FILE="$HOME/.ssh/id_cpanel_deploy"
+          trap 'rm -f "$KEY_FILE"' EXIT
+
+          printf '%s\n' "$CPANEL_SSH_KEY" | tr -d '\r' > "$KEY_FILE"
+          chmod 600 "$KEY_FILE"
+
+          if ! ssh-keygen -y -P "" -f "$KEY_FILE" >/dev/null 2>&1; then
+            echo "::error::Format CPANEL_SSH_KEY tidak valid atau SSH key masih memakai passphrase. Buat SSH key tanpa passphrase."
+            exit 1
+          fi
+
+          # 3. Normalisasi port dan direktori tujuan di cPanel
+          SSH_PORT="${CPANEL_SSH_PORT:-22}"
+          REMOTE_DIR="${CPANEL_REMOTE_DIR:-public_html}"
+          REMOTE_DIR="${REMOTE_DIR#~/}"
+          REMOTE_DIR="${REMOTE_DIR%/}"
+          if [ -z "$REMOTE_DIR" ] || [ "$REMOTE_DIR" = "~" ]; then
+            REMOTE_DIR="public_html"
+          fi
+          case "$REMOTE_DIR" in
+            *"'"*)
+              echo "::error::CPANEL_REMOTE_DIR tidak boleh mengandung karakter petik tunggal."
+              exit 1
+              ;;
+          esac
+
+          SSH_OPTS=(
+            -p "$SSH_PORT"
+            -i "$KEY_FILE"
+            -o BatchMode=yes
+            -o StrictHostKeyChecking=accept-new
+            -o ConnectTimeout=20
+            -o ServerAliveInterval=15
+          )
+          SSH_CMD="ssh -p ${SSH_PORT} -i ${KEY_FILE} -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 -o ServerAliveInterval=15"
+          REMOTE_TARGET="${CPANEL_SSH_USER}@${CPANEL_SSH_HOST}"
+
+          echo "Menghubungkan ke ${REMOTE_TARGET}:${SSH_PORT} (tujuan: ${REMOTE_DIR}/)..."
+          ssh "${SSH_OPTS[@]}" "$REMOTE_TARGET" "mkdir -p -- '${REMOTE_DIR}'"
+
+          # 4. Sinkronisasi dist/ ke cPanel tanpa mengubah permission public_html & tanpa menimpa data live .json
+          if ssh "${SSH_OPTS[@]}" "$REMOTE_TARGET" "command -v rsync >/dev/null 2>&1"; then
+            echo "Menggunakan rsync over SSH ke ${REMOTE_DIR}/ ..."
+            rsync -rlvz --checksum --no-perms --no-owner --no-group --omit-dir-times \
+              --exclude='program_states.json' \
+              --exclude='custom_materi.json' \
+              --exclude='quiz_scores.json' \
+              --exclude='registrations.json' \
+              --exclude='pekan_unlock.json' \
+              --exclude='attendance.json' \
+              --exclude='student_accounts.json' \
+              --exclude='attendance_unlock.json' \
+              --exclude='gemini_config.json' \
+              --exclude='finance_expenses.json' \
+              --exclude='mutolaah_progress.json' \
+              -e "$SSH_CMD" \
+              dist/ "${REMOTE_TARGET}:${REMOTE_DIR}/"
+          elif ssh "${SSH_OPTS[@]}" "$REMOTE_TARGET" "command -v tar >/dev/null 2>&1"; then
+            echo "Menggunakan tar terkompresi over SSH ke ${REMOTE_DIR}/ ..."
+            tar -czf - \
+              --exclude='program_states.json' \
+              --exclude='custom_materi.json' \
+              --exclude='quiz_scores.json' \
+              --exclude='registrations.json' \
+              --exclude='pekan_unlock.json' \
+              --exclude='attendance.json' \
+              --exclude='student_accounts.json' \
+              --exclude='attendance_unlock.json' \
+              --exclude='gemini_config.json' \
+              --exclude='finance_expenses.json' \
+              --exclude='mutolaah_progress.json' \
+              -C dist . \
+              | ssh "${SSH_OPTS[@]}" "$REMOTE_TARGET" \
+                  "tar --no-same-owner --no-same-permissions --no-overwrite-dir -xzf - -C '${REMOTE_DIR}'"
+          else
+            echo "Fallback menggunakan scp ke ${REMOTE_DIR}/ ..."
+            scp -r -P "$SSH_PORT" -i "$KEY_FILE" \
+              -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 \
+              dist/. "${REMOTE_TARGET}:${REMOTE_DIR}/"
+          fi
+
+          # 5. Pastikan permission file web inti aman untuk Apache / suPHP cPanel
+          ssh "${SSH_OPTS[@]}" "$REMOTE_TARGET" "cd -- '${REMOTE_DIR}' && chmod 644 api.php .htaccess *.html 2>/dev/null || true; chmod -R u=rwX,go=rX assets 2>/dev/null || true"
+
+          echo "Deploy ke cPanel via SSH selesai!"
