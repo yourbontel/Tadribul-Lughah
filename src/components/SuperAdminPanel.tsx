@@ -194,6 +194,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
   const [internalIsNavHidden, setInternalIsNavHidden] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
     try {
+      if (window.innerWidth < 1024) return true;
       return window.localStorage.getItem(SUPERADMIN_NAV_HIDDEN_STORAGE_KEY) === 'true';
     } catch {
       return false;
@@ -2794,285 +2795,351 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
     }
   };
 
+  const superadminNavItems = [
+    { id: 'schedules' as const, shortLabel: 'Jadwal', label: '1. Edit Jadwal Kelas', icon: Calendar, count: schedules.length, extra: 0 },
+    { id: 'kurikulum' as const, shortLabel: 'Kurikulum', label: '2. Detail Level & Kurikulum', icon: BookOpen, count: programs.length, extra: 0 },
+    { id: 'registrations' as const, shortLabel: 'Pendaftar', label: '3. Data Pendaftar', icon: Users, count: registrations.length, extra: unselectedStudentAccounts.length },
+    { id: 'keuangan' as const, shortLabel: 'Keuangan', label: '4. Laporan Keuangan', icon: Receipt, count: null as number | null, extra: 0 },
+    { id: 'materi' as const, shortLabel: 'Materi & Kuis', label: '5. Video, Materi & Latihan', icon: Video, count: null as number | null, extra: 0 },
+    { id: 'cpanel-sql' as const, shortLabel: 'SQL & cPanel', label: '6. Database SQL & ZIP cPanel', icon: Database, count: null as number | null, extra: 0 }
+  ];
+
+  const handleSelectNavTab = (tabId: typeof activeTab) => {
+    setActiveTab(tabId);
+    if (typeof window !== 'undefined' && window.innerWidth < 1024 && !isNavHidden) {
+      handleToggleNavHidden();
+    }
+  };
+
   return (
     <section
       aria-labelledby="superadmin-page-title"
-      className={pageMode === 'edit-jadwal' ? 'py-6 sm:py-8 bg-[var(--color-canvas)] min-h-[calc(100vh-80px)]' : 'py-6 sm:py-8 bg-[var(--color-canvas)] min-h-[calc(100vh-140px)]'}
+      className={
+        pageMode === 'edit-jadwal'
+          ? 'py-6 sm:py-8 bg-[var(--color-canvas)] min-h-[calc(100vh-64px)]'
+          : 'bg-[var(--color-canvas)] min-h-[calc(100vh-64px)] flex items-stretch'
+      }
     >
-      <div className={pageMode === 'edit-jadwal' ? 'max-w-[1200px] mx-auto px-4 sm:px-6 space-y-6' : 'max-w-[1380px] mx-auto px-4 sm:px-6 space-y-6'}>
-        {pageMode !== 'edit-jadwal' && (
-          <>
-            {/* Clean Superadmin Workspace Header */}
-            <div className="bg-white rounded-none border border-[var(--color-rule)] p-5 sm:p-6 shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-              <div className="space-y-1.5">
-                <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-mono font-semibold text-emerald-900">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
-                  <span>PUSAT KENDALI SUPERADMIN · TADRIBUL LUGHAH</span>
-                </div>
-                <h1
-                  id="superadmin-page-title"
-                  className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900"
-                >
-                  Dashboard Manajemen Superadmin
-                </h1>
-                <p className="text-xs sm:text-sm text-slate-600 max-w-2xl leading-relaxed">
-                  Kelola jadwal kelas malam online (20.00 – 22.00 WIB), kurikulum Level 1–4, data peserta, laporan keuangan, serta materi &amp; database cPanel.
+      {/* Floating Status Toast (Tunggal agar tata letak tidak melompat) */}
+      {statusMessage && (
+        <div
+          role="status"
+          aria-live="polite"
+          className={`fixed bottom-5 right-5 z-[70] max-w-md w-[calc(100vw-2.5rem)] p-4 rounded-none bg-[var(--color-obsidian)] text-[var(--color-on-obsidian)] border border-[var(--color-strong)] border-l-[4px] flex items-start gap-3 text-xs sm:text-sm animate-in fade-in duration-150 ${
+            statusMessage.type === 'success'
+              ? 'border-l-[var(--color-success)]'
+              : 'border-l-[var(--color-danger)]'
+          }`}
+        >
+          {statusMessage.type === 'success' ? (
+            <CheckCircle2 className="w-5 h-5 text-[var(--color-success)] shrink-0 mt-0.5" />
+          ) : (
+            <AlertCircle className="w-5 h-5 text-[var(--color-danger)] shrink-0 mt-0.5" />
+          )}
+          <div className="flex-1 space-y-0.5">
+            <p
+              className={`font-bold text-[11px] uppercase tracking-[0.12em] ${
+                statusMessage.type === 'success' ? 'text-[var(--color-success)]' : 'text-[var(--color-danger)]'
+              }`}
+            >
+              {statusMessage.type === 'success' ? 'Berhasil Disimpan' : 'Perhatian'}
+            </p>
+            <p className="font-medium leading-snug">{statusMessage.text}</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setStatusMessage(null)}
+            className="p-1 rounded-none text-[var(--color-on-obsidian-muted)] hover:text-[var(--color-on-obsidian)] hover:bg-white/10 transition-colors cursor-pointer shrink-0"
+            title="Tutup notifikasi"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
+
+      {/* Docked Architectural Left Rail (Desktop >= 1024px) & Slide-over Drawer (< 1024px) */}
+      {pageMode !== 'edit-jadwal' && (
+        <>
+          {/* Mobile/Tablet Backdrop Overlay ONLY (< 1024px) */}
+          <div
+            aria-hidden="true"
+            onClick={handleToggleNavHidden}
+            className={`fixed inset-0 z-40 bg-black/45 backdrop-blur-[1px] transition-opacity duration-200 lg:hidden ${
+              isNavHidden ? 'opacity-0 pointer-events-none' : 'opacity-100'
+            }`}
+          />
+
+          {/* Sidebar Rail: Docked on Desktop (no overlay!), Drawer on Mobile */}
+          <aside
+            aria-hidden={isNavHidden}
+            className={`fixed top-16 left-0 z-50 h-[calc(100vh-64px)] bg-[var(--color-rail)] border-r border-[var(--color-rule)] transition-all duration-200 ease-out overflow-y-auto lg:sticky lg:top-16 lg:z-20 lg:translate-x-0 ${
+              isNavHidden
+                ? '-translate-x-full opacity-0 pointer-events-none lg:w-0 lg:min-w-0 lg:border-r-0 lg:overflow-hidden'
+                : 'translate-x-0 opacity-100 w-[264px] max-w-[85vw] lg:w-[236px] lg:shrink-0'
+            }`}
+          >
+            <div className="flex flex-col h-full min-w-[236px]">
+              <div className="px-5 py-4 border-b border-[var(--color-rule)]">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]">
+                  Operasional Akademik
+                </p>
+                <p className="font-display font-bold text-sm text-[var(--color-primary)] mt-0.5 truncate">
+                  Pusat Manajemen Program
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-                {!onNavigateHome && onClose && (
+              <nav
+                aria-label="Navigasi Panel Superadmin"
+                className="flex-1 py-3 space-y-0.5"
+              >
+                {superadminNavItems.map((item) => {
+                  const Icon = item.icon;
+                  const isActive = activeTab === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => handleSelectNavTab(item.id)}
+                      className={`w-full flex items-center justify-between gap-2 px-5 py-2.5 text-xs border-l-[3px] transition-colors cursor-pointer text-left ${
+                        isActive
+                          ? 'bg-[var(--color-accent-soft)] text-[var(--color-accent)] font-bold border-[var(--color-accent)]'
+                          : 'border-transparent text-[var(--color-secondary)] hover:bg-[var(--color-elevated)] hover:text-[var(--color-primary)] font-medium'
+                      }`}
+                    >
+                      <span className="flex items-center gap-2.5 min-w-0">
+                        <Icon className="w-4 h-4 shrink-0" />
+                        <span className="leading-snug truncate">{item.label}</span>
+                      </span>
+                      <span className="flex items-center gap-1.5 shrink-0 tabular-nums">
+                        {item.extra > 0 && (
+                          <span className="px-1.5 py-0.5 text-[11px] font-bold bg-[var(--color-warning-soft)] text-[var(--color-warning)] border border-[var(--color-warning)]/35">
+                            +{item.extra}
+                          </span>
+                        )}
+                        {item.count !== null && (
+                          <span className={`text-[11px] font-semibold ${isActive ? 'text-[var(--color-accent)]' : 'text-[var(--color-muted)]'}`}>
+                            {item.count}
+                          </span>
+                        )}
+                      </span>
+                    </button>
+                  );
+                })}
+              </nav>
+
+              <div className="p-4 border-t border-[var(--color-rule)] space-y-2">
+                <ThemeToggle variant="sidebar" />
+                {isSuperAdmin && (
                   <button
                     type="button"
-                    onClick={handleBackAction}
-                    className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-[var(--color-rule)] rounded-none transition-colors cursor-pointer"
+                    disabled={isSaving}
+                    onClick={handleResetDefaults}
+                    className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-[var(--color-primary)] bg-[var(--color-card)] hover:bg-[var(--color-elevated)] border border-[var(--color-rule)] transition-colors cursor-pointer disabled:opacity-50"
                   >
-                    <ArrowLeft className="w-3.5 h-3.5" />
-                    <span>Kembali</span>
+                    <RotateCcw className="w-3.5 h-3.5" />
+                    <span>Sinkronkan Data Standar</span>
                   </button>
                 )}
-
-                {currentUser ? (
+                {currentUser && (
                   <button
                     type="button"
                     onClick={onLogout}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-rose-800 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-none transition-colors cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-[var(--color-danger)] bg-[var(--color-danger-soft)] hover:bg-[var(--color-danger)] hover:text-white border border-[var(--color-danger)]/35 transition-colors cursor-pointer"
                   >
                     <LogOut className="w-3.5 h-3.5" />
-                    <span>Keluar Sesi Superadmin</span>
+                    <span>Keluar Sesi</span>
                   </button>
-                ) : (
-                  <a
-                    href="./login.html?role=superadmin"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-emerald-900 hover:bg-emerald-800 rounded-none transition-colors"
-                  >
-                    <ShieldCheck className="w-3.5 h-3.5" />
-                    <span>Masuk ke Portal Login</span>
-                  </a>
                 )}
               </div>
             </div>
+          </aside>
+        </>
+      )}
 
-        {/* 4-Column KPI Summary Strip */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-white border border-[var(--color-rule)] rounded-none p-5 space-y-1.5">
-            <span className="text-xs font-mono text-slate-500">
-              01. KURIKULUM AKTIF
-            </span>
-            <p className="text-2xl font-bold font-mono tabular-nums text-slate-900">
-              {programs.length} Level
-            </p>
-            <p className="text-xs text-slate-600">
-              Level 1–3 Nahwu & Level 4 Shorof ({formatIDR(programs[0]?.tuitionIDR || 510000)}/Level · Cicilan 6x)
-            </p>
-          </div>
-
-          <div className="bg-white border border-[var(--color-rule)] rounded-none p-5 space-y-1.5">
-            <span className="text-xs font-mono text-slate-500">
-              02. JADWAL KELAS MALAM
-            </span>
-            <p className="text-2xl font-bold font-mono tabular-nums text-slate-900">
-              {schedules.length} Kelas
-            </p>
-            <p className="text-xs text-slate-600">
-              Online Zoom · Pukul 20.00 – 22.00 WIB
-            </p>
-          </div>
-
-          <div className="bg-white border border-[var(--color-rule)] rounded-none p-5 space-y-1.5">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-mono text-slate-500">
-                03. DATA PENDAFTAR
-              </span>
-              {unselectedStudentAccounts.length > 0 && (
-                <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-100 text-amber-900 border border-amber-300">
-                  +{unselectedStudentAccounts.length} Belum Pilih Lv
-                </span>
-              )}
+      {/* Main Content Workspace */}
+      <div className={pageMode === 'edit-jadwal' ? 'max-w-[1200px] mx-auto px-4 sm:px-6 space-y-6 w-full' : 'flex-1 min-w-0 flex flex-col'}>
+        {/* Compact Horizontal Hairline Quick Tab Strip (Mobile/Tablet or when Desktop Rail Collapsed) */}
+        {pageMode !== 'edit-jadwal' && (
+          <div className={`${isNavHidden ? 'block' : 'lg:hidden'} bg-[var(--color-rail)] border-b border-[var(--color-rule)] sticky top-16 z-20`}>
+            <div className="max-w-[1240px] mx-auto px-3.5 sm:px-6 flex items-center gap-1 overflow-x-auto no-scrollbar">
+              {superadminNavItems.map((item) => {
+                const Icon = item.icon;
+                const isActive = activeTab === item.id;
+                return (
+                  <button
+                    key={`mobile-tab-${item.id}`}
+                    type="button"
+                    onClick={() => setActiveTab(item.id)}
+                    className={`inline-flex items-center gap-1.5 px-3 py-3 text-xs border-b-2 whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                      isActive
+                        ? 'border-[var(--color-accent)] text-[var(--color-accent)] font-bold'
+                        : 'border-transparent text-[var(--color-secondary)] hover:text-[var(--color-primary)] font-medium'
+                    }`}
+                  >
+                    <Icon className="w-3.5 h-3.5 shrink-0" />
+                    <span>{item.shortLabel}</span>
+                    {item.count !== null && (
+                      <span className="text-[11px] font-mono tabular-nums opacity-75">
+                        ({item.count})
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
             </div>
-            <p className="text-2xl font-bold font-mono tabular-nums text-emerald-900">
-              {registrations.length} Peserta
-            </p>
-            <p className="text-xs text-slate-600">
-              {unselectedStudentAccounts.length > 0
-                ? `${unselectedStudentAccounts.length} akun terdaftar belum memilih level`
-                : 'Tersinkronisasi ke Database & SQL cPanel'}
-            </p>
           </div>
-
-          <div className="bg-white border border-[var(--color-rule)] rounded-none p-5 space-y-1.5 flex flex-col justify-between">
-            <div>
-              <span className="text-xs font-mono text-slate-500">
-                04. SERVER HOSTING CPANEL
-              </span>
-              <p className="text-lg font-bold font-mono text-emerald-900 mt-0.5">
-                Live di cPanel
-              </p>
-            </div>
-            <a
-              href="https://elmumtaz.web-id.id"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-900 hover:underline pt-1"
-            >
-              <ExternalLink className="w-3.5 h-3.5" />
-              Buka elmumtaz.web-id.id
-            </a>
-          </div>
-        </div>
-          </>
         )}
 
-        {/* Main Workspace Container */}
-        <div className="space-y-6">
-          {/* Floating Status Toast (Tunggal agar tata letak tidak melompat) */}
-          {statusMessage && (
-            <div
-              role="status"
-              aria-live="polite"
-              className={`fixed bottom-5 right-5 z-[70] max-w-md w-[calc(100vw-2.5rem)] p-4 rounded-none border-2 shadow-none flex items-start gap-3 text-xs sm:text-sm animate-in fade-in duration-150 ${
-                statusMessage.type === 'success'
-                  ? 'bg-emerald-950 text-white border-emerald-500'
-                  : 'bg-rose-950 text-white border-rose-500'
-              }`}
-            >
-              {statusMessage.type === 'success' ? (
-                <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-              ) : (
-                <AlertCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
-              )}
-              <div className="flex-1 space-y-0.5">
-                <p
-                  className={`font-bold text-[11px] uppercase tracking-wider ${
-                    statusMessage.type === 'success' ? 'text-emerald-300' : 'text-rose-300'
-                  }`}
-                >
-                  {statusMessage.type === 'success' ? 'Berhasil Disimpan' : 'Perhatian'}
-                </p>
-                <p className="font-medium leading-snug">{statusMessage.text}</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setStatusMessage(null)}
-                className="p-1 rounded-none text-white/70 hover:text-white hover:bg-white/10 transition-colors cursor-pointer shrink-0"
-                title="Tutup notifikasi"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-          )}
-
-          {/* Layout Workspace: Navigasi Mengambang + Konten Utama Full Width */}
-          <div className="space-y-6">
-            {pageMode !== 'edit-jadwal' && (
-              <>
-                <div
-                  aria-hidden="true"
-                  onClick={handleToggleNavHidden}
-                  className={`fixed inset-0 z-40 bg-slate-950/25 backdrop-blur-[1px] transition-opacity duration-300 ease-out ${
-                    isNavHidden ? 'opacity-0 pointer-events-none' : 'opacity-100'
-                  }`}
-                />
-                <aside
-                  aria-hidden={isNavHidden}
-                  className={`fixed top-[64px] left-0 z-50 w-[264px] max-w-[85vw] h-[calc(100vh-64px)] overflow-y-auto transition-all duration-200 ease-out bg-[var(--color-rail)] border-r border-[var(--color-rule)] ${
-                    isNavHidden
-                      ? '-translate-x-full opacity-0 pointer-events-none'
-                      : 'translate-x-0 opacity-100'
-                  }`}
-                >
-                  <div className="flex flex-col h-full">
-                  <div className="px-5 py-4 border-b border-[var(--color-rule)]">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-[var(--color-accent)]">
-                      Operasional Akademik
-                    </p>
-                    <p className="font-display font-bold text-sm text-[var(--color-primary)] mt-0.5 truncate">
-                      Pusat Manajemen Program
-                    </p>
-                  </div>
-
-                  <nav
-                    aria-label="Navigasi Panel Superadmin"
-                    className="flex-1 py-3 space-y-0.5"
+        <div className={pageMode === 'edit-jadwal' ? 'space-y-6' : 'max-w-[1240px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6'}>
+          {pageMode !== 'edit-jadwal' && (
+            <>
+              {/* Sharjah Atelier Executive Workspace Header Folio */}
+              <div className="bg-[var(--color-card)] rounded-none border border-[var(--color-rule)] border-t-[3px] border-t-[var(--color-navy)] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div className="space-y-1.5 min-w-0">
+                  <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]">
+                    <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+                    <span>PUSAT KENDALI SUPERADMIN · TADRIBUL LUGHAH</span>
+                  </p>
+                  <h1
+                    id="superadmin-page-title"
+                    className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[var(--color-primary)]"
                   >
-                    {[
-                      { id: 'schedules' as const, label: '1. Edit Jadwal Kelas', icon: Calendar, count: schedules.length, extra: 0 },
-                      { id: 'kurikulum' as const, label: '2. Detail Level & Kurikulum', icon: BookOpen, count: programs.length, extra: 0 },
-                      { id: 'registrations' as const, label: '3. Data Pendaftar', icon: Users, count: registrations.length, extra: unselectedStudentAccounts.length },
-                      { id: 'keuangan' as const, label: '4. Laporan Keuangan', icon: Receipt, count: null as number | null, extra: 0 },
-                      { id: 'materi' as const, label: '5. Video, Materi & Latihan', icon: Video, count: null as number | null, extra: 0 },
-                      { id: 'cpanel-sql' as const, label: '6. Database SQL & ZIP cPanel', icon: Database, count: null as number | null, extra: 0 }
-                    ].map((item) => {
-                      const Icon = item.icon;
-                      const isActive = activeTab === item.id;
-                      return (
-                        <button
-                          key={item.id}
-                          type="button"
-                          onClick={() => setActiveTab(item.id)}
-                          className={`w-full flex items-center justify-between gap-2 px-5 py-2.5 text-xs border-l-[3px] transition-colors cursor-pointer text-left ${
-                            isActive
-                              ? 'bg-[var(--color-accent-soft)] text-[var(--color-accent)] font-bold border-[var(--color-accent)]'
-                              : 'border-transparent text-[var(--color-secondary)] hover:bg-[var(--color-elevated)] hover:text-[var(--color-primary)] font-medium'
-                          }`}
-                        >
-                          <span className="flex items-center gap-2.5 min-w-0">
-                            <Icon className="w-4 h-4 shrink-0" />
-                            <span className="leading-snug truncate">{item.label}</span>
-                          </span>
-                          <span className="flex items-center gap-1.5 shrink-0 tabular-nums">
-                            {item.extra > 0 && (
-                              <span className="px-1.5 py-0.5 text-[10px] font-bold bg-[var(--color-accent)] text-white">
-                                +{item.extra}
-                              </span>
-                            )}
-                            {item.count !== null && (
-                              <span className="text-[11px] font-semibold text-[var(--color-muted)]">
-                                {item.count}
-                              </span>
-                            )}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </nav>
+                    Dashboard Manajemen Superadmin
+                  </h1>
+                  <p className="text-xs sm:text-sm text-[var(--color-secondary)] max-w-2xl leading-relaxed">
+                    Kelola jadwal kelas malam online (20.00 – 22.00 WIB), kurikulum Level 1–4, data peserta, laporan keuangan, serta materi &amp; database cPanel.
+                  </p>
+                </div>
 
-                  <div className="p-4 border-t border-[var(--color-rule)] space-y-2">
-                    <ThemeToggle variant="sidebar" />
-                    {isSuperAdmin && (
+                <div className="flex flex-col sm:flex-row lg:flex-col lg:items-end items-start sm:items-center justify-between gap-3 shrink-0">
+                  <p
+                    dir="rtl"
+                    className="font-arabic text-xl sm:text-2xl text-[var(--color-accent)] leading-tight"
+                  >
+                    لَوْحَةُ الإِدَارَةِ العُلْيَا
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {!onNavigateHome && onClose && (
                       <button
                         type="button"
-                        disabled={isSaving}
-                        onClick={handleResetDefaults}
-                        className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-[var(--color-primary)] bg-[var(--color-card)] hover:bg-[var(--color-elevated)] border border-[var(--color-rule)] transition-colors cursor-pointer disabled:opacity-50"
+                        onClick={handleBackAction}
+                        className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-[var(--color-primary)] bg-[var(--color-elevated)] hover:bg-[var(--color-navy-soft)] border border-[var(--color-rule)] rounded-none transition-colors cursor-pointer"
                       >
-                        <RotateCcw className="w-3.5 h-3.5" />
-                        <span>Sinkronkan Data Standar</span>
+                        <ArrowLeft className="w-3.5 h-3.5" />
+                        <span>Kembali</span>
                       </button>
                     )}
-                  </div>
-                  </div>
-                </aside>
-              </>
-            )}
 
-            <div className="min-w-0 w-full space-y-6">
+                    {currentUser ? (
+                      <button
+                        type="button"
+                        onClick={onLogout}
+                        className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-[var(--color-danger)] bg-[var(--color-danger-soft)] hover:bg-[var(--color-danger)] hover:text-white border border-[var(--color-danger)]/35 rounded-none transition-colors cursor-pointer"
+                      >
+                        <LogOut className="w-3.5 h-3.5" />
+                        <span>Keluar Sesi Superadmin</span>
+                      </button>
+                    ) : (
+                      <a
+                        href="./login.html?role=superadmin"
+                        className="atelier-btn-accent inline-flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-none transition-colors"
+                      >
+                        <ShieldCheck className="w-3.5 h-3.5" />
+                        <span>Masuk ke Portal Login</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
 
-          {/* TAB 0: DATABASE SQL CPANEL (MySQL / MariaDB / phpMyAdmin) */}
+              {/* Unified 4-Cell Architectural KPI Matrix */}
+              <div className="bg-[var(--color-card)] border border-[var(--color-rule)] rounded-none grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--color-rule)]">
+                <div className="p-5 space-y-1.5">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-muted)] block">
+                    01 · Kurikulum Aktif
+                  </span>
+                  <p className="font-display text-2xl font-bold tabular-nums text-[var(--color-primary)]">
+                    {programs.length} Level
+                  </p>
+                  <p className="text-xs text-[var(--color-secondary)]">
+                    Level 1–3 Nahwu &amp; Level 4 Shorof ({formatIDR(programs[0]?.tuitionIDR || 510000)}/Level)
+                  </p>
+                </div>
+
+                <div className="p-5 space-y-1.5">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-muted)] block">
+                    02 · Jadwal Kelas Malam
+                  </span>
+                  <p className="font-display text-2xl font-bold tabular-nums text-[var(--color-primary)]">
+                    {schedules.length} Kelas
+                  </p>
+                  <p className="text-xs text-[var(--color-secondary)]">
+                    Online Zoom · Pukul 20.00 – 22.00 WIB
+                  </p>
+                </div>
+
+                <div className="p-5 space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-muted)]">
+                      03 · Data Pendaftar
+                    </span>
+                    {unselectedStudentAccounts.length > 0 && (
+                      <span className="px-1.5 py-0.5 rounded-none text-[11px] font-mono font-bold bg-[var(--color-warning-soft)] text-[var(--color-warning)] border border-[var(--color-warning)]/35">
+                        +{unselectedStudentAccounts.length} Belum Pilih
+                      </span>
+                    )}
+                  </div>
+                  <p className="font-display text-2xl font-bold tabular-nums text-[var(--color-navy)]">
+                    {registrations.length} Peserta
+                  </p>
+                  <p className={`text-xs ${unselectedStudentAccounts.length > 0 ? 'text-[var(--color-warning)] font-semibold' : 'text-[var(--color-secondary)]'}`}>
+                    {unselectedStudentAccounts.length > 0
+                      ? `${unselectedStudentAccounts.length} akun terdaftar belum memilih level`
+                      : 'Tersinkronisasi ke Database & SQL cPanel'}
+                  </p>
+                </div>
+
+                <div className="p-5 space-y-1.5 flex flex-col justify-between">
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-muted)] block">
+                      04 · Server Produksi
+                    </span>
+                    <p className="font-display text-xl font-bold text-[var(--color-success)] mt-0.5">
+                      Live di cPanel
+                    </p>
+                  </div>
+                  <a
+                    href="https://elmumtaz.web-id.id"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-accent)] hover:underline pt-1"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>Buka elmumtaz.web-id.id</span>
+                  </a>
+                </div>
+              </div>
+            </>
+          )}
+
+          {/* Main Workspace Tab Content Container */}
+          <div className="min-w-0 w-full space-y-6">
+
+              {/* TAB 0: DATABASE SQL CPANEL (MySQL / MariaDB / phpMyAdmin) */}
           {activeTab === 'cpanel-sql' && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
               {/* Left Column: cPanel MySQL Settings & One-Click Downloads */}
               <div className="lg:col-span-5 space-y-5">
-                <div className="bg-white border border-[var(--color-rule)] rounded-none p-5 space-y-4">
+                <div className="bg-[var(--color-card)] border border-[var(--color-rule)] border-t-[3px] border-t-[var(--color-navy)] rounded-none p-5 space-y-4">
                   <div>
-                    <span className="text-xs font-mono font-semibold text-emerald-800">
+                    <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]">
                       INTEGRASI MYSQL / PHPMYADMIN CPANEL
                     </span>
-                    <h3 className="text-base font-semibold text-slate-900 mt-0.5">
-                      Unduh File SQL & Bridge API cPanel
+                    <h3 className="font-display text-base font-bold text-[var(--color-primary)] mt-1">
+                      Unduh File SQL &amp; Bridge API cPanel
                     </h3>
-                    <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                      Seluruh data kurikulum Level 1–4, jadwal kelas malam (20.00 – 22.00 WIB), dan data pendaftar dikonversi otomatis ke struktur tabel relasional <strong>MySQL / MariaDB</strong> yang siap di-import ke <strong>phpMyAdmin di cPanel</strong>.
+                    <p className="text-xs text-[var(--color-secondary)] mt-1 leading-relaxed">
+                      Seluruh data kurikulum Level 1–4, jadwal kelas malam (20.00 – 22.00 WIB), dan data pendaftar dikonversi otomatis ke struktur tabel relasional <strong className="text-[var(--color-primary)]">MySQL / MariaDB</strong> yang siap di-import ke <strong className="text-[var(--color-primary)]">phpMyAdmin di cPanel</strong>.
                     </p>
                   </div>
 
@@ -3080,7 +3147,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                     <button
                       type="button"
                       onClick={handleDownloadFullZip}
-                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 text-xs font-semibold text-white bg-emerald-900 hover:bg-emerald-800 rounded-none transition-colors shadow-xs"
+                      className="atelier-btn-accent w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-xs font-bold rounded-none transition-colors cursor-pointer"
                     >
                       <FolderArchive className="w-4 h-4" />
                       Unduh Paket .ZIP (index + login + pelajar + superadmin + SQL)
@@ -3090,7 +3157,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                       <button
                         type="button"
                         onClick={handleDownloadLoginHtmlFile}
-                        className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-emerald-950 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 rounded-none transition-colors"
+                        className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-[var(--color-navy)] bg-[var(--color-navy-soft)] hover:bg-[var(--color-elevated)] border border-[var(--color-rule)] rounded-none transition-colors cursor-pointer"
                       >
                         <FileCode className="w-3.5 h-3.5" />
                         Unduh login.html
@@ -3099,7 +3166,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                       <button
                         type="button"
                         onClick={handleDownloadStudentHtmlFile}
-                        className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-emerald-950 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 rounded-none transition-colors"
+                        className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-[var(--color-navy)] bg-[var(--color-navy-soft)] hover:bg-[var(--color-elevated)] border border-[var(--color-rule)] rounded-none transition-colors cursor-pointer"
                       >
                         <FileCode className="w-3.5 h-3.5" />
                         Unduh pelajar.html
@@ -3108,7 +3175,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                       <button
                         type="button"
                         onClick={handleDownloadSuperAdminHtmlFile}
-                        className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-emerald-950 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 rounded-none transition-colors"
+                        className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-[var(--color-navy)] bg-[var(--color-navy-soft)] hover:bg-[var(--color-elevated)] border border-[var(--color-rule)] rounded-none transition-colors cursor-pointer"
                       >
                         <FileCode className="w-3.5 h-3.5" />
                         Unduh superadmin.html
@@ -3119,7 +3186,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                       <button
                         type="button"
                         onClick={handleDownloadSqlFile}
-                        className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-[var(--color-strong)] rounded-none transition-colors"
+                        className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-[var(--color-primary)] bg-[var(--color-elevated)] hover:bg-[var(--color-navy-soft)] border border-[var(--color-strong)] rounded-none transition-colors cursor-pointer"
                       >
                         <Download className="w-3.5 h-3.5" />
                         Unduh File .SQL Saja
@@ -3128,7 +3195,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                       <button
                         type="button"
                         onClick={handleDownloadPhpFile}
-                        className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-[var(--color-strong)] rounded-none transition-colors"
+                        className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-[var(--color-primary)] bg-[var(--color-elevated)] hover:bg-[var(--color-navy-soft)] border border-[var(--color-strong)] rounded-none transition-colors cursor-pointer"
                       >
                         <FileCode className="w-3.5 h-3.5" />
                         Unduh api.php Saja
@@ -3136,18 +3203,18 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                     </div>
                   </div>
 
-                  <div className="pt-3 border-t border-[var(--color-rule)] text-xs text-slate-600 space-y-1.5">
-                    <p className="font-semibold text-slate-900">
+                  <div className="pt-3 border-t border-[var(--color-rule)] text-xs text-[var(--color-secondary)] space-y-1.5">
+                    <p className="font-semibold text-[var(--color-primary)]">
                       Langkah Pemasangan di cPanel Hosting:
                     </p>
                     <p>
-                      1. Masuk ke <strong>cPanel &rarr; MySQL® Databases</strong>, buat database baru dan user MySQL.
+                      1. Masuk ke <strong className="text-[var(--color-primary)]">cPanel &rarr; MySQL® Databases</strong>, buat database baru dan user MySQL.
                     </p>
                     <p>
-                      2. Buka <strong>cPanel &rarr; phpMyAdmin</strong>, pilih database Anda, klik tab <strong>Import</strong>, lalu unggah file <span className="font-mono text-slate-900">tadribul_lughah_cpanel.sql</span>.
+                      2. Buka <strong className="text-[var(--color-primary)]">cPanel &rarr; phpMyAdmin</strong>, pilih database Anda, klik tab <strong className="text-[var(--color-primary)]">Import</strong>, lalu unggah file <span className="font-mono text-[var(--color-primary)]">tadribul_lughah_cpanel.sql</span>.
                     </p>
                     <p>
-                      3. Unggah file <span className="font-mono text-slate-900">api.php</span> ke folder <span className="font-mono text-slate-900">public_html/api.php</span> di cPanel File Manager agar form pendaftaran & edit Superadmin langsung tersimpan ke MySQL cPanel Anda.
+                      3. Unggah file <span className="font-mono text-[var(--color-primary)]">api.php</span> ke folder <span className="font-mono text-[var(--color-primary)]">public_html/api.php</span> di cPanel File Manager agar form pendaftaran &amp; edit Superadmin langsung tersimpan ke MySQL cPanel Anda.
                     </p>
                   </div>
                 </div>
@@ -3155,20 +3222,20 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                 {/* cPanel Database Credentials Form */}
                 <form
                   onSubmit={handleSaveCpanelSettings}
-                  className="bg-white border border-[var(--color-rule)] rounded-none p-5 space-y-4"
+                  className="bg-[var(--color-card)] border border-[var(--color-rule)] rounded-none p-5 space-y-4"
                 >
                   <div>
-                    <h4 className="text-sm font-semibold text-slate-900">
+                    <h4 className="font-display text-sm font-bold text-[var(--color-primary)]">
                       Konfigurasi Koneksi MySQL cPanel
                     </h4>
-                    <p className="text-xs text-slate-500 mt-0.5">
+                    <p className="text-xs text-[var(--color-muted)] mt-0.5">
                       Sesuaikan nama database dan user cPanel Anda agar otomatis tertulis di dalam script <span className="font-mono">api.php</span>.
                     </p>
                   </div>
 
                   <div className="space-y-3">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-800 mb-1">
+                      <label className="block text-xs font-semibold text-[var(--color-primary)] mb-1">
                         MySQL Host cPanel
                       </label>
                       <input
@@ -3181,12 +3248,12 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                           })
                         }
                         placeholder="localhost"
-                        className="w-full px-3 py-2 text-xs font-mono bg-white border border-[var(--color-strong)] rounded-none focus:outline-none focus:border-emerald-800"
+                        className="w-full px-3 py-2 text-xs font-mono bg-[var(--color-canvas)] border border-[var(--color-strong)] rounded-none focus:outline-none focus:border-[var(--color-navy)]"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-800 mb-1">
+                      <label className="block text-xs font-semibold text-[var(--color-primary)] mb-1">
                         Nama Database MySQL (cPanel)
                       </label>
                       <input
@@ -3199,12 +3266,12 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                           })
                         }
                         placeholder="contoh: username_tadribullughah"
-                        className="w-full px-3 py-2 text-xs font-mono bg-white border border-[var(--color-strong)] rounded-none focus:outline-none focus:border-emerald-800"
+                        className="w-full px-3 py-2 text-xs font-mono bg-[var(--color-canvas)] border border-[var(--color-strong)] rounded-none focus:outline-none focus:border-[var(--color-navy)]"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-800 mb-1">
+                      <label className="block text-xs font-semibold text-[var(--color-primary)] mb-1">
                         Username MySQL (cPanel)
                       </label>
                       <input
@@ -3217,12 +3284,12 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                           })
                         }
                         placeholder="contoh: username_admin"
-                        className="w-full px-3 py-2 text-xs font-mono bg-white border border-[var(--color-strong)] rounded-none focus:outline-none focus:border-emerald-800"
+                        className="w-full px-3 py-2 text-xs font-mono bg-[var(--color-canvas)] border border-[var(--color-strong)] rounded-none focus:outline-none focus:border-[var(--color-navy)]"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-800 mb-1">
+                      <label className="block text-xs font-semibold text-[var(--color-primary)] mb-1">
                         URL Endpoint api.php di Domain cPanel (Opsional)
                       </label>
                       <input
@@ -3235,14 +3302,14 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                           })
                         }
                         placeholder="https://domain-anda.com/api.php"
-                        className="w-full px-3 py-2 text-xs font-mono bg-white border border-[var(--color-strong)] rounded-none focus:outline-none focus:border-emerald-800"
+                        className="w-full px-3 py-2 text-xs font-mono bg-[var(--color-canvas)] border border-[var(--color-strong)] rounded-none focus:outline-none focus:border-[var(--color-navy)]"
                       />
                     </div>
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-none transition-colors"
+                    className="atelier-btn-obsidian w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold rounded-none transition-colors cursor-pointer"
                   >
                     <Save className="w-3.5 h-3.5" />
                     Simpan Pengaturan MySQL cPanel
@@ -3251,64 +3318,29 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
               </div>
 
               {/* Right Column: Live SQL Schema, PHP Bridge, & Separate superadmin.html Preview */}
-              <div className="lg:col-span-7 bg-slate-900 text-slate-100 rounded-none border border-slate-800 overflow-hidden flex flex-col">
-                <div className="px-4 py-3 bg-slate-950 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setSqlPreviewMode('sql')}
-                      className={`px-3 py-1.5 text-xs font-mono font-semibold rounded-md transition-colors ${
-                        sqlPreviewMode === 'sql'
-                          ? 'bg-emerald-900 text-white'
-                          : 'text-slate-400 hover:text-white'
-                      }`}
-                    >
-                      database_cpanel_mysql.sql
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setSqlPreviewMode('php')}
-                      className={`px-3 py-1.5 text-xs font-mono font-semibold rounded-md transition-colors ${
-                        sqlPreviewMode === 'php'
-                          ? 'bg-emerald-900 text-white'
-                          : 'text-slate-400 hover:text-white'
-                      }`}
-                    >
-                      api.php
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setSqlPreviewMode('login-html')}
-                      className={`px-3 py-1.5 text-xs font-mono font-semibold rounded-md transition-colors ${
-                        sqlPreviewMode === 'login-html'
-                          ? 'bg-emerald-900 text-white'
-                          : 'text-slate-400 hover:text-white'
-                      }`}
-                    >
-                      login.html
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setSqlPreviewMode('pelajar-html')}
-                      className={`px-3 py-1.5 text-xs font-mono font-semibold rounded-md transition-colors ${
-                        sqlPreviewMode === 'pelajar-html'
-                          ? 'bg-emerald-900 text-white'
-                          : 'text-slate-400 hover:text-white'
-                      }`}
-                    >
-                      pelajar.html
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setSqlPreviewMode('superadmin-html')}
-                      className={`px-3 py-1.5 text-xs font-mono font-semibold rounded-md transition-colors ${
-                        sqlPreviewMode === 'superadmin-html'
-                          ? 'bg-emerald-900 text-white'
-                          : 'text-slate-400 hover:text-white'
-                      }`}
-                    >
-                      superadmin.html
-                    </button>
+              <div className="lg:col-span-7 bg-[var(--color-obsidian)] text-[var(--color-on-obsidian)] rounded-none border border-[var(--color-rule)] overflow-hidden flex flex-col">
+                <div className="px-4 py-3 bg-[#0C121B] border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {([
+                      ['sql', 'database_cpanel_mysql.sql'],
+                      ['php', 'api.php'],
+                      ['login-html', 'login.html'],
+                      ['pelajar-html', 'pelajar.html'],
+                      ['superadmin-html', 'superadmin.html']
+                    ] as const).map(([mode, label]) => (
+                      <button
+                        key={mode}
+                        type="button"
+                        onClick={() => setSqlPreviewMode(mode)}
+                        className={`px-3 py-1.5 text-xs font-mono font-semibold rounded-none transition-colors cursor-pointer border-b-2 ${
+                          sqlPreviewMode === mode
+                            ? 'bg-white/10 text-[#DFBE7D] border-[#DFBE7D]'
+                            : 'text-[var(--color-on-obsidian-muted)] hover:text-white border-transparent'
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    ))}
                   </div>
 
                   <button
@@ -3335,7 +3367,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                 : 'Kode File superadmin.html'
                       )
                     }
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-emerald-300 bg-slate-800 hover:bg-slate-700 rounded-md transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#DFBE7D] bg-white/10 hover:bg-white/15 border border-white/15 rounded-none transition-colors cursor-pointer"
                   >
                     <Copy className="w-3.5 h-3.5" />
                     Salin Kode
@@ -3361,20 +3393,20 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
 
           {/* Authentication Gate for Editing Tabs */}
           {activeTab !== 'cpanel-sql' && !currentUser ? (
-            <div className="bg-white border border-[var(--color-rule)] rounded-none p-8 text-center max-w-lg mx-auto my-6 space-y-4">
-              <div className="w-12 h-12 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center mx-auto">
-                <ShieldCheck className="w-6 h-6 text-emerald-800" />
+            <div className="bg-[var(--color-card)] border border-[var(--color-rule)] border-t-[3px] border-t-[var(--color-navy)] rounded-none p-8 text-center max-w-lg mx-auto my-6 space-y-4">
+              <div className="w-12 h-12 rounded-none bg-[var(--color-navy-soft)] border border-[var(--color-rule)] flex items-center justify-center mx-auto">
+                <ShieldCheck className="w-6 h-6 text-[var(--color-navy)]" />
               </div>
-              <h3 className="text-lg font-semibold text-slate-900">
+              <h3 className="font-display text-lg font-bold text-[var(--color-primary)]">
                 Otentikasi Superadmin Diperlukan
               </h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <p className="text-xs text-[var(--color-secondary)] leading-relaxed">
                 Silakan masuk melalui portal login Superadmin untuk mengelola kurikulum Level 1–4, jadwal kelas, data peserta, dan laporan keuangan.
               </p>
               <div className="pt-2">
                 <a
                   href="./login.html?role=superadmin"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 text-xs font-semibold text-white bg-emerald-900 hover:bg-emerald-800 rounded-none transition-colors"
+                  className="atelier-btn-accent inline-flex items-center justify-center gap-2 px-6 py-3 text-xs font-bold rounded-none transition-colors"
                 >
                   <ShieldCheck className="w-4 h-4" />
                   <span>Masuk ke Portal Login Superadmin</span>
@@ -3382,18 +3414,18 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
               </div>
             </div>
           ) : activeTab !== 'cpanel-sql' && !isSuperAdmin ? (
-            <div className="bg-white border border-rose-200 rounded-none p-8 text-center max-w-lg mx-auto my-6 space-y-4">
-              <AlertCircle className="w-10 h-10 text-rose-600 mx-auto" />
-              <h3 className="text-lg font-semibold text-slate-900">
+            <div className="bg-[var(--color-card)] border border-[var(--color-danger)]/35 border-t-[3px] border-t-[var(--color-danger)] rounded-none p-8 text-center max-w-lg mx-auto my-6 space-y-4">
+              <AlertCircle className="w-10 h-10 text-[var(--color-danger)] mx-auto" />
+              <h3 className="font-display text-lg font-bold text-[var(--color-primary)]">
                 Akses Terbatas (Bukan Akun Superadmin)
               </h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <p className="text-xs text-[var(--color-secondary)] leading-relaxed">
                 Akun yang sedang aktif tidak memiliki hak akses pengeditan Superadmin. Silakan keluar dan masuk kembali menggunakan kredensial Superadmin resmi.
               </p>
               <button
                 type="button"
                 onClick={onLogout}
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-white bg-slate-900 rounded-none hover:bg-slate-800 cursor-pointer"
+                className="atelier-btn-obsidian inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold rounded-none cursor-pointer"
               >
                 <LogOut className="w-4 h-4" />
                 Keluar &amp; Ganti Akun
@@ -3407,23 +3439,23 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                   {pageMode !== 'edit-jadwal' && (
                   <>
                   {/* Header Bar */}
-                  <div className="bg-white border border-[var(--color-rule)] rounded-none p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="bg-[var(--color-card)] border border-[var(--color-rule)] rounded-none p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
-                      <span className="text-xs font-mono font-semibold text-emerald-800 uppercase tracking-wider">
+                      <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]">
                         MANAJEMEN JADWAL &amp; RUANG KELAS ONLINE
                       </span>
-                      <h3 className="text-lg font-bold text-slate-900 mt-0.5">
+                      <h3 className="font-display text-lg font-bold text-[var(--color-primary)] mt-0.5">
                         Daftar Jadwal Kelas Online ({schedules.length} Jadwal)
                       </h3>
-                      <p className="text-xs text-slate-600 mt-0.5">
-                        Aturan <strong>1 Angkatan = 1 Kelas</strong>: klik kartu jadwal atau tombol Edit untuk mengatur jadwal Zoom, status pendaftaran (ON/OFF) khusus kelas ini, ON/OFF materi per pekan, dan daftar santri. (Informasi kurikulum publik dikelola di tab <strong>2. Detail Level &amp; Kurikulum</strong>.)
+                      <p className="text-xs text-[var(--color-secondary)] mt-0.5">
+                        Aturan <strong className="text-[var(--color-primary)]">1 Angkatan = 1 Kelas</strong>: klik kartu jadwal atau tombol Edit untuk mengatur jadwal Zoom, status pendaftaran (ON/OFF) khusus kelas ini, ON/OFF materi per pekan, dan daftar santri. (Informasi kurikulum publik dikelola di tab <strong className="text-[var(--color-primary)]">2. Detail Level &amp; Kurikulum</strong>.)
                       </p>
                     </div>
 
                     <button
                       type="button"
                       onClick={handleCreateNewSchedule}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold text-white bg-emerald-900 hover:bg-emerald-800 rounded-none transition-colors cursor-pointer shadow-xs shrink-0 self-start sm:self-auto"
+                      className="atelier-btn-accent inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold rounded-none transition-colors cursor-pointer shrink-0 self-start sm:self-auto"
                     >
                       <Plus className="w-4 h-4" />
                       <span>Tambah Kelas / Angkatan Baru</span>
@@ -3451,64 +3483,67 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                       const hasMeetingLink = Boolean(sch.meetingLink && sch.meetingLink.trim());
                       const occupancyPct =
                         sch.capacity > 0 ? Math.min(100, Math.round((realEnrolled / sch.capacity) * 100)) : 0;
+                      const regOpen = isScheduleRegistrationOpen(sch);
 
                       return (
                         <div
                           key={sch.id}
                           onClick={() => handleOpenEditScheduleModal(sch)}
-                          className="bg-white border border-[var(--color-rule)] hover:border-emerald-700 rounded-none p-5 space-y-4 transition-all cursor-pointer shadow-2xs hover:shadow-none flex flex-col justify-between group"
+                          className={`bg-[var(--color-card)] border border-[var(--color-rule)] border-t-[3px] hover:border-[var(--color-navy)] rounded-none p-5 space-y-4 transition-colors cursor-pointer flex flex-col justify-between group ${
+                            regOpen ? 'border-t-[var(--color-navy)]' : 'border-t-[var(--color-accent)]'
+                          }`}
                         >
                           <div className="space-y-3">
                             {/* Top Badge Row */}
                             <div className="flex flex-wrap items-start justify-between gap-2">
                               <div className="flex flex-wrap items-center gap-1.5">
-                                <span className="px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-emerald-100 text-emerald-950 border border-emerald-300">
+                                <span className="px-2.5 py-1 rounded-none text-xs font-mono font-bold bg-[var(--color-navy-soft)] text-[var(--color-navy)] border border-[var(--color-strong)]">
                                   {sch.batchCode}
                                 </span>
-                                <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-700 border border-[var(--color-rule)]">
+                                <span className="px-2 py-0.5 rounded-none text-[11px] font-semibold bg-[var(--color-elevated)] text-[var(--color-secondary)] border border-[var(--color-rule)]">
                                   Level {sch.levelNumber}
                                 </span>
-                                <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-50 text-amber-900 border border-amber-200">
+                                <span className="px-2 py-0.5 rounded-none text-[11px] font-bold bg-[var(--color-accent-soft)] text-[var(--color-accent)] border border-[var(--color-rule)]">
                                   {sch.angkatan?.trim() || targetProg?.angkatan || 'Angkatan 1'}
                                 </span>
                                 <span
-                                  className={`px-2 py-0.5 rounded text-[11px] font-mono font-bold border ${
-                                    isScheduleRegistrationOpen(sch)
-                                      ? 'bg-emerald-50 text-emerald-900 border-emerald-200'
-                                      : 'bg-rose-50 text-rose-800 border-rose-200'
+                                  className={`px-2 py-0.5 rounded-none text-[11px] font-mono font-bold border ${
+                                    regOpen
+                                      ? 'bg-[var(--color-success-soft)] text-[var(--color-success)] border-[var(--color-success)]/35'
+                                      : 'bg-[var(--color-danger-soft)] text-[var(--color-danger)] border-[var(--color-danger)]/35'
                                   }`}
                                 >
-                                  {isScheduleRegistrationOpen(sch) ? 'Daftar: ON' : 'Daftar: OFF'}
+                                  {regOpen ? 'Daftar: ON' : 'Daftar: OFF'}
                                 </span>
                               </div>
-                              <span className="text-xs font-mono font-bold text-emerald-900 bg-emerald-50 px-2.5 py-1 rounded-none border border-emerald-200 shrink-0">
+                              <span className="font-display text-sm font-bold tabular-nums text-[var(--color-primary)] shrink-0">
                                 {formatIDR(sch.feeIDR)}
                               </span>
                             </div>
 
                             {/* Title */}
                             <div>
-                              <h4 className="text-base font-bold text-slate-900 group-hover:text-emerald-900 transition-colors">
+                              <h4 className="font-display text-base font-bold text-[var(--color-primary)] group-hover:text-[var(--color-accent)] transition-colors">
                                 {sch.programName}
                               </h4>
-                              <p className="text-xs text-slate-500 mt-0.5">{sch.modeLabel}</p>
+                              <p className="text-xs text-[var(--color-muted)] mt-0.5">{sch.modeLabel}</p>
                             </div>
 
                             {/* Schedule Details */}
                             <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-[var(--color-rule)] text-xs">
-                              <div className="bg-[var(--color-canvas)] p-2.5 rounded-none border border-[var(--color-rule)]/70">
-                                <span className="text-[10px] text-slate-500 block font-mono uppercase">
+                              <div className="bg-[var(--color-canvas)] p-2.5 rounded-none border border-[var(--color-rule)]">
+                                <span className="text-[11px] text-[var(--color-muted)] block font-semibold uppercase tracking-[0.06em]">
                                   Jadwal Malam
                                 </span>
-                                <span className="font-semibold text-slate-800 block mt-0.5">{sch.days}</span>
-                                <span className="text-[11px] font-mono text-emerald-800">{sch.timeWIB}</span>
+                                <span className="font-semibold text-[var(--color-primary)] block mt-0.5">{sch.days}</span>
+                                <span className="text-[11px] font-mono text-[var(--color-accent)] font-semibold">{sch.timeWIB}</span>
                               </div>
-                              <div className="bg-[var(--color-canvas)] p-2.5 rounded-none border border-[var(--color-rule)]/70">
-                                <span className="text-[10px] text-slate-500 block font-mono uppercase">
-                                  Mulai & Pengajar
+                              <div className="bg-[var(--color-canvas)] p-2.5 rounded-none border border-[var(--color-rule)]">
+                                <span className="text-[11px] text-[var(--color-muted)] block font-semibold uppercase tracking-[0.06em]">
+                                  Mulai &amp; Pengajar
                                 </span>
-                                <span className="font-semibold text-slate-800 block mt-0.5">{sch.startDate}</span>
-                                <span className="text-[11px] text-slate-600 truncate block">
+                                <span className="font-semibold text-[var(--color-primary)] block mt-0.5">{sch.startDate}</span>
+                                <span className="text-[11px] text-[var(--color-secondary)] truncate block">
                                   {sch.instructor}
                                 </span>
                               </div>
@@ -3517,17 +3552,17 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                             {/* Occupancy & Direct Per-Class Materi ON/OFF Control */}
                             <div className="space-y-2 pt-1">
                               <div className="flex items-center justify-between text-xs">
-                                <span className="text-slate-600 font-medium flex items-center gap-1.5">
-                                  <Users className="w-3.5 h-3.5 text-emerald-800" />
+                                <span className="text-[var(--color-secondary)] font-medium flex items-center gap-1.5">
+                                  <Users className="w-3.5 h-3.5 text-[var(--color-navy)]" />
                                   <span>Peserta Terdaftar Riil:</span>
                                 </span>
-                                <span className="font-mono font-bold text-slate-900">
+                                <span className="font-mono font-bold text-[var(--color-primary)] tabular-nums">
                                   {realEnrolled} / {sch.capacity} Kursi ({occupancyPct}%)
                                 </span>
                               </div>
-                              <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                              <div className="w-full h-1.5 bg-[var(--color-elevated)] rounded-none overflow-hidden">
                                 <div
-                                  className="h-full bg-emerald-800 rounded-full transition-all"
+                                  className="h-full bg-[var(--color-navy)] transition-all"
                                   style={{ width: `${occupancyPct}%` }}
                                 />
                               </div>
@@ -3535,31 +3570,31 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                               {materiProgress && (
                                 <div
                                   onClick={(e) => e.stopPropagation()}
-                                  className="pt-2.5 mt-2 border-t border-[var(--color-rule)] bg-indigo-50/40 border border-indigo-200/80 rounded-none p-3 space-y-2.5 cursor-default"
+                                  className="mt-2 bg-[var(--color-navy-soft)] border border-[var(--color-rule)] border-l-[3px] border-l-[var(--color-navy)] rounded-none p-3.5 space-y-2.5 cursor-default"
                                 >
                                   <div className="flex items-center justify-between gap-2 text-xs">
-                                    <span className="text-indigo-950 font-bold flex items-center gap-1.5">
-                                      <BookOpen className="w-3.5 h-3.5 text-indigo-700" />
-                                      <span>ON/OFF Materi Kelas Zoom Ini:</span>
+                                    <span className="text-[var(--color-primary)] font-bold flex items-center gap-1.5">
+                                      <BookOpen className="w-3.5 h-3.5 text-[var(--color-navy)]" />
+                                      <span>Kontrol ON/OFF Materi Kelas Ini</span>
                                     </span>
-                                    <span className="font-mono font-bold text-indigo-950 bg-white px-2 py-0.5 rounded border border-indigo-200 text-[11px]">
+                                    <span className="font-mono font-bold text-[var(--color-navy)] bg-[var(--color-card)] px-2 py-0.5 rounded-none border border-[var(--color-rule)] text-[11px] tabular-nums">
                                       {materiProgress.unlockedCount}/{materiProgress.totalCount} Pekan ON
                                     </span>
                                   </div>
-                                  <div className="w-full h-1.5 bg-white rounded-full overflow-hidden border border-indigo-100">
+                                  <div className="w-full h-1.5 bg-[var(--color-card)] rounded-none overflow-hidden border border-[var(--color-rule)]">
                                     <div
-                                      className="h-full bg-indigo-700 rounded-full transition-all"
+                                      className="h-full bg-[var(--color-accent)] transition-all"
                                       style={{ width: `${materiProgress.pct}%` }}
                                     />
                                   </div>
-                                  <p className="text-[11px] text-slate-700">
+                                  <p className="text-[11px] text-[var(--color-secondary)]">
                                     {materiProgress.highestPekan ? (
                                       <>
-                                        <span className="font-semibold text-emerald-800">
+                                        <span className="font-semibold text-[var(--color-success)]">
                                           ON s/d Pekan {materiProgress.highestPekan.pekanNumber}
                                         </span>{' '}
                                         {materiProgress.highestPekan.pekanNumber < materiProgress.totalCount && (
-                                          <span className="text-rose-700 font-medium">
+                                          <span className="text-[var(--color-danger)] font-medium">
                                             (Pekan {materiProgress.highestPekan.pekanNumber + 1}+ OFF)
                                           </span>
                                         )}
@@ -3567,7 +3602,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                         <span className="truncate">{materiProgress.highestPekan.title}</span>
                                       </>
                                     ) : (
-                                      <span className="text-rose-700 font-semibold">
+                                      <span className="text-[var(--color-danger)] font-semibold">
                                         Semua pekan materi saat ini OFF (Terkunci).
                                       </span>
                                     )}
@@ -3575,7 +3610,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
 
                                   {/* Quick Selector: Sampai Pekan ke berapa ON, selanjutnya OFF */}
                                   <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 text-[11px]">
-                                    <span className="font-semibold text-slate-700 shrink-0">
+                                    <span className="font-semibold text-[var(--color-secondary)] shrink-0">
                                       Batas Materi ON:
                                     </span>
                                     <MateriLimitSelector
@@ -3598,7 +3633,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                         [sch.id]: !prev[sch.id]
                                       }))
                                     }
-                                    className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-none bg-white/80 hover:bg-white border border-indigo-200/80 text-[11px] font-semibold text-indigo-950 transition-colors cursor-pointer"
+                                    className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-none bg-[var(--color-card)] hover:bg-[var(--color-elevated)] border border-[var(--color-rule)] text-[11px] font-semibold text-[var(--color-primary)] transition-colors cursor-pointer"
                                   >
                                     <span>
                                       {expandedSchedulePills[sch.id]
@@ -3606,9 +3641,9 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                         : `Atur Manual per Pekan (P1–P${materiProgress.totalCount})`}
                                     </span>
                                     {expandedSchedulePills[sch.id] ? (
-                                      <ChevronUp className="w-3.5 h-3.5 text-indigo-700" />
+                                      <ChevronUp className="w-3.5 h-3.5 text-[var(--color-navy)]" />
                                     ) : (
-                                      <ChevronDown className="w-3.5 h-3.5 text-indigo-700" />
+                                      <ChevronDown className="w-3.5 h-3.5 text-[var(--color-navy)]" />
                                     )}
                                   </button>
 
@@ -3623,15 +3658,15 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                             onClick={() =>
                                               handleTogglePekanUnlock(targetProg.id, p.pekanNumber, sch.id)
                                             }
-                                            className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold border transition-colors cursor-pointer flex items-center gap-0.5 ${
+                                            className={`px-2 py-0.5 rounded-none text-[11px] font-mono font-bold border transition-colors cursor-pointer flex items-center gap-1 ${
                                               pOpen
-                                                ? 'bg-emerald-700 text-white border-emerald-800 hover:bg-emerald-800'
-                                                : 'bg-white text-slate-500 border-[var(--color-strong)] hover:bg-rose-50 hover:text-rose-800 hover:border-rose-300'
+                                                ? 'bg-[var(--color-success-soft)] text-[var(--color-success)] border-[var(--color-success)]/45 hover:border-[var(--color-success)]'
+                                                : 'bg-[var(--color-card)] text-[var(--color-muted)] border-[var(--color-strong)] hover:bg-[var(--color-danger-soft)] hover:text-[var(--color-danger)] hover:border-[var(--color-danger)]/45'
                                             }`}
                                             title={`Pekan ${p.pekanNumber} (${p.title}): ${pOpen ? 'ON — Klik untuk OFF-kan' : 'OFF — Klik untuk ON-kan'} di kelas ${sch.batchCode}`}
                                           >
                                             <span>P{p.pekanNumber}</span>
-                                            <span>{pOpen ? '✓' : '✕'}</span>
+                                            <span>{pOpen ? 'ON' : 'OFF'}</span>
                                           </button>
                                         );
                                       })}
@@ -3644,19 +3679,19 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                             {/* Badges: Meet/Zoom & Presensi */}
                             <div className="flex flex-wrap items-center gap-2 pt-1">
                               {hasMeetingLink ? (
-                                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-900 border border-emerald-200">
-                                  <Video className="w-3 h-3 text-emerald-700" />
+                                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-none text-[11px] font-semibold bg-[var(--color-success-soft)] text-[var(--color-success)] border border-[var(--color-success)]/35">
+                                  <Video className="w-3 h-3" />
                                   <span>Link {sch.meetingPlatform || 'Meet/Zoom'} Aktif</span>
                                 </span>
                               ) : (
-                                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200">
-                                  <Video className="w-3 h-3 text-amber-600" />
+                                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-none text-[11px] font-semibold bg-[var(--color-warning-soft)] text-[var(--color-warning)] border border-[var(--color-warning)]/35">
+                                  <Video className="w-3 h-3" />
                                   <span>Link Meet/Zoom Belum Diisi</span>
                                 </span>
                               )}
 
-                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 border border-[var(--color-rule)]">
-                                <CalendarCheck className="w-3 h-3 text-emerald-800" />
+                              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-none text-[11px] font-semibold bg-[var(--color-elevated)] text-[var(--color-secondary)] border border-[var(--color-rule)]">
+                                <CalendarCheck className="w-3 h-3 text-[var(--color-navy)]" />
                                 <span>
                                   Presensi: {unlockedSessionsCount}/{schMeetings.length} Sesi Dibuka
                                 </span>
@@ -3671,7 +3706,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                 e.stopPropagation();
                                 handleAddNextAngkatanSchedule(sch);
                               }}
-                              className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-bold text-indigo-900 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-none transition-all cursor-pointer shrink-0"
+                              className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-semibold text-[var(--color-primary)] bg-[var(--color-card)] hover:bg-[var(--color-elevated)] border border-[var(--color-strong)] rounded-none transition-colors cursor-pointer shrink-0"
                               title="Buat jadwal kelas baru untuk angkatan selanjutnya di level ini (1 Angkatan = 1 Kelas)"
                             >
                               <Plus className="w-3.5 h-3.5" />
@@ -3683,10 +3718,10 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                 e.stopPropagation();
                                 handleOpenEditScheduleModal(sch);
                               }}
-                              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold text-emerald-950 bg-emerald-50 hover:bg-emerald-900 hover:text-white border border-emerald-300 hover:border-emerald-900 rounded-none transition-all cursor-pointer"
+                              className="atelier-btn-accent flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold rounded-none transition-colors cursor-pointer"
                             >
                               <Calendar className="w-3.5 h-3.5" />
-                              <span>Edit Jadwal Kelas & Materi</span>
+                              <span>Edit Jadwal Kelas &amp; Materi</span>
                               <ArrowUpRight className="w-3.5 h-3.5" />
                             </button>
                           </div>
@@ -3730,16 +3765,16 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                         }
                       >
                         {/* Form / Modal Header */}
-                        <div className="p-5 sm:p-6 bg-gradient-to-r from-emerald-950 via-slate-900 to-slate-950 text-white border-b border-slate-800 rounded-t-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0">
+                        <div className="p-5 sm:p-6 bg-[var(--color-obsidian)] text-[var(--color-on-obsidian)] border-b border-white/10 rounded-none flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0">
                           <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-none bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 border border-emerald-500/30">
+                            <div className="w-10 h-10 rounded-none bg-white/10 text-[#DFBE7D] flex items-center justify-center shrink-0 border border-white/15">
                               <Calendar className="w-5 h-5" />
                             </div>
                             <div>
-                              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-400">
+                              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#DFBE7D]">
                                 EDIT JADWAL KELAS &amp; MATERI ({editingSchedule.batchCode})
                               </span>
-                              <h3 className="text-base sm:text-lg font-bold text-white mt-0.5">
+                              <h3 className="font-display text-base sm:text-lg font-bold text-white mt-0.5">
                                 {editingSchedule.programName}
                               </h3>
                             </div>
@@ -3759,7 +3794,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                     const chosen = schedules.find((s) => s.id === e.target.value);
                                     if (chosen) handleOpenEditScheduleModal(chosen);
                                   }}
-                                  className="px-3 py-2 text-xs bg-slate-900/90 text-white border border-slate-700 rounded-none focus:outline-none focus:border-emerald-400 cursor-pointer"
+                                  className="px-3 py-2 text-xs bg-[#0C121B] text-white border border-white/20 rounded-none focus:outline-none focus:border-[#DFBE7D] cursor-pointer"
                                 >
                                   {!schedules.some((s) => s.id === editingSchedule.id) && (
                                     <option value="">+ Jadwal Baru ({editingSchedule.batchCode})</option>
@@ -3773,7 +3808,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                               )}
                               <a
                                 href="./superadmin.html?tab=schedules"
-                                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-100 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-none transition-colors"
+                                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-none transition-colors"
                               >
                                 <ArrowLeft className="w-3.5 h-3.5" />
                                 <span>Daftar Jadwal</span>
@@ -3786,7 +3821,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                 setIsDeleteScheduleConfirmOpen(false);
                                 setIsScheduleEditModalOpen(false);
                               }}
-                              className="p-1.5 text-slate-400 hover:text-white hover:bg-white/10 rounded-none transition-colors cursor-pointer"
+                              className="p-1.5 text-[var(--color-on-obsidian-muted)] hover:text-white hover:bg-white/10 rounded-none transition-colors cursor-pointer"
                               title="Tutup Popup Edit Jadwal"
                             >
                               <X className="w-5 h-5" />
@@ -3996,8 +4031,8 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                           const h = getHolidayInfo(editingSchedule.startDate);
                           if (h.isTanggalMerah) {
                             return (
-                              <p className="text-[10px] text-rose-700 font-semibold mt-1 flex items-center gap-1">
-                                <span>🔴 Tanggal Merah ({h.isHoliday ? h.holidayName : 'Hari Ahad'})</span>
+                              <p className="text-[11px] text-rose-700 font-semibold mt-1 flex items-center gap-1">
+                                <span>Tanggal Merah ({h.isHoliday ? h.holidayName : 'Hari Ahad'})</span>
                               </p>
                             );
                           }
@@ -4087,11 +4122,11 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
 
                       <div className="sm:col-span-2 bg-emerald-50/70 p-4 rounded-none border border-emerald-300 space-y-3">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
-                          <label className="text-xs font-bold text-emerald-950 flex items-center gap-1.5">
+                          <label className="text-xs font-bold text-[var(--color-navy)] flex items-center gap-1.5">
                             <Users className="w-4 h-4 text-emerald-800" />
                             <span>Jumlah Peserta Terdaftar Saat Ini (Data Riil Pendaftar)</span>
                           </label>
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-900 border border-emerald-300 shadow-2xs self-start sm:self-auto">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-none text-[11px] font-bold bg-emerald-100 text-emerald-900 border border-emerald-300 shadow-2xs self-start sm:self-auto">
                             <CheckCircle2 className="w-3 h-3 text-emerald-700" />
                             <span>Sinkron Riil: {scheduleRealEnrolledCount} Santri</span>
                           </span>
@@ -4104,7 +4139,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                 type="number"
                                 readOnly
                                 value={scheduleRealEnrolledCount}
-                                className="w-full px-3 py-2 text-sm font-mono font-extrabold text-emerald-950 bg-white border border-emerald-300 rounded-none shadow-2xs cursor-not-allowed select-none"
+                                className="w-full px-3 py-2 text-sm font-mono font-extrabold text-[var(--color-navy)] bg-white border border-emerald-300 rounded-none shadow-2xs cursor-not-allowed select-none"
                                 title="Jumlah peserta terhitung otomatis secara riil dari database pendaftar"
                               />
                               <span className="absolute right-3 top-2.5 text-[11px] font-semibold text-slate-500">
@@ -4132,34 +4167,35 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                         </div>
 
                         {/* Rincian Nama-Nama Santri yang Terdaftar di Jadwal Kelas Ini */}
-                        <div className="pt-2 border-t border-emerald-200/70">
-                          <p className="text-[11px] font-bold text-emerald-950 mb-1.5 flex items-center gap-1">
-                            <span>👥 Daftar Santri Terdaftar di Kelas Ini ({scheduleRealEnrolledCount} Orang):</span>
+                        <div className="pt-2 border-t border-[var(--color-rule)]">
+                          <p className="text-[11px] font-bold text-[var(--color-primary)] mb-1.5 flex items-center gap-1.5">
+                            <Users className="w-3.5 h-3.5 text-[var(--color-navy)]" />
+                            <span>Daftar Santri Terdaftar di Kelas Ini ({scheduleRealEnrolledCount} Orang):</span>
                           </p>
                           {registeredParticipantsForSchedule.length > 0 ? (
                             <div className="max-h-40 overflow-y-auto space-y-1.5 pr-1">
                               {registeredParticipantsForSchedule.map((p, idx) => (
                                 <div
                                   key={`enrolled-student-${p.registrationNumber}-${idx}`}
-                                  className="flex items-center justify-between bg-white px-3 py-2 rounded-none border border-emerald-200 text-xs"
+                                  className="flex items-center justify-between bg-[var(--color-card)] px-3 py-2 rounded-none border border-[var(--color-rule)] text-xs"
                                 >
                                   <div className="flex items-center gap-2 min-w-0">
-                                    <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center text-[10px] shrink-0">
+                                    <span className="w-5 h-5 rounded-none bg-[var(--color-navy-soft)] text-[var(--color-navy)] font-mono font-bold flex items-center justify-center text-[11px] shrink-0">
                                       {idx + 1}
                                     </span>
                                     <div className="min-w-0">
-                                      <p className="font-semibold text-slate-900 truncate">{p.fullName}</p>
-                                      <p className="font-mono text-[10px] text-slate-500">{p.registrationNumber} · {p.city || 'Online'}</p>
+                                      <p className="font-semibold text-[var(--color-primary)] truncate">{p.fullName}</p>
+                                      <p className="font-mono text-[11px] text-[var(--color-muted)]">{p.registrationNumber} · {p.city || 'Online'}</p>
                                     </div>
                                   </div>
-                                  <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 shrink-0">
+                                  <span className="px-2 py-0.5 rounded-none text-[11px] font-semibold bg-[var(--color-success-soft)] text-[var(--color-success)] border border-[var(--color-success)]/35 shrink-0">
                                     {p.status || 'Terdaftar'}
                                   </span>
                                 </div>
                               ))}
                             </div>
                           ) : (
-                            <p className="text-[11px] text-slate-500 italic bg-white/70 p-2.5 rounded-none border border-dashed border-emerald-200">
+                            <p className="text-[11px] text-[var(--color-muted)] italic bg-[var(--color-card)] p-2.5 rounded-none border border-dashed border-[var(--color-strong)]">
                               Belum ada santri yang terdaftar pada jadwal kelas ini. Jumlah peserta akan otomatis bertambah secara riil saat ada santri yang memilih jadwal ini di formulir pendaftaran.
                             </p>
                           )}
@@ -4167,26 +4203,26 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                       </div>
 
                       {/* Section Link Tatap Muka Online (Google Meet / Zoom) — Khusus Peserta */}
-                      <div className="sm:col-span-2 bg-gradient-to-br from-emerald-50/90 to-slate-50 p-4 sm:p-5 rounded-none border border-emerald-300 space-y-4 shadow-2xs">
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-emerald-200 pb-3">
+                      <div className="sm:col-span-2 bg-[var(--color-navy-soft)] p-4 sm:p-5 rounded-none border border-[var(--color-rule)] border-l-[3px] border-l-[var(--color-navy)] space-y-4">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--color-rule)] pb-3">
                           <div className="flex items-center gap-2.5">
-                            <div className="w-8 h-8 rounded-none bg-emerald-900 text-white flex items-center justify-center shrink-0 shadow-2xs">
-                              <Video className="w-4 h-4 text-emerald-200" />
+                            <div className="w-8 h-8 rounded-none bg-[var(--color-obsidian)] text-[#DFBE7D] flex items-center justify-center shrink-0">
+                              <Video className="w-4 h-4" />
                             </div>
                             <div>
-                              <h4 className="text-xs sm:text-sm font-bold text-emerald-950 flex items-center gap-1.5">
+                              <h4 className="text-xs sm:text-sm font-bold text-[var(--color-primary)] flex flex-wrap items-center gap-1.5">
                                 <span>Tautan Ruang Kelas Tatap Muka Online</span>
-                                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300">
+                                <span className="text-[11px] font-mono px-2 py-0.5 rounded-none bg-[var(--color-card)] text-[var(--color-navy)] border border-[var(--color-rule)]">
                                   Google Meet / Zoom
                                 </span>
                               </h4>
-                              <p className="text-[11px] text-slate-600 mt-0.5">
-                                Tautan ini <strong className="text-emerald-900">hanya dapat dilihat oleh peserta</strong> yang telah mendaftar dan login di halaman <span className="font-mono text-emerald-950 font-semibold">pelajar.html</span>.
+                              <p className="text-[11px] text-[var(--color-secondary)] mt-0.5">
+                                Tautan ini <strong className="text-[var(--color-primary)]">hanya dapat dilihat oleh peserta</strong> yang telah mendaftar dan login di Portal Pelajar.
                               </p>
                             </div>
                           </div>
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-amber-100 text-amber-900 border border-amber-300 shrink-0 self-start sm:self-auto">
-                            <Lock className="w-3 h-3 text-amber-700" />
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-none text-[11px] font-mono font-bold bg-[var(--color-warning-soft)] text-[var(--color-warning)] border border-[var(--color-warning)]/35 shrink-0 self-start sm:self-auto">
+                            <Lock className="w-3 h-3" />
                             <span>Privat Khusus Peserta</span>
                           </span>
                         </div>
@@ -4224,7 +4260,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                   href={editingSchedule.meetingLink.trim()}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="text-[11px] font-semibold text-emerald-800 hover:text-emerald-950 underline flex items-center gap-1 cursor-pointer"
+                                  className="text-[11px] font-semibold text-emerald-800 hover:text-[var(--color-navy)] underline flex items-center gap-1 cursor-pointer"
                                   title="Buka link di tab baru untuk menguji tautan"
                                 >
                                   <span>Uji Tautan</span>
@@ -4267,8 +4303,8 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                               }
                               className="w-full px-3 py-2 text-xs bg-white border border-[var(--color-strong)] rounded-none focus:outline-none focus:border-emerald-800"
                             />
-                            <p className="text-[11px] text-slate-500 mt-1">
-                              💡 Catatan ini akan ditampilkan secara eksklusif kepada peserta terdaftar di kartu kelas pada halaman <span className="font-mono text-slate-700">pelajar.html</span>.
+                            <p className="text-[11px] text-[var(--color-muted)] mt-1">
+                              Catatan ini akan ditampilkan secara eksklusif kepada peserta terdaftar di kartu kelas pada Portal Pelajar.
                             </p>
                           </div>
                         </div>
@@ -4294,7 +4330,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                     KONTROL STATUS PENDAFTARAN LEVEL {editingSchedule.levelNumber} · {angkatanLabel} (ON / OFF)
                                   </p>
                                   <span
-                                    className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded ${
+                                    className={`text-[11px] font-mono font-bold px-2 py-0.5 rounded ${
                                       isOpen
                                         ? 'bg-emerald-900 text-white'
                                         : 'bg-rose-700 text-white'
@@ -4339,23 +4375,23 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                         const currentHighestNum = materiProgress.highestPekan?.pekanNumber || 0;
 
                         return (
-                          <div className="sm:col-span-2 bg-gradient-to-br from-indigo-50/70 via-white to-[#FBF9F5] p-5 rounded-none border border-indigo-200 space-y-4 shadow-2xs">
-                            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-indigo-200/70 pb-4">
+                          <div className="sm:col-span-2 bg-[var(--color-navy-soft)] p-5 rounded-none border border-[var(--color-rule)] border-l-[3px] border-l-[var(--color-navy)] space-y-4">
+                            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-[var(--color-rule)] pb-4">
                               <div className="flex items-start gap-3">
-                                <div className="w-10 h-10 rounded-none bg-indigo-900 text-indigo-200 flex items-center justify-center shrink-0 shadow-2xs border border-indigo-800">
+                                <div className="w-10 h-10 rounded-none bg-[var(--color-obsidian)] text-[#DFBE7D] flex items-center justify-center shrink-0 border border-white/10">
                                   <BookOpen className="w-5 h-5" />
                                 </div>
                                 <div>
                                   <div className="flex flex-wrap items-center gap-2">
-                                    <h4 className="text-sm font-bold text-slate-900">
+                                    <h4 className="font-display text-sm font-bold text-[var(--color-primary)]">
                                       Kontrol ON/OFF Materi Kelas Zoom Ini
                                     </h4>
-                                    <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-indigo-100 text-indigo-950 border border-indigo-300">
+                                    <span className="px-2 py-0.5 rounded-none text-[11px] font-mono font-bold bg-[var(--color-card)] text-[var(--color-navy)] border border-[var(--color-strong)]">
                                       {editingSchedule.batchCode} · {editingSchedule.angkatan?.trim() || targetProgram?.angkatan || 'Angkatan 1'} · {materiProgress.unlockedCount}/{materiProgress.totalCount} Pekan ON
                                     </span>
                                   </div>
-                                  <p className="text-xs text-slate-600 mt-1 max-w-2xl leading-relaxed">
-                                    Atur materi pekan berapa saja yang <strong>ON (Terbuka)</strong> atau <strong>OFF (Dikunci)</strong> khusus untuk Jadwal Kelas Zoom <strong className="text-indigo-950">{editingSchedule.batchCode}</strong> ({editingSchedule.angkatan?.trim() || targetProgram?.angkatan || 'Angkatan 1'}). Setiap angkatan memiliki 1 kelas dengan pengaturan ON/OFF materi tersendiri (misal Level 1 Angkatan 1 sampai Pekan 6, Level 1 Angkatan 2 sampai Pekan 3) di <span className="font-mono text-indigo-950 font-semibold">materi.html</span> &amp; <span className="font-mono text-indigo-950 font-semibold">pelajar.html</span>.
+                                  <p className="text-xs text-[var(--color-secondary)] mt-1 max-w-2xl leading-relaxed">
+                                    Atur materi pekan berapa saja yang <strong className="text-[var(--color-primary)]">ON (Terbuka)</strong> atau <strong className="text-[var(--color-primary)]">OFF (Dikunci)</strong> khusus untuk Jadwal Kelas Zoom <strong className="text-[var(--color-navy)]">{editingSchedule.batchCode}</strong> ({editingSchedule.angkatan?.trim() || targetProgram?.angkatan || 'Angkatan 1'}). Setiap angkatan memiliki 1 kelas dengan pengaturan ON/OFF materi tersendiri di Ruang Materi &amp; Portal Pelajar.
                                   </p>
                                 </div>
                               </div>
@@ -4365,7 +4401,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                   <button
                                     type="button"
                                     onClick={() => handleBatchUnlockUpTo(targetProgram.id, currentHighestNum - 1, editingSchedule.id)}
-                                    className="px-2.5 py-1.5 text-xs font-bold text-slate-700 bg-white hover:bg-slate-100 border border-[var(--color-strong)] rounded-none transition-colors cursor-pointer"
+                                    className="px-2.5 py-1.5 text-xs font-bold text-[var(--color-primary)] bg-[var(--color-card)] hover:bg-[var(--color-elevated)] border border-[var(--color-strong)] rounded-none transition-colors cursor-pointer"
                                     title="Kurangi 1 pekan materi yang dibuka (OFF-kan pekan terakhir)"
                                   >
                                     -1 Pekan
@@ -4375,24 +4411,24 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                   <button
                                     type="button"
                                     onClick={() => handleBatchUnlockUpTo(targetProgram.id, currentHighestNum + 1, editingSchedule.id)}
-                                    className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold text-white bg-indigo-900 hover:bg-indigo-800 rounded-none transition-colors cursor-pointer shadow-2xs"
+                                    className="atelier-btn-accent inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold rounded-none transition-colors cursor-pointer"
                                     title={`ON-kan hingga Pekan ${currentHighestNum + 1}`}
                                   >
-                                    <CheckCircle2 className="w-3.5 h-3.5 text-indigo-200" />
+                                    <CheckCircle2 className="w-3.5 h-3.5" />
                                     <span>Lanjut Pekan {currentHighestNum + 1}</span>
                                   </button>
                                 )}
                                 <button
                                   type="button"
                                   onClick={() => handleUnlockAllPekans(targetProgram.id, editingSchedule.id)}
-                                  className="px-2.5 py-1.5 text-[11px] font-bold text-emerald-900 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 rounded-none transition-colors cursor-pointer"
+                                  className="px-2.5 py-1.5 text-[11px] font-bold text-[var(--color-success)] bg-[var(--color-success-soft)] hover:border-[var(--color-success)] border border-[var(--color-success)]/35 rounded-none transition-colors cursor-pointer"
                                 >
                                   ON Semua
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => handleLockAllExceptFirst(targetProgram.id, editingSchedule.id)}
-                                  className="px-2.5 py-1.5 text-[11px] font-bold text-rose-800 bg-rose-50 hover:bg-rose-100 border border-rose-300 rounded-none transition-colors cursor-pointer"
+                                  className="px-2.5 py-1.5 text-[11px] font-bold text-[var(--color-danger)] bg-[var(--color-danger-soft)] hover:border-[var(--color-danger)] border border-[var(--color-danger)]/35 rounded-none transition-colors cursor-pointer"
                                 >
                                   OFF Kecuali P1
                                 </button>
@@ -4400,40 +4436,40 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                             </div>
 
                             {/* Status & Visual Progress Bar */}
-                            <div className="bg-white rounded-none border border-indigo-200/80 p-3.5 space-y-2.5">
+                            <div className="bg-[var(--color-card)] rounded-none border border-[var(--color-rule)] p-3.5 space-y-2.5">
                               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
                                 <div className="min-w-0">
-                                  <span className="text-[10px] font-mono uppercase tracking-wider text-indigo-800 font-bold block">
+                                  <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--color-accent)] block">
                                     Status Materi Aktif Kelas {editingSchedule.batchCode}:
                                   </span>
                                   {materiProgress.highestPekan ? (
-                                    <p className="font-bold text-slate-900 mt-0.5 truncate">
+                                    <p className="font-bold text-[var(--color-primary)] mt-0.5 truncate">
                                       ON s/d Pekan {materiProgress.highestPekan.pekanNumber} — {materiProgress.highestPekan.title}{' '}
                                       {materiProgress.highestPekan.pekanNumber < materiProgress.totalCount && (
-                                        <span className="text-rose-700">
+                                        <span className="text-[var(--color-danger)]">
                                           (Pekan {materiProgress.highestPekan.pekanNumber + 1}–{materiProgress.totalCount} OFF)
                                         </span>
                                       )}
                                     </p>
                                   ) : (
-                                    <p className="font-semibold text-rose-700 mt-0.5">
+                                    <p className="font-semibold text-[var(--color-danger)] mt-0.5">
                                       Semua materi saat ini OFF (Terkunci).
                                     </p>
                                   )}
                                   {materiProgress.highestPekan?.arabicTitle && (
-                                    <p className="font-arabic text-sm text-emerald-900 mt-0.5" dir="rtl">
+                                    <p className="font-arabic text-sm text-[var(--color-accent)] mt-0.5" dir="rtl">
                                       {materiProgress.highestPekan.arabicTitle}
                                     </p>
                                   )}
                                 </div>
-                                <span className="font-mono font-bold text-sm text-indigo-900 bg-indigo-50 px-3 py-1 rounded-none border border-indigo-200 shrink-0 self-start sm:self-center">
+                                <span className="font-mono font-bold text-sm text-[var(--color-navy)] bg-[var(--color-navy-soft)] px-3 py-1 rounded-none border border-[var(--color-rule)] shrink-0 self-start sm:self-center tabular-nums">
                                   {materiProgress.pct}%
                                 </span>
                               </div>
 
-                              <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                              <div className="w-full h-2 bg-[var(--color-elevated)] rounded-none overflow-hidden">
                                 <div
-                                  className="h-full bg-indigo-700 rounded-full transition-all duration-300"
+                                  className="h-full bg-[var(--color-accent)] transition-all duration-300"
                                   style={{ width: `${materiProgress.pct}%` }}
                                 />
                               </div>
@@ -4464,7 +4500,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                     onClick={() => handleTogglePekanUnlock(targetProgram.id, p.pekanNumber, editingSchedule.id)}
                                     className={`text-left p-2.5 rounded-none border text-xs flex items-center justify-between gap-2 transition-all cursor-pointer ${
                                       unlocked
-                                        ? 'bg-emerald-50/80 border-emerald-300 hover:bg-emerald-100/70 text-emerald-950'
+                                        ? 'bg-emerald-50/80 border-emerald-300 hover:bg-emerald-100/70 text-[var(--color-navy)]'
                                         : 'bg-white border-[var(--color-rule)] hover:bg-slate-50 text-slate-600'
                                     }`}
                                     title={unlocked ? 'Klik untuk me-nonaktifkan (OFF) materi pekan ini di kelas Zoom ini' : 'Klik untuk mengaktifkan (ON) materi pekan ini di kelas Zoom ini'}
@@ -4477,9 +4513,9 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                         {p.title}
                                       </span>
                                     </div>
-                                    <span className={`shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ${
+                                    <span className={`shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[11px] font-mono font-bold ${
                                       unlocked
-                                        ? 'bg-emerald-200 text-emerald-950'
+                                        ? 'bg-emerald-200 text-[var(--color-navy)]'
                                         : 'bg-rose-100 text-rose-800'
                                     }`}>
                                       {unlocked ? (
@@ -4511,23 +4547,23 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                         const lockedCount = totalMeetings - unlockedCount;
 
                         return (
-                          <div className="sm:col-span-2 bg-gradient-to-br from-white to-[#FBF9F5] p-5 rounded-none border border-[var(--color-strong)] space-y-4 shadow-2xs">
+                          <div className="sm:col-span-2 bg-[var(--color-card)] p-5 rounded-none border border-[var(--color-rule)] border-l-[3px] border-l-[var(--color-accent)] space-y-4">
                             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-[var(--color-rule)] pb-4">
                               <div className="flex items-start gap-3">
-                                <div className="w-10 h-10 rounded-none bg-emerald-950 text-emerald-300 flex items-center justify-center shrink-0 shadow-2xs border border-emerald-800">
+                                <div className="w-10 h-10 rounded-none bg-[var(--color-obsidian)] text-[#DFBE7D] flex items-center justify-center shrink-0">
                                   <CalendarCheck className="w-5 h-5" />
                                 </div>
                                 <div>
                                   <div className="flex flex-wrap items-center gap-2">
-                                    <h4 className="text-sm font-bold text-slate-900">
+                                    <h4 className="font-display text-sm font-bold text-[var(--color-primary)]">
                                       Izin Pengisian Presensi Kelas Online (Absensi Santri)
                                     </h4>
-                                    <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-100 text-emerald-950 border border-emerald-300">
+                                    <span className="px-2 py-0.5 rounded-none text-[11px] font-mono font-bold bg-[var(--color-navy-soft)] text-[var(--color-navy)] border border-[var(--color-rule)]">
                                       {targetProgram.code} · {totalMeetings} Sesi
                                     </span>
                                   </div>
-                                  <p className="text-xs text-slate-600 mt-1 max-w-2xl leading-relaxed">
-                                    Peserta <strong>tidak dapat mengisi atau mengubah presensi</strong> di portal pelajar (<span className="font-mono text-emerald-950 font-bold">pelajar.html</span>) kecuali setelah diizinkan / dibuka oleh Superadmin di bawah ini.
+                                  <p className="text-xs text-[var(--color-secondary)] mt-1 max-w-2xl leading-relaxed">
+                                    Peserta <strong className="text-[var(--color-primary)]">tidak dapat mengisi atau mengubah presensi</strong> di Portal Pelajar kecuali setelah diizinkan / dibuka oleh Superadmin di bawah ini.
                                   </p>
                                 </div>
                               </div>
@@ -4623,7 +4659,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                             <span className="text-xs font-bold text-slate-900">
                                               Pertemuan {m.sessionNumber} (Pekan {m.pekanNumber})
                                             </span>
-                                            <span className="text-[10px] font-mono text-slate-500">
+                                            <span className="text-[11px] font-mono text-slate-500">
                                               {m.dateStr} · {m.timeWIB}
                                             </span>
                                           </div>
@@ -4640,12 +4676,12 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
 
                                       <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
                                         {isUnlocked ? (
-                                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-emerald-100 text-emerald-950 border border-emerald-300 shadow-2xs">
+                                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-none text-[11px] font-mono font-bold bg-emerald-100 text-[var(--color-navy)] border border-emerald-300 shadow-2xs">
                                             <Unlock className="w-3.5 h-3.5 text-emerald-700" />
                                             <span>DIIZINKAN</span>
                                           </span>
                                         ) : (
-                                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-slate-100 text-slate-600 border border-[var(--color-rule)] shadow-2xs">
+                                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-none text-[11px] font-mono font-bold bg-slate-100 text-slate-600 border border-[var(--color-rule)] shadow-2xs">
                                             <Lock className="w-3.5 h-3.5 text-slate-500" />
                                             <span>TERKUNCI</span>
                                           </span>
@@ -4768,7 +4804,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                             <button
                               type="submit"
                               disabled={isSaving}
-                              className="inline-flex items-center gap-2 px-5 py-2 text-xs font-bold text-white bg-emerald-900 hover:bg-emerald-800 rounded-none transition-colors cursor-pointer shadow-xs disabled:opacity-50"
+                              className="atelier-btn-accent inline-flex items-center gap-2 px-5 py-2 text-xs font-bold rounded-none transition-colors cursor-pointer disabled:opacity-50"
                             >
                               <Save className="w-3.5 h-3.5" />
                               <span>{isSaving ? 'Menyimpan...' : 'Simpan Perubahan Jadwal'}</span>
@@ -4800,7 +4836,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                             <Trash2 className="w-5 h-5" />
                           </div>
                           <div className="flex-1">
-                            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-rose-700">
+                            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-rose-700">
                               VERIFIKASI PENGHAPUSAN KELAS
                             </span>
                             <h4
@@ -4850,8 +4886,8 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                           </div>
 
                           {scheduleRealEnrolledCount > 0 ? (
-                            <div className="p-3 bg-amber-50 border border-amber-300 rounded-none flex items-start gap-2 text-amber-950 leading-relaxed">
-                              <AlertCircle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+                            <div className="p-3 bg-[var(--color-warning-soft)] border border-[var(--color-warning)]/40 border-l-[3px] border-l-[var(--color-warning)] rounded-none flex items-start gap-2 text-[var(--color-primary)] leading-relaxed">
+                              <AlertCircle className="w-4 h-4 text-[var(--color-warning)] shrink-0 mt-0.5" />
                               <span>
                                 Perhatian: saat ini tercatat ada <strong>{scheduleRealEnrolledCount} santri</strong> yang terhubung ke jadwal kelas ini. Menghapus kelas akan menghilangkan pilihan kelas ini dari daftar jadwal aktif.
                               </span>
@@ -4893,27 +4929,27 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                 <div className="space-y-6">
                   <section
                     id="section-detail-level-kurikulum"
-                    className="bg-white border border-amber-200 rounded-none overflow-hidden shadow-2xs"
+                    className="bg-[var(--color-card)] border border-[var(--color-rule)] border-t-[3px] border-t-[var(--color-navy)] rounded-none overflow-hidden"
                   >
-                    <div className="p-5 sm:p-6 bg-gradient-to-r from-[#FBF9F5] via-amber-50/70 to-white border-b border-amber-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div className="p-5 sm:p-6 bg-[var(--color-elevated)]/45 border-b border-[var(--color-rule)] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                       <div className="flex items-start gap-3">
-                        <div className="w-10 h-10 rounded-none bg-amber-900 text-amber-100 flex items-center justify-center shrink-0 shadow-2xs">
+                        <div className="w-10 h-10 rounded-none bg-[var(--color-navy-soft)] text-[var(--color-navy)] border border-[var(--color-rule)] flex items-center justify-center shrink-0">
                           <BookOpen className="w-5 h-5" />
                         </div>
                         <div>
-                          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-800">
+                          <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]">
                             INFORMASI PUBLIK HALAMAN DEPAN
                           </span>
-                          <h3 className="text-base sm:text-lg font-bold text-slate-900 mt-0.5">
+                          <h3 className="font-display text-base sm:text-lg font-bold text-[var(--color-primary)] mt-0.5">
                             Pengaturan Detail Level &amp; Kurikulum (Level 1 – Level 4)
                           </h3>
-                          <p className="text-xs text-slate-600 mt-0.5 max-w-2xl">
+                          <p className="text-xs text-[var(--color-secondary)] mt-0.5 max-w-2xl">
                             Mengatur informasi kurikulum dan gambaran program yang tampil pada halaman depan &amp; pendaftaran calon santri. Terpisah dari pengaturan jadwal kelas Zoom sehingga tidak mengubah jadwal per angkatan.
                           </p>
                         </div>
                       </div>
 
-                      {/* Level Selector Pills */}
+                      {/* Level Selector Tabs */}
                       <div className="flex flex-wrap items-center gap-1.5 shrink-0">
                         {programs.map((prog) => {
                           const isChosen = editingKurikulumProgram.id === prog.id;
@@ -4922,10 +4958,10 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                               key={`kurikulum-pill-${prog.id}`}
                               type="button"
                               onClick={() => setSelectedKurikulumProgramId(prog.id)}
-                              className={`px-3.5 py-2 rounded-none text-xs font-bold border transition-all cursor-pointer ${
+                              className={`px-3.5 py-2 rounded-none text-xs font-bold border transition-colors cursor-pointer ${
                                 isChosen
-                                  ? 'bg-amber-900 text-white border-amber-900 shadow-xs'
-                                  : 'bg-white text-slate-700 border-amber-200 hover:bg-amber-50'
+                                  ? 'atelier-btn-accent border-transparent'
+                                  : 'bg-[var(--color-card)] text-[var(--color-secondary)] border-[var(--color-strong)] hover:bg-[var(--color-elevated)] hover:text-[var(--color-primary)]'
                               }`}
                             >
                               Level {prog.levelNumber}
@@ -4937,17 +4973,18 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
 
                     <form onSubmit={handleDetailKurikulumSubmit} className="p-5 sm:p-6 space-y-5">
                       {/* Info Sinkronisasi ke Halaman Depan */}
-                      <div className="p-3.5 bg-amber-50/70 border border-amber-200 rounded-none flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <div className="flex flex-wrap items-center gap-2 text-amber-950">
-                          <span className="font-mono font-bold px-2 py-0.5 rounded bg-white border border-amber-300">
+                      <div className="p-3.5 bg-[var(--color-navy-soft)] border border-[var(--color-rule)] border-l-[3px] border-l-[var(--color-accent)] rounded-none flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div className="flex flex-wrap items-center gap-2 text-[var(--color-primary)]">
+                          <span className="font-mono font-bold px-2 py-0.5 rounded-none bg-[var(--color-card)] text-[var(--color-navy)] border border-[var(--color-rule)]">
                             {editingKurikulumProgram.code}
                           </span>
                           <span className="font-semibold">
                             Menampilkan informasi Level {editingKurikulumProgram.levelNumber} kepada calon pendaftar di Halaman Depan &amp; Pendaftaran
                           </span>
                         </div>
-                        <span className="text-[11px] font-semibold text-amber-900">
-                          ✓ Sinkron ke Halaman Depan
+                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--color-success)]">
+                          <Check className="w-3.5 h-3.5" />
+                          Sinkron ke Halaman Depan
                         </span>
                       </div>
 
@@ -5121,14 +5158,14 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                           </div>
                         </div>
 
-                        <div className="pt-4 border-t border-amber-200/70 flex flex-wrap items-center justify-between gap-3">
-                          <span className="text-[11px] text-slate-500">
-                            Menyimpan informasi <strong>Level {editingKurikulumProgram.levelNumber} ({editingKurikulumProgram.code})</strong> untuk halaman depan &amp; pendaftaran.
+                        <div className="pt-4 border-t border-[var(--color-rule)] flex flex-wrap items-center justify-between gap-3">
+                          <span className="text-[11px] text-[var(--color-muted)]">
+                            Menyimpan informasi <strong className="text-[var(--color-primary)]">Level {editingKurikulumProgram.levelNumber} ({editingKurikulumProgram.code})</strong> untuk halaman depan &amp; pendaftaran.
                           </span>
                           <button
                             type="submit"
                             disabled={isSaving}
-                            className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold text-white bg-amber-900 hover:bg-amber-800 rounded-none transition-colors cursor-pointer shadow-xs disabled:opacity-50"
+                            className="atelier-btn-accent inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold rounded-none transition-colors cursor-pointer disabled:opacity-50"
                           >
                             <Save className="w-3.5 h-3.5" />
                             <span>
@@ -5147,25 +5184,25 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
               {activeTab === 'registrations' && isSuperAdmin && (
                 <div className="space-y-6">
                   {/* Top Header & Action Buttons */}
-                  <div className="bg-white border border-[var(--color-rule)] rounded-none p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                  <div className="bg-[var(--color-card)] border border-[var(--color-rule)] border-t-[3px] border-t-[var(--color-navy)] rounded-none p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs font-mono font-semibold text-emerald-800 uppercase tracking-wider">
-                          LIST & DIREKTORI DATA PESERTA
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]">
+                          LIST &amp; DIREKTORI DATA PESERTA
                         </span>
-                        <span className="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-emerald-50 text-emerald-900 border border-emerald-200">
+                        <span className="px-2 py-0.5 rounded-none text-[11px] font-mono font-bold bg-[var(--color-navy-soft)] text-[var(--color-navy)] border border-[var(--color-rule)]">
                           {registrations.length} Peserta Terdaftar
                         </span>
                         {unselectedStudentAccounts.length > 0 && (
-                          <span className="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-amber-50 text-amber-900 border border-amber-300">
+                          <span className="px-2 py-0.5 rounded-none text-[11px] font-mono font-bold bg-[var(--color-warning-soft)] text-[var(--color-warning)] border border-[var(--color-warning)]/35">
                             {unselectedStudentAccounts.length} Belum Pilih Level
                           </span>
                         )}
                       </div>
-                      <h2 className="text-lg font-semibold text-slate-900 mt-0.5">
+                      <h2 className="font-display text-lg font-bold text-[var(--color-primary)] mt-1">
                         Daftar Peserta Program Tadribul Lughah
                       </h2>
-                      <p className="text-xs text-slate-600 mt-0.5">
+                      <p className="text-xs text-[var(--color-secondary)] mt-0.5">
                         Lihat, cari, filter, verifikasi status, dan kelola data pendaftar Level 1–4 serta calon santri yang belum memilih level.
                       </p>
                     </div>
@@ -5174,25 +5211,25 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                       <button
                         type="button"
                         onClick={registrationsSubView === 'unselected' ? handleExportUnselectedCsv : handleExportCsv}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-[var(--color-strong)] rounded-none transition-colors shadow-xs cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[var(--color-primary)] bg-[var(--color-card)] hover:bg-[var(--color-elevated)] border border-[var(--color-strong)] rounded-none transition-colors cursor-pointer"
                       >
-                        <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-700" />
+                        <FileSpreadsheet className="w-3.5 h-3.5 text-[var(--color-navy)]" />
                         {registrationsSubView === 'unselected' ? 'Ekspor CSV Belum Pilih Lv' : 'Ekspor CSV (.csv)'}
                       </button>
 
                       <button
                         type="button"
                         onClick={registrationsSubView === 'unselected' ? handleCopyUnselectedWa : handleCopyRegistrantList}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-[var(--color-strong)] rounded-none transition-colors shadow-xs cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[var(--color-primary)] bg-[var(--color-card)] hover:bg-[var(--color-elevated)] border border-[var(--color-strong)] rounded-none transition-colors cursor-pointer"
                       >
-                        <Copy className="w-3.5 h-3.5 text-slate-600" />
+                        <Copy className="w-3.5 h-3.5 text-[var(--color-secondary)]" />
                         {registrationsSubView === 'unselected' ? 'Salin Kontak WA Belum Pilih' : 'Salin List Ringkas'}
                       </button>
 
                       <button
                         type="button"
                         onClick={handleCreateNewRegistration}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-emerald-900 hover:bg-emerald-800 rounded-none transition-colors shadow-xs cursor-pointer"
+                        className="atelier-btn-accent inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold rounded-none transition-colors cursor-pointer"
                       >
                         <Plus className="w-3.5 h-3.5" />
                         Tambah Peserta Baru
@@ -5201,68 +5238,65 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                   </div>
 
                   {/* Summary Metric Strip */}
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    <div className="bg-white border border-[var(--color-rule)] rounded-none p-4">
-                      <p className="text-[11px] font-mono text-slate-500 uppercase">Total Peserta</p>
-                      <p className="text-xl font-bold font-mono text-slate-900 mt-1">{totalPeserta}</p>
-                      <p className="text-[11px] text-slate-500 mt-0.5">Semua level 1–4</p>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                    <div className="bg-[var(--color-card)] border border-[var(--color-rule)] rounded-none p-4">
+                      <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--color-muted)]">Total Peserta</p>
+                      <p className="font-display text-xl font-bold tabular-nums text-[var(--color-primary)] mt-1">{totalPeserta}</p>
+                      <p className="text-[11px] text-[var(--color-muted)] mt-0.5">Semua level 1–4</p>
                     </div>
-                    <div className="bg-white border border-[var(--color-rule)] rounded-none p-4">
-                      <p className="text-[11px] font-mono text-blue-700 uppercase">Laki-laki (Ikhwan)</p>
-                      <p className="text-xl font-bold font-mono text-blue-900 mt-1">{totalIkhwan}</p>
-                      <p className="text-[11px] text-slate-500 mt-0.5">Peserta Ikhwan</p>
+                    <div className="bg-[var(--color-card)] border border-[var(--color-rule)] rounded-none p-4">
+                      <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--color-navy)]">Ikhwan</p>
+                      <p className="font-display text-xl font-bold tabular-nums text-[var(--color-navy)] mt-1">{totalIkhwan}</p>
+                      <p className="text-[11px] text-[var(--color-muted)] mt-0.5">Peserta Laki-laki</p>
                     </div>
-                    <div className="bg-white border border-[var(--color-rule)] rounded-none p-4">
-                      <p className="text-[11px] font-mono text-purple-700 uppercase">Perempuan (Akhwat)</p>
-                      <p className="text-xl font-bold font-mono text-purple-900 mt-1">{totalAkhwat}</p>
-                      <p className="text-[11px] text-slate-500 mt-0.5">Peserta Akhwat</p>
+                    <div className="bg-[var(--color-card)] border border-[var(--color-rule)] rounded-none p-4">
+                      <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--color-accent)]">Akhwat</p>
+                      <p className="font-display text-xl font-bold tabular-nums text-[var(--color-accent)] mt-1">{totalAkhwat}</p>
+                      <p className="text-[11px] text-[var(--color-muted)] mt-0.5">Peserta Perempuan</p>
                     </div>
-                    <div className="bg-white border border-[var(--color-rule)] rounded-none p-4">
-                      <p className="text-[11px] font-mono text-emerald-700 uppercase">Lunas Penuh (6/6)</p>
-                      <p className="text-xl font-bold font-mono text-emerald-900 mt-1">{totalLunas}</p>
-                      <p className="text-[11px] text-slate-500 mt-0.5">Biaya lunas tuntas</p>
+                    <div className="bg-[var(--color-card)] border border-[var(--color-rule)] rounded-none p-4">
+                      <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--color-success)]">Lunas (6/6)</p>
+                      <p className="font-display text-xl font-bold tabular-nums text-[var(--color-success)] mt-1">{totalLunas}</p>
+                      <p className="text-[11px] text-[var(--color-muted)] mt-0.5">Biaya lunas tuntas</p>
                     </div>
-                    <div className="bg-white border border-[var(--color-rule)] rounded-none p-4">
-                      <p className="text-[11px] font-mono text-rose-700 uppercase">Belum Lunas (Bln 1)</p>
-                      <p className="text-xl font-bold font-mono text-rose-900 mt-1">{totalBelumLunas}</p>
-                      <p className="text-[11px] text-slate-500 mt-0.5">Belum ada bayaran</p>
+                    <div className="bg-[var(--color-card)] border border-[var(--color-rule)] rounded-none p-4">
+                      <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--color-danger)]">Belum Lunas</p>
+                      <p className="font-display text-xl font-bold tabular-nums text-[var(--color-danger)] mt-1">{totalBelumLunas}</p>
+                      <p className="text-[11px] text-[var(--color-muted)] mt-0.5">Belum ada bayaran</p>
                     </div>
                     <button
                       type="button"
                       onClick={() => setRegistrationsSubView('unselected')}
-                      className={`text-left rounded-none p-4 transition-all cursor-pointer border ${
+                      className={`text-left rounded-none p-4 transition-colors cursor-pointer border border-l-[3px] border-l-[var(--color-warning)] ${
                         registrationsSubView === 'unselected'
-                          ? 'bg-amber-100/90 border-amber-500 ring-2 ring-amber-300 shadow-xs'
-                          : 'bg-amber-50/70 border-amber-300 hover:bg-amber-100/60'
+                          ? 'bg-[var(--color-warning-soft)] border-[var(--color-warning)]'
+                          : 'bg-[var(--color-card)] border-[var(--color-rule)] hover:bg-[var(--color-warning-soft)]'
                       }`}
                       title="Klik untuk melihat daftar calon santri yang belum memilih level"
                     >
-                      <div className="flex items-center justify-between">
-                        <p className="text-[11px] font-mono text-amber-800 font-bold uppercase">Belum Pilih Level</p>
-                        <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
-                      </div>
-                      <p className="text-xl font-bold font-mono text-amber-950 mt-1">{unselectedStudentAccounts.length}</p>
-                      <p className="text-[11px] text-amber-800 font-medium mt-0.5 flex items-center gap-1">
-                        <span>Akun Baru Terdaftar</span>
+                      <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--color-warning)]">Belum Pilih Lv</p>
+                      <p className="font-display text-xl font-bold tabular-nums text-[var(--color-primary)] mt-1">{unselectedStudentAccounts.length}</p>
+                      <p className="text-[11px] text-[var(--color-warning)] font-semibold mt-0.5 flex items-center gap-1">
+                        <span>Akun Baru</span>
                         <span>→</span>
                       </p>
                     </button>
                   </div>
 
-                  {/* Sub-view Navigation Bar: 1. Peserta Terdaftar (Sudah Pilih Level) vs 2. Belum Memilih Level */}
-                  <div className="flex flex-wrap items-center gap-2 p-1.5 bg-slate-200/80 rounded-none border border-[var(--color-strong)]/80">
+                  {/* Sub-view Hairline Navigation Bar */}
+                  <div className="bg-[var(--color-card)] border border-[var(--color-rule)] flex items-center overflow-x-auto no-scrollbar">
                     <button
                       type="button"
                       onClick={() => setRegistrationsSubView('selected')}
-                      className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-none transition-all cursor-pointer ${
+                      className={`inline-flex items-center gap-2 px-5 py-3 text-xs border-b-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                         registrationsSubView === 'selected'
-                          ? 'bg-white text-slate-900 shadow-xs'
-                          : 'text-slate-700 hover:text-slate-900 hover:bg-white/50'
+                          ? 'border-[var(--color-navy)] bg-[var(--color-navy-soft)] text-[var(--color-primary)] font-bold'
+                          : 'border-transparent text-[var(--color-secondary)] hover:text-[var(--color-primary)] hover:bg-[var(--color-elevated)] font-medium'
                       }`}
                     >
-                      <GraduationCap className="w-4 h-4 text-emerald-700" />
+                      <GraduationCap className="w-4 h-4 text-[var(--color-navy)]" />
                       <span>1. Peserta Sudah Memilih Level</span>
-                      <span className="px-1.5 py-0.5 rounded-full text-[10px] font-mono bg-emerald-100 text-emerald-900 font-bold">
+                      <span className="px-1.5 py-0.5 rounded-none text-[11px] font-mono bg-[var(--color-card)] text-[var(--color-navy)] border border-[var(--color-rule)] font-bold tabular-nums">
                         {registrations.length}
                       </span>
                     </button>
@@ -5270,17 +5304,15 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                     <button
                       type="button"
                       onClick={() => setRegistrationsSubView('unselected')}
-                      className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-none transition-all cursor-pointer ${
+                      className={`inline-flex items-center gap-2 px-5 py-3 text-xs border-b-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                         registrationsSubView === 'unselected'
-                          ? 'bg-amber-500 text-slate-950 font-bold shadow-xs'
-                          : 'text-amber-900 hover:text-amber-950 hover:bg-amber-100/80'
+                          ? 'border-[var(--color-warning)] bg-[var(--color-warning-soft)] text-[var(--color-primary)] font-bold'
+                          : 'border-transparent text-[var(--color-secondary)] hover:text-[var(--color-primary)] hover:bg-[var(--color-elevated)] font-medium'
                       }`}
                     >
-                      <UserPlus className="w-4 h-4 text-amber-950" />
+                      <UserPlus className="w-4 h-4 text-[var(--color-warning)]" />
                       <span>2. Calon Santri Belum Memilih Level</span>
-                      <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold ${
-                        registrationsSubView === 'unselected' ? 'bg-amber-950 text-amber-100' : 'bg-amber-200 text-amber-900'
-                      }`}>
+                      <span className="px-1.5 py-0.5 rounded-none text-[11px] font-mono font-bold tabular-nums bg-[var(--color-warning-soft)] text-[var(--color-warning)] border border-[var(--color-warning)]/35">
                         {unselectedStudentAccounts.length}
                       </span>
                     </button>
@@ -5293,18 +5325,18 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                        ============================================================== */
                     <div className="space-y-4">
                       {/* Notice Banner Informasional */}
-                      <div className="bg-amber-50/90 border border-amber-300 rounded-none p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xs">
+                      <div className="bg-[var(--color-warning-soft)] border border-[var(--color-warning)]/35 border-l-[3px] border-l-[var(--color-warning)] rounded-none p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div className="flex items-start gap-3">
-                          <div className="w-10 h-10 rounded-none bg-amber-500 text-slate-950 flex items-center justify-center shrink-0 mt-0.5 font-bold shadow-xs">
-                            <AlertCircle className="w-5 h-5 text-amber-950" />
+                          <div className="w-9 h-9 rounded-none bg-[var(--color-card)] border border-[var(--color-warning)]/40 text-[var(--color-warning)] flex items-center justify-center shrink-0 mt-0.5">
+                            <AlertCircle className="w-4 h-4" />
                           </div>
                           <div className="space-y-1">
-                            <h3 className="text-sm font-bold text-amber-950">
+                            <h3 className="text-sm font-bold text-[var(--color-primary)]">
                               Daftar Calon Santri Sudah Buat Akun (Belum Memilih Level Program)
                             </h3>
-                            <p className="text-xs text-amber-900 leading-relaxed max-w-3xl">
-                              Calon santri di bawah ini telah berhasil menyelesaikan <strong>Langkah 1: Membuat Akun Pelajar</strong> (nama lengkap, kontak WhatsApp, email aktif, kota domisili, dan kata sandi sudah tersimpan), namun belum menyelesaikan <strong>Langkah 2: Memilih Level Program (Level 1–4)</strong>.
-                              Gunakan tombol <strong>Hubungi WA</strong> untuk follow-up dan konsultasi kurikulum ramah, atau klik <strong>Tentukan Level</strong> untuk langsung mendaftarkan peserta ke kelas secara manual.
+                            <p className="text-xs text-[var(--color-secondary)] leading-relaxed max-w-3xl">
+                              Calon santri di bawah ini telah berhasil menyelesaikan <strong className="text-[var(--color-primary)]">Langkah 1: Membuat Akun Pelajar</strong>, namun belum menyelesaikan <strong className="text-[var(--color-primary)]">Langkah 2: Memilih Level Program (Level 1–4)</strong>.
+                              Gunakan tombol <strong className="text-[var(--color-primary)]">Hubungi WA</strong> untuk follow-up, atau klik <strong className="text-[var(--color-primary)]">Tentukan Level</strong> untuk mendaftarkan peserta ke kelas secara manual.
                             </p>
                           </div>
                         </div>
@@ -5312,7 +5344,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                           <button
                             type="button"
                             onClick={handleCopyUnselectedWa}
-                            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-amber-950 bg-amber-200 hover:bg-amber-300 border border-amber-400 rounded-none transition-colors cursor-pointer"
+                            className="atelier-btn-accent inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold rounded-none transition-colors cursor-pointer"
                           >
                             <Copy className="w-3.5 h-3.5" />
                             <span>Salin Semua WA ({filteredUnselectedAccounts.length})</span>
@@ -5320,9 +5352,9 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                           <button
                             type="button"
                             onClick={handleExportUnselectedCsv}
-                            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-[var(--color-strong)] rounded-none transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-[var(--color-primary)] bg-[var(--color-card)] hover:bg-[var(--color-elevated)] border border-[var(--color-strong)] rounded-none transition-colors cursor-pointer"
                           >
-                            <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-700" />
+                            <FileSpreadsheet className="w-3.5 h-3.5 text-[var(--color-navy)]" />
                             <span>Ekspor CSV</span>
                           </button>
                         </div>
@@ -5391,7 +5423,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                         <div className="overflow-x-auto">
                           <table className="w-full text-left border-collapse text-xs">
                             <thead>
-                              <tr className="bg-slate-900 text-white font-mono text-[11px] uppercase tracking-wider">
+                              <tr className="bg-[var(--color-obsidian)] text-[var(--color-on-obsidian)] font-mono text-[11px] uppercase tracking-wider">
                                 <th className="py-3 px-4 font-semibold w-12 text-center">No</th>
                                 <th className="py-3 px-4 font-semibold">No. Registrasi Akun</th>
                                 <th className="py-3 px-4 font-semibold">Nama & Gender</th>
@@ -5422,8 +5454,10 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                       <td className="py-3 px-4">
                                         <div className="font-semibold text-slate-900">{acc.fullName}</div>
                                         <div className="mt-0.5">
-                                          <span className={`inline-flex items-center px-1.5 py-0.2 rounded text-[10px] font-semibold ${
-                                            isMale ? 'bg-blue-50 text-blue-800 border border-blue-200' : 'bg-purple-50 text-purple-800 border border-purple-200'
+                                          <span className={`inline-flex items-center px-1.5 py-0.5 rounded-none text-[11px] font-semibold border ${
+                                            isMale
+                                              ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)] border-[var(--color-rule)]'
+                                              : 'bg-[var(--color-accent-soft)] text-[var(--color-accent)] border-[var(--color-rule)]'
                                           }`}>
                                             {acc.gender || 'Laki-laki'}
                                           </span>
@@ -5434,7 +5468,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                           href={`https://wa.me/${formattedWa}`}
                                           target="_blank"
                                           rel="noreferrer"
-                                          className="inline-flex items-center gap-1 font-mono text-emerald-800 hover:text-emerald-950 font-semibold underline"
+                                          className="inline-flex items-center gap-1 font-mono text-emerald-800 hover:text-[var(--color-navy)] font-semibold underline"
                                           title="Buka WhatsApp Chat"
                                         >
                                           <Phone className="w-3 h-3 text-emerald-700" />
@@ -5453,7 +5487,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                         {acc.createdAt || '-'}
                                       </td>
                                       <td className="py-3 px-4 text-center">
-                                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-900 border border-amber-300">
+                                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-none text-[11px] font-semibold bg-amber-100 text-amber-900 border border-amber-300">
                                           <AlertCircle className="w-3 h-3 text-amber-700 shrink-0" />
                                           <span>Belum Pilih Level</span>
                                         </span>
@@ -5476,7 +5510,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                             type="button"
                                             onClick={() => handleOpenAssignModal(acc)}
                                             title="Daftarkan calon santri ini ke salah satu level secara manual"
-                                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-none text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white transition-colors shadow-2xs cursor-pointer"
+                                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-none text-xs font-semibold atelier-btn-obsidian transition-colors shadow-2xs cursor-pointer"
                                           >
                                             <BookOpen className="w-3 h-3 text-emerald-400" />
                                             <span>Tentukan Level</span>
@@ -5564,7 +5598,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                               {p.code} — Level {p.levelNumber} ({p.angkatan || 'Angkatan 1'})
                             </option>
                           ))}
-                          <option value="unselected">⚠️ Belum Memilih Level ({unselectedStudentAccounts.length})</option>
+                          <option value="unselected">Belum Memilih Level ({unselectedStudentAccounts.length})</option>
                         </select>
                       </div>
 
@@ -5573,7 +5607,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                         <select
                           value={filterAngkatan}
                           onChange={(e) => setFilterAngkatan(e.target.value)}
-                          className="w-full px-3 py-2 text-xs bg-slate-50/50 border border-[var(--color-strong)] rounded-none focus:outline-none focus:border-emerald-800 font-semibold text-emerald-950"
+                          className="w-full px-3 py-2 text-xs bg-slate-50/50 border border-[var(--color-strong)] rounded-none focus:outline-none focus:border-emerald-800 font-semibold text-[var(--color-navy)]"
                         >
                           <option value="all">Semua Angkatan</option>
                           {availableAngkatans.map((ang) => (
@@ -5642,7 +5676,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                     <div className="overflow-x-auto">
                       <table className="w-full text-left border-collapse text-xs">
                         <thead>
-                          <tr className="bg-slate-900 text-white font-mono text-[11px] uppercase tracking-wider">
+                          <tr className="bg-[var(--color-obsidian)] text-[var(--color-on-obsidian)] font-mono text-[11px] uppercase tracking-wider">
                             <th className="py-3 px-4 font-semibold w-12 text-center">No</th>
                             <th className="py-3 px-4 font-semibold">No. Registrasi</th>
                             <th className="py-3 px-4 font-semibold">Nama & Jenis Kelamin</th>
@@ -5679,7 +5713,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                     <span className="font-mono font-bold text-slate-900 bg-slate-100 px-2 py-0.5 rounded border border-[var(--color-rule)]">
                                       {r.registrationNumber}
                                     </span>
-                                    <p className="text-[10px] text-slate-500 mt-1">
+                                    <p className="text-[11px] text-slate-500 mt-1">
                                       {r.registeredAt || 'Telah Terdaftar'}
                                     </p>
                                   </td>
@@ -5690,15 +5724,15 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                       {r.fullName}
                                     </p>
                                     <div className="flex items-center gap-1.5 mt-1">
-                                      <span
-                                        className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono font-semibold ${
-                                          isMale
-                                            ? 'bg-blue-50 text-blue-900 border border-blue-200'
-                                            : 'bg-purple-50 text-purple-900 border border-purple-200'
-                                        }`}
-                                      >
-                                        {isMale ? '♂ Laki-laki (Ikhwan)' : '♀ Perempuan (Akhwat)'}
-                                      </span>
+                                        <span
+                                          className={`inline-flex items-center px-2 py-0.5 rounded-none text-[11px] font-mono font-semibold border ${
+                                            isMale
+                                              ? 'bg-[var(--color-navy-soft)] text-[var(--color-navy)] border-[var(--color-rule)]'
+                                              : 'bg-[var(--color-accent-soft)] text-[var(--color-accent)] border-[var(--color-rule)]'
+                                          }`}
+                                        >
+                                          {isMale ? 'Laki-laki (Ikhwan)' : 'Perempuan (Akhwat)'}
+                                        </span>
                                       {r.occupation && (
                                         <span className="text-[11px] text-slate-500">
                                           · {r.occupation}
@@ -5709,7 +5743,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
 
                                   {/* 4. Angkatan Column */}
                                   <td className="py-3 px-4 text-center">
-                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-emerald-100 text-emerald-950 border border-emerald-300 shadow-2xs whitespace-nowrap">
+                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-none text-xs font-mono font-bold bg-emerald-100 text-[var(--color-navy)] border border-emerald-300 shadow-2xs whitespace-nowrap">
                                       <GraduationCap className="w-3.5 h-3.5 text-emerald-800" />
                                       <span>{getRegistrationAngkatan(r)}</span>
                                     </span>
@@ -5734,7 +5768,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                           href={waUrl}
                                           target="_blank"
                                           rel="noopener noreferrer"
-                                          className="inline-flex items-center gap-1 text-[11px] font-mono text-emerald-800 hover:text-emerald-950 hover:underline"
+                                          className="inline-flex items-center gap-1 text-[11px] font-mono text-emerald-800 hover:text-[var(--color-navy)] hover:underline"
                                         >
                                           <Phone className="w-3 h-3 text-emerald-600" />
                                           <span>{formatWhatsAppNumber(r.whatsapp) || r.whatsapp}</span>
@@ -5773,17 +5807,17 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                         <div className="space-y-1">
                                           <div className="flex items-center gap-1.5 flex-wrap">
                                             {isLunas ? (
-                                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
                                                 <Check className="w-3 h-3 text-emerald-700" />
                                                 Lunas (6/6)
                                               </span>
                                             ) : count > 0 ? (
-                                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300">
+                                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300">
                                                 <CreditCard className="w-3 h-3 text-amber-700" />
                                                 Cicilan {count}/6
                                               </span>
                                             ) : (
-                                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-100 text-rose-950 border border-rose-300">
+                                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-none text-[11px] font-bold bg-rose-100 text-[var(--color-danger)] border border-rose-300">
                                                 <AlertCircle className="w-3 h-3 text-rose-700 shrink-0" />
                                                 <span>Belum Lunas (Bulan 1)</span>
                                               </span>
@@ -5793,11 +5827,11 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                             Terbayar: <strong className="text-emerald-800">{formatIDR(paid)}</strong>
                                           </div>
                                           {extraAmount > 0 && (
-                                            <div className="text-[10px] text-sky-700 font-semibold">
+                                            <div className="text-[11px] text-[var(--color-navy)] font-semibold">
                                               + Uang Tambahan {formatIDR(extraAmount)}
                                             </div>
                                           )}
-                                          <div className="text-[10px] text-slate-500">
+                                          <div className="text-[11px] text-slate-500">
                                             {isLunas ? `Total Wajib: ${formatIDR(total)}` : `Sisa: ${formatIDR(remaining)} (@ ${formatIDR(monthly)}/bln)`}
                                           </div>
                                         </div>
@@ -5811,7 +5845,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                       <button
                                         type="button"
                                         onClick={() => handleOpenPaymentModal(r)}
-                                        className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-emerald-950 bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 rounded shadow-xs transition-colors"
+                                        className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-[var(--color-navy)] bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 rounded shadow-xs transition-colors"
                                         title="Verifikasi Pembayaran & Sisa Cicilan Santri"
                                       >
                                         <CreditCard className="w-3 h-3 text-emerald-800" />
@@ -5881,7 +5915,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                 >
                   <div className="bg-white rounded-none max-w-lg w-full overflow-hidden shadow-none border border-[var(--color-rule)] animate-in zoom-in-95 duration-200">
                     {/* Modal Header */}
-                    <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+                    <div className="px-6 py-4 bg-[var(--color-obsidian)] text-[var(--color-on-obsidian)] flex items-center justify-between">
                       <div className="flex items-center gap-2.5">
                         <BookOpen className="w-5 h-5 text-emerald-400 shrink-0" />
                         <div>
@@ -5972,7 +6006,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                           <label
                             className={`flex items-center gap-2 p-2.5 text-xs rounded-none border cursor-pointer ${
                               assignPaymentStatus === 'cicilan'
-                                ? 'bg-rose-50 border-rose-600 text-rose-950 font-bold'
+                                ? 'bg-rose-50 border-rose-600 text-[var(--color-danger)] font-bold'
                                 : 'bg-white border-[var(--color-strong)] text-slate-700'
                             }`}
                           >
@@ -5988,7 +6022,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                           <label
                             className={`flex items-center gap-2 p-2.5 text-xs rounded-none border cursor-pointer ${
                               assignPaymentStatus === 'lunas'
-                                ? 'bg-emerald-50 border-emerald-600 text-emerald-950 font-bold'
+                                ? 'bg-emerald-50 border-emerald-600 text-[var(--color-navy)] font-bold'
                                 : 'bg-white border-[var(--color-strong)] text-slate-700'
                             }`}
                           >
@@ -6016,7 +6050,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                         <button
                           type="submit"
                           disabled={isAssigning}
-                          className="inline-flex items-center gap-2 px-5 py-2 text-xs font-semibold text-white bg-emerald-900 hover:bg-emerald-800 rounded-none transition-colors cursor-pointer shadow-xs disabled:opacity-50"
+                          className="atelier-btn-accent inline-flex items-center gap-2 px-5 py-2 text-xs font-bold rounded-none transition-colors cursor-pointer disabled:opacity-50"
                         >
                           <CheckCircle2 className="w-4 h-4" />
                           <span>{isAssigning ? 'Menyimpan...' : 'Simpan & Daftarkan Peserta'}</span>
@@ -6036,7 +6070,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                     >
                       <div className="bg-white border border-[var(--color-rule)] rounded-none max-w-2xl w-full shadow-none overflow-hidden my-8">
                         {/* Modal Header */}
-                        <div className="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+                        <div className="bg-[var(--color-obsidian)] text-[var(--color-on-obsidian)] px-6 py-4 flex items-center justify-between">
                           <div>
                             <span className="text-[11px] font-mono text-emerald-400">
                               DETAIL & EDIT DATA PESERTA
@@ -6224,7 +6258,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                   const extraT = Math.max(0, paidT - countT * monthlyT);
                                   if (extraT <= 0) return null;
                                   return (
-                                    <p className="text-[10px] text-sky-700 font-semibold mt-1">
+                                    <p className="text-[11px] text-[var(--color-navy)] font-semibold mt-1">
                                       + Uang Tambahan: {formatIDR(extraT)} (tidak masuk ke bulan berikutnya)
                                     </p>
                                   );
@@ -6270,7 +6304,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                   <label className="block text-xs font-semibold text-slate-800">
                                     Program Level Pilihan
                                   </label>
-                                  <span className="inline-flex items-center gap-1 text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-950 border border-emerald-300">
+                                  <span className="inline-flex items-center gap-1 text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-100 text-[var(--color-navy)] border border-emerald-300">
                                     <GraduationCap className="w-3.5 h-3.5 text-emerald-800" />
                                     Angkatan: {getRegistrationAngkatan(editingRegistration)}
                                   </span>
@@ -6378,18 +6412,18 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                  ===================================================================== */}
               {activeTab === 'keuangan' && isSuperAdmin && (
                 <div className="space-y-6">
-                  {/* Top Header Card with Export & Print */}
-                  <div className="bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 text-white rounded-none p-6 shadow-sm">
+                  {/* Top Header Card with Export & Print — Flat Calm Navy Obsidian Executive Band */}
+                  <div className="bg-[var(--color-obsidian)] text-[var(--color-on-obsidian)] border border-[var(--color-rule)] rounded-none p-6">
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                       <div>
-                        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-white/10 text-emerald-200 border border-white/15 mb-2">
-                          <Receipt className="w-3.5 h-3.5 text-emerald-300" />
-                          <span>Laporan Akuntansi & Arus Kas Ma'had</span>
-                        </div>
-                        <h2 className="text-xl sm:text-2xl font-serif font-bold tracking-tight">
-                          Laporan Keuangan & Kas Pembelajaran
+                        <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#DFBE7D] mb-1.5">
+                          <Receipt className="w-3.5 h-3.5" />
+                          <span>Laporan Akuntansi &amp; Arus Kas Ma&apos;had</span>
+                        </p>
+                        <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-white">
+                          Laporan Keuangan &amp; Kas Pembelajaran
                         </h2>
-                        <p className="text-xs sm:text-sm text-slate-300 mt-1">
+                        <p className="text-xs sm:text-sm text-[var(--color-on-obsidian-muted)] mt-1">
                           Rekapitulasi penerimaan biaya pendidikan (SPP), piutang cicilan, saldo per rekening, dan status pelunasan santri.
                         </p>
                       </div>
@@ -6398,7 +6432,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                         <button
                           type="button"
                           onClick={handleExportFinancialReportCSV}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-none bg-emerald-700 hover:bg-emerald-600 text-white transition-colors shadow-xs"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold rounded-none bg-[#DFBE7D] hover:bg-[#E9CE99] text-[#101722] transition-colors cursor-pointer"
                         >
                           <Download className="w-3.5 h-3.5" />
                           <span>Ekspor CSV Keuangan</span>
@@ -6407,7 +6441,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                         <button
                           type="button"
                           onClick={() => window.print()}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-none bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-none bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-colors cursor-pointer"
                         >
                           <Printer className="w-3.5 h-3.5" />
                           <span>Cetak Laporan</span>
@@ -6415,61 +6449,64 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                       </div>
                     </div>
 
-                    {/* 4 KPI Cards */}
+                    {/* 4 KPI Cells */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6 pt-6 border-t border-white/15">
                       {/* KPI 1 */}
                       <div className="bg-white/5 border border-white/10 rounded-none p-4">
-                        <div className="flex items-center justify-between text-xs text-slate-300 mb-1">
+                        <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--color-on-obsidian-muted)] mb-1">
                           <span>Total Potensi Kas</span>
-                          <Receipt className="w-4 h-4 text-slate-400" />
+                          <Receipt className="w-4 h-4 opacity-70" />
                         </div>
-                        <div className="text-xl font-bold font-mono text-white">
+                        <div className="font-display text-xl font-bold tabular-nums text-white">
                           {formatIDR(financialStats.grossPotential)}
                         </div>
-                        <p className="text-[11px] text-slate-400 mt-1">
+                        <p className="text-[11px] text-[var(--color-on-obsidian-muted)] mt-1">
                           Total omset dari {registrations.length} santri terdaftar
                         </p>
                       </div>
 
                       {/* KPI 2 */}
                       <div className="bg-white/5 border border-white/10 rounded-none p-4">
-                        <div className="flex items-center justify-between text-xs text-emerald-300 mb-1">
+                        <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.08em] text-[#6BBF8A] mb-1">
                           <span>Kas Masuk Terverifikasi</span>
-                          <Wallet className="w-4 h-4 text-emerald-400" />
+                          <Wallet className="w-4 h-4 text-[#6BBF8A]" />
                         </div>
-                        <div className="text-xl font-bold font-mono text-emerald-300">
+                        <div className="font-display text-xl font-bold tabular-nums text-[#6BBF8A]">
                           {formatIDR(financialStats.totalCashCollected)}
                         </div>
-                        <p className="text-[11px] text-emerald-200/80 mt-1 flex items-center gap-1">
-                          <TrendingUp className="w-3 h-3 text-emerald-400" />
+                        <p className="text-[11px] text-[var(--color-on-obsidian-muted)] mt-1 flex items-center gap-1">
+                          <TrendingUp className="w-3 h-3 text-[#6BBF8A]" />
                           <span>{financialStats.collectionRatePercent}% dari target terkumpul</span>
                         </p>
                       </div>
 
                       {/* KPI 3 */}
                       <div className="bg-white/5 border border-white/10 rounded-none p-4">
-                        <div className="flex items-center justify-between text-xs text-amber-300 mb-1">
+                        <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.08em] text-[#DFBE7D] mb-1">
                           <span>Piutang Sisa Cicilan</span>
-                          <AlertCircle className="w-4 h-4 text-amber-400" />
+                          <AlertCircle className="w-4 h-4 text-[#DFBE7D]" />
                         </div>
-                        <div className="text-xl font-bold font-mono text-amber-300">
+                        <div className="font-display text-xl font-bold tabular-nums text-[#DFBE7D]">
                           {formatIDR(financialStats.totalReceivables)}
                         </div>
-                        <p className="text-[11px] text-amber-200/80 mt-1">
+                        <p className="text-[11px] text-[var(--color-on-obsidian-muted)] mt-1">
                           Kewajiban dari {financialStats.installmentPayingCount + financialStats.zeroPaidCount} santri aktif
                         </p>
                       </div>
 
                       {/* KPI 4 */}
                       <div className="bg-white/5 border border-white/10 rounded-none p-4">
-                        <div className="flex items-center justify-between text-xs text-teal-300 mb-1">
+                        <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.08em] text-[#87ACD6] mb-1">
                           <span>Status Lunas Santri</span>
-                          <CheckCircle2 className="w-4 h-4 text-teal-400" />
+                          <CheckCircle2 className="w-4 h-4 text-[#87ACD6]" />
                         </div>
-                        <div className="text-xl font-bold font-mono text-teal-300">
-                          {financialStats.fullyPaidCount} <span className="text-xs font-normal text-slate-300">dari {registrations.length} Santri</span>
+                        <div className="font-display text-xl font-bold tabular-nums text-white">
+                          {financialStats.fullyPaidCount}{' '}
+                          <span className="text-xs font-normal text-[var(--color-on-obsidian-muted)]">
+                            dari {registrations.length} Santri
+                          </span>
                         </div>
-                        <p className="text-[11px] text-teal-200/80 mt-1">
+                        <p className="text-[11px] text-[var(--color-on-obsidian-muted)] mt-1">
                           {financialStats.installmentPayingCount} cicil berjalan · {financialStats.zeroPaidCount} belum bayar
                         </p>
                       </div>
@@ -6602,7 +6639,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                             type="button"
                             onClick={handleSubmitFinanceExpense}
                             disabled={isSubmittingExpense}
-                            className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-emerald-800 hover:bg-emerald-900 disabled:opacity-60 text-white font-semibold rounded-none transition-colors shadow-2xs shrink-0"
+                            className="atelier-btn-accent inline-flex items-center justify-center gap-2 px-4 py-2 disabled:opacity-60 font-bold rounded-none transition-colors cursor-pointer shrink-0"
                           >
                             {isSubmittingExpense ? (
                               <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -6625,7 +6662,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                       <div className="p-4 rounded-none border border-[var(--color-rule)] bg-slate-50/70 relative">
                         <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1 flex items-center justify-between">
                           <span>1. Total Kas Masuk</span>
-                          <span className="text-[10px] bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded font-mono font-semibold">Bruto</span>
+                          <span className="text-[11px] bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded font-mono font-semibold">Bruto</span>
                         </div>
                         <div className="text-xl font-black font-mono text-slate-900">
                           {formatIDR(financialStats.totalCashCollected)}
@@ -6641,7 +6678,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                           <span className="truncate">
                             2. {financialStats.hasSubmittedExpenses ? 'Beban Langganan' : `Langganan ${activeExpenseShortLabel}`}
                           </span>
-                          <span className="text-[10px] bg-rose-200 text-rose-800 px-1.5 py-0.5 rounded font-mono font-semibold shrink-0">
+                          <span className="text-[11px] bg-rose-200 text-rose-800 px-1.5 py-0.5 rounded font-mono font-semibold shrink-0">
                             {financialStats.hasSubmittedExpenses ? 'Data Tercatat' : 'Simulasi'}
                           </span>
                         </div>
@@ -6652,12 +6689,12 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                           {financialStats.hasSubmittedExpenses ? (
                             <>
                               <span>Total dari {financeExpenses.length} transaksi disubmit</span>
-                              <span className="font-mono text-[10px] font-semibold text-rose-800">Tersimpan</span>
+                              <span className="font-mono text-[11px] font-semibold text-rose-800">Tersimpan</span>
                             </>
                           ) : (
                             <>
                               <span>{formatIDR(activeMonthlyFee)} × {expenseMonthsCount} bulan</span>
-                              <span className="font-mono text-[10px] font-semibold text-rose-800">Tiap Bulan</span>
+                              <span className="font-mono text-[11px] font-semibold text-rose-800">Tiap Bulan</span>
                             </>
                           )}
                         </div>
@@ -6667,7 +6704,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                       <div className="p-4 rounded-none border border-amber-200 bg-amber-50/60 relative">
                         <div className="text-[11px] font-bold uppercase tracking-wider text-amber-800 mb-1 flex items-center justify-between">
                           <span>3. Kas Lembaga (20%)</span>
-                          <span className="text-[10px] bg-amber-200 text-amber-900 px-1.5 py-0.5 rounded font-mono font-semibold">Alokasi 20%</span>
+                          <span className="text-[11px] bg-amber-200 text-amber-900 px-1.5 py-0.5 rounded font-mono font-semibold">Alokasi 20%</span>
                         </div>
                         <div className="text-xl font-black font-mono text-amber-900">
                           {formatIDR(financialStats.kasLembaga20Percent)}
@@ -6681,7 +6718,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                       <div className="p-4 rounded-none border border-emerald-300 bg-emerald-50/70 relative">
                         <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-800 mb-1 flex items-center justify-between">
                           <span>4. Kas Operasional (80%)</span>
-                          <span className="text-[10px] bg-emerald-200 text-emerald-900 px-1.5 py-0.5 rounded font-mono font-semibold">Alokasi 80%</span>
+                          <span className="text-[11px] bg-emerald-200 text-emerald-900 px-1.5 py-0.5 rounded font-mono font-semibold">Alokasi 80%</span>
                         </div>
                         <div className="text-xl font-black font-mono text-emerald-900">
                           {formatIDR(financialStats.sisaKasOperasional80Percent)}
@@ -6693,20 +6730,20 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                     </div>
 
                     {/* Rincian Transparansi Waterfall Bar */}
-                    <div className="bg-slate-50 border border-[var(--color-rule)] rounded-none p-3 text-xs text-slate-700 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                    <div className="bg-[var(--color-canvas)] border border-[var(--color-rule)] rounded-none p-3.5 text-xs text-[var(--color-secondary)] flex flex-col md:flex-row md:items-center md:justify-between gap-3">
                       <div className="flex flex-wrap items-center gap-2">
-                        <div className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></div>
-                        <span className="font-semibold text-slate-800">Transparansi Finansial:</span>
-                        <span className="text-slate-600">
-                          {formatIDR(financialStats.totalCashCollected)} (Kas Masuk) - {formatIDR(financialStats.totalServiceExpense)} ({financialStats.hasSubmittedExpenses ? 'Total Pengeluaran Tercatat' : activeExpenseShortLabel}) = <strong className="text-slate-900">{formatIDR(financialStats.netAfterService)}</strong>
+                        <span className="w-2 h-2 bg-[var(--color-success)] shrink-0" />
+                        <span className="font-semibold text-[var(--color-primary)]">Transparansi Finansial:</span>
+                        <span>
+                          {formatIDR(financialStats.totalCashCollected)} (Kas Masuk) - {formatIDR(financialStats.totalServiceExpense)} ({financialStats.hasSubmittedExpenses ? 'Total Pengeluaran Tercatat' : activeExpenseShortLabel}) = <strong className="text-[var(--color-primary)]">{formatIDR(financialStats.netAfterService)}</strong>
                         </span>
                       </div>
                       <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
-                        <span className="text-amber-900 font-bold bg-amber-100 px-2.5 py-1 rounded border border-amber-200">
-                          🏛️ Kas Lembaga: {formatIDR(financialStats.kasLembaga20Percent)} (20%)
+                        <span className="text-[var(--color-warning)] font-bold bg-[var(--color-warning-soft)] px-2.5 py-1 rounded-none border border-[var(--color-warning)]/35">
+                          Kas Lembaga: {formatIDR(financialStats.kasLembaga20Percent)} (20%)
                         </span>
-                        <span className="text-emerald-950 font-bold bg-emerald-100 px-2.5 py-1 rounded border border-emerald-200">
-                          👥 Operasional & Asatidz: {formatIDR(financialStats.sisaKasOperasional80Percent)} (80%)
+                        <span className="text-[var(--color-success)] font-bold bg-[var(--color-success-soft)] px-2.5 py-1 rounded-none border border-[var(--color-success)]/35">
+                          Operasional &amp; Asatidz: {formatIDR(financialStats.sisaKasOperasional80Percent)} (80%)
                         </span>
                       </div>
                     </div>
@@ -6723,7 +6760,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                             Setiap transaksi yang disubmit tersimpan permanen di server dan otomatis memotong perhitungan kas bersih.
                           </p>
                         </div>
-                        <span className="text-[11px] font-mono font-bold px-2.5 py-1 rounded-md bg-rose-50 text-rose-800 border border-rose-200 self-start sm:self-auto">
+                        <span className="text-[11px] font-mono font-bold px-2.5 py-1 rounded-none bg-rose-50 text-rose-800 border border-rose-200 self-start sm:self-auto">
                           {financeExpenses.length} Transaksi · Total {formatIDR(financialStats.submittedExpensesTotal)}
                         </span>
                       </div>
@@ -6733,7 +6770,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                           <div className="overflow-x-auto">
                             <table className="w-full text-left text-xs border-collapse">
                               <thead>
-                                <tr className="bg-slate-900 text-white font-mono text-[11px] uppercase tracking-wider">
+                                <tr className="bg-[var(--color-obsidian)] text-[var(--color-on-obsidian)] font-mono text-[11px] uppercase tracking-wider">
                                   <th className="py-2.5 px-3 font-semibold text-center w-10">No</th>
                                   <th className="py-2.5 px-3 font-semibold">Tanggal</th>
                                   <th className="py-2.5 px-3 font-semibold">Layanan</th>
@@ -6753,7 +6790,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                       {formatExpenseDateIndo(exp.date)}
                                     </td>
                                     <td className="py-2.5 px-3">
-                                      <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-800 border border-[var(--color-rule)]">
+                                      <span className="inline-flex items-center px-2 py-0.5 rounded-none text-[11px] font-bold bg-slate-100 text-slate-800 border border-[var(--color-rule)]">
                                         {exp.serviceName}
                                       </span>
                                     </td>
@@ -6809,7 +6846,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                             Pencapaian kas masuk dan piutang berjalan pada masing-masing program kelas
                           </p>
                         </div>
-                        <span className="text-xs font-mono font-bold text-emerald-900 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">
+                        <span className="text-xs font-mono font-bold text-emerald-900 bg-emerald-50 px-2.5 py-1 rounded-none border border-emerald-200">
                           {programs.length} Level Aktif
                         </span>
                       </div>
@@ -6855,13 +6892,13 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                   </td>
                                   <td className="py-3 px-3 text-center">
                                     <div className="flex items-center gap-1.5 justify-center">
-                                      <div className="w-16 bg-slate-200 rounded-full h-2 overflow-hidden">
+                                      <div className="w-16 bg-slate-200 rounded-none h-2 overflow-hidden">
                                         <div
-                                          className="bg-emerald-600 h-full rounded-full"
+                                          className="bg-emerald-600 h-full rounded-none"
                                           style={{ width: `${percent}%` }}
                                         />
                                       </div>
-                                      <span className="text-[10px] font-mono font-bold text-slate-700">
+                                      <span className="text-[11px] font-mono font-bold text-slate-700">
                                         {percent}%
                                       </span>
                                     </div>
@@ -6888,63 +6925,63 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
 
                       <div className="space-y-3">
                         {/* BSI */}
-                        <div className="p-3.5 bg-emerald-50/70 border border-emerald-200 rounded-none space-y-1">
+                        <div className="p-3.5 bg-[var(--color-navy-soft)] border border-[var(--color-rule)] border-l-[3px] border-l-[var(--color-navy)] rounded-none space-y-1">
                           <div className="flex items-center justify-between">
-                            <span className="font-bold text-xs text-emerald-950">
+                            <span className="font-bold text-xs text-[var(--color-primary)]">
                               BSI (Bank Syariah Indonesia)
                             </span>
-                            <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-emerald-200 text-emerald-900">
+                            <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-none bg-[var(--color-card)] text-[var(--color-navy)] border border-[var(--color-rule)]">
                               Utama
                             </span>
                           </div>
-                          <div className="text-base font-bold font-mono text-emerald-900">
+                          <div className="font-display text-base font-bold tabular-nums text-[var(--color-navy)]">
                             {formatIDR(financialStats.bankDistribution.bsiTotal)}
                           </div>
-                          <p className="text-[11px] text-slate-600">
-                            Rek: <strong className="font-mono">7198234551</strong> a.n. Ma'had Tadribul Lughah
+                          <p className="text-[11px] text-[var(--color-secondary)]">
+                            Rek: <strong className="font-mono text-[var(--color-primary)]">7198234551</strong> a.n. Ma&apos;had Tadribul Lughah
                           </p>
                         </div>
 
                         {/* BCA */}
-                        <div className="p-3.5 bg-blue-50/70 border border-blue-200 rounded-none space-y-1">
+                        <div className="p-3.5 bg-[var(--color-accent-soft)] border border-[var(--color-rule)] border-l-[3px] border-l-[var(--color-accent)] rounded-none space-y-1">
                           <div className="flex items-center justify-between">
-                            <span className="font-bold text-xs text-blue-950">
+                            <span className="font-bold text-xs text-[var(--color-primary)]">
                               BCA (Bank Central Asia)
                             </span>
-                            <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-blue-200 text-blue-900">
+                            <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-none bg-[var(--color-card)] text-[var(--color-accent)] border border-[var(--color-rule)]">
                               Opsional
                             </span>
                           </div>
-                          <div className="text-base font-bold font-mono text-blue-900">
+                          <div className="font-display text-base font-bold tabular-nums text-[var(--color-accent)]">
                             {formatIDR(financialStats.bankDistribution.bcaTotal)}
                           </div>
-                          <p className="text-[11px] text-slate-600">
-                            Rek: <strong className="font-mono">8410294821</strong> a.n. Tadribul Lughah
+                          <p className="text-[11px] text-[var(--color-secondary)]">
+                            Rek: <strong className="font-mono text-[var(--color-primary)]">8410294821</strong> a.n. Tadribul Lughah
                           </p>
                         </div>
 
                         {/* Kas Tunai */}
-                        <div className="p-3.5 bg-slate-50 border border-[var(--color-rule)] rounded-none space-y-1">
+                        <div className="p-3.5 bg-[var(--color-canvas)] border border-[var(--color-rule)] border-l-[3px] border-l-[var(--color-strong)] rounded-none space-y-1">
                           <div className="flex items-center justify-between">
-                            <span className="font-bold text-xs text-slate-800">
-                              Kas Tunai Ma'had (Cash)
+                            <span className="font-bold text-xs text-[var(--color-primary)]">
+                              Kas Tunai Ma&apos;had (Cash)
                             </span>
-                            <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-slate-200 text-slate-700">
+                            <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-none bg-[var(--color-elevated)] text-[var(--color-secondary)] border border-[var(--color-rule)]">
                               Kantor
                             </span>
                           </div>
-                          <div className="text-base font-bold font-mono text-slate-900">
+                          <div className="font-display text-base font-bold tabular-nums text-[var(--color-primary)]">
                             {formatIDR(financialStats.bankDistribution.cashTotal)}
                           </div>
-                          <p className="text-[11px] text-slate-500">
-                            Penerimaan langsung di sekretariat ma'had
+                          <p className="text-[11px] text-[var(--color-muted)]">
+                            Penerimaan langsung di sekretariat ma&apos;had
                           </p>
                         </div>
                       </div>
 
-                      <div className="p-3 bg-emerald-950 text-white rounded-none flex items-center justify-between text-xs">
+                      <div className="p-3.5 bg-[var(--color-obsidian)] text-[var(--color-on-obsidian)] rounded-none flex items-center justify-between text-xs">
                         <span>Total Akumulasi Kas:</span>
-                        <strong className="font-mono text-emerald-300 text-sm">
+                        <strong className="font-mono text-[#DFBE7D] text-sm tabular-nums">
                           {formatIDR(financialStats.totalCashCollected)}
                         </strong>
                       </div>
@@ -6964,7 +7001,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                         </p>
                       </div>
 
-                      <span className="px-3 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-mono font-semibold">
+                      <span className="px-3 py-1 rounded-none bg-slate-100 text-slate-700 text-xs font-mono font-semibold">
                         Menampilkan {filteredFinanceRegistrations.length} dari {registrations.length} Santri
                       </span>
                     </div>
@@ -6991,9 +7028,9 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                           className="px-3 py-2 text-xs bg-slate-50 border border-[var(--color-rule)] rounded-none focus:outline-none focus:border-emerald-800 font-medium"
                         >
                           <option value="all">Semua Status Bayar</option>
-                          <option value="lunas">✓ Hanya yang Lunas (6/6)</option>
-                          <option value="cicilan">⏳ Sedang Mencicil (1-5)</option>
-                          <option value="unpaid">✕ Belum Bayar (0)</option>
+                          <option value="lunas">Hanya yang Lunas (6/6)</option>
+                          <option value="cicilan">Sedang Mencicil (1–5)</option>
+                          <option value="unpaid">Belum Bayar (0)</option>
                         </select>
 
                         {/* Filter Level */}
@@ -7016,7 +7053,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                       <div className="overflow-x-auto">
                         <table className="w-full text-left text-xs border-collapse">
                           <thead>
-                            <tr className="bg-slate-900 text-white font-mono text-[11px] uppercase tracking-wider">
+                            <tr className="bg-[var(--color-obsidian)] text-[var(--color-on-obsidian)] font-mono text-[11px] uppercase tracking-wider">
                               <th className="py-3 px-3.5 font-semibold text-center w-12">No</th>
                               <th className="py-3 px-3.5 font-semibold">No. Registrasi</th>
                               <th className="py-3 px-3.5 font-semibold">Nama Santri</th>
@@ -7058,7 +7095,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                       <span className="font-semibold text-slate-900 block">
                                         {r.fullName}
                                       </span>
-                                      <span className="text-[10px] font-mono text-emerald-800">
+                                      <span className="text-[11px] font-mono text-emerald-800">
                                         {formatWhatsAppNumber(r.whatsapp) || r.whatsapp}
                                       </span>
                                     </td>
@@ -7066,7 +7103,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                       <span className="font-semibold text-slate-900 block">
                                         {r.selectedProgramName.includes('Angkatan') ? r.selectedProgramName : `${r.selectedProgramName} (${getRegistrationAngkatan(r)})`}
                                       </span>
-                                      <span className="inline-flex items-center gap-1 mt-0.5 text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-950 border border-emerald-300">
+                                      <span className="inline-flex items-center gap-1 mt-0.5 text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-[var(--color-navy)] border border-emerald-300">
                                         <GraduationCap className="w-3 h-3 text-emerald-800" />
                                         {getRegistrationAngkatan(r)}
                                       </span>
@@ -7083,36 +7120,36 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                     <td className="py-3 px-3.5 text-center">
                                       {isLunas ? (
                                         <div className="space-y-0.5">
-                                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
                                             <Check className="w-3 h-3 text-emerald-700" />
                                             Lunas (6/6)
                                           </span>
                                           {extraAmount > 0 && (
-                                            <div className="text-[10px] font-mono text-sky-700 font-semibold">
+                                            <div className="text-[11px] font-mono text-[var(--color-navy)] font-semibold">
                                               + Uang Tambahan {formatIDR(extraAmount)}
                                             </div>
                                           )}
                                         </div>
                                       ) : count > 0 ? (
                                         <div className="space-y-0.5">
-                                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300">
+                                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300">
                                             <CreditCard className="w-3 h-3 text-amber-700" />
                                             Cicilan {count}/6
                                           </span>
                                           {extraAmount > 0 && (
-                                            <div className="text-[10px] font-mono text-sky-700 font-semibold">
+                                            <div className="text-[11px] font-mono text-[var(--color-navy)] font-semibold">
                                               + Uang Tambahan {formatIDR(extraAmount)}
                                             </div>
                                           )}
                                         </div>
                                       ) : (
                                         <div className="space-y-0.5">
-                                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-100 text-rose-950 border border-rose-300">
+                                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-none text-[11px] font-bold bg-rose-100 text-[var(--color-danger)] border border-rose-300">
                                             <AlertCircle className="w-3 h-3 text-rose-700 shrink-0" />
                                             <span>Belum Lunas (Bulan 1)</span>
                                           </span>
                                           {extraAmount > 0 && (
-                                            <div className="text-[10px] font-mono text-sky-700 font-semibold">
+                                            <div className="text-[11px] font-mono text-[var(--color-navy)] font-semibold">
                                               + Uang Tambahan {formatIDR(extraAmount)}
                                             </div>
                                           )}
@@ -7128,7 +7165,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                       <button
                                         type="button"
                                         onClick={() => handleOpenPaymentModal(r)}
-                                        className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-white bg-emerald-800 hover:bg-emerald-900 rounded shadow-xs transition-colors"
+                                        className="atelier-btn-accent inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold rounded-none transition-colors cursor-pointer"
                                       >
                                         <CreditCard className="w-3 h-3" />
                                         <span>Verifikasi</span>
@@ -7156,19 +7193,17 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
               {activeTab === 'materi' && isSuperAdmin && (
                 <div className="space-y-6">
                   {/* Header Card */}
-                  <div className="bg-white border border-[var(--color-rule)] rounded-none p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-2xs">
+                  <div className="bg-[var(--color-card)] border border-[var(--color-rule)] border-t-[3px] border-t-[var(--color-navy)] rounded-none p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs font-mono font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200 uppercase flex items-center gap-1">
-                          <Video className="w-3.5 h-3.5 text-emerald-700" />
-                          EDITOR VIDEO YOUTUBE, MATERI &amp; LATIHAN PEKAN
-                        </span>
-                      </div>
-                      <h2 className="text-xl font-bold text-slate-900 mt-1">
+                      <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]">
+                        <Video className="w-3.5 h-3.5" />
+                        <span>EDITOR VIDEO YOUTUBE, MATERI &amp; LATIHAN PEKAN</span>
+                      </p>
+                      <h2 className="font-display text-xl font-bold text-[var(--color-primary)] mt-1">
                         Kelola Video YouTube, Silabus &amp; Latihan Mandiri Pekanan
                       </h2>
-                      <p className="text-xs text-slate-600 mt-0.5 max-w-2xl leading-relaxed">
-                        Tautkan video pembelajaran YouTube untuk setiap pekan, atur audio mendengar, edit silabus, serta <strong className="text-emerald-950 font-bold">kelola latihan soal mandiri</strong>. Perubahan langsung tersimpan dan tampil di halaman materi pelajar.
+                      <p className="text-xs text-[var(--color-secondary)] mt-0.5 max-w-2xl leading-relaxed">
+                        Tautkan video pembelajaran YouTube untuk setiap pekan, atur audio mendengar, edit silabus, serta <strong className="text-[var(--color-primary)] font-bold">kelola latihan soal mandiri</strong>. Perubahan langsung tersimpan dan tampil di Ruang Materi Pelajar.
                       </p>
                     </div>
 
@@ -7177,7 +7212,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                         href={`./materi.html?program=${encodeURIComponent(selectedMateriProgramId)}&pekan=${selectedMateriPekan}${selectedMateriScheduleId ? `&schedule=${encodeURIComponent(selectedMateriScheduleId)}` : ''}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-emerald-900 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-none transition-colors cursor-pointer"
+                        className="atelier-btn-outline inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold rounded-none transition-colors cursor-pointer"
                         title="Buka halaman materi untuk pekan & jadwal kelas ini di tab baru"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
@@ -7198,11 +7233,11 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                       schedulesForLevel[0];
                     const activeSchId = activeMateriSchedule?.id;
                     return (
-                  <div className="bg-white border border-[var(--color-rule)] rounded-none p-5 space-y-4 shadow-2xs">
+                  <div className="bg-[var(--color-card)] border border-[var(--color-rule)] rounded-none p-5 space-y-4">
                     {/* Choose Level */}
                     <div>
-                      <span className="text-xs font-mono font-semibold text-slate-500 uppercase block mb-2">
-                        1. Pilih Level Program:
+                      <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-muted)] block mb-2">
+                        1. Pilih Level Program
                       </span>
                       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
                         {programs.map((prog) => {
@@ -7218,23 +7253,23 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                 const firstSch = schedules.find((s) => s.programId === prog.id);
                                 if (firstSch) setSelectedMateriScheduleId(firstSch.id);
                               }}
-                              className={`p-3 text-left rounded-none border transition-all cursor-pointer ${
+                              className={`p-3 text-left rounded-none border transition-colors cursor-pointer ${
                                 isSelected
-                                  ? 'bg-emerald-900 text-white border-emerald-900 shadow-xs'
-                                  : 'bg-white text-slate-800 border-[var(--color-rule)] hover:bg-slate-50'
+                                  ? 'atelier-btn-accent border-transparent'
+                                  : 'bg-[var(--color-canvas)] text-[var(--color-primary)] border-[var(--color-rule)] hover:border-[var(--color-navy)] hover:bg-[var(--color-elevated)]'
                               }`}
                             >
-                              <div className="flex items-center justify-between">
+                              <div className="flex items-center justify-between gap-2">
                                 <span className="text-xs font-mono font-bold">
                                   Level {prog.levelNumber} ({prog.code})
                                 </span>
-                                <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
-                                  isSelected ? 'bg-emerald-800 text-emerald-100' : 'bg-slate-100 text-slate-600'
+                                <span className={`text-[11px] font-mono px-1.5 py-0.5 rounded-none ${
+                                  isSelected ? 'bg-black/15' : 'bg-[var(--color-elevated)] text-[var(--color-secondary)]'
                                 }`}>
                                   {prog.levelNumber === 4 ? 'Shorof' : 'Nahwu'}
                                 </span>
                               </div>
-                              <p className={`text-xs mt-1 truncate ${isSelected ? 'text-emerald-100' : 'text-slate-600'}`}>
+                              <p className={`text-xs mt-1 truncate ${isSelected ? 'opacity-90' : 'text-[var(--color-secondary)]'}`}>
                                 {prog.title}
                               </p>
                             </button>
@@ -7244,27 +7279,27 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                     </div>
 
                     {/* Unified Interactive Pekan Selector & ON/OFF Matrix (Terkait Jadwal Kelas Zoom) */}
-                    <div className="bg-slate-50 border border-[var(--color-rule)] rounded-none p-4 space-y-3">
-                      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-[var(--color-rule)]/60">
+                    <div className="bg-[var(--color-canvas)] border border-[var(--color-rule)] rounded-none p-4 space-y-3">
+                      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-[var(--color-rule)]">
                         <div className="space-y-1">
                           <div className="flex flex-wrap items-center gap-2">
-                            <Lock className="w-4 h-4 text-emerald-900" />
-                            <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wide">
+                            <Lock className="w-4 h-4 text-[var(--color-navy)]" />
+                            <h4 className="text-xs font-bold text-[var(--color-primary)] uppercase tracking-[0.08em]">
                               2. Pilih Pekan &amp; Kontrol ON/OFF ({programs.find(p => p.id === selectedMateriProgramId)?.code || 'Level'})
                             </h4>
-                            <span className="text-[11px] font-mono text-rose-800 font-semibold bg-rose-50 px-2 py-0.5 rounded border border-rose-200">
+                            <span className="text-[11px] font-mono text-[var(--color-accent)] font-bold bg-[var(--color-accent-soft)] px-2 py-0.5 rounded-none border border-[var(--color-rule)]">
                               Mengedit: Pekan {selectedMateriPekan}
                             </span>
                           </div>
-                          <p className="text-[11px] text-slate-600">
-                            Klik kartu pekan untuk memilih materi yang diedit, dan gunakan tombol ON/OFF di dalam kartu untuk mengatur akses kelas. Dapat juga diatur di tab <strong className="text-emerald-900">1. Edit Jadwal Kelas</strong>.
+                          <p className="text-[11px] text-[var(--color-secondary)]">
+                            Klik kartu pekan untuk memilih materi yang diedit, dan gunakan tombol ON/OFF di dalam kartu untuk mengatur akses kelas. Dapat juga diatur di tab <strong className="text-[var(--color-primary)]">1. Edit Jadwal Kelas</strong>.
                           </p>
                         </div>
                         <div className="flex flex-wrap items-center gap-1.5 text-xs">
                           <button
                             type="button"
                             onClick={() => setActiveTab('schedules')}
-                            className="px-2.5 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-300 rounded font-bold text-[11px] cursor-pointer flex items-center gap-1"
+                            className="px-2.5 py-1.5 bg-[var(--color-navy-soft)] hover:bg-[var(--color-elevated)] text-[var(--color-navy)] border border-[var(--color-strong)] rounded-none font-bold text-[11px] cursor-pointer inline-flex items-center gap-1"
                           >
                             <Calendar className="w-3 h-3" />
                             <span>Atur di Jadwal Kelas →</span>
@@ -7272,22 +7307,23 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                           <button
                             type="button"
                             onClick={() => handleBatchUnlockUpTo(selectedMateriProgramId, selectedMateriPekan, activeSchId)}
-                            className="px-2.5 py-1 bg-white hover:bg-emerald-50 text-emerald-900 border border-emerald-300 rounded font-semibold text-[11px] cursor-pointer"
+                            className="px-2.5 py-1.5 bg-[var(--color-card)] hover:bg-[var(--color-success-soft)] text-[var(--color-success)] border border-[var(--color-success)]/40 rounded-none font-semibold text-[11px] cursor-pointer inline-flex items-center gap-1"
                             title={`Buka Pekan 1 sampai Pekan ${selectedMateriPekan}, matikan sisanya untuk kelas ini`}
                           >
-                            🔓 ON s/d Pekan {selectedMateriPekan}
+                            <Unlock className="w-3 h-3" />
+                            <span>ON s/d Pekan {selectedMateriPekan}</span>
                           </button>
                           <button
                             type="button"
                             onClick={() => handleUnlockAllPekans(selectedMateriProgramId, activeSchId)}
-                            className="px-2.5 py-1 bg-white hover:bg-emerald-50 text-emerald-900 border border-[var(--color-strong)] rounded font-semibold text-[11px] cursor-pointer"
+                            className="px-2.5 py-1.5 bg-[var(--color-card)] hover:bg-[var(--color-elevated)] text-[var(--color-primary)] border border-[var(--color-strong)] rounded-none font-semibold text-[11px] cursor-pointer"
                           >
                             ON Semua (1–{totalMateriPekans})
                           </button>
                           <button
                             type="button"
                             onClick={() => handleLockAllExceptFirst(selectedMateriProgramId, activeSchId)}
-                            className="px-2.5 py-1 bg-white hover:bg-rose-50 text-rose-800 border border-rose-300 rounded font-semibold text-[11px] cursor-pointer"
+                            className="px-2.5 py-1.5 bg-[var(--color-danger-soft)] hover:bg-[var(--color-danger)] hover:text-white text-[var(--color-danger)] border border-[var(--color-danger)]/35 rounded-none font-semibold text-[11px] cursor-pointer transition-colors"
                           >
                             OFF Kecuali Pekan 1
                           </button>
@@ -7296,9 +7332,9 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
 
                       {/* Jadwal Kelas Zoom Selector for Level */}
                       {schedulesForLevel.length > 0 && (
-                        <div className="flex flex-col sm:flex-row sm:items-center gap-2 bg-white border border-indigo-200 rounded-none p-2.5 text-xs">
-                          <span className="font-bold text-indigo-950 shrink-0 flex items-center gap-1.5">
-                            <Video className="w-3.5 h-3.5 text-indigo-700" />
+                        <div className="flex flex-col sm:flex-row sm:items-center gap-2 bg-[var(--color-card)] border border-[var(--color-rule)] rounded-none p-2.5 text-xs">
+                          <span className="font-bold text-[var(--color-primary)] shrink-0 flex items-center gap-1.5">
+                            <Video className="w-3.5 h-3.5 text-[var(--color-navy)]" />
                             <span>Jadwal Kelas Zoom Aktif:</span>
                           </span>
                           <div className="flex flex-wrap gap-1.5 flex-1">
@@ -7312,14 +7348,14 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                   onClick={() => setSelectedMateriScheduleId(sch.id)}
                                   className={`px-2.5 py-1 rounded-none border text-[11px] font-semibold transition-colors cursor-pointer flex items-center gap-1.5 ${
                                     isChosen
-                                      ? 'bg-indigo-900 text-white border-indigo-900 shadow-2xs'
-                                      : 'bg-slate-50 text-slate-700 border-[var(--color-strong)] hover:bg-indigo-50'
+                                      ? 'atelier-btn-accent border-transparent'
+                                      : 'bg-[var(--color-canvas)] text-[var(--color-secondary)] border-[var(--color-strong)] hover:bg-[var(--color-elevated)] hover:text-[var(--color-primary)]'
                                   }`}
                                 >
                                   <span className="font-mono">{sch.batchCode}</span>
                                   <span>· {sch.angkatan?.trim() || 'Angkatan 1'}</span>
-                                  <span className={`text-[10px] font-mono px-1.5 rounded ${
-                                    isChosen ? 'bg-indigo-800 text-indigo-100' : 'bg-white text-indigo-800 border border-indigo-200'
+                                  <span className={`text-[11px] font-mono px-1.5 rounded-none ${
+                                    isChosen ? 'bg-black/15' : 'bg-[var(--color-card)] text-[var(--color-navy)] border border-[var(--color-rule)]'
                                   }`}>
                                     s/d P{prog.highestPekan?.pekanNumber || 0}
                                   </span>
@@ -7346,20 +7382,22 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                   setSelectedMateriPekan(num);
                                 }
                               }}
-                              className={`p-2.5 rounded-none border text-xs flex flex-col justify-between gap-2 transition-all cursor-pointer select-none ${
+                              className={`p-2.5 rounded-none border text-xs flex flex-col justify-between gap-2 transition-colors cursor-pointer select-none ${
                                 isCurrent
-                                  ? 'bg-rose-50/80 border-rose-500 ring-2 ring-rose-200 text-slate-900 shadow-xs'
+                                  ? 'bg-[var(--color-accent-soft)] border-[var(--color-accent)] border-t-[3px] border-t-[var(--color-accent)] text-[var(--color-primary)]'
                                   : unlocked
-                                    ? 'bg-emerald-50/70 border-emerald-200 hover:border-emerald-400 text-emerald-950'
-                                    : 'bg-white border-[var(--color-rule)] hover:border-slate-400 text-slate-600'
+                                    ? 'bg-[var(--color-success-soft)]/70 border-[var(--color-success)]/35 hover:border-[var(--color-success)] text-[var(--color-primary)]'
+                                    : 'bg-[var(--color-card)] border-[var(--color-rule)] hover:border-[var(--color-strong)] text-[var(--color-secondary)]'
                               }`}
                             >
                               <div className="flex items-center justify-between gap-1">
-                                <span className={`font-bold font-mono ${isCurrent ? 'text-rose-900' : ''}`}>
+                                <span className={`font-bold font-mono ${isCurrent ? 'text-[var(--color-accent)]' : 'text-[var(--color-primary)]'}`}>
                                   Pekan {num}
                                 </span>
-                                <span className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded ${
-                                  unlocked ? 'bg-emerald-200 text-emerald-900' : 'bg-rose-100 text-rose-800'
+                                <span className={`text-[11px] font-mono font-bold px-1.5 py-0.5 rounded-none ${
+                                  unlocked
+                                    ? 'bg-[var(--color-success-soft)] text-[var(--color-success)]'
+                                    : 'bg-[var(--color-danger-soft)] text-[var(--color-danger)]'
                                 }`}>
                                   {unlocked ? 'ON' : 'OFF'}
                                 </span>
@@ -7370,10 +7408,10 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                   e.stopPropagation();
                                   handleTogglePekanUnlock(selectedMateriProgramId, num, activeSchId);
                                 }}
-                                className={`w-full py-1 px-1.5 rounded text-[11px] font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer ${
+                                className={`w-full py-1 px-1.5 rounded-none text-[11px] font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer border ${
                                   unlocked
-                                    ? 'bg-rose-100 hover:bg-rose-200 text-rose-900 border border-rose-300'
-                                    : 'bg-emerald-800 hover:bg-emerald-700 text-white shadow-2xs'
+                                    ? 'bg-[var(--color-danger-soft)] hover:bg-[var(--color-danger)] hover:text-white text-[var(--color-danger)] border-[var(--color-danger)]/35'
+                                    : 'atelier-btn-accent border-transparent'
                                 }`}
                               >
                                 {unlocked ? (
@@ -7408,29 +7446,33 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                     const activeSchIdBanner = activeSchBanner?.id;
                     const isCurrentlyUnlocked = isPekanUnlocked(selectedMateriProgramId, selectedMateriPekan, activeSchIdBanner);
                     return (
-                      <div className={`rounded-none border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs ${
+                      <div className={`rounded-none border border-l-[3px] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
                         isCurrentlyUnlocked
-                          ? 'bg-emerald-50 border-emerald-300 text-emerald-950'
-                          : 'bg-rose-50 border-rose-300 text-rose-950'
+                          ? 'bg-[var(--color-success-soft)] border-[var(--color-success)]/35 border-l-[var(--color-success)] text-[var(--color-primary)]'
+                          : 'bg-[var(--color-danger-soft)] border-[var(--color-danger)]/35 border-l-[var(--color-danger)] text-[var(--color-primary)]'
                       }`}>
                         <div className="flex items-center gap-3">
-                          <div className={`w-9 h-9 rounded-none flex items-center justify-center shrink-0 ${
-                            isCurrentlyUnlocked ? 'bg-emerald-200 text-emerald-900' : 'bg-rose-200 text-rose-900'
+                          <div className={`w-9 h-9 rounded-none flex items-center justify-center shrink-0 bg-[var(--color-card)] border ${
+                            isCurrentlyUnlocked
+                              ? 'border-[var(--color-success)]/40 text-[var(--color-success)]'
+                              : 'border-[var(--color-danger)]/40 text-[var(--color-danger)]'
                           }`}>
-                            {isCurrentlyUnlocked ? <Unlock className="w-5 h-5" /> : <Lock className="w-5 h-5" />}
+                            {isCurrentlyUnlocked ? <Unlock className="w-4 h-4" /> : <Lock className="w-4 h-4" />}
                           </div>
                           <div>
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="text-xs font-bold uppercase tracking-wider">
+                              <span className="text-xs font-bold uppercase tracking-[0.08em] text-[var(--color-primary)]">
                                 Status Pekan ke-{selectedMateriPekan} ({activeSchBanner?.batchCode || selectedMateriProgramId}):
                               </span>
-                              <span className={`text-xs font-mono font-extrabold px-2 py-0.5 rounded ${
-                                isCurrentlyUnlocked ? 'bg-emerald-200 text-emerald-900' : 'bg-rose-200 text-rose-900'
+                              <span className={`text-[11px] font-mono font-bold px-2 py-0.5 rounded-none bg-[var(--color-card)] border ${
+                                isCurrentlyUnlocked
+                                  ? 'border-[var(--color-success)]/40 text-[var(--color-success)]'
+                                  : 'border-[var(--color-danger)]/40 text-[var(--color-danger)]'
                               }`}>
-                                {isCurrentlyUnlocked ? '🔓 ON (SANTRI DAPAT BELAJAR)' : '🔒 OFF (TERKUNCI UNTUK KELAS INI)'}
+                                {isCurrentlyUnlocked ? 'ON · SANTRI DAPAT BELAJAR' : 'OFF · TERKUNCI UNTUK KELAS INI'}
                               </span>
                             </div>
-                            <p className="text-xs text-slate-600 mt-0.5">
+                            <p className="text-xs text-[var(--color-secondary)] mt-0.5">
                               {isCurrentlyUnlocked
                                 ? 'Santri pada jadwal kelas Zoom ini dapat memutar video, membaca kaidah, dan mengikuti latihan pekan ini.'
                                 : 'Materi pekan ini berstatus OFF untuk jadwal kelas Zoom terpilih. Ubah status ON/OFF di sini atau dari Tab Jadwal Kelas Zoom.'}
@@ -7440,10 +7482,10 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                         <button
                           type="button"
                           onClick={() => handleTogglePekanUnlock(selectedMateriProgramId, selectedMateriPekan, activeSchIdBanner)}
-                          className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-none transition-all shadow-xs cursor-pointer shrink-0 self-start sm:self-auto ${
+                          className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-bold rounded-none transition-colors cursor-pointer shrink-0 self-start sm:self-auto ${
                             isCurrentlyUnlocked
-                              ? 'bg-rose-700 hover:bg-rose-800 text-white'
-                              : 'bg-emerald-800 hover:bg-emerald-900 text-white'
+                              ? 'bg-[var(--color-danger)] hover:opacity-90 text-white'
+                              : 'atelier-btn-accent'
                           }`}
                         >
                           {isCurrentlyUnlocked ? (
@@ -7462,40 +7504,40 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                     );
                   })()}
 
-                  {/* Sub-Tab Selector: Muncul Satu per Satu setelah Diklik */}
-                  <div className="bg-white border border-[var(--color-rule)] rounded-none p-2.5 flex flex-wrap gap-2 shadow-2xs">
+                  {/* Architectural Hairline Sub-Tab Selector (No 4-color rainbow) */}
+                  <div className="bg-[var(--color-card)] border border-[var(--color-rule)] rounded-none grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--color-rule)]">
                     <button
                       type="button"
                       onClick={() => setMateriSubTab('video')}
-                      className={`flex-1 min-w-[180px] py-3 px-4 text-xs font-bold rounded-none transition-all cursor-pointer flex items-center justify-center gap-2 ${
+                      className={`py-3.5 px-4 text-xs transition-colors cursor-pointer flex items-center justify-between gap-2 border-b-2 text-left ${
                         materiSubTab === 'video'
-                          ? 'bg-emerald-800 text-white shadow-xs ring-2 ring-emerald-300'
-                          : 'bg-emerald-50/70 text-emerald-900 hover:bg-emerald-100 border border-emerald-200'
+                          ? 'bg-[var(--color-accent-soft)] text-[var(--color-accent)] border-[var(--color-accent)] font-bold'
+                          : 'bg-transparent text-[var(--color-secondary)] hover:bg-[var(--color-elevated)] hover:text-[var(--color-primary)] border-transparent font-medium'
                       }`}
                     >
-                      <Video className="w-4 h-4 text-emerald-600" />
-                      <span>1. Edit Video YouTube</span>
-                      <span className={`text-[10px] font-mono px-2 py-0.5 rounded font-bold ${
-                        materiSubTab === 'video' ? 'bg-emerald-900 text-white' : 'bg-emerald-200/70 text-emerald-950'
-                      }`}>
-                        {isValidYouTubeVideoInput(editingMateri.youtubeVideoId) ? 'Terhubung' : 'Belum Diatur'}
+                      <span className="flex items-center gap-2 min-w-0">
+                        <Video className="w-4 h-4 shrink-0" />
+                        <span className="truncate">1. Video YouTube</span>
+                      </span>
+                      <span className="text-[11px] font-mono px-1.5 py-0.5 rounded-none bg-[var(--color-card)] text-[var(--color-primary)] border border-[var(--color-rule)] shrink-0">
+                        {isValidYouTubeVideoInput(editingMateri.youtubeVideoId) ? 'Terhubung' : 'Kosong'}
                       </span>
                     </button>
 
                     <button
                       type="button"
                       onClick={() => setMateriSubTab('audio')}
-                      className={`flex-1 min-w-[200px] py-3 px-4 text-xs font-bold rounded-none transition-all cursor-pointer flex items-center justify-center gap-2 ${
+                      className={`py-3.5 px-4 text-xs transition-colors cursor-pointer flex items-center justify-between gap-2 border-b-2 text-left ${
                         materiSubTab === 'audio'
-                          ? 'bg-teal-800 text-white shadow-xs ring-2 ring-teal-300'
-                          : 'bg-teal-50/80 text-teal-900 hover:bg-teal-100 border border-teal-200'
+                          ? 'bg-[var(--color-accent-soft)] text-[var(--color-accent)] border-[var(--color-accent)] font-bold'
+                          : 'bg-transparent text-[var(--color-secondary)] hover:bg-[var(--color-elevated)] hover:text-[var(--color-primary)] border-transparent font-medium'
                       }`}
                     >
-                      <Headphones className="w-4 h-4 text-teal-600" />
-                      <span>2. Audio Mendengar (Drive)</span>
-                      <span className={`text-[10px] font-mono px-2 py-0.5 rounded font-bold ${
-                        materiSubTab === 'audio' ? 'bg-teal-900 text-white' : 'bg-teal-200/80 text-teal-950'
-                      }`}>
+                      <span className="flex items-center gap-2 min-w-0">
+                        <Headphones className="w-4 h-4 shrink-0" />
+                        <span className="truncate">2. Audio Istima&apos;</span>
+                      </span>
+                      <span className="text-[11px] font-mono px-1.5 py-0.5 rounded-none bg-[var(--color-card)] text-[var(--color-primary)] border border-[var(--color-rule)] shrink-0 tabular-nums">
                         {getNormalizedPekanAudioItems(editingMateri).length} Audio
                       </span>
                     </button>
@@ -7503,35 +7545,35 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                     <button
                       type="button"
                       onClick={() => setMateriSubTab('silabus')}
-                      className={`flex-1 min-w-[180px] py-3 px-4 text-xs font-bold rounded-none transition-all cursor-pointer flex items-center justify-center gap-2 ${
+                      className={`py-3.5 px-4 text-xs transition-colors cursor-pointer flex items-center justify-between gap-2 border-b-2 text-left ${
                         materiSubTab === 'silabus'
-                          ? 'bg-emerald-900 text-white shadow-xs ring-2 ring-emerald-300'
-                          : 'bg-emerald-50/70 text-emerald-900 hover:bg-emerald-100 border border-emerald-200'
+                          ? 'bg-[var(--color-accent-soft)] text-[var(--color-accent)] border-[var(--color-accent)] font-bold'
+                          : 'bg-transparent text-[var(--color-secondary)] hover:bg-[var(--color-elevated)] hover:text-[var(--color-primary)] border-transparent font-medium'
                       }`}
                     >
-                      <BookOpen className="w-4 h-4 text-emerald-600" />
-                      <span>3. Edit Materi & Silabus</span>
-                      <span className={`text-[10px] font-mono px-2 py-0.5 rounded font-bold ${
-                        materiSubTab === 'silabus' ? 'bg-emerald-800 text-white' : 'bg-emerald-200/70 text-emerald-950'
-                      }`}>
-                        {(editingMateri.points || []).length} Poin · {(editingMateri.rules || []).length} Kaidah
+                      <span className="flex items-center gap-2 min-w-0">
+                        <BookOpen className="w-4 h-4 shrink-0" />
+                        <span className="truncate">3. Materi &amp; Silabus</span>
+                      </span>
+                      <span className="text-[11px] font-mono px-1.5 py-0.5 rounded-none bg-[var(--color-card)] text-[var(--color-primary)] border border-[var(--color-rule)] shrink-0 tabular-nums">
+                        {(editingMateri.points || []).length}P · {(editingMateri.rules || []).length}K
                       </span>
                     </button>
 
                     <button
                       type="button"
                       onClick={() => setMateriSubTab('latihan')}
-                      className={`flex-1 min-w-[180px] py-3 px-4 text-xs font-bold rounded-none transition-all cursor-pointer flex items-center justify-center gap-2 ${
+                      className={`py-3.5 px-4 text-xs transition-colors cursor-pointer flex items-center justify-between gap-2 border-b-2 text-left ${
                         materiSubTab === 'latihan'
-                          ? 'bg-indigo-900 text-white shadow-xs ring-2 ring-indigo-300'
-                          : 'bg-indigo-50/70 text-indigo-900 hover:bg-indigo-100 border border-indigo-200'
+                          ? 'bg-[var(--color-accent-soft)] text-[var(--color-accent)] border-[var(--color-accent)] font-bold'
+                          : 'bg-transparent text-[var(--color-secondary)] hover:bg-[var(--color-elevated)] hover:text-[var(--color-primary)] border-transparent font-medium'
                       }`}
                     >
-                      <HelpCircle className="w-4 h-4 text-indigo-600" />
-                      <span>4. Buat & Edit Latihan Soal</span>
-                      <span className={`text-[10px] font-mono px-2 py-0.5 rounded font-bold ${
-                        materiSubTab === 'latihan' ? 'bg-indigo-800 text-white' : 'bg-indigo-200/70 text-indigo-950'
-                      }`}>
+                      <span className="flex items-center gap-2 min-w-0">
+                        <HelpCircle className="w-4 h-4 shrink-0" />
+                        <span className="truncate">4. Latihan Soal</span>
+                      </span>
+                      <span className="text-[11px] font-mono px-1.5 py-0.5 rounded-none bg-[var(--color-card)] text-[var(--color-primary)] border border-[var(--color-rule)] shrink-0 tabular-nums">
                         {(editingMateri.quizzes || []).length} Soal
                       </span>
                     </button>
@@ -7560,8 +7602,8 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                   Pekan {selectedMateriPekan}
                                 </span>
                               </div>
-                              <p className="text-xs text-slate-500 mt-0.5">
-                                Masukkan tautan atau Video ID YouTube untuk video pembelajaran pekan ini. Santri menontonnya langsung di <strong>materi.html</strong>.
+                              <p className="text-xs text-[var(--color-muted)] mt-0.5">
+                                Masukkan tautan atau Video ID YouTube untuk video pembelajaran pekan ini. Santri menontonnya langsung di Ruang Materi Pelajar.
                               </p>
                             </div>
                           </div>
@@ -7748,34 +7790,34 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                       };
 
                       return (
-                        <div className="bg-white border border-teal-200 rounded-none p-6 sm:p-8 space-y-6 shadow-2xs animate-in fade-in">
-                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-teal-100 pb-4">
+                        <div className="bg-white border border-[var(--color-rule)] rounded-none p-6 sm:p-8 space-y-6 shadow-2xs animate-in fade-in">
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--color-rule)] pb-4">
                             <div className="flex items-center gap-2.5">
-                              <div className="w-9 h-9 rounded-none bg-teal-100 text-teal-800 flex items-center justify-center font-bold shrink-0">
+                              <div className="w-9 h-9 rounded-none bg-[var(--color-navy-soft)] text-[var(--color-navy)] flex items-center justify-center font-bold shrink-0">
                                 <Headphones className="w-5 h-5" />
                               </div>
                               <div>
                                 <h3 className="text-base font-bold text-slate-900">
                                   Pengaturan Audio Mendengar (Istima&apos;) — Google Drive
                                 </h3>
-                                <p className="text-xs text-slate-500">
-                                  Tempel tautan file audio dari Google Drive agar santri dapat mendengarkannya langsung di bagian Materi pada <code className="font-mono">pelajar.html</code> &amp; <code className="font-mono">materi.html</code>.
+                                <p className="text-xs text-[var(--color-muted)]">
+                                  Tempel tautan file audio dari Google Drive agar santri dapat mendengarkannya langsung di Portal Pelajar &amp; Ruang Materi.
                                 </p>
                               </div>
                             </div>
                             <button
                               type="button"
                               onClick={handleAddAudioItem}
-                              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-teal-800 hover:bg-teal-900 rounded-none shadow-xs cursor-pointer transition-colors shrink-0"
+                              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold atelier-btn-accent rounded-none shadow-xs cursor-pointer transition-colors shrink-0"
                             >
                               <Plus className="w-4 h-4" />
                               <span>Tambah Audio Google Drive</span>
                             </button>
                           </div>
 
-                          <div className="p-3.5 rounded-none bg-teal-50/70 border border-teal-200 text-xs text-teal-950 space-y-1">
+                          <div className="p-3.5 rounded-none bg-[var(--color-navy-soft)] border border-[var(--color-rule)] text-xs text-[var(--color-navy)] space-y-1">
                             <p className="font-bold">Panduan Link Audio Google Drive:</p>
-                            <ul className="list-disc list-inside space-y-0.5 text-[11px] text-teal-900">
+                            <ul className="list-disc list-inside space-y-0.5 text-[11px] text-[var(--color-navy)]">
                               <li>Pastikan akses berbagi file audio di Google Drive disetel ke <strong>&quot;Siapa saja yang memiliki link / Anyone with the link (Viewer)&quot;</strong>.</li>
                               <li>Salin link bagikan seperti <code className="font-mono bg-white px-1 rounded">https://drive.google.com/file/d/FILE_ID/view?usp=sharing</code> lalu tempel di kolom Tautan Google Drive di bawah.</li>
                             </ul>
@@ -7795,7 +7837,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                               <button
                                 type="button"
                                 onClick={handleAddAudioItem}
-                                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-teal-800 hover:bg-teal-900 rounded-none cursor-pointer"
+                                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold atelier-btn-accent rounded-none cursor-pointer"
                               >
                                 <Plus className="w-3.5 h-3.5" />
                                 <span>Tambah Audio Pertama</span>
@@ -7809,7 +7851,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                   className="p-4 sm:p-5 rounded-none border border-[var(--color-rule)] bg-slate-50/70 space-y-3"
                                 >
                                   <div className="flex items-center justify-between gap-2">
-                                    <span className="text-xs font-mono font-bold text-teal-900 bg-teal-100 px-2.5 py-1 rounded">
+                                    <span className="text-xs font-mono font-bold text-[var(--color-navy)] bg-[var(--color-navy-soft)] px-2.5 py-1 rounded">
                                       TRACK AUDIO #{idx + 1}
                                     </span>
                                     <button
@@ -7832,7 +7874,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                         value={item.title}
                                         onChange={(e) => handleUpdateAudioField(idx, 'title', e.target.value)}
                                         placeholder="Contoh: Istima' Pekan 1 — Pengenalan Isim & Fi'il"
-                                        className="w-full px-3 py-2 text-xs bg-white border border-[var(--color-strong)] rounded-none focus:outline-none focus:ring-2 focus:ring-teal-700"
+                                        className="w-full px-3 py-2 text-xs bg-white border border-[var(--color-strong)] rounded-none focus:outline-none focus:ring-2 focus:ring-[var(--color-navy)]"
                                       />
                                     </div>
                                     <div className="space-y-1">
@@ -7845,7 +7887,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                         value={item.arabicTitle || ''}
                                         onChange={(e) => handleUpdateAudioField(idx, 'arabicTitle', e.target.value)}
                                         placeholder="دَرْسُ الاسْتِمَاعِ"
-                                        className="w-full px-3 py-2 text-sm font-arabic bg-white border border-[var(--color-strong)] rounded-none focus:outline-none focus:ring-2 focus:ring-teal-700"
+                                        className="w-full px-3 py-2 text-sm font-arabic bg-white border border-[var(--color-strong)] rounded-none focus:outline-none focus:ring-2 focus:ring-[var(--color-navy)]"
                                       />
                                     </div>
                                   </div>
@@ -7860,7 +7902,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                         value={item.driveUrl}
                                         onChange={(e) => handleUpdateAudioField(idx, 'driveUrl', e.target.value)}
                                         placeholder="https://drive.google.com/file/d/1AbCDefGhIJkLmNoPQrStUvWxYz/view?usp=sharing"
-                                        className="w-full px-3 py-2 text-xs font-mono bg-white border border-[var(--color-strong)] rounded-none focus:outline-none focus:ring-2 focus:ring-teal-700"
+                                        className="w-full px-3 py-2 text-xs font-mono bg-white border border-[var(--color-strong)] rounded-none focus:outline-none focus:ring-2 focus:ring-[var(--color-navy)]"
                                       />
                                     </div>
                                     <div className="space-y-1">
@@ -7872,7 +7914,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                         value={item.duration || ''}
                                         onChange={(e) => handleUpdateAudioField(idx, 'duration', e.target.value)}
                                         placeholder="Contoh: 05:20"
-                                        className="w-full px-3 py-2 text-xs font-mono bg-white border border-[var(--color-strong)] rounded-none focus:outline-none focus:ring-2 focus:ring-teal-700"
+                                        className="w-full px-3 py-2 text-xs font-mono bg-white border border-[var(--color-strong)] rounded-none focus:outline-none focus:ring-2 focus:ring-[var(--color-navy)]"
                                       />
                                     </div>
                                   </div>
@@ -7886,7 +7928,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                       value={item.notes || ''}
                                       onChange={(e) => handleUpdateAudioField(idx, 'notes', e.target.value)}
                                       placeholder="Contoh: Dengarkan 3 kali lalu catat mufrodat baru yang terdengar."
-                                      className="w-full px-3 py-2 text-xs bg-white border border-[var(--color-strong)] rounded-none focus:outline-none focus:ring-2 focus:ring-teal-700"
+                                      className="w-full px-3 py-2 text-xs bg-white border border-[var(--color-strong)] rounded-none focus:outline-none focus:ring-2 focus:ring-[var(--color-navy)]"
                                     />
                                   </div>
                                 </div>
@@ -7895,7 +7937,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                           )}
 
                           {getNormalizedPekanAudioItems(editingMateri).length > 0 && (
-                            <div className="space-y-2 pt-2 border-t border-teal-100">
+                            <div className="space-y-2 pt-2 border-t border-[var(--color-rule)]">
                               <p className="text-xs font-bold text-slate-700 uppercase font-mono">
                                 Pratinjau Pemutar Audio Google Drive:
                               </p>
@@ -8098,7 +8140,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                     ]
                                   })
                                 }
-                                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-emerald-950 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 rounded-none cursor-pointer self-start"
+                                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-[var(--color-navy)] bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 rounded-none cursor-pointer self-start"
                               >
                                 <Plus className="w-3.5 h-3.5" />
                                 <span>Tambah Contoh &amp; Amtsilah</span>
@@ -8217,7 +8259,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                     ]
                                   })
                                 }
-                                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-emerald-950 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 rounded-none cursor-pointer self-start"
+                                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-[var(--color-navy)] bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 rounded-none cursor-pointer self-start"
                               >
                                 <Plus className="w-3.5 h-3.5" />
                                 <span>Tambah Kosakata</span>
@@ -8253,7 +8295,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
 
                                   <div className="grid grid-cols-2 gap-2">
                                     <div>
-                                      <label className="block text-[10px] font-semibold text-slate-600 mb-0.5">
+                                      <label className="block text-[11px] font-semibold text-slate-600 mb-0.5">
                                         Kata Arab Berharokat
                                       </label>
                                       <input
@@ -8272,7 +8314,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                       />
                                     </div>
                                     <div>
-                                      <label className="block text-[10px] font-semibold text-slate-600 mb-0.5">
+                                      <label className="block text-[11px] font-semibold text-slate-600 mb-0.5">
                                         Jenis Kata / Kategori
                                       </label>
                                       <input
@@ -8292,7 +8334,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                   </div>
 
                                   <div>
-                                    <label className="block text-[10px] font-semibold text-slate-600 mb-0.5">
+                                    <label className="block text-[11px] font-semibold text-slate-600 mb-0.5">
                                       Arti Bahasa Indonesia
                                     </label>
                                     <input
@@ -8319,23 +8361,23 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
 
                     {/* BAGIAN 3: HANYA TAMPIL JIKA SUB-TAB 'latihan' AKTIF */}
                     {materiSubTab === 'latihan' && (
-                      <div id="section-latihan" className="bg-white border border-indigo-200 rounded-none p-6 sm:p-8 space-y-6 shadow-2xs animate-in fade-in">
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-indigo-100 pb-4">
+                      <div id="section-latihan" className="bg-[var(--color-card)] border border-[var(--color-rule)] border-t-[3px] border-t-[var(--color-navy)] rounded-none p-6 sm:p-8 space-y-6 animate-in fade-in">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--color-rule)] pb-4">
                           <div className="flex items-center gap-3">
-                            <div className="w-9 h-9 rounded-none bg-indigo-100 text-indigo-900 flex items-center justify-center font-bold shrink-0">
-                              <HelpCircle className="w-5 h-5 text-indigo-900" />
+                            <div className="w-9 h-9 rounded-none bg-[var(--color-navy-soft)] text-[var(--color-navy)] border border-[var(--color-rule)] flex items-center justify-center font-bold shrink-0">
+                              <HelpCircle className="w-5 h-5" />
                             </div>
                             <div>
-                              <div className="flex items-center gap-2">
-                                <h3 className="text-base font-bold text-slate-900">
-                                  Latihan Mandiri & Kuis Pekanan (تَمْرِينَاتُ الأُسْبُوعِ)
+                              <div className="flex flex-wrap items-center gap-2">
+                                <h3 className="font-display text-base font-bold text-[var(--color-primary)]">
+                                  Latihan Mandiri &amp; Kuis Pekanan (تَمْرِينَاتُ الأُسْبُوعِ)
                                 </h3>
-                                <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full font-bold bg-indigo-100 text-indigo-950 border border-indigo-300">
+                                <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-none font-bold bg-[var(--color-navy-soft)] text-[var(--color-navy)] border border-[var(--color-rule)]">
                                   {(editingMateri.quizzes || []).length} Soal
                                 </span>
                               </div>
-                              <p className="text-xs text-slate-500 mt-0.5">
-                                Superadmin dapat membuat atau mengedit soal pilihan ganda mandiri untuk Pekan ke-{selectedMateriPekan}. Santri mengerjakannya pada halaman terpisah <strong className="text-slate-800 font-mono">latihan.html</strong> dengan sistem 1 kali pengerjaan.
+                              <p className="text-xs text-[var(--color-secondary)] mt-0.5">
+                                Superadmin dapat membuat atau mengedit soal pilihan ganda mandiri untuk Pekan ke-{selectedMateriPekan}. Santri mengerjakannya di Ruang Latihan Pekanan dengan sistem 1 kali pengerjaan.
                               </p>
                             </div>
                           </div>
@@ -8345,45 +8387,45 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                               href={`./latihan.html?program=${encodeURIComponent(selectedMateriProgramId)}&pekan=${selectedMateriPekan}`}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-indigo-950 bg-white hover:bg-indigo-50 border border-indigo-200 rounded-none shadow-2xs transition-colors"
-                              title="Buka dan uji halaman latihan santri di tab baru (latihan.html)"
+                              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[var(--color-primary)] bg-[var(--color-card)] hover:bg-[var(--color-elevated)] border border-[var(--color-strong)] rounded-none transition-colors"
+                              title="Buka dan uji halaman latihan santri di tab baru"
                             >
-                              <ExternalLink className="w-3.5 h-3.5 text-indigo-700" />
-                              <span>Buka latihan.html ↗</span>
+                              <ExternalLink className="w-3.5 h-3.5 text-[var(--color-navy)]" />
+                              <span>Pratinjau Latihan ↗</span>
                             </a>
 
                             <button
                               type="button"
                               onClick={handleAddQuizQuestion}
-                              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-indigo-900 hover:bg-indigo-800 rounded-none shadow-xs cursor-pointer transition-colors"
+                              className="atelier-btn-accent inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold rounded-none cursor-pointer transition-colors"
                             >
                               <Plus className="w-3.5 h-3.5" />
-                              <span>+ Tambah Soal</span>
+                              <span>Tambah Soal</span>
                             </button>
                           </div>
                         </div>
 
                         {/* Pengaturan KKM & Bobot Poin Nilai Latihan */}
-                        <div className="bg-gradient-to-r from-indigo-50/90 to-purple-50/80 border border-indigo-200 rounded-none p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div className="bg-[var(--color-navy-soft)] border border-[var(--color-rule)] border-l-[3px] border-l-[var(--color-navy)] rounded-none p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                           <div className="space-y-1">
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="text-xs font-bold text-indigo-950">
-                                Standar Kelulusan (KKM) & Bobot Nilai Pekan {selectedMateriPekan}:
+                              <span className="text-xs font-bold text-[var(--color-primary)]">
+                                Standar Kelulusan (KKM) &amp; Bobot Nilai Pekan {selectedMateriPekan}:
                               </span>
-                              <span className="text-xs font-mono font-bold bg-white px-2 py-0.5 rounded border border-indigo-200 text-indigo-950">
+                              <span className="text-xs font-mono font-bold bg-[var(--color-card)] px-2 py-0.5 rounded-none border border-[var(--color-rule)] text-[var(--color-navy)]">
                                 KKM: {editingMateri.passingScore ?? 70} / 100
                               </span>
-                              <span className="text-xs font-mono font-bold bg-indigo-900 text-white px-2 py-0.5 rounded">
+                              <span className="text-xs font-mono font-bold bg-[var(--color-obsidian)] text-[var(--color-on-obsidian)] px-2 py-0.5 rounded-none">
                                 Total: {(editingMateri.quizzes || []).reduce((acc, q) => acc + (q.points ?? 25), 0)} Poin
                               </span>
                             </div>
-                            <p className="text-[11px] text-indigo-900/80">
+                            <p className="text-[11px] text-[var(--color-secondary)]">
                               Santri yang mengerjakan latihan akan memperoleh nilai skala 0–100, predikat bahasa Arab (Mumtaz, Jayyid, dll), dan modul otomatis tuntas jika nilai ≥ KKM.
                             </p>
                           </div>
 
-                          <div className="flex items-center gap-2 bg-white px-3 py-1.5 rounded-none border border-indigo-200 shadow-2xs shrink-0">
-                            <label className="text-xs font-semibold text-slate-700 whitespace-nowrap">Batas KKM:</label>
+                          <div className="flex items-center gap-2 bg-[var(--color-card)] px-3 py-1.5 rounded-none border border-[var(--color-rule)] shrink-0">
+                            <label className="text-xs font-semibold text-[var(--color-secondary)] whitespace-nowrap">Batas KKM:</label>
                             <input
                               type="number"
                               min={0}
@@ -8395,16 +8437,16 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                   passingScore: Math.min(100, Math.max(0, parseInt(e.target.value, 10) || 70))
                                 })
                               }
-                              className="w-16 px-2 py-1 text-xs font-mono font-bold text-center bg-slate-50 border border-indigo-300 rounded text-indigo-950 focus:outline-none"
+                              className="w-16 px-2 py-1 text-xs font-mono font-bold text-center bg-[var(--color-canvas)] border border-[var(--color-strong)] rounded-none text-[var(--color-primary)] focus:outline-none focus:border-[var(--color-navy)]"
                             />
-                            <span className="text-xs font-mono text-slate-500">/ 100</span>
+                            <span className="text-xs font-mono text-[var(--color-muted)]">/ 100</span>
                           </div>
                         </div>
 
                         {/* Questions List */}
                         {(editingMateri.quizzes || []).length === 0 ? (
-                          <div className="text-center py-10 px-4 border-2 border-dashed border-indigo-200 rounded-none bg-indigo-50/40 space-y-3">
-                            <div className="w-12 h-12 rounded-none bg-indigo-100 border border-indigo-200 text-indigo-900 flex items-center justify-center mx-auto">
+                          <div className="text-center py-10 px-4 border-2 border-dashed border-[var(--color-rule)] rounded-none bg-[var(--color-navy-soft)] space-y-3">
+                            <div className="w-12 h-12 rounded-none bg-[var(--color-navy-soft)] border border-[var(--color-rule)] text-[var(--color-navy)] flex items-center justify-center mx-auto">
                               <HelpCircle className="w-6 h-6" />
                             </div>
                             <div className="space-y-1">
@@ -8418,7 +8460,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                             <button
                               type="button"
                               onClick={handleAddQuizQuestion}
-                              className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-white bg-indigo-900 hover:bg-indigo-800 rounded-none cursor-pointer transition-colors shadow-2xs"
+                              className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold atelier-btn-accent rounded-none cursor-pointer transition-colors shadow-2xs"
                             >
                               <Plus className="w-4 h-4" />
                               <span>Buat Soal Pertama Sekarang</span>
@@ -8434,14 +8476,14 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                 {/* Header of Question Card */}
                                 <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[var(--color-rule)] pb-3 gap-3">
                                   <div className="flex items-center gap-2.5">
-                                    <span className="w-7 h-7 rounded-none bg-indigo-900 text-white text-xs font-mono font-bold flex items-center justify-center shadow-2xs">
+                                    <span className="w-7 h-7 rounded-none bg-[var(--color-obsidian)] text-[var(--color-on-obsidian)] text-xs font-mono font-bold flex items-center justify-center shadow-2xs">
                                       #{qIdx + 1}
                                     </span>
                                     <div>
                                       <span className="text-xs font-bold text-slate-900">
                                         Soal Latihan Pekanan #{qIdx + 1}
                                       </span>
-                                      <span className="text-[10px] font-mono text-slate-400 block">
+                                      <span className="text-[11px] font-mono text-slate-400 block">
                                         Kunci Benar: Pilihan {String.fromCharCode(65 + (q.correctIndex || 0))}
                                       </span>
                                     </div>
@@ -8461,9 +8503,9 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                             points: Math.max(1, parseInt(e.target.value, 10) || 10)
                                           })
                                         }
-                                        className="w-14 px-1.5 py-0.5 text-xs font-mono font-bold text-center bg-slate-50 border border-[var(--color-strong)] rounded text-indigo-950 focus:outline-none"
+                                        className="w-14 px-1.5 py-0.5 text-xs font-mono font-bold text-center bg-slate-50 border border-[var(--color-strong)] rounded text-[var(--color-navy)] focus:outline-none"
                                       />
-                                      <span className="text-[10px] font-mono text-slate-500">Poin</span>
+                                      <span className="text-[11px] font-mono text-slate-500">Poin</span>
                                     </div>
 
                                     <div className="flex items-center gap-1 border-l border-[var(--color-rule)] pl-2">
@@ -8514,7 +8556,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                         value={q.question || ''}
                                         onChange={(e) => handleUpdateQuizQuestion(qIdx, { question: e.target.value })}
                                         placeholder="Contoh: Manakah yang merupakan Isim pada kalimat berikut?"
-                                        className="w-full px-3.5 py-2 text-xs bg-white border border-[var(--color-strong)] rounded-none focus:outline-none focus:border-indigo-800"
+                                        className="w-full px-3.5 py-2 text-xs bg-white border border-[var(--color-strong)] rounded-none focus:outline-none focus:border-[var(--color-navy)]"
                                       />
                                     </div>
 
@@ -8528,7 +8570,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                         value={q.arabicPrompt || ''}
                                         onChange={(e) => handleUpdateQuizQuestion(qIdx, { arabicPrompt: e.target.value })}
                                         placeholder="Contoh: كَتَبَ زَيْدٌ فِي الدَّفْتَرِ"
-                                        className="w-full px-3.5 py-2 text-xs font-arabic bg-white border border-[var(--color-strong)] rounded-none focus:outline-none focus:border-indigo-800"
+                                        className="w-full px-3.5 py-2 text-xs font-arabic bg-white border border-[var(--color-strong)] rounded-none focus:outline-none focus:border-[var(--color-navy)]"
                                       />
                                     </div>
                                   </div>
@@ -8539,7 +8581,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                       <label className="text-xs font-semibold text-slate-800">
                                         4 Pilihan Jawaban (Klik tombol huruf untuk menandai opsi yang BENAR):
                                       </label>
-                                      <span className="text-[11px] font-mono text-indigo-950 font-bold bg-indigo-100 px-2.5 py-0.5 rounded border border-indigo-300">
+                                      <span className="text-[11px] font-mono text-[var(--color-navy)] font-bold bg-[var(--color-navy-soft)] px-2.5 py-0.5 rounded border border-[var(--color-rule)]">
                                         Kunci Benar: Pilihan {String.fromCharCode(65 + (q.correctIndex || 0))}
                                       </span>
                                     </div>
@@ -8581,7 +8623,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                             <button
                                               type="button"
                                               onClick={() => handleUpdateQuizQuestion(qIdx, { correctIndex: optIdx })}
-                                              className={`text-[10px] font-mono px-2 py-1 rounded cursor-pointer shrink-0 transition-colors ${
+                                              className={`text-[11px] font-mono px-2 py-1 rounded cursor-pointer shrink-0 transition-colors ${
                                                 isCorrect
                                                   ? 'bg-emerald-900 text-white font-bold'
                                                   : 'bg-slate-100 text-slate-500 hover:text-slate-800 hover:bg-slate-200'
@@ -8605,7 +8647,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                       value={q.explanation || ''}
                                       onChange={(e) => handleUpdateQuizQuestion(qIdx, { explanation: e.target.value })}
                                       placeholder="Tuliskan ulasan kaidah atau alasan mengapa jawaban ini tepat..."
-                                      className="w-full px-3.5 py-2 text-xs bg-white border border-[var(--color-strong)] rounded-none focus:outline-none focus:border-indigo-800 leading-relaxed"
+                                      className="w-full px-3.5 py-2 text-xs bg-white border border-[var(--color-strong)] rounded-none focus:outline-none focus:border-[var(--color-navy)] leading-relaxed"
                                     />
                                   </div>
                                 </div>
@@ -8650,7 +8692,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                               <button
                                 type="button"
                                 onClick={() => setMateriSubTab(nextStep.id)}
-                                className="px-3 py-1.5 text-xs font-semibold text-white bg-slate-800 hover:bg-slate-900 rounded-none cursor-pointer transition-colors shadow-2xs"
+                                className="px-3 py-1.5 text-xs font-semibold text-white atelier-btn-obsidian rounded-none cursor-pointer transition-colors shadow-2xs"
                               >
                                 Lanjut ke {nextStep.shortLabel} →
                               </button>
@@ -8667,8 +8709,8 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                           role="alert"
                           className={`w-full p-4 rounded-none border flex items-center justify-between gap-3 text-xs font-semibold animate-in fade-in duration-200 ${
                             materiSaveFeedback.type === 'success'
-                              ? 'bg-emerald-50 border-emerald-300 text-emerald-950'
-                              : 'bg-rose-50 border-rose-300 text-rose-950'
+                              ? 'bg-emerald-50 border-emerald-300 text-[var(--color-navy)]'
+                              : 'bg-rose-50 border-rose-300 text-[var(--color-danger)]'
                           }`}
                         >
                           <div className="flex items-center gap-2.5">
@@ -8693,7 +8735,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                       <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
                         <div className="text-xs text-slate-600">
                           <span>Sedang mengedit: <strong>Level {selectedMateriProgramId} · Pekan {selectedMateriPekan}</strong></span>
-                          <span className="block text-[11px] text-slate-400">Perubahan akan langsung aktif di halaman materi.html bagi seluruh pelajar terdaftar.</span>
+                          <span className="block text-[11px] text-[var(--color-muted)]">Perubahan akan langsung aktif di Ruang Materi bagi seluruh pelajar terdaftar.</span>
                         </div>
 
                         <div className="flex flex-wrap items-center gap-2.5">
@@ -8712,8 +8754,8 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                             onClick={handleSaveMateri}
                             className={`inline-flex items-center gap-2 px-6 py-2.5 text-xs font-semibold rounded-none transition-all shadow-xs cursor-pointer disabled:opacity-50 ${
                               materiSaveSuccess
-                                ? 'bg-emerald-600 text-white ring-2 ring-emerald-400 scale-[1.02]'
-                                : 'bg-emerald-900 hover:bg-emerald-800 text-white'
+                                ? 'bg-[var(--color-success)] text-white'
+                                : 'atelier-btn-accent'
                             }`}
                           >
                             {materiSaveSuccess ? (
@@ -8741,7 +8783,6 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
               )}
             </>
           )}
-            </div>
           </div>
 
           {/* =====================================================================
@@ -8774,16 +8815,16 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
               >
                 <div className="bg-white border border-[var(--color-rule)] rounded-none max-w-2xl w-full shadow-none overflow-hidden my-8">
                   {/* Modal Header */}
-                  <div className="bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 text-white px-6 py-4 flex items-center justify-between">
+                  <div className="bg-[var(--color-obsidian)] text-[var(--color-on-obsidian)] px-6 py-4 border-b border-white/10 flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-9 h-9 rounded-none bg-emerald-600/30 border border-emerald-400/40 flex items-center justify-center">
-                        <CreditCard className="w-5 h-5 text-emerald-300" />
+                      <div className="w-9 h-9 rounded-none bg-white/10 border border-white/15 flex items-center justify-center">
+                        <CreditCard className="w-5 h-5 text-[#DFBE7D]" />
                       </div>
                       <div>
-                        <span className="text-[10px] font-mono font-bold tracking-wider text-emerald-400 uppercase">
-                          Verifikasi Keuangan & Cicilan Santri
+                        <span className="text-[11px] font-bold tracking-[0.12em] text-[#DFBE7D] uppercase">
+                          Verifikasi Keuangan &amp; Cicilan Santri
                         </span>
-                        <h3 className="text-base font-bold text-white">
+                        <h3 className="font-display text-base font-bold text-white">
                           {verifyingRegistration.fullName} ({verifyingRegistration.registrationNumber})
                         </h3>
                       </div>
@@ -8791,7 +8832,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                     <button
                       type="button"
                       onClick={() => setIsPaymentModalOpen(false)}
-                      className="p-1 rounded-none text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+                      className="p-1 rounded-none text-[var(--color-on-obsidian-muted)] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                     >
                       <X className="w-5 h-5" />
                     </button>
@@ -8801,23 +8842,23 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                     {/* Profile Info Strip */}
                     <div className="bg-slate-50 border border-[var(--color-rule)] rounded-none p-3.5 flex flex-wrap items-center justify-between gap-3 text-xs">
                       <div>
-                        <span className="text-slate-500 block text-[10px]">Program Terdaftar:</span>
+                        <span className="text-slate-500 block text-[11px]">Program Terdaftar:</span>
                         <strong className="text-slate-900 font-semibold">{verifyingRegistration.selectedProgramName}</strong>
                       </div>
                       <div>
-                        <span className="text-slate-500 block text-[10px]">Angkatan:</span>
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-100 text-emerald-950 border border-emerald-300">
+                        <span className="text-slate-500 block text-[11px]">Angkatan:</span>
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[11px] font-mono font-bold bg-emerald-100 text-[var(--color-navy)] border border-emerald-300">
                           <GraduationCap className="w-3 h-3 text-emerald-800" />
                           {getRegistrationAngkatan(verifyingRegistration)}
                         </span>
                       </div>
                       <div>
-                        <span className="text-slate-500 block text-[10px]">Kontak WhatsApp:</span>
+                        <span className="text-slate-500 block text-[11px]">Kontak WhatsApp:</span>
                         <span className="font-mono text-emerald-800 font-bold">{formatWhatsAppNumber(verifyingRegistration.whatsapp) || verifyingRegistration.whatsapp}</span>
                       </div>
                       <div>
-                        <span className="text-slate-500 block text-[10px]">Status Bayar:</span>
-                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${
+                        <span className="text-slate-500 block text-[11px]">Status Bayar:</span>
+                        <span className={`px-2 py-0.5 rounded-none text-[11px] font-semibold ${
                           isFullyPaid
                             ? 'bg-emerald-100 text-emerald-900 border border-emerald-300'
                             : paidCount > 0
@@ -8836,7 +8877,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                         <strong className="text-base font-mono font-bold text-slate-900">
                           {formatIDR(totalTuition)}
                         </strong>
-                        <span className="text-[10px] text-slate-500 block mt-0.5">
+                        <span className="text-[11px] text-slate-500 block mt-0.5">
                           6 Bulan @ {formatIDR(monthly)}
                         </span>
                       </div>
@@ -8845,25 +8886,25 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                         <strong className="text-base font-mono font-bold text-emerald-900">
                           {formatIDR(paidAmount)}
                         </strong>
-                        <span className="text-[10px] text-emerald-700 block mt-0.5 font-medium">
+                        <span className="text-[11px] text-emerald-700 block mt-0.5 font-medium">
                           {paidCount} dari 6 Cicilan
                         </span>
                         {extraAmount > 0 && (
-                          <span className="inline-block mt-1 px-1.5 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-200 text-[10px] font-semibold">
+                          <span className="inline-block mt-1 px-1.5 py-0.5 rounded bg-[var(--color-navy-soft)] text-[var(--color-navy)] border border-[var(--color-rule)] text-[11px] font-semibold">
                             + Uang Tambahan {formatIDR(extraAmount)}
                           </span>
                         )}
                       </div>
                       <div className={`p-3 rounded-none border ${
                         isFullyPaid
-                          ? 'bg-emerald-100/70 border-emerald-300 text-emerald-950'
-                          : 'bg-amber-50 border-amber-200 text-amber-950'
+                          ? 'bg-emerald-100/70 border-emerald-300 text-[var(--color-navy)]'
+                          : 'bg-amber-50 border-amber-200 text-[var(--color-primary)]'
                       }`}>
                         <span className="text-[11px] block opacity-80">Sisa Tagihan</span>
                         <strong className="text-base font-mono font-bold">
                           {formatIDR(remainingAmount)}
                         </strong>
-                        <span className="text-[10px] block mt-0.5 font-medium">
+                        <span className="text-[11px] block mt-0.5 font-medium">
                           {isFullyPaid ? '✓ Lunas Sepenuhnya' : `Sisa ${6 - paidCount}x Cicilan`}
                         </span>
                       </div>
@@ -8875,7 +8916,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                         <span className="font-semibold text-slate-700">Kemajuan Pelunasan Biaya</span>
                         <span className="font-mono font-bold text-emerald-800">{percentPaid}% ({paidCount}/6 Cicilan)</span>
                       </div>
-                      <div className="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                      <div className="w-full bg-slate-200 rounded-none h-2.5 overflow-hidden">
                         <div
                           className={`h-full transition-all duration-300 ${
                             isFullyPaid
@@ -8906,7 +8947,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                         <button
                           type="button"
                           onClick={() => handleQuickSetInstallment(6)}
-                          className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-none bg-teal-800 text-white hover:bg-teal-900 transition-colors shadow-xs"
+                          className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-none atelier-btn-obsidian transition-colors shadow-xs"
                         >
                           <CheckCircle2 className="w-3.5 h-3.5" />
                           <span>Set LUNAS 100% (6 Cicilan)</span>
@@ -8924,7 +8965,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                     </div>
 
                     {/* Input Tambah Pembayaran Baru (+ Rp ...) */}
-                    <div className="bg-sky-50/80 border border-sky-200 rounded-none p-4 space-y-3">
+                    <div className="bg-[var(--color-navy-soft)] border border-[var(--color-rule)] rounded-none p-4 space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
                           <label className="block text-xs font-bold text-slate-900">
@@ -8935,7 +8976,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                           </p>
                         </div>
                         {extraAmount > 0 && (
-                          <span className="text-[11px] font-semibold text-sky-900 bg-sky-100 px-2.5 py-1 rounded-md border border-sky-300">
+                          <span className="text-[11px] font-semibold text-[var(--color-navy)] bg-[var(--color-navy-soft)] px-2.5 py-1 rounded-none border border-[var(--color-rule)]">
                             Uang Tambahan: {formatIDR(extraAmount)}
                           </span>
                         )}
@@ -8946,7 +8987,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                           value={targetPaymentMonth}
                           onChange={(e) => setTargetPaymentMonth(Number(e.target.value))}
                           aria-label="Pilih bulan pencatatan uang tambahan"
-                          className="px-3 py-2 text-xs font-bold bg-white border border-sky-300 rounded-none text-sky-950 focus:outline-none focus:border-sky-700"
+                          className="px-3 py-2 text-xs font-bold bg-white border border-[var(--color-rule)] rounded-none text-[var(--color-navy)] focus:outline-none focus:border-[var(--color-navy)]"
                         >
                           {[1, 2, 3, 4, 5, 6].map((m) => (
                             <option key={m} value={m}>
@@ -8974,13 +9015,13 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                             }
                           }}
                           placeholder="Ketik nominal transfer (misal: 100.000 atau 15.000)"
-                          className="flex-1 px-3 py-2 text-xs font-mono font-bold bg-white border border-sky-300 rounded-none focus:outline-none focus:border-sky-700"
+                          className="flex-1 px-3 py-2 text-xs font-mono font-bold bg-white border border-[var(--color-rule)] rounded-none focus:outline-none focus:border-[var(--color-navy)]"
                         />
                         <button
                           type="button"
                           disabled={!(Number(customAddPaymentInput) > 0)}
                           onClick={() => handleAddPaymentAmount(Number(customAddPaymentInput))}
-                          className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-bold rounded-none bg-sky-800 text-white hover:bg-sky-900 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-xs whitespace-nowrap"
+                          className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-bold rounded-none atelier-btn-accent disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-xs whitespace-nowrap"
                         >
                           <Plus className="w-3.5 h-3.5" />
                           <span>+ Tambahkan</span>
@@ -9012,13 +9053,13 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                               }}
                               className={`p-2.5 rounded-none border text-left transition-all cursor-pointer ${
                                 isMonthPaid
-                                  ? 'bg-emerald-50 border-emerald-300 ring-1 ring-emerald-200 text-emerald-950'
+                                  ? 'bg-emerald-50 border-emerald-300 ring-1 ring-emerald-200 text-[var(--color-navy)]'
                                   : 'bg-slate-50 border-[var(--color-rule)] text-slate-600 hover:bg-slate-100'
                               }`}
                             >
                               <div className="flex items-center justify-between gap-1">
                                 <span className="font-bold text-xs">Bulan ke-{month}</span>
-                                <span className={`text-[10px] font-mono px-1.5 py-0.2 rounded font-bold ${
+                                <span className={`text-[11px] font-mono px-1.5 py-0.2 rounded font-bold ${
                                   isMonthPaid
                                     ? 'bg-emerald-200 text-emerald-900'
                                     : 'bg-slate-200 text-slate-600'
@@ -9030,7 +9071,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                 {formatIDR(displayTotal)}
                               </div>
                               {monthExtra > 0 && (
-                                <div className="mt-1.5 flex items-center justify-between gap-1 px-1.5 py-0.5 rounded bg-sky-100 border border-sky-200 text-sky-900 text-[10px] font-semibold">
+                                <div className="mt-1.5 flex items-center justify-between gap-1 px-1.5 py-0.5 rounded bg-[var(--color-navy-soft)] border border-[var(--color-rule)] text-[var(--color-navy)] text-[11px] font-semibold">
                                   <span>+ Kelebihan {formatIDR(monthExtra)}</span>
                                   <button
                                     type="button"
@@ -9039,7 +9080,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                                       e.stopPropagation();
                                       handleRemoveMonthExtra(month);
                                     }}
-                                    className="text-sky-800 hover:text-rose-700 font-bold px-0.5 leading-none"
+                                    className="text-[var(--color-navy)] hover:text-rose-700 font-bold px-0.5 leading-none"
                                   >
                                     ×
                                   </button>
@@ -9135,7 +9176,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                     {/* WhatsApp Notification Shortcut */}
                     <div className="p-3.5 bg-emerald-50/70 border border-emerald-200 rounded-none flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                       <div>
-                        <p className="font-bold text-emerald-950 flex items-center gap-1.5">
+                        <p className="font-bold text-[var(--color-navy)] flex items-center gap-1.5">
                           <Phone className="w-3.5 h-3.5 text-emerald-700" />
                           Kirim Konfirmasi ke WhatsApp Santri
                         </p>
@@ -9168,7 +9209,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                       type="button"
                       disabled={isSaving}
                       onClick={handleSavePaymentVerification}
-                      className="inline-flex items-center gap-1.5 px-5 py-2 text-xs font-semibold text-white bg-emerald-800 hover:bg-emerald-900 rounded-none transition-colors shadow-sm disabled:opacity-50"
+                      className="atelier-btn-accent inline-flex items-center gap-1.5 px-5 py-2 text-xs font-bold rounded-none transition-colors cursor-pointer disabled:opacity-50"
                     >
                       <Save className="w-3.5 h-3.5" />
                       <span>{isSaving ? 'Menyimpan...' : 'Simpan & Update Pembayaran'}</span>
@@ -9200,7 +9241,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                     <Trash2 className="w-5 h-5" />
                   </div>
                   <div className="flex-1">
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-rose-700">
+                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-rose-700">
                       VERIFIKASI PENGHAPUSAN PESERTA
                     </span>
                     <h4
@@ -9255,7 +9296,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                     </div>
                   </div>
 
-                  <div className="p-3 bg-rose-50/70 border border-rose-200 rounded-none flex items-start gap-2 text-rose-950 leading-relaxed">
+                  <div className="p-3 bg-rose-50/70 border border-rose-200 rounded-none flex items-start gap-2 text-[var(--color-danger)] leading-relaxed">
                     <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
                     <span>
                       Data pendaftaran peserta ini akan dihapus permanen (dan akunnya ikut terhapus jika tidak memiliki pendaftaran kelas lain). Tindakan ini tidak dapat dibatalkan.
@@ -9307,7 +9348,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                     <Trash2 className="w-5 h-5" />
                   </div>
                   <div className="flex-1">
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-rose-700">
+                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-rose-700">
                       VERIFIKASI PENGHAPUSAN AKUN
                     </span>
                     <h4
@@ -9397,21 +9438,21 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
               >
                 <div className="bg-white border border-[var(--color-rule)] rounded-none max-w-xl w-full max-h-[92vh] overflow-y-auto shadow-none flex flex-col my-auto animate-in zoom-in-95 duration-150">
                   {/* Modal Header */}
-                  <div className="p-5 sm:p-6 bg-gradient-to-r from-emerald-950 via-[#075E54] to-slate-950 text-white border-b border-emerald-900 flex items-start justify-between gap-4 sticky top-0 z-10 shadow-sm">
+                  <div className="p-5 sm:p-6 bg-[var(--color-obsidian)] text-[var(--color-on-obsidian)] border-b border-white/10 flex items-start justify-between gap-4 sticky top-0 z-10">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-none bg-[#25D366] text-white flex items-center justify-center shrink-0 shadow-sm">
-                        <MessageCircle className="w-5 h-5 fill-current" />
+                      <div className="w-10 h-10 rounded-none bg-[#1E6B43] text-white flex items-center justify-center shrink-0 border border-white/15">
+                        <MessageCircle className="w-5 h-5" />
                       </div>
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-300 font-bold">
+                          <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#DFBE7D]">
                             KIRIM LINK PRESENSI KE GRUP WHATSAPP
                           </span>
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-white/20 text-white">
+                          <span className="px-2 py-0.5 rounded-none text-[11px] font-mono font-bold bg-white/15 text-white border border-white/15">
                             Pertemuan {meeting.sessionNumber}
                           </span>
                         </div>
-                        <h3 className="text-base sm:text-lg font-bold text-white mt-0.5">
+                        <h3 className="font-display text-base sm:text-lg font-bold text-white mt-0.5">
                           {program.title}
                         </h3>
                       </div>
@@ -9420,7 +9461,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                     <button
                       type="button"
                       onClick={() => setWhatsappModalData(null)}
-                      className="p-1.5 text-emerald-200 hover:text-white hover:bg-white/10 rounded-none transition-colors cursor-pointer"
+                      className="p-1.5 text-[var(--color-on-obsidian-muted)] hover:text-white hover:bg-white/10 rounded-none transition-colors cursor-pointer"
                       title="Tutup Popup"
                     >
                       <X className="w-5 h-5" />
@@ -9433,7 +9474,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                     <div className="p-3.5 rounded-none bg-emerald-50 border border-emerald-300 flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
-                        <span className="text-xs text-emerald-950 font-semibold">
+                        <span className="text-xs text-[var(--color-navy)] font-semibold">
                           Status Izin Presensi: <strong>DIIZINKAN (TERBUKA)</strong>
                         </span>
                       </div>
@@ -9489,10 +9530,10 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                           <span>Salin Link Saja</span>
                         </button>
                       </div>
-                      <div className="p-2.5 bg-slate-50 border border-[var(--color-rule)] rounded-none text-xs font-mono text-emerald-950 break-all select-all flex items-center justify-between gap-2">
+                      <div className="p-2.5 bg-slate-50 border border-[var(--color-rule)] rounded-none text-xs font-mono text-[var(--color-navy)] break-all select-all flex items-center justify-between gap-2">
                         <span className="truncate">{directAttendanceUrl}</span>
                       </div>
-                      <p className="text-[10px] text-slate-500">
+                      <p className="text-[11px] text-slate-500">
                         💡 Saat santri mengklik tautan ini di WhatsApp, portal santri akan langsung membuka tab absensi dan memunculkan pop-up presensi Pertemuan {meeting.sessionNumber}.
                       </p>
                     </div>
