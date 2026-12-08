@@ -133,7 +133,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
       : 'TADRIBUL LUGHAH  /  AKSES SUPERADMIN';
 
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row bg-[var(--color-canvas)] text-[var(--color-primary)]">
+    <div className="min-h-screen flex flex-col lg:flex-row bg-[var(--color-canvas)] text-[var(--color-primary)] overflow-x-clip">
       {/* =====================================================================
           DESKTOP FIXED LEFT ARCHITECTURAL INDEX RAIL (Sharjah Atelier 236px)
          ===================================================================== */}
@@ -224,31 +224,31 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
           MOBILE ARCHITECTURAL HEADER + SLIDE-OVER DRAWER
          ===================================================================== */}
       <header className="lg:hidden sticky top-0 z-30 bg-[var(--color-rail)] border-b border-[var(--color-rule)]">
-        <div className="h-14 px-4 flex items-center justify-between gap-3">
+        <div className="h-14 px-3.5 flex items-center justify-between gap-2">
           <a
             href="#/beranda"
             onClick={(e) => {
               e.preventDefault();
               handleNavClick('beranda');
             }}
-            className="shrink-0"
+            className="min-w-0"
           >
             <BrandLogo size="sm" />
           </a>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 shrink-0">
             <ThemeToggle variant="compact" />
             <a
               href={isSuperAdmin ? './superadmin.html' : './login.html'}
-              className="atelier-btn-obsidian h-9 px-3 inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap"
+              className="atelier-btn-obsidian h-8 px-2.5 inline-flex items-center gap-1 text-[11px] font-semibold whitespace-nowrap"
             >
               <span>{isSuperAdmin ? 'Admin' : 'Portal'}</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <ArrowUpRight className="w-3 h-3" />
             </a>
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label="Buka menu navigasi"
-              className="w-9 h-9 border border-[var(--color-rule)] bg-[var(--color-card)] text-[var(--color-primary)] inline-flex items-center justify-center cursor-pointer"
+              className="w-8 h-8 border border-[var(--color-rule)] bg-[var(--color-card)] text-[var(--color-primary)] inline-flex items-center justify-center cursor-pointer"
             >
               {mobileMenuOpen ? (
                 <X className="w-4 h-4" />
@@ -259,16 +259,21 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
           </div>
         </div>
 
-        {/* Mobile Quick Index Bar */}
-        <div className="border-t border-[var(--color-rule)] bg-[var(--color-canvas)] px-4 flex items-center gap-5 overflow-x-auto no-scrollbar">
-          {NAV_ITEMS.map((item) => {
+        {/* Mobile Quick Index Bar (All 5 items fit cleanly on 375px with zero overflow) */}
+        <div className="border-t border-[var(--color-rule)] bg-[var(--color-canvas)] px-3.5 flex items-center justify-between gap-2.5 overflow-x-auto no-scrollbar">
+          {[
+            { id: 'beranda' as PageRoute, label: 'Beranda' },
+            { id: 'kurikulum' as PageRoute, label: 'Kurikulum' },
+            { id: 'jadwal' as PageRoute, label: 'Jadwal' },
+            { id: 'pendaftaran' as PageRoute, label: 'Daftar' }
+          ].map((item) => {
             const isCurrent = activePage === item.id;
             return (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => handleNavClick(item.id)}
-                className={`py-2.5 text-xs font-semibold whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
+                className={`py-2.5 text-[11px] font-semibold whitespace-nowrap border-b-2 transition-colors cursor-pointer shrink-0 ${
                   isCurrent
                     ? 'border-[var(--color-accent)] text-[var(--color-primary)]'
                     : 'border-transparent text-[var(--color-muted)]'
@@ -280,7 +285,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
           })}
           <a
             href="./mutolaah.html"
-            className="py-2.5 text-xs font-semibold whitespace-nowrap text-[var(--color-accent)] inline-flex items-center gap-1"
+            className="py-2.5 text-[11px] font-semibold whitespace-nowrap text-[var(--color-accent)] inline-flex items-center gap-0.5 shrink-0"
           >
             <span>Muthola&apos;ah</span>
             <ArrowUpRight className="w-3 h-3" />
@@ -466,97 +471,109 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
 
                 {/* Band 3: Flush Obsidian 4-Cell Institutional Data Strip */}
                 <div className="atelier-obsidian grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 xl:divide-x divide-white/10 border-t border-white/10">
-                  <div className="px-6 lg:px-8 py-5 space-y-1">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-[var(--color-on-obsidian-muted)]">
+                  <div className="px-5 lg:px-6 py-4 sm:py-5 space-y-1">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-on-obsidian-muted)]">
                       Jadwal Malam
                     </p>
-                    <p className="text-sm font-semibold text-white tabular-nums">
-                      20.00 – 22.00 WIB · Live Zoom
+                    <p className="text-[13px] font-semibold text-white tabular-nums">
+                      20.00–22.00 WIB · Zoom
                     </p>
                   </div>
 
-                  <div className="px-6 lg:px-8 py-5 space-y-1">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-[var(--color-on-obsidian-muted)]">
+                  <div className="px-5 lg:px-6 py-4 sm:py-5 space-y-1">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-on-obsidian-muted)]">
                       Struktur Program
                     </p>
-                    <p className="text-sm font-semibold text-white">
-                      Level 1–3 Nahwu · Level 4 Shorof
+                    <p className="text-[13px] font-semibold text-white">
+                      Lv 1–3 Nahwu · Lv 4 Shorof
                     </p>
                   </div>
 
-                  <div className="px-6 lg:px-8 py-5 space-y-1">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-[var(--color-on-obsidian-muted)]">
+                  <div className="px-5 lg:px-6 py-4 sm:py-5 space-y-1">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-on-obsidian-muted)]">
                       Fasilitas Belajar
                     </p>
-                    <p className="text-sm font-semibold text-white">
-                      Modul PDF · Audio · Ujian Pekanan
+                    <p className="text-[13px] font-semibold text-white">
+                      PDF · Audio · Ujian Pekanan
                     </p>
                   </div>
 
-                  <div className="px-6 lg:px-8 py-5 space-y-1">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#DFBE7D]">
+                  <div className="px-5 lg:px-6 py-4 sm:py-5 space-y-1">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#DFBE7D]">
                       Muthola&apos;ah Adaptif
                     </p>
-                    <p className="text-sm font-semibold text-white tabular-nums">
+                    <p className="text-[13px] font-semibold text-white tabular-nums">
                       Harokat 100% · 50% · 0%
                     </p>
                   </div>
                 </div>
               </section>
 
-              {/* Band 4: Seamless 4-Column Architectural Curriculum Matrix (Zero floating cards) */}
+              {/* Band 4: Spacious 2x2 Architectural Curriculum Matrix (Zero cramped 257px columns) */}
               <section
                 aria-label="Matriks Empat Level Kurikulum"
                 className="bg-[var(--color-card)] border-b border-[var(--color-rule)]"
               >
-                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 xl:divide-x divide-[var(--color-rule)]">
-                  {programs.slice(0, 4).map((prog) => {
+                <div className="grid grid-cols-1 md:grid-cols-2">
+                  {programs.slice(0, 4).map((prog, idx) => {
                     const isHighlighted =
                       prog.levelNumber === 1 || prog.category === 'shorof';
                     const isOpen = isProgramHasAnyOpenSchedule(prog, schedules);
                     return (
                       <article
                         key={prog.id}
-                        className="p-6 lg:p-8 flex flex-col justify-between gap-8 sm:border-b xl:border-b-0 sm:odd:border-r xl:odd:border-r-0 border-[var(--color-rule)] hover:bg-[var(--color-canvas)] transition-colors"
+                        className={`p-6 sm:p-8 lg:p-9 flex flex-col justify-between gap-6 border-[var(--color-rule)] hover:bg-[var(--color-canvas)] transition-colors ${
+                          idx % 2 === 0 ? 'md:border-r' : ''
+                        } ${idx < 3 ? 'border-b' : ''} ${
+                          idx === 2 ? 'md:border-b-0' : ''
+                        }`}
                       >
-                        <div className="space-y-4">
-                          <p
-                            className={`text-[10px] font-bold uppercase tracking-[0.09em] tabular-nums whitespace-nowrap ${
-                              isHighlighted
-                                ? 'text-[var(--color-accent)]'
-                                : 'text-[var(--color-navy)]'
-                            }`}
-                          >
-                            LEVEL 0{prog.levelNumber} ·{' '}
-                            {prog.category === 'shorof'
-                              ? 'ILMU SHOROF'
-                              : prog.levelNumber === 1
-                              ? 'NAHWU DASAR'
-                              : prog.levelNumber === 2
-                              ? 'NAHWU MENENGAH'
-                              : 'NAHWU LANJUTAN'}
-                          </p>
+                        <div className="space-y-3.5 min-w-0">
+                          <div className="flex items-center justify-between gap-3">
+                            <p
+                              className={`text-[11px] font-bold uppercase tracking-[0.1em] tabular-nums ${
+                                isHighlighted
+                                  ? 'text-[var(--color-accent)]'
+                                  : 'text-[var(--color-navy)]'
+                              }`}
+                            >
+                              LEVEL 0{prog.levelNumber} ·{' '}
+                              {prog.category === 'shorof'
+                                ? 'ILMU SHOROF'
+                                : prog.levelNumber === 1
+                                ? 'NAHWU DASAR'
+                                : prog.levelNumber === 2
+                                ? 'NAHWU MENENGAH'
+                                : 'NAHWU LANJUTAN'}
+                            </p>
+                            <span className="text-[11px] font-semibold text-[var(--color-muted)] shrink-0">
+                              {prog.angkatan || 'Angkatan 1'}
+                            </span>
+                          </div>
 
-                          <h2 className="font-display font-bold text-xl lg:text-[22px] tracking-[-0.02em] leading-[1.2] text-[var(--color-primary)]">
+                          <h2 className="font-display font-bold text-xl lg:text-[22px] tracking-[-0.02em] leading-[1.25] text-[var(--color-primary)]">
                             {prog.title}
                           </h2>
 
                           <p
                             dir="rtl"
-                            className="font-arabic-ui text-sm text-[var(--color-secondary)] text-right"
+                            lang="ar"
+                            className="font-arabic text-lg font-bold text-[var(--color-primary)] text-right leading-[1.85] break-words"
                           >
                             {prog.arabicTitle}
                           </p>
+
+                          <p className="text-xs sm:text-[13px] text-[var(--color-secondary)] leading-relaxed line-clamp-2">
+                            {prog.summary}
+                          </p>
                         </div>
 
-                        <div className="space-y-4 pt-4 border-t border-[var(--color-rule)]">
-                          <div className="space-y-0.5 text-xs text-[var(--color-secondary)] tabular-nums">
-                            <p className="font-semibold text-[var(--color-primary)]">
-                              {prog.angkatan || 'Angkatan 1'}
-                            </p>
-                            <p>
-                              {prog.scheduleDays} · {prog.scheduleTime}
-                            </p>
+                        <div className="pt-4 border-t border-[var(--color-rule)] flex flex-wrap items-center justify-between gap-3">
+                          <div className="text-xs text-[var(--color-secondary)] tabular-nums">
+                            <span className="font-semibold text-[var(--color-primary)]">
+                              {prog.scheduleDays}
+                            </span>{' '}
+                            <span>· {prog.scheduleTime}</span>
                           </div>
 
                           {!isOpen ? (
@@ -567,7 +584,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                             <button
                               type="button"
                               onClick={() => handleChooseProgram(prog.id)}
-                              className="inline-flex items-center gap-2 text-[13px] font-bold text-[var(--color-navy)] hover:text-[var(--color-accent)] transition-colors cursor-pointer"
+                              className="inline-flex items-center gap-2 text-[13px] font-bold text-[var(--color-accent)] hover:underline underline-offset-4 transition-colors cursor-pointer"
                             >
                               <span>Daftar Level {prog.levelNumber}</span>
                               <ArrowRight className="w-3.5 h-3.5" />
@@ -582,14 +599,13 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
 
               {/* Band 5: Editorial Split Showcase — Classical Kitab & Ruang Muthola'ah */}
               <section className="grid grid-cols-1 lg:grid-cols-12 border-b border-[var(--color-rule)] bg-[var(--color-canvas)]">
-                {/* Left 5 cols: Full-height Classical Kitab Photo */}
-                <div className="lg:col-span-5 lg:border-r border-[var(--color-rule)] bg-[var(--color-obsidian)] min-h-[260px] lg:min-h-[420px]">
+                {/* Left 5 cols: True Full-Height Classical Kitab Photo (Zero dark gap above) */}
+                <div className="relative overflow-hidden lg:col-span-5 lg:border-r border-[var(--color-rule)] bg-[var(--color-obsidian)] min-h-[260px] sm:min-h-[320px] lg:min-h-[440px]">
                   <img
                     src={TURATS_IMAGE_PATH}
                     alt="Manuskrip dan Kitab Klasik Qawaid al-Lughah al-Arabiyyah"
-                    loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover block"
+                    className="w-full h-[260px] sm:h-[320px] lg:h-full lg:absolute lg:inset-0 object-cover object-center block"
                   />
                 </div>
 
@@ -732,26 +748,27 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                       key={prog.id}
                       className="grid grid-cols-1 xl:grid-cols-12"
                     >
-                      {/* Left Column (4 cols): Level Index + Photo + Quick Facts */}
-                      <div className="xl:col-span-4 xl:border-r border-[var(--color-rule)] p-6 sm:p-8 lg:p-10 bg-[var(--color-canvas)] flex flex-col justify-between gap-6">
+                      {/* Left Column (4 cols): Level Index + Photo/Monograph Plate + Quick Facts */}
+                      <div className="xl:col-span-4 xl:border-r border-[var(--color-rule)] p-6 sm:p-8 lg:p-10 bg-[var(--color-canvas)] flex flex-col gap-6">
                         <div className="space-y-4">
                           <div className="flex items-baseline justify-between gap-3">
                             <span className="font-display font-bold text-4xl tracking-[-0.04em] text-[var(--color-accent)] tabular-nums">
                               0{prog.levelNumber}
                             </span>
-                            <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-muted)]">
+                            <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-muted)]">
                               {prog.categoryLabel}
                             </span>
                           </div>
 
                           <p
                             dir="rtl"
-                            className="font-arabic-ui text-xl font-semibold text-[var(--color-primary)] text-right"
+                            lang="ar"
+                            className="font-arabic text-lg sm:text-xl font-bold text-[var(--color-primary)] text-right leading-[1.85] break-words"
                           >
                             {prog.arabicTitle}
                           </p>
 
-                          {prog.image && !brokenImages[prog.id] && (
+                          {prog.image && !brokenImages[prog.id] ? (
                             <div className="w-full h-44 overflow-hidden border border-[var(--color-rule)] bg-[var(--color-obsidian)]">
                               <img
                                 src={prog.image}
@@ -768,10 +785,22 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                                 className="w-full h-full object-cover block"
                               />
                             </div>
+                          ) : (
+                            <div className="w-full p-5 border border-[var(--color-rule)] border-t-[3px] border-t-[var(--color-navy)] bg-[var(--color-card)] space-y-2.5">
+                              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-accent)]">
+                                MONOGRAF KITAB · {prog.code}
+                              </p>
+                              <p className="text-xs font-semibold text-[var(--color-primary)] leading-snug">
+                                {prog.kitabReference}
+                              </p>
+                              <p className="text-[11px] text-[var(--color-muted)] tabular-nums">
+                                {prog.durationWeeks} Pekan · {prog.sessionsCount} Sesi Interaktif ({prog.sessionMinutes} Menit)
+                              </p>
+                            </div>
                           )}
                         </div>
 
-                        <dl className="divide-y divide-[var(--color-rule)] border-t border-[var(--color-rule)] text-xs">
+                        <dl className="divide-y divide-[var(--color-rule)] border-t border-[var(--color-rule)] text-xs mt-auto">
                           <div className="py-2.5 flex justify-between gap-3">
                             <dt className="text-[var(--color-muted)]">
                               Angkatan
@@ -869,7 +898,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                                 {prog.levelNumber === 1 ? (
                                   <div className="overflow-x-auto max-h-[380px] overflow-y-auto">
                                     <table className="w-full text-left border-collapse text-[11px] sm:text-xs">
-                                      <thead className="sticky top-0 bg-[var(--color-elevated)] border-b border-[var(--color-rule)] text-[10px] font-bold text-[var(--color-muted)] uppercase tracking-[0.12em]">
+                                      <thead className="sticky top-0 bg-[var(--color-elevated)] border-b border-[var(--color-rule)] text-[11px] font-bold text-[var(--color-muted)] uppercase tracking-[0.1em]">
                                         <tr>
                                           <th className="hidden sm:table-cell py-3 pl-4 pr-2 w-12">
                                             No
@@ -1095,7 +1124,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div className="space-y-0.5">
-                            <p className="text-[10px] font-bold uppercase tracking-[0.13em] text-[var(--color-accent)] tabular-nums">
+                            <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--color-accent)] tabular-nums">
                               {sch.batchCode} · {sch.modeLabel}
                             </p>
                             <h2 className="font-display font-bold text-base text-[var(--color-primary)]">
@@ -1109,7 +1138,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
 
                         <dl className="grid grid-cols-2 gap-3 pt-3 border-t border-[var(--color-rule)] text-xs tabular-nums">
                           <div>
-                            <dt className="text-[10px] uppercase tracking-[0.1em] text-[var(--color-muted)]">
+                            <dt className="text-[11px] uppercase tracking-[0.08em] text-[var(--color-muted)]">
                               Hari &amp; Jam
                             </dt>
                             <dd className="font-semibold text-[var(--color-primary)] mt-0.5">
@@ -1120,7 +1149,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                             </dd>
                           </div>
                           <div>
-                            <dt className="text-[10px] uppercase tracking-[0.1em] text-[var(--color-muted)]">
+                            <dt className="text-[11px] uppercase tracking-[0.08em] text-[var(--color-muted)]">
                               Kuota &amp; Pengajar
                             </dt>
                             <dd className="font-semibold text-[var(--color-primary)] mt-0.5">
@@ -1164,13 +1193,13 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
               <div className="hidden md:block overflow-x-auto bg-[var(--color-card)] border-b border-[var(--color-rule)]">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="bg-[var(--color-elevated)] border-b border-[var(--color-rule)] text-[10px] font-bold text-[var(--color-muted)] uppercase tracking-[0.14em]">
-                      <th className="py-4 pl-6 lg:pl-12 pr-4">Kode Kelas</th>
-                      <th className="py-4 px-4">Level &amp; Materi</th>
-                      <th className="py-4 px-4">Moda &amp; Pengajar</th>
-                      <th className="py-4 px-4">Hari &amp; Jam (WIB)</th>
-                      <th className="py-4 px-4">Sisa Kuota</th>
-                      <th className="py-4 pl-4 pr-6 lg:pr-12 text-right">
+                    <tr className="bg-[var(--color-elevated)] border-b border-[var(--color-rule)] text-[11px] font-bold text-[var(--color-muted)] uppercase tracking-[0.1em]">
+                      <th className="py-4 pl-5 lg:pl-8 pr-3 whitespace-nowrap">Kode Kelas</th>
+                      <th className="py-4 px-3.5 whitespace-nowrap">Level &amp; Materi</th>
+                      <th className="py-4 px-3.5 whitespace-nowrap">Moda &amp; Pengajar</th>
+                      <th className="py-4 px-3.5 whitespace-nowrap">Hari &amp; Jam (WIB)</th>
+                      <th className="py-4 px-3.5 whitespace-nowrap">Sisa Kuota</th>
+                      <th className="py-4 pl-3 pr-5 lg:pr-8 text-right whitespace-nowrap">
                         Tindakan
                       </th>
                     </tr>
@@ -1206,26 +1235,26 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                                 : 'hover:bg-[var(--color-canvas)] transition-colors'
                             }
                           >
-                            <td className="py-5 pl-6 lg:pl-12 pr-4 font-bold tabular-nums text-[var(--color-primary)] whitespace-nowrap">
+                            <td className="py-5 pl-5 lg:pl-8 pr-3 font-bold tabular-nums text-[var(--color-primary)] whitespace-nowrap">
                               {sch.batchCode}
                             </td>
-                            <td className="py-5 px-4">
-                              <p className="font-semibold text-sm text-[var(--color-primary)]">
+                            <td className="py-5 px-3.5">
+                              <p className="font-semibold text-[13px] text-[var(--color-primary)]">
                                 {sch.programName}
                               </p>
                               <p className="text-[var(--color-muted)] mt-0.5">
                                 {sch.levelName} · Mulai {sch.startDate}
                               </p>
                             </td>
-                            <td className="py-5 px-4">
-                              <p className="font-semibold text-[var(--color-accent)]">
+                            <td className="py-5 px-3.5">
+                              <p className="font-semibold text-[var(--color-accent)] whitespace-nowrap">
                                 {sch.modeLabel}
                               </p>
-                              <p className="text-[var(--color-secondary)] mt-0.5">
+                              <p className="text-[var(--color-secondary)] mt-0.5 whitespace-nowrap">
                                 {sch.instructor}
                               </p>
                             </td>
-                            <td className="py-5 px-4 tabular-nums whitespace-nowrap">
+                            <td className="py-5 px-3.5 tabular-nums whitespace-nowrap">
                               <p className="font-semibold text-[var(--color-primary)]">
                                 {sch.days}
                               </p>
@@ -1233,7 +1262,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                                 {sch.timeWIB}
                               </p>
                             </td>
-                            <td className="py-5 px-4 tabular-nums whitespace-nowrap">
+                            <td className="py-5 px-3.5 tabular-nums whitespace-nowrap">
                               <span className="font-bold text-[var(--color-primary)]">
                                 {remainingSeats} Kursi Tersisa
                               </span>
@@ -1241,7 +1270,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                                 Terisi {sch.enrolled} / {sch.capacity}
                               </span>
                             </td>
-                            <td className="py-5 pl-4 pr-6 lg:pr-12 text-right whitespace-nowrap">
+                            <td className="py-5 pl-3 pr-5 lg:pr-8 text-right whitespace-nowrap">
                               {!isOpen ? (
                                 <span className="inline-block px-3.5 py-2 text-xs font-semibold bg-[var(--color-danger-soft)] text-[var(--color-danger)]">
                                   Ditutup
@@ -1275,7 +1304,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
               {/* Seamless 3-Column Hairline Provisions Strip */}
               <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[var(--color-rule)] bg-[var(--color-canvas)] border-b border-[var(--color-rule)]">
                 <div className="p-6 lg:p-10 space-y-2">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-accent)]">
                     Waktu Kondusif
                   </p>
                   <h2 className="font-display font-bold text-lg text-[var(--color-primary)]">
@@ -1288,7 +1317,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                 </div>
 
                 <div className="p-6 lg:p-10 space-y-2">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-accent)]">
                     Fasilitas Daring
                   </p>
                   <h2 className="font-display font-bold text-lg text-[var(--color-primary)]">
@@ -1301,7 +1330,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                 </div>
 
                 <div className="p-6 lg:p-10 space-y-2">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-accent)]">
                     Biaya &amp; Cicilan
                   </p>
                   <h2 className="font-display font-bold text-lg text-[var(--color-primary)]">
@@ -1374,7 +1403,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                     <p className="text-xs text-[var(--color-secondary)] leading-relaxed">
                       Halaman{' '}
                       <span className="font-semibold text-[var(--color-primary)]">
-                        superadmin.html
+                        Panel Superadmin
                       </span>{' '}
                       hanya dapat diakses oleh pengelola resmi. Silakan masuk
                       terlebih dahulu melalui halaman login.
@@ -1410,7 +1439,8 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
               <BrandLogo size="sm" subtitle="Program Bahasa Arab Online" />
               <p
                 dir="rtl"
-                className="font-arabic-ui text-base font-medium text-[var(--color-accent)] text-right md:text-left"
+                lang="ar"
+                className="font-arabic-ui text-base font-medium text-[var(--color-accent)] text-left"
               >
                 بَرْنَامَجُ تَدْرِيبِ اللُّغَةِ العَرَبِيَّةِ — النَّحْوُ
                 وَالصَّرْفُ
@@ -1422,7 +1452,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
             </div>
 
             <div className="md:col-span-4 space-y-1.5 text-xs text-[var(--color-secondary)] tabular-nums">
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-muted)] mb-2">
+              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-muted)] mb-2">
                 Jadwal Kelas Malam (20.00–22.00 WIB)
               </p>
               <p>
@@ -1449,7 +1479,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
             </div>
 
             <div className="md:col-span-3 space-y-2 text-xs">
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-muted)] mb-2">
+              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-muted)] mb-2">
                 Indeks Halaman
               </p>
               <ul className="space-y-1.5 text-[var(--color-secondary)]">

@@ -838,9 +838,9 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
               {errorMessage && (
                 <div
                   role="alert"
-                  className="p-4 bg-rose-50 border border-rose-300 rounded-none flex items-start gap-3 text-xs text-rose-950"
+                  className="p-4 bg-[var(--color-danger-soft)] border border-[var(--color-rule)] border-l-[3px] border-l-[var(--color-danger)] flex items-start gap-3 text-xs text-[var(--color-danger)]"
                 >
-                  <AlertCircle className="w-4 h-4 text-rose-700 shrink-0 mt-0.5" />
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                   <span className="leading-relaxed font-medium">{errorMessage}</span>
                 </div>
               )}
@@ -848,9 +848,9 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
               {successBanner && (
                 <div
                   role="status"
-                  className="p-4 bg-[var(--color-navy-soft)] border border-[var(--color-navy)]/30 rounded-none flex items-start gap-3 text-xs text-[var(--color-navy)]"
+                  className="p-4 bg-[var(--color-success-soft)] border border-[var(--color-rule)] border-l-[3px] border-l-[var(--color-success)] flex items-start gap-3 text-xs text-[var(--color-primary)]"
                 >
-                  <CheckCircle2 className="w-4 h-4 text-[var(--color-accent)] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[var(--color-success)] shrink-0 mt-0.5" />
                   <span className="leading-relaxed font-medium">{successBanner}</span>
                 </div>
               )}
@@ -969,9 +969,9 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
                                 return (
                                   <label
                                     key={option}
-                                    className={`flex items-center gap-2.5 px-3.5 py-2.5 text-sm rounded-none border cursor-pointer transition-colors ${
+                                    className={`flex items-center gap-2.5 px-3.5 py-2.5 text-sm border cursor-pointer transition-colors ${
                                       isChecked
-                                        ? 'bg-[var(--color-navy-soft)] border-emerald-800 text-[var(--color-navy)] font-semibold'
+                                        ? 'bg-[var(--color-navy-soft)] border-[var(--color-navy)] text-[var(--color-navy)] font-semibold'
                                         : 'bg-[var(--color-card)] border-[var(--color-strong)] text-[var(--color-secondary)] hover:bg-[var(--color-elevated)]'
                                     }`}
                                   >
@@ -981,7 +981,7 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
                                       value={option}
                                       checked={isChecked}
                                       onChange={() => setNewGender(option)}
-                                      className="accent-emerald-900 w-4 h-4 shrink-0"
+                                      className="accent-[var(--color-navy)] w-4 h-4 shrink-0"
                                     />
                                     <span>{option}</span>
                                   </label>
@@ -1152,11 +1152,11 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
                           <div
                             id="account-creation-error-bottom"
                             role="alert"
-                            className="p-4 bg-rose-50 border-2 border-rose-300 rounded-none flex items-start gap-3 text-xs sm:text-sm text-rose-950 "
+                            className="p-4 bg-[var(--color-danger-soft)] border border-[var(--color-rule)] border-l-[3px] border-l-[var(--color-danger)] flex items-start gap-3 text-xs sm:text-sm text-[var(--color-primary)]"
                           >
-                            <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
+                            <AlertCircle className="w-5 h-5 text-[var(--color-danger)] shrink-0 mt-0.5" />
                             <div className="flex-1 space-y-1">
-                              <p className="font-semibold text-rose-900 leading-snug">{errorMessage}</p>
+                              <p className="font-semibold text-[var(--color-danger)] leading-snug">{errorMessage}</p>
                               {errorMessage.includes('sudah memiliki akun') && (
                                 <button
                                   type="button"
@@ -1166,7 +1166,7 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
                                     setErrorMessage(null);
                                     setInvalidField(null);
                                   }}
-                                  className="mt-2 inline-flex items-center gap-1.5 font-bold text-[var(--color-accent)] hover:text-[var(--color-navy)] underline cursor-pointer bg-[var(--color-card)] px-3 py-1.5 rounded-none border border-[var(--color-navy)]/30 "
+                                  className="mt-2 inline-flex items-center gap-1.5 font-bold text-[var(--color-accent)] hover:underline cursor-pointer bg-[var(--color-card)] px-3 py-1.5 border border-[var(--color-rule)]"
                                 >
                                   <LogIn className="w-3.5 h-3.5" />
                                   <span>Klik di sini untuk langsung Masuk dengan kata sandi Anda →</span>
@@ -1257,10 +1257,10 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
                         {errorMessage && (
                           <div
                             role="alert"
-                            className="p-3.5 bg-rose-50 border-2 border-rose-300 rounded-none flex items-start gap-2.5 text-xs text-rose-950 "
+                            className="p-3.5 bg-[var(--color-danger-soft)] border border-[var(--color-rule)] border-l-[3px] border-l-[var(--color-danger)] flex items-start gap-2.5 text-xs text-[var(--color-danger)]"
                           >
-                            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
-                            <p className="font-semibold text-rose-900 leading-snug">{errorMessage}</p>
+                            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                            <p className="font-semibold leading-snug">{errorMessage}</p>
                           </div>
                         )}
 
@@ -1289,10 +1289,10 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
                                     setLoginPassword(acc.password);
                                     setErrorMessage(null);
                                   }}
-                                  className={`px-2.5 py-1 text-[11px] font-mono rounded transition-colors cursor-pointer ${
+                                  className={`px-2.5 py-1 text-[11px] font-mono transition-colors cursor-pointer ${
                                     isMulti
-                                      ? 'bg-[var(--color-navy-soft)] hover:bg-emerald-200 border border-[var(--color-navy)]/30 text-[var(--color-navy)] font-bold'
-                                      : 'bg-[var(--color-elevated)] hover:bg-slate-200 border border-[var(--color-strong)] text-[var(--color-primary)]'
+                                      ? 'bg-[var(--color-navy-soft)] hover:bg-[var(--color-elevated)] border border-[var(--color-strong)] text-[var(--color-navy)] font-bold'
+                                      : 'bg-[var(--color-elevated)] hover:bg-[var(--color-canvas)] border border-[var(--color-rule)] text-[var(--color-primary)]'
                                   }`}
                                   title={isMulti ? 'Akun Demo: Terdaftar 2x di Level 1' : undefined}
                                 >
@@ -1312,21 +1312,21 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
                    ============================================================== */
                 <div id="step-2-program-selection" className="space-y-8 scroll-mt-24">
                   {/* Active Account Identity Card */}
-                  <div className="bg-[var(--color-card)] border border-[var(--color-navy)]/30 rounded-none p-5 sm:p-6  flex flex-col md:flex-row md:items-center justify-between gap-4">
+                  <div className="bg-[var(--color-card)] border border-[var(--color-rule)] border-t-[3px] border-t-[var(--color-navy)] p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div className="flex items-start sm:items-center gap-4">
-                      <div className="w-12 h-12 rounded-none atelier-btn-accent flex items-center justify-center shrink-0">
-                        <UserCheck className="w-6 h-6 text-[#DFBE7D]" />
+                      <div className="w-11 h-11 bg-[var(--color-navy-soft)] border border-[var(--color-rule)] text-[var(--color-navy)] flex items-center justify-center shrink-0">
+                        <UserCheck className="w-5 h-5" />
                       </div>
                       <div className="space-y-0.5">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-xs font-mono font-bold text-[var(--color-accent)] uppercase tracking-wide">
+                          <span className="text-[11px] font-bold text-[var(--color-accent)] uppercase tracking-[0.1em]">
                             AKUN PELAJAR TERHUBUNG
                           </span>
-                          <span className="px-2 py-0.5 text-[11px] font-mono bg-[var(--color-navy-soft)] text-[var(--color-navy)] rounded-none font-semibold">
+                          <span className="px-2 py-0.5 text-[11px] font-mono bg-[var(--color-elevated)] text-[var(--color-primary)] border border-[var(--color-rule)] font-semibold">
                             {activeAccount.registrationNumber}
                           </span>
                         </div>
-                        <h2 className="text-lg font-bold text-[var(--color-primary)]">
+                        <h2 className="text-lg font-bold font-display text-[var(--color-primary)]">
                           {activeAccount.fullName}
                         </h2>
                         <p className="text-xs text-[var(--color-secondary)]">
@@ -1338,7 +1338,7 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
                     <div className="flex flex-wrap items-center gap-2.5 self-start md:self-auto pt-2 md:pt-0 border-t md:border-t-0 border-[var(--color-rule)]">
                       <a
                         href="./pelajar.html"
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[var(--color-navy)] bg-[var(--color-navy-soft)] hover:bg-[var(--color-navy-soft)] border border-[var(--color-navy)]/30 rounded-none transition-colors whitespace-nowrap"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold atelier-btn-accent whitespace-nowrap"
                       >
                         <GraduationCap className="w-3.5 h-3.5" />
                         <span>Buka Portal Pelajar</span>
@@ -1346,7 +1346,7 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
                       <button
                         type="button"
                         onClick={() => setShowLogoutConfirm(true)}
-                        className="inline-flex items-center gap-1 px-3 py-2 text-xs font-medium text-[var(--color-secondary)] hover:text-[var(--color-primary)] bg-[var(--color-elevated)] hover:bg-slate-200 rounded-none transition-colors whitespace-nowrap"
+                        className="inline-flex items-center gap-1 px-3.5 py-2 text-xs font-semibold atelier-btn-outline whitespace-nowrap cursor-pointer"
                       >
                         Keluar / Ganti Akun
                       </button>
@@ -1354,25 +1354,27 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
                   </div>
 
                   {/* 1 Account for 4 Programs Banner */}
-                  <div className="atelier-obsidian rounded-none p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                  <div className="atelier-obsidian border-t-[3px] border-t-[#DFBE7D] p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-6">
                     <div className="space-y-2 max-w-2xl">
-                      <div className="flex items-center gap-2 text-xs font-mono text-[#DFBE7D]">
+                      <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em] text-[#DFBE7D]">
                         <Sparkles className="w-4 h-4 shrink-0" />
                         <span>1 AKUN UNTUK 4 PROGRAM LEVEL SEKALIGUS</span>
                       </div>
-                      <h3 className="text-xl font-bold font-display text-white">
+                      <h3 className="text-xl font-bold font-display text-[var(--color-on-obsidian)]">
                         Daftar Program Level 1 hingga Level 4 Tanpa Buat Akun Lagi
                       </h3>
-                      <p className="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
-                        Akun Anda dapat digunakan untuk mengambil <strong>Level 1 (Nahwu Dasar)</strong>, <strong>Level 2 (Nahwu Menengah)</strong>, <strong>Level 3 (Nahwu Lanjutan)</strong>, dan <strong>Level 4 (Shorof)</strong>. Silakan pilih level yang ingin Anda ikuti di bawah ini.
+                      <p className="text-xs sm:text-sm text-[var(--color-on-obsidian-muted)] leading-relaxed">
+                        Akun Anda dapat digunakan untuk mengambil <strong className="text-[var(--color-on-obsidian)]">Level 1 (Nahwu Dasar)</strong>, <strong className="text-[var(--color-on-obsidian)]">Level 2 (Nahwu Menengah)</strong>, <strong className="text-[var(--color-on-obsidian)]">Level 3 (Nahwu Lanjutan)</strong>, dan <strong className="text-[var(--color-on-obsidian)]">Level 4 (Shorof)</strong>. Silakan pilih level yang ingin Anda ikuti di bawah ini.
                       </p>
                     </div>
-                    <div className="p-4 rounded-none bg-[var(--color-card)]/10 border border-white/15 text-center shrink-0">
-                      <p className="text-xs text-emerald-200">Biaya per Level</p>
-                      <p className="text-xl font-bold text-white font-mono mt-0.5">
+                    <div className="p-4 bg-white/5 border border-white/15 text-center shrink-0">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--color-on-obsidian-muted)]">
+                        Biaya per Level
+                      </p>
+                      <p className="text-xl font-bold text-[var(--color-on-obsidian)] font-mono mt-1 tabular-nums">
                         {formatIDR(programs[0]?.tuitionIDR || 510000)}
                       </p>
-                      <p className="text-[11px] font-mono text-[#DFBE7D] mt-0.5">
+                      <p className="text-[11px] font-mono text-[#DFBE7D] mt-0.5 tabular-nums">
                         Cicilan 6x: {formatIDR(Math.round((programs[0]?.tuitionIDR || 510000) / 6))} / bulan
                       </p>
                     </div>
@@ -1519,8 +1521,8 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
                           {/* Card Footer: Status & Actions */}
                           <div className="p-5 sm:p-6 bg-[var(--color-card)] border-t border-[var(--color-rule)] space-y-3">
                             {isClosed ? (
-                              <div className="p-3 bg-rose-50 border border-rose-200 rounded-none text-xs text-rose-900 flex items-center gap-2 font-medium">
-                                <AlertCircle className="w-4 h-4 text-rose-700 shrink-0" />
+                              <div className="p-3 bg-[var(--color-danger-soft)] border border-[var(--color-rule)] border-l-[3px] border-l-[var(--color-danger)] text-xs text-[var(--color-danger)] flex items-center gap-2 font-medium">
+                                <AlertCircle className="w-4 h-4 shrink-0" />
                                 <span>Pendaftaran Level Ini Sedang Ditutup (OFF) oleh Superadmin</span>
                               </div>
                             ) : isSelectedToEnroll ? (
@@ -1529,15 +1531,15 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
                                 const activeScheduleAngkatan = displayAngkatan;
                                 return (
                               <div className="space-y-3 pt-2">
-                                <div className="p-2.5 bg-[var(--color-navy-soft)]/80 border border-[var(--color-navy)]/30 rounded-none text-xs flex items-center justify-between">
+                                <div className="p-2.5 bg-[var(--color-elevated)] border border-[var(--color-rule)] text-xs flex items-center justify-between">
                                   <span className="text-[var(--color-secondary)] font-medium">Angkatan Pembelajaran:</span>
-                                  <span className="font-bold text-[var(--color-navy)] bg-[var(--color-card)] px-2 py-0.5 rounded border border-[var(--color-navy)]/30">
+                                  <span className="font-bold text-[var(--color-navy)] bg-[var(--color-card)] px-2 py-0.5 border border-[var(--color-rule)]">
                                     {activeScheduleAngkatan}
                                   </span>
                                 </div>
                                 {isEnrolled && (
-                                  <p className="text-[11px] text-[var(--color-accent)] bg-[var(--color-navy-soft)] p-2.5 rounded-none border border-[var(--color-navy)]/30 font-medium leading-relaxed">
-                                    ℹ️ Anda sedang mendaftar ulang untuk <strong>{prog.title} ({activeScheduleAngkatan})</strong>. Seluruh data kelulusan, nilai, dan bukti angkatan sebelumnya tidak akan terhapus dan tetap tersimpan utuh di akun Anda.
+                                  <p className="text-[11px] text-[var(--color-primary)] bg-[var(--color-navy-soft)] p-3 border border-[var(--color-rule)] border-l-[3px] border-l-[var(--color-navy)] leading-relaxed">
+                                    Anda sedang mendaftar ulang untuk <strong>{prog.title} ({activeScheduleAngkatan})</strong>. Seluruh data kelulusan, nilai, dan bukti angkatan sebelumnya tetap tersimpan utuh di akun Anda.
                                   </p>
                                 )}
                                 <div className="space-y-2">
@@ -1576,8 +1578,9 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
                                 </div>
 
                                 {alreadyEnrolledInDisplayedBatch && (
-                                  <div className="p-2.5 bg-amber-50 border border-amber-300 rounded-none text-[11px] text-amber-950 font-medium">
-                                    Anda sudah terdaftar pada Level {prog.levelNumber} · {displayAngkatan} ({alreadyEnrolledInDisplayedBatch.registrationNumber}). Tidak dapat mendaftar dua kali pada level & angkatan yang sama.
+                                  <div className="p-3 bg-[var(--color-warning-soft)] border border-[var(--color-rule)] border-l-[3px] border-l-[var(--color-warning)] text-xs text-[var(--color-primary)] leading-relaxed">
+                                    <span className="font-semibold text-[var(--color-warning)]">Sudah Terdaftar:</span>{' '}
+                                    Anda sudah terdaftar pada Level {prog.levelNumber} · {displayAngkatan} ({alreadyEnrolledInDisplayedBatch.registrationNumber}). Tidak dapat mendaftar dua kali pada level &amp; angkatan yang sama.
                                   </div>
                                 )}
 
@@ -1594,7 +1597,7 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
                                     value={learningGoal}
                                     onChange={(e) => setLearningGoal(e.target.value)}
                                     placeholder={isEnrolled ? "Contoh: Mengulang dan memantapkan kaidah di angkatan baru..." : "Contoh: Menguasai baca kitab gundul..."}
-                                    className="w-full px-3 py-2 text-xs bg-[var(--color-card)] border border-[var(--color-strong)] rounded-none text-[var(--color-primary)] focus:border-[var(--color-accent)]"
+                                    className="w-full px-3 py-2 text-xs bg-[var(--color-canvas)] border border-[var(--color-strong)] text-[var(--color-primary)] focus:outline-none focus:border-[var(--color-navy)]"
                                   />
                                 </div>
 
@@ -1603,14 +1606,14 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
                                     type="button"
                                     disabled={Boolean(alreadyEnrolledInDisplayedBatch)}
                                     onClick={() => handleConfirmEnrollment(prog)}
-                                    className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold atelier-btn-accent disabled:bg-slate-300 disabled:text-[var(--color-secondary)] disabled:cursor-not-allowed rounded-none transition-colors  cursor-pointer"
+                                    className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold atelier-btn-accent disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
                                   >
                                     <span>
                                       {isEnrolled
                                         ? `Konfirmasi Daftar Ulang ${activeScheduleAngkatan} (${formatIDR(displaySchedule?.feeIDR || prog.tuitionIDR)})`
-                                        : `Konfirmasi Pendaftaran Level ${prog.levelNumber} - ${activeScheduleAngkatan} (${formatIDR(displaySchedule?.feeIDR || prog.tuitionIDR)})`}
+                                        : `Konfirmasi Level ${prog.levelNumber} - ${activeScheduleAngkatan} (${formatIDR(displaySchedule?.feeIDR || prog.tuitionIDR)})`}
                                     </span>
-                                    <ArrowRight className="w-3.5 h-3.5" />
+                                    <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                                   </button>
                                   <button
                                     type="button"
@@ -1618,7 +1621,7 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
                                       setTargetedProgramId('');
                                       setErrorMessage(null);
                                     }}
-                                    className="px-3 py-2.5 text-xs font-medium text-[var(--color-secondary)] hover:bg-[var(--color-elevated)] rounded-none border border-[var(--color-strong)] cursor-pointer"
+                                    className="px-3.5 py-2.5 text-xs font-semibold atelier-btn-outline cursor-pointer"
                                   >
                                     Batal
                                   </button>
@@ -1628,7 +1631,7 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
                               })()
                             ) : isEnrolled ? (
                               <div className="space-y-3">
-                                <div className="p-3 bg-[var(--color-navy-soft)]/70 border border-[var(--color-navy)]/30 rounded-none flex items-center justify-between text-xs">
+                                <div className="p-3 bg-[var(--color-navy-soft)] border border-[var(--color-rule)] flex items-center justify-between text-xs">
                                   <div className="flex items-center gap-2 text-[var(--color-navy)] font-semibold">
                                     <CheckCircle2 className="w-4 h-4 text-[var(--color-accent)] shrink-0" />
                                     <span>Akun Ini Sudah Terdaftar di Level Ini</span>
@@ -1642,7 +1645,7 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
                                 <div className="flex flex-wrap items-center gap-2">
                                   <a
                                     href="./pelajar.html"
-                                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold atelier-btn-accent rounded-none transition-colors"
+                                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold atelier-btn-accent"
                                   >
                                     <GraduationCap className="w-3.5 h-3.5" />
                                     <span>Buka Portal Pelajar</span>
@@ -1658,15 +1661,15 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
                                         onSelectSchedule(nextAvailableSchedule.id);
                                         setErrorMessage(null);
                                       }}
-                                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-[var(--color-navy)] bg-[var(--color-card)] hover:bg-[var(--color-navy-soft)] border border-[var(--color-navy)]/30 rounded-none transition-colors cursor-pointer"
+                                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold atelier-btn-outline cursor-pointer"
                                       title="Daftar ulang untuk mengikuti kelas di angkatan baru tanpa menghapus data sebelumnya"
                                     >
-                                      <RotateCcw className="w-3.5 h-3.5 text-[var(--color-accent)]" />
+                                      <RotateCcw className="w-3.5 h-3.5" />
                                       <span>Daftar Ulang ({nextAvailableSchedule.angkatan?.trim() || prog.angkatan || 'Angkatan Baru'})</span>
                                     </button>
                                   ) : (
                                     <span
-                                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-[var(--color-navy)] bg-[var(--color-navy-soft)] border border-[var(--color-navy)]/30 rounded-none"
+                                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-[var(--color-navy)] bg-[var(--color-navy-soft)] border border-[var(--color-rule)]"
                                       title="Anda sudah terdaftar pada angkatan aktif untuk level ini"
                                     >
                                       <span>
@@ -1682,7 +1685,7 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
                                     <button
                                       type="button"
                                       onClick={() => handleDownloadReceipt(matchingReg)}
-                                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-[var(--color-secondary)] bg-[var(--color-elevated)] hover:bg-slate-200 rounded-none transition-colors"
+                                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold atelier-btn-outline cursor-pointer"
                                     >
                                       <Download className="w-3.5 h-3.5" />
                                       <span>Bukti</span>
@@ -1701,9 +1704,9 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
                                   setTargetedScheduleId(initialSchId);
                                   onSelectSchedule(initialSchId);
                                 }}
-                                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold atelier-btn-obsidian hover:bg-[var(--color-accent)] rounded-none transition-colors"
+                                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold atelier-btn-accent cursor-pointer"
                               >
-                                <span>Pilih & Daftar Level {prog.levelNumber} ({defaultSchedule.angkatan?.trim() || prog.angkatan || 'Angkatan 1'}) →</span>
+                                <span>Pilih &amp; Daftar Level {prog.levelNumber} ({defaultSchedule.angkatan?.trim() || prog.angkatan || 'Angkatan 1'}) →</span>
                               </button>
                             )}
                           </div>
