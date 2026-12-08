@@ -70,21 +70,21 @@ export const EnrollmentConfirmModal: React.FC<EnrollmentConfirmModalProps> = ({
         }
       }}
     >
-      <div className="bg-[var(--color-card)] border border-[var(--color-navy)]/30 rounded-none max-w-lg w-full overflow-hidden shadow-none animate-in zoom-in-95 duration-150">
+      <div className="bg-[var(--color-card)] border border-[var(--color-rule)] border-t-[3px] border-t-[var(--color-navy)] max-w-lg w-full overflow-hidden animate-in zoom-in-95 duration-150">
         {/* Modal Header */}
-        <div className="p-5 bg-gradient-to-r from-emerald-950 to-emerald-900 text-white border-b border-emerald-800 flex items-start gap-3">
-          <div className="w-10 h-10 rounded-none bg-emerald-800/80 border border-emerald-500/40 text-emerald-200 flex items-center justify-center shrink-0">
-            <ShieldCheck className="w-5 h-5" />
+        <div className="p-5 sm:p-6 bg-[var(--color-card)] border-b border-[var(--color-rule)] flex items-start gap-3">
+          <div className="w-9 h-9 bg-[var(--color-navy-soft)] border border-[var(--color-rule)] text-[var(--color-navy)] flex items-center justify-center shrink-0">
+            <ShieldCheck className="w-4 h-4" />
           </div>
-          <div className="flex-1">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#DFBE7D]">
+          <div className="flex-1 min-w-0">
+            <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-accent)] block">
               {isReEnrollment
                 ? 'VERIFIKASI DAFTAR ULANG PROGRAM'
                 : 'VERIFIKASI PENDAFTARAN PROGRAM'}
             </span>
             <h3
               id="enrollment-verify-title"
-              className="text-base font-bold text-white mt-0.5"
+              className="text-base font-bold font-display text-[var(--color-primary)] mt-0.5"
             >
               Pastikan pilihan kelas Anda sudah benar
             </h3>
@@ -93,7 +93,7 @@ export const EnrollmentConfirmModal: React.FC<EnrollmentConfirmModalProps> = ({
             type="button"
             disabled={isSubmitting}
             onClick={onCancel}
-            className="p-1 text-emerald-200 hover:text-white hover:bg-[var(--color-card)]/10 rounded-none transition-colors cursor-pointer disabled:opacity-50"
+            className="w-8 h-8 flex items-center justify-center text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--color-elevated)] border border-[var(--color-rule)] transition-colors cursor-pointer disabled:opacity-50 shrink-0"
             title="Tutup & Periksa Kembali"
           >
             <X className="w-4 h-4" />
@@ -167,8 +167,8 @@ export const EnrollmentConfirmModal: React.FC<EnrollmentConfirmModalProps> = ({
             </div>
           </div>
 
-          <div className="p-3 bg-amber-50 border border-amber-200 rounded-none flex items-start gap-2.5 text-amber-950 leading-relaxed">
-            <AlertCircle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+          <div className="p-3.5 bg-[var(--color-warning-soft)] border-l-[3px] border-l-[var(--color-warning)] border border-[var(--color-rule)] flex items-start gap-2.5 text-[var(--color-primary)] leading-relaxed">
+            <AlertCircle className="w-4 h-4 text-[var(--color-warning)] shrink-0 mt-0.5" />
             <span>
               Periksa kembali <strong>Level</strong> dan <strong>Angkatan ({angkatan})</strong> pilihan Anda. Setiap akun hanya dapat mendaftar 1 kali per level pada angkatan yang sama.
             </span>

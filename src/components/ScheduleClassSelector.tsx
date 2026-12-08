@@ -47,7 +47,7 @@ export const ScheduleClassSelector: React.FC<ScheduleClassSelectorProps> = ({
 
   if (!activeSchedule) {
     return (
-      <div className="p-3 rounded-none border border-rose-200 bg-rose-50 text-xs text-rose-800">
+      <div className="p-3 border border-[var(--color-danger)] bg-[var(--color-danger-soft)] text-xs text-[var(--color-danger)]">
         Belum ada jadwal kelas yang dibuka saat ini.
       </div>
     );
@@ -66,10 +66,10 @@ export const ScheduleClassSelector: React.FC<ScheduleClassSelectorProps> = ({
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         onClick={() => setIsOpen((prev) => !prev)}
-        className={`w-full text-left px-3.5 py-2.5 rounded-none border transition-all cursor-pointer flex items-center justify-between gap-3 ${
+        className={`w-full text-left px-3.5 py-2.5 border transition-colors cursor-pointer flex items-center justify-between gap-3 ${
           isOpen
-            ? 'bg-[var(--color-navy-soft)]/70 border-emerald-700 ring-2 ring-emerald-200 '
-            : 'bg-[var(--color-card)] border-emerald-700/60 hover:border-emerald-800 hover:bg-[var(--color-navy-soft)]/30 '
+            ? 'bg-[var(--color-elevated)] border-[var(--color-navy)]'
+            : 'bg-[var(--color-card)] border-[var(--color-strong)] hover:border-[var(--color-navy)]'
         }`}
       >
         <div className="min-w-0 flex-1 space-y-1">
@@ -137,48 +137,48 @@ export const ScheduleClassSelector: React.FC<ScheduleClassSelectorProps> = ({
                   onSelect(sch.id);
                   setIsOpen(false);
                 }}
-                className={`w-full text-left px-3 py-2.5 rounded-none border transition-all flex items-center justify-between gap-3 ${
+                className={`w-full text-left px-3 py-2.5 border transition-colors flex items-center justify-between gap-3 ${
                   isEnrolled
                     ? 'bg-[var(--color-elevated)] border-[var(--color-rule)] opacity-60 cursor-not-allowed'
                     : isSelected
-                      ? 'atelier-btn-accent border-emerald-900  cursor-pointer'
-                      : 'bg-[var(--color-card)] border-transparent hover:bg-[var(--color-navy-soft)] hover:border-[var(--color-navy)]/30 text-[var(--color-primary)] cursor-pointer'
+                      ? 'atelier-btn-accent border-transparent cursor-pointer'
+                      : 'bg-[var(--color-card)] border-transparent hover:bg-[var(--color-elevated)] hover:border-[var(--color-rule)] text-[var(--color-primary)] cursor-pointer'
                 }`}
               >
                 <div className="min-w-0 flex-1 space-y-1">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span
-                      className={`inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold ${
+                      className={`inline-flex items-center px-2 py-0.5 text-[11px] font-bold ${
                         isSelected && !isEnrolled
-                          ? 'bg-emerald-800 text-emerald-100 border border-emerald-600'
-                          : 'bg-[var(--color-navy-soft)] text-[var(--color-navy)] border border-[var(--color-navy)]/30'
+                          ? 'bg-black/15 text-current'
+                          : 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
                       }`}
                     >
                       {schAngkatan}
                     </span>
                     <span
                       className={`text-[11px] font-mono font-semibold ${
-                        isSelected && !isEnrolled ? 'text-emerald-200' : 'text-[var(--color-muted)]'
+                        isSelected && !isEnrolled ? 'opacity-85' : 'text-[var(--color-muted)]'
                       }`}
                     >
                       {sch.batchCode}
                     </span>
                     {isEnrolled && (
-                      <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300">
-                        SUDAH TERDAFTAR
+                      <span className="inline-flex items-center px-1.5 py-0.5 text-[11px] font-bold bg-[var(--color-warning-soft)] text-[var(--color-warning)]">
+                        Sudah Terdaftar
                       </span>
                     )}
                   </div>
 
                   <div
                     className={`flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs ${
-                      isSelected && !isEnrolled ? 'text-white' : 'text-[var(--color-primary)]'
+                      isSelected && !isEnrolled ? 'text-current' : 'text-[var(--color-primary)]'
                     }`}
                   >
                     <span className="inline-flex items-center gap-1 font-semibold">
                       <Clock
                         className={`w-3.5 h-3.5 shrink-0 ${
-                          isSelected && !isEnrolled ? 'text-[#DFBE7D]' : 'text-[var(--color-accent)]'
+                          isSelected && !isEnrolled ? 'opacity-85' : 'text-[var(--color-accent)]'
                         }`}
                       />
                       <span>
@@ -187,12 +187,12 @@ export const ScheduleClassSelector: React.FC<ScheduleClassSelectorProps> = ({
                     </span>
                     <span
                       className={`inline-flex items-center gap-1 font-medium ${
-                        isSelected && !isEnrolled ? 'text-emerald-200' : 'text-[var(--color-accent)]'
+                        isSelected && !isEnrolled ? 'opacity-85' : 'text-[var(--color-accent)]'
                       }`}
                     >
                       <Calendar
                         className={`w-3.5 h-3.5 shrink-0 ${
-                          isSelected && !isEnrolled ? 'text-[#DFBE7D]' : 'text-[var(--color-accent)]'
+                          isSelected && !isEnrolled ? 'opacity-85' : 'text-[var(--color-accent)]'
                         }`}
                       />
                       <span>Mulai {sch.startDate}</span>
@@ -201,7 +201,7 @@ export const ScheduleClassSelector: React.FC<ScheduleClassSelectorProps> = ({
                 </div>
 
                 {isSelected && !isEnrolled && (
-                  <span className="w-6 h-6 rounded-full bg-emerald-700 text-white flex items-center justify-center shrink-0">
+                  <span className="w-6 h-6 bg-black/15 text-current flex items-center justify-center shrink-0">
                     <Check className="w-3.5 h-3.5" />
                   </span>
                 )}

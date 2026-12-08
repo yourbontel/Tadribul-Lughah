@@ -59,23 +59,23 @@ export const EnrollmentSuccessModal: React.FC<EnrollmentSuccessModalProps> = ({
         }
       }}
     >
-      <div className="bg-[var(--color-card)] border border-[var(--color-navy)]/30 rounded-none max-w-md w-full overflow-hidden shadow-none animate-in zoom-in-95 duration-150">
+      <div className="bg-[var(--color-card)] border border-[var(--color-rule)] border-t-[3px] border-t-[var(--color-navy)] max-w-md w-full overflow-hidden animate-in zoom-in-95 duration-150">
         {/* Header */}
-        <div className="p-6 bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-800 text-white relative text-center">
+        <div className="p-6 bg-[var(--color-card)] border-b border-[var(--color-rule)] relative text-center">
           <button
             type="button"
             onClick={onClose}
-            className="absolute top-4 right-4 p-1.5 text-emerald-200 hover:text-white hover:bg-[var(--color-card)]/10 rounded-none transition-colors cursor-pointer"
+            className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--color-elevated)] border border-[var(--color-rule)] transition-colors cursor-pointer"
             title="Tutup"
           >
             <X className="w-4 h-4" />
           </button>
 
-          <div className="w-14 h-14 rounded-none bg-emerald-500/20 border border-[var(--color-navy)]/30/40 text-[#DFBE7D] flex items-center justify-center mx-auto mb-3 shadow-inner">
-            <CheckCircle2 className="w-8 h-8" />
+          <div className="w-12 h-12 bg-[var(--color-success-soft)] border border-[var(--color-rule)] text-[var(--color-success)] flex items-center justify-center mx-auto mb-3">
+            <CheckCircle2 className="w-6 h-6" />
           </div>
 
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-800/80 border border-emerald-500/40 text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-200 mb-2">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-[var(--color-accent-soft)] text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-accent)] mb-2">
             <Sparkles className="w-3 h-3" />
             <span>
               {success.isReEnrollment
@@ -86,26 +86,26 @@ export const EnrollmentSuccessModal: React.FC<EnrollmentSuccessModalProps> = ({
 
           <h3
             id="enrollment-success-title"
-            className="text-lg font-bold text-white"
+            className="text-lg font-bold font-display text-[var(--color-primary)]"
           >
             Alhamdulillah, Pendaftaran Berhasil!
           </h3>
-          <p className="text-xs text-emerald-100/90 mt-1">
-            Selamat bergabung, <strong>{studentName}</strong>. Akun Anda telah terdaftar pada level pembelajaran pilihan Anda.
+          <p className="text-xs text-[var(--color-secondary)] mt-1.5 leading-relaxed">
+            Selamat bergabung, <strong className="text-[var(--color-primary)]">{studentName}</strong>. Akun Anda telah terdaftar pada level pembelajaran pilihan Anda.
           </p>
         </div>
 
         {/* Details */}
         <div className="p-5 space-y-4 text-xs text-[var(--color-secondary)]">
-          <div className="p-4 bg-[var(--color-navy-soft)]/70 border border-[var(--color-navy)]/30 rounded-none space-y-2.5">
+          <div className="p-4 bg-[var(--color-canvas)] border border-[var(--color-rule)] space-y-2.5">
             <div className="flex items-center justify-between gap-3">
               <span className="text-[var(--color-muted)]">Nomor Registrasi</span>
-              <span className="font-mono font-bold text-[var(--color-navy)] bg-[var(--color-card)] px-2.5 py-0.5 rounded border border-[var(--color-navy)]/30">
+              <span className="font-mono font-bold text-[var(--color-navy)] bg-[var(--color-card)] px-2.5 py-0.5 border border-[var(--color-rule)]">
                 {success.registrationNumber}
               </span>
             </div>
 
-            <div className="flex items-start justify-between gap-3 pt-2 border-t border-[var(--color-navy)]/30/70">
+            <div className="flex items-start justify-between gap-3 pt-2 border-t border-[var(--color-rule)]">
               <span className="text-[var(--color-muted)] shrink-0">Level Program</span>
               <span className="font-bold text-[var(--color-primary)] text-right">
                 {success.programTitle}
@@ -121,7 +121,7 @@ export const EnrollmentSuccessModal: React.FC<EnrollmentSuccessModalProps> = ({
             </div>
 
             {(success.days || success.timeWIB) && (
-              <div className="flex items-start justify-between gap-3 pt-2 border-t border-[var(--color-navy)]/30/70">
+              <div className="flex items-start justify-between gap-3 pt-2 border-t border-[var(--color-rule)]">
                 <span className="text-[var(--color-muted)] shrink-0">Jadwal Kelas</span>
                 <div className="text-right space-y-0.5">
                   {success.days && (

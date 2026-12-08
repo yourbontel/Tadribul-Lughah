@@ -108,7 +108,9 @@ import {
   ExternalLink,
   MessageCircle,
   RotateCcw,
-  Headphones
+  Headphones,
+  ClipboardCheck,
+  BookText
 } from 'lucide-react';
 
 type PortalTab = 'dashboard' | 'absensi' | 'modul' | 'pembayaran' | 'akun';
@@ -778,37 +780,37 @@ export default function StudentPortalApp() {
   // 1. Strict Access Lock Screen if user is not logged in with an Account at all
   if (!studentAccount) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-[var(--color-canvas)] text-slate-900 px-6">
-        <div className="w-full max-w-md bg-white border border-[var(--color-rule)] rounded-none p-8 text-center space-y-5">
-          <div className="w-12 h-12 rounded-none bg-rose-50 border border-rose-200 flex items-center justify-center mx-auto text-rose-700">
-            <ShieldAlert className="w-6 h-6" />
+      <div className="min-h-screen flex flex-col items-center justify-center bg-[var(--color-canvas)] text-[var(--color-primary)] px-6">
+        <div className="w-full max-w-md bg-[var(--color-card)] border border-[var(--color-rule)] border-t-[3px] border-t-[var(--color-danger)] p-8 text-center space-y-5">
+          <div className="w-11 h-11 bg-[var(--color-danger-soft)] border border-[var(--color-rule)] flex items-center justify-center mx-auto text-[var(--color-danger)]">
+            <ShieldAlert className="w-5 h-5" />
           </div>
           <div className="space-y-2">
-            <p className="text-xs font-mono uppercase tracking-wider text-rose-700 font-semibold">
+            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-danger)]">
               AKSES TERKUNCI · WAJIB LOGIN AKUN PELAJAR
             </p>
-            <h1 className="text-xl font-bold text-slate-900 font-display">
+            <h1 className="text-xl font-bold text-[var(--color-primary)] font-display">
               Portal Pelajar Khusus Akun Terdaftar
             </h1>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <p className="text-xs text-[var(--color-secondary)] leading-relaxed">
               {authChecking
-                ? 'Memverifikasi akun pelajar terdaftar...'
-                : 'Anda belum login menggunakan akun pelajar yang terdaftar. Mengarahkan Anda secara otomatis ke halaman login.html...'}
+                ? 'Memverifikasi sesi akun pelajar terdaftar...'
+                : 'Anda belum masuk menggunakan akun pelajar terdaftar. Mengarahkan Anda ke halaman login...'}
             </p>
           </div>
           <div className="pt-2 flex flex-col gap-2.5">
             <a
               href="./login.html?role=pelajar"
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-semibold text-white bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] rounded-none transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-semibold atelier-btn-accent"
             >
               <Lock className="w-4 h-4" />
-              <span>Login / Aktivasi Akun Pelajar (login.html)</span>
+              <span>Masuk / Aktivasi Akun Pelajar</span>
             </a>
             <a
               href="./index.html#/pendaftaran"
-              className="w-full inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-none transition-colors"
+              className="w-full inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold atelier-btn-outline"
             >
-              Belum Memiliki Akun? Buat Akun & Daftar (index.html)
+              Belum Memiliki Akun? Buat Akun &amp; Daftar
             </a>
           </div>
         </div>
@@ -821,21 +823,21 @@ export default function StudentPortalApp() {
     return (
       <div className="min-h-screen bg-[var(--color-canvas)] text-[var(--color-primary)] flex flex-col font-sans">
         {/* Top Navbar */}
-        <header className="sticky top-0 z-30 bg-[var(--color-card)]/95 backdrop-blur-md border-b border-[var(--color-rule)]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+        <header className="sticky top-0 z-30 bg-[var(--color-card)] border-b border-[var(--color-rule)]">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
             <a href="./index.html" className="shrink-0">
               <BrandLogo size="sm" subtitle="Portal Pelajar" />
             </a>
             <div className="flex items-center gap-2.5">
-              <ThemeToggle variant="pill" />
-              <div className="text-right hidden sm:block">
+              <ThemeToggle variant="text" />
+              <div className="text-right hidden sm:block pl-2 border-l border-[var(--color-rule)]">
                 <p className="text-xs font-bold text-[var(--color-primary)]">{studentAccount.fullName}</p>
                 <p className="text-[11px] font-mono text-[var(--color-muted)]">ID: {studentAccount.registrationNumber}</p>
               </div>
               <button
                 type="button"
                 onClick={requestLogoutStudent}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:text-rose-800 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-none transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[var(--color-danger)] bg-[var(--color-danger-soft)] hover:opacity-90 border border-[var(--color-rule)] transition-opacity cursor-pointer"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 <span>Keluar</span>
@@ -845,51 +847,51 @@ export default function StudentPortalApp() {
         </header>
 
         {/* Main Content Area */}
-        <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
-          {/* Welcome Alert */}
-          <div className="bg-white border border-emerald-200 rounded-none p-6 sm:p-8 shadow-xs relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-50 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
-            <div className="relative flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
-              <div className="flex items-start gap-4">
-                <div className="w-14 h-14 rounded-none bg-emerald-100 text-emerald-900 flex items-center justify-center shrink-0 shadow-xs">
-                  <GraduationCap className="w-7 h-7" />
+        <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+          {/* Editorial Welcome Folio */}
+          <div className="bg-[var(--color-card)] border border-[var(--color-rule)] border-t-[3px] border-t-[var(--color-navy)] p-6 sm:p-8">
+            <div className="flex items-start gap-4">
+              <div className="w-12 h-12 bg-[var(--color-navy-soft)] border border-[var(--color-rule)] text-[var(--color-navy)] flex items-center justify-center shrink-0">
+                <GraduationCap className="w-6 h-6" />
+              </div>
+              <div className="space-y-2 min-w-0">
+                <div className="flex items-center gap-2.5 flex-wrap text-[11px]">
+                  <span className="px-2 py-0.5 font-bold uppercase tracking-[0.1em] bg-[var(--color-accent-soft)] text-[var(--color-accent)]">
+                    AKUN AKTIF TERDAFTAR
+                  </span>
+                  <span className="text-[var(--color-muted)]">
+                    ID Akun: <span className="font-mono font-semibold text-[var(--color-primary)]">{studentAccount.registrationNumber}</span>
+                  </span>
+                  <span className="text-[var(--color-rule)]">·</span>
+                  <span className="text-[var(--color-muted)]">{studentAccount.email}</span>
                 </div>
-                <div className="space-y-1.5">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="px-2.5 py-0.5 text-[11px] font-mono font-semibold uppercase bg-emerald-100 text-emerald-900 rounded-md">
-                      AKUN AKTIF TERDAFTAR
-                    </span>
-                    <span className="text-xs text-slate-500">
-                      ID Akun: <span className="font-mono font-semibold text-slate-800">{studentAccount.registrationNumber}</span>
-                    </span>
-                    <span className="text-xs text-slate-400">·</span>
-                    <span className="text-xs text-slate-500">{studentAccount.email}</span>
-                  </div>
-                  <h1 className="text-xl sm:text-2xl font-bold text-slate-900 font-display">
-                    Ahlan wa Sahlan, {studentAccount.fullName}!
-                  </h1>
-                  <p className="text-xs sm:text-sm text-slate-600 max-w-2xl leading-relaxed">
-                    Akun Anda telah aktif di sistem Ma'had Tadribul Lughah. Saat ini Anda <strong>belum memilih level pembelajaran</strong>. Silakan tentukan level yang ingin Anda pelajari di bawah ini untuk langsung membuka silabus materi, jadwal halaqah online, materi kitab, dan pencatatan presensi.
-                  </p>
-                </div>
+                <h1 className="text-xl sm:text-2xl font-bold text-[var(--color-primary)] font-display">
+                  Ahlan wa Sahlan, {studentAccount.fullName}
+                </h1>
+                <p className="text-xs sm:text-sm text-[var(--color-secondary)] max-w-2xl leading-relaxed">
+                  Akun Anda telah aktif di Ma&apos;had Tadribul Lughah. Saat ini Anda <strong className="text-[var(--color-primary)]">belum memilih level pembelajaran</strong>. Tentukan level yang ingin Anda pelajari di bawah ini untuk membuka silabus materi, tautan kelas online, dan pencatatan presensi.
+                </p>
               </div>
             </div>
           </div>
 
           {/* Program Levels Grid */}
           <div className="space-y-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-2 border-b border-[var(--color-rule)]">
               <div>
-                <h2 className="text-base font-bold text-slate-900">
+                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-accent)]">
+                  KURIKULUM BERJENJANG
+                </p>
+                <h2 className="text-lg font-bold font-display text-[var(--color-primary)] mt-0.5">
                   Pilih Level Pembelajaran Tersedia
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[var(--color-muted)] mt-0.5">
                   Satu akun pelajar dapat memilih dan mengikuti hingga 4 level pembelajaran berjenjang secara terstruktur.
                 </p>
               </div>
               <a
                 href="./index.html#/pendaftaran"
-                className="text-xs font-semibold text-emerald-800 hover:text-emerald-900 hover:underline flex items-center gap-1 shrink-0"
+                className="text-xs font-semibold text-[var(--color-accent)] hover:underline inline-flex items-center gap-1 shrink-0"
               >
                 <span>Buka Formulir Pendaftaran Lengkap</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -902,7 +904,7 @@ export default function StudentPortalApp() {
                 .filter((prog) => isProgramHasAnyOpenSchedule(prog, schedules));
               if (openPrograms.length === 0) {
                 return (
-                  <div className="p-6 rounded-none border border-[var(--color-rule)] bg-white text-center text-xs sm:text-sm text-slate-600">
+                  <div className="p-8 border border-[var(--color-rule)] bg-[var(--color-card)] text-center text-xs sm:text-sm text-[var(--color-secondary)]">
                     Saat ini belum ada level pembelajaran yang membuka pendaftaran baru. Silakan cek kembali secara berkala.
                   </div>
                 );
@@ -932,10 +934,10 @@ export default function StudentPortalApp() {
                 return (
                   <div
                     key={prog.id}
-                    className={`rounded-none border transition-all flex flex-col justify-between relative overflow-hidden ${
+                    className={`border transition-colors flex flex-col justify-between relative overflow-hidden bg-[var(--color-card)] ${
                       isSelectedToEnroll
-                        ? 'bg-[var(--color-card)] border-[var(--color-navy)] ring-2 ring-[var(--color-navy)]/30 shadow-none'
-                        : 'bg-[var(--color-card)] border-[var(--color-rule)] hover:border-[var(--color-strong)]'
+                        ? 'border-[var(--color-navy)] border-t-[3px]'
+                        : 'border-[var(--color-rule)] hover:border-[var(--color-strong)]'
                     }`}
                   >
                     {/* Card Header */}
@@ -968,39 +970,39 @@ export default function StudentPortalApp() {
                     </div>
 
                     {/* Card Body: Schedule & Pricing */}
-                    <div className="p-5 sm:p-6 space-y-3 text-xs text-slate-700 bg-slate-50/50">
-                      <div className="flex items-center justify-between">
-                        <span className="text-slate-500">Angkatan Program</span>
-                        <span className="font-semibold text-emerald-900 bg-emerald-100/70 px-2 py-0.5 rounded border border-emerald-300">
+                    <div className="p-5 sm:p-6 space-y-3 text-xs text-[var(--color-secondary)] bg-[var(--color-canvas)]">
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="text-[var(--color-muted)]">Angkatan Program</span>
+                        <span className="font-semibold text-[var(--color-navy)] bg-[var(--color-navy-soft)] px-2 py-0.5">
                           {displayAngkatan}
                         </span>
                       </div>
-                      <div className="flex items-center justify-between">
-                        <span className="text-slate-500">Mulai Program</span>
-                        <span className="font-mono font-bold text-emerald-900 flex items-center gap-1.5 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                          <Calendar className="w-3.5 h-3.5 text-emerald-800" />
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="text-[var(--color-muted)]">Mulai Program</span>
+                        <span className="font-mono font-semibold text-[var(--color-primary)] inline-flex items-center gap-1.5">
+                          <Calendar className="w-3.5 h-3.5 text-[var(--color-accent)]" />
                           <span>{displayStartDate}</span>
                         </span>
                       </div>
-                      <div className="flex items-center justify-between">
-                        <span className="text-slate-500">Jadwal Kelas Malam</span>
-                        <span className="font-mono font-semibold text-slate-900">
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="text-[var(--color-muted)]">Jadwal Kelas Malam</span>
+                        <span className="font-mono font-semibold text-[var(--color-primary)] text-right">
                           {displayDays} ({displayTime})
                         </span>
                       </div>
-                      <div className="flex items-center justify-between">
-                        <span className="text-slate-500">Kitab Rujukan</span>
-                        <span className="font-medium text-slate-900 text-right">
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="text-[var(--color-muted)]">Kitab Rujukan</span>
+                        <span className="font-medium text-[var(--color-primary)] text-right">
                           {prog.kitabReference}
                         </span>
                       </div>
-                      <div className="flex items-center justify-between pt-2 border-t border-[var(--color-rule)]">
-                        <span className="font-semibold text-slate-900">Biaya Level</span>
+                      <div className="flex items-center justify-between pt-2.5 border-t border-[var(--color-rule)]">
+                        <span className="font-semibold text-[var(--color-primary)]">Biaya Level</span>
                         <div className="text-right">
-                          <span className="font-mono font-bold text-emerald-900 text-sm">
+                          <span className="font-mono font-bold text-[var(--color-navy)] text-sm">
                             {formatIDR(displaySchedule?.feeIDR || prog.tuitionIDR)}
                           </span>
-                          <span className="block text-[11px] font-mono text-slate-500">
+                          <span className="block text-[11px] font-mono text-[var(--color-muted)]">
                             Cicilan 6x: {formatIDR(Math.round((displaySchedule?.feeIDR || prog.tuitionIDR) / 6))}/bln
                           </span>
                         </div>
@@ -1008,17 +1010,17 @@ export default function StudentPortalApp() {
                     </div>
 
                     {/* Card Footer: Status & Interactive Actions */}
-                    <div className="p-5 sm:p-6 bg-white border-t border-[var(--color-rule)] space-y-3 rounded-b-xl">
+                    <div className="p-5 sm:p-6 bg-[var(--color-card)] border-t border-[var(--color-rule)] space-y-3">
                       {isClosed ? (
-                        <div className="p-3 bg-rose-50 border border-rose-200 rounded-none text-xs text-rose-900 flex items-center gap-2 font-medium">
-                          <AlertCircle className="w-4 h-4 text-rose-700 shrink-0" />
+                        <div className="p-3 bg-[var(--color-danger-soft)] border border-[var(--color-rule)] text-xs text-[var(--color-danger)] flex items-center gap-2 font-medium">
+                          <AlertCircle className="w-4 h-4 shrink-0" />
                           <span>Pendaftaran Level Ini Sedang Ditutup (OFF) oleh Superadmin</span>
                         </div>
                       ) : isSelectedToEnroll ? (
                         <div className="space-y-3 pt-1">
-                          <div className="p-2.5 bg-emerald-50/80 border border-emerald-200 rounded-none text-xs flex items-center justify-between">
-                            <span className="text-slate-700 font-medium">Angkatan Pembelajaran:</span>
-                            <span className="font-bold text-emerald-900 bg-white px-2 py-0.5 rounded border border-emerald-300">
+                          <div className="p-2.5 bg-[var(--color-elevated)] border border-[var(--color-rule)] text-xs flex items-center justify-between">
+                            <span className="text-[var(--color-secondary)] font-medium">Angkatan Pembelajaran:</span>
+                            <span className="font-bold text-[var(--color-navy)]">
                               {displayAngkatan}
                             </span>
                           </div>
@@ -1026,7 +1028,7 @@ export default function StudentPortalApp() {
                           <div className="space-y-2">
                             <label
                               htmlFor={`portal-sch-select-${prog.id}`}
-                              className="block text-xs font-semibold text-slate-800"
+                              className="block text-xs font-semibold text-[var(--color-primary)]"
                             >
                               Pilih Jadwal Kelas Online (1 Angkatan = 1 Kelas):
                             </label>
@@ -1042,7 +1044,7 @@ export default function StudentPortalApp() {
                           <div className="space-y-1">
                             <label
                               htmlFor={`portal-goal-${prog.id}`}
-                              className="block text-xs font-semibold text-slate-800"
+                              className="block text-xs font-semibold text-[var(--color-primary)]"
                             >
                               Target Belajar (Opsional):
                             </label>
@@ -1052,7 +1054,7 @@ export default function StudentPortalApp() {
                               value={pendingLearningGoal}
                               onChange={(e) => setPendingLearningGoal(e.target.value)}
                               placeholder="Contoh: Menguasai baca kitab gundul..."
-                              className="w-full px-3 py-2 text-xs bg-white border border-[var(--color-strong)] rounded-none text-slate-900 focus:outline-none focus:border-emerald-800"
+                              className="w-full px-3 py-2 text-xs bg-[var(--color-canvas)] border border-[var(--color-strong)] text-[var(--color-primary)] focus:outline-none focus:border-[var(--color-navy)]"
                             />
                           </div>
 
@@ -1062,12 +1064,12 @@ export default function StudentPortalApp() {
                               onClick={() =>
                                 handleRequestDirectEnrollConfirm(prog, displaySchedule, pendingLearningGoal)
                               }
-                              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] rounded-none transition-colors shadow-xs cursor-pointer"
+                              className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold atelier-btn-accent cursor-pointer"
                             >
                               <span>
-                                Konfirmasi Pendaftaran Level {prog.levelNumber} – {displayAngkatan} ({formatIDR(displaySchedule?.feeIDR || prog.tuitionIDR)})
+                                Konfirmasi Level {prog.levelNumber} – {displayAngkatan} ({formatIDR(displaySchedule?.feeIDR || prog.tuitionIDR)})
                               </span>
-                              <ArrowRight className="w-3.5 h-3.5" />
+                              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                             </button>
                             <button
                               type="button"
@@ -1075,7 +1077,7 @@ export default function StudentPortalApp() {
                                 setPendingLevelId('');
                                 setPendingLearningGoal('');
                               }}
-                              className="px-3 py-2.5 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-none border border-[var(--color-strong)] cursor-pointer"
+                              className="px-3.5 py-2.5 text-xs font-medium atelier-btn-outline cursor-pointer"
                             >
                               Batal
                             </button>
@@ -1089,9 +1091,10 @@ export default function StudentPortalApp() {
                             setPendingScheduleId(defaultSchedule.id);
                             setPendingLearningGoal('');
                           }}
-                          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[var(--color-obsidian)] hover:bg-[var(--color-accent)] rounded-none transition-colors cursor-pointer"
+                          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold atelier-btn-accent cursor-pointer"
                         >
-                          <span>Pilih &amp; Daftar Level {prog.levelNumber} ({displayAngkatan}) →</span>
+                          <span>Pilih &amp; Daftar Level {prog.levelNumber} ({displayAngkatan})</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
                         </button>
                       )}
                     </div>
@@ -1913,12 +1916,12 @@ export default function StudentPortalApp() {
     <StudentAppShell
       activePage="portal"
       pageTitle="Dashboard Portal Pelajar"
-      pageSubtitle={`${studentRegistration.fullName} · ${studentAccount.email}`}
-      studentBadge={`${enrolledProgram.code} · ${studentRegistration.registrationNumber}`}
+      pageSubtitle={`${currentRegistration.fullName} · ${studentAccount.email}`}
+      studentBadge={`${enrolledProgram.code} · ${currentRegistration.registrationNumber}`}
       onLogout={requestLogoutStudent}
       sidebarExtra={
         <div className="space-y-0.5">
-          <p className="mb-2.5 text-[10px] font-bold uppercase tracking-[0.15em] text-[var(--color-muted)]">
+          <p className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-muted)]">
             Menu Portal
           </p>
           {[
@@ -1950,9 +1953,9 @@ export default function StudentPortalApp() {
                 </span>
                 {item.badge && (
                   <span
-                    className={`text-[10px] font-bold tabular-nums px-1.5 py-0.5 ${
+                    className={`text-[11px] font-bold tabular-nums px-1.5 py-0.5 ${
                       item.accentBadge
-                        ? 'bg-[var(--color-accent)] text-white'
+                        ? 'bg-[var(--color-warning-soft)] text-[var(--color-warning)]'
                         : 'text-[var(--color-muted)]'
                     }`}
                   >
@@ -1973,8 +1976,8 @@ export default function StudentPortalApp() {
         </div>
       )}
 
-      {/* Flat Hairline Sub-Tabs Strip (Zero Pill Soup) */}
-      <div className="bg-[var(--color-card)] border-b border-[var(--color-rule)] px-4 lg:px-10 overflow-x-auto">
+      {/* Flat Hairline Sub-Tabs Strip (Zero Pill Soup, No Native Scrollbar) */}
+      <div className="bg-[var(--color-card)] border-b border-[var(--color-rule)] px-4 lg:px-10 overflow-x-auto no-scrollbar">
         <div className="max-w-[1200px] mx-auto flex items-center gap-6 min-w-max">
           {[
             { id: 'dashboard' as PortalTab, label: 'Kelas Malam & Zoom', meta: null as string | null },
@@ -2001,7 +2004,7 @@ export default function StudentPortalApp() {
                 <span>{tab.label}</span>
                 {tab.meta && (
                   <span
-                    className={`text-[10px] font-bold tabular-nums ${
+                    className={`text-[11px] font-bold tabular-nums ${
                       tab.id === 'pembayaran' && !isTuitionFullyPaid
                         ? 'text-[var(--color-accent)]'
                         : 'text-[var(--color-muted)]'
@@ -2016,377 +2019,262 @@ export default function StudentPortalApp() {
         </div>
       </div>
 
+      {/* Integrated Architectural Class / Registration Switcher Bar */}
+      <div className="bg-[var(--color-card)] border-b border-[var(--color-rule)] px-4 lg:px-10">
+        <div className="max-w-[1200px] mx-auto py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
+            <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-muted)] whitespace-nowrap mr-1">
+              Kelas Terdaftar ({enrolledRegistrations.length})
+            </span>
+            {enrolledRegistrations.map((reg) => {
+              const prog = programs.find((p) => p.id === reg.selectedProgramId) || programs[0];
+              const isActive = reg.registrationNumber === currentRegistration.registrationNumber;
+              const isPaidFull = Boolean(reg.installmentPaidCount && reg.installmentPaidCount >= 6);
+              const regBatchMatch = reg.selectedProgramName?.match(/(Angkatan\s*\d+)/i);
+              const batchLabel = regBatchMatch ? regBatchMatch[1] : (prog.angkatan || 'Angkatan 1');
+              const payLabel = isPaidFull ? 'Lunas' : `${reg.installmentPaidCount || 0}/6`;
+
+              return (
+                <button
+                  key={reg.registrationNumber}
+                  type="button"
+                  onClick={() => handleSelectRegistration(reg)}
+                  title={`${prog.title} · ${batchLabel} · No. Reg ${reg.registrationNumber}`}
+                  className={`h-8 px-3 text-xs font-semibold whitespace-nowrap inline-flex items-center gap-2 transition-colors cursor-pointer shrink-0 ${
+                    isActive
+                      ? 'atelier-btn-accent'
+                      : 'bg-[var(--color-elevated)] text-[var(--color-primary)] border border-[var(--color-rule)] hover:border-[var(--color-strong)]'
+                  }`}
+                >
+                  <span>{prog.code}</span>
+                  <span className="opacity-60">·</span>
+                  <span>{batchLabel}</span>
+                  <span className="opacity-60">·</span>
+                  <span className="tabular-nums">{payLabel}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab('modul')}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-accent)] hover:underline transition-colors shrink-0 self-start md:self-auto cursor-pointer"
+          >
+            <span>+ Daftar Level Lainnya</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      </div>
+
       {/* Main Student Portal Content */}
-      <div className="max-w-[1200px] w-full mx-auto px-4 lg:px-8 py-6 sm:py-8">
+      <div className="max-w-[1200px] w-full mx-auto px-4 lg:px-10 py-6 sm:py-8">
         <div className="min-w-0 w-full">
           <div className="space-y-8">
-          {/* Multi-Program Level & Batch Selector */}
-          <div className="bg-white border border-[var(--color-rule)] rounded-none p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-semibold text-slate-700 uppercase tracking-wider font-mono mr-1">
-                Riwayat & Kelas Terdaftar ({enrolledRegistrations.length}):
-              </span>
-              {enrolledRegistrations.map((reg) => {
-                const prog = programs.find((p) => p.id === reg.selectedProgramId) || programs[0];
-                const isActive = reg.registrationNumber === currentRegistration.registrationNumber;
-                const isPaidFull = reg.installmentPaidCount && reg.installmentPaidCount >= 6;
-                const matchBatch = reg.selectedProgramName?.match(/(Angkatan\s*\d+)/i);
-                const batchLabel = matchBatch ? matchBatch[1] : (prog.angkatan || 'Angkatan 1');
-                return (
-                  <button
-                    key={reg.registrationNumber}
-                    type="button"
-                    onClick={() => handleSelectRegistration(reg)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-none transition-colors cursor-pointer ${
-                      isActive
-                        ? 'bg-[var(--color-accent)] text-white shadow-xs ring-2 ring-emerald-600'
-                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-[var(--color-strong)]'
-                    }`}
-                  >
-                    <span>{prog.code}</span>
-                    {batchLabel && (
-                      <span className={`text-[10px] px-1.5 py-0.5 rounded font-mono font-bold ${
-                        isActive ? 'bg-emerald-800 text-emerald-100' : 'bg-emerald-100 text-emerald-900 border border-emerald-300'
-                      }`}>
-                        {batchLabel}
-                      </span>
-                    )}
-                    <span className="font-mono text-[11px] opacity-90">
-                      ({reg.registrationNumber})
-                    </span>
-                    {isPaidFull ? (
-                      <span className={`text-[10px] px-1.5 py-0.5 rounded font-bold ${
-                        isActive ? 'bg-emerald-800 text-emerald-100' : 'bg-emerald-100 text-emerald-900'
-                      }`}>
-                        Lunas ✓
-                      </span>
-                    ) : (
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold border border-amber-300">
-                        {reg.installmentPaidCount || 0}/6
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setActiveTab('modul')}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-900 hover:text-emerald-800 transition-colors shrink-0"
-            >
-              <span>+ Daftar / Ambil Level Lainnya (1 Akun untuk 4 Program)</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
-
-          {/* Student Hero Summary Banner */}
-          <div className="bg-[var(--color-obsidian)] text-white border border-slate-800 rounded-none p-6 sm:p-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-8 space-y-3">
-                <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-emerald-400">
-                  <span>AKUN PELAJAR TERVERIFIKASI</span>
-                  <span>·</span>
-                  <span>NO. REG: {currentRegistration.registrationNumber}</span>
-                  <span>·</span>
-                  <span>
-                    {isTuitionFullyPaid
-                      ? 'LUNAS PENUH (6/6)'
-                      : paidInstallmentsCount > 0
-                        ? `CICILAN ${paidInstallmentsCount}/6 LUNAS`
-                        : 'BELUM LUNAS (BULAN 1)'}
-                  </span>
-                </div>
-                <h1 className="text-2xl sm:text-3xl font-bold text-white font-display tracking-tight">
-                  Ahlan wa Sahlan, {currentRegistration.fullName}
-                </h1>
-                <p className="font-arabic text-xl text-emerald-300" dir="rtl">
-                  {enrolledProgram.arabicTitle}
-                </p>
-                <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-                  Anda terdaftar aktif pada{' '}
-                  <strong className="text-white">{enrolledProgram.title}</strong>.
-                  Seluruh sesi dilaksanakan secara{' '}
-                  <strong className="text-emerald-300">
-                    Online Malam Hari pukul {enrolledSchedule.timeWIB}
-                  </strong>{' '}
-                  setiap hari{' '}
-                  <strong className="text-emerald-300">
-                    {enrolledSchedule.days}
-                  </strong>
-                  .
-                </p>
-              </div>
-
-              <div className="lg:col-span-4 bg-slate-800/90 border border-slate-700 rounded-none p-5 space-y-4">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="text-slate-300 font-medium">
-                    Capaian Modul Level {enrolledProgram.levelNumber}
-                  </span>
-                  <span className="font-mono font-bold text-emerald-400 tabular-nums">
-                    {progressPercentage}% ({completedModulesForProgram}/
-                    {totalModulesForProgram} Modul)
-                  </span>
-                </div>
-                <div className="w-full h-2.5 bg-slate-950 rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-emerald-500 transition-all duration-300"
-                    style={{ width: `${progressPercentage}%` }}
-                  />
-                </div>
-                <div className="pt-1 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300 border-t border-slate-700">
-                  <span>Jadwal Malam:</span>
-                  <span className="font-mono text-white font-semibold">
-                    {enrolledSchedule.days} · {enrolledSchedule.timeWIB}
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
 
           {/* =====================================================================
               TAB 1: DASHBOARD KELAS MALAM & RUANG ZOOM
              ===================================================================== */}
           {activeTab === 'dashboard' && (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              {/* Left 8 Cols: Active Class Details & Zoom Access */}
-              <div className="lg:col-span-8 space-y-6">
-                <div className="bg-white border border-[var(--color-rule)] rounded-none p-6 sm:p-8 space-y-6">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[var(--color-rule)]">
-                    <div>
-                      <p className="text-xs font-mono uppercase tracking-wider text-emerald-800 font-semibold">
-                        JADWAL KELAS MALAM AKTIF · {enrolledSchedule.batchCode}
-                      </p>
-                      <h2 className="text-xl font-bold text-slate-900 mt-1">
-                        {enrolledProgram.title}
-                      </h2>
+            <div className="space-y-8">
+              {/* Editorial Welcome Masthead Folio (Airy Light/Slate Card + Single Calm Navy Signature Well) */}
+              <section className="bg-[var(--color-card)] border border-[var(--color-rule)] border-t-[3px] border-t-[var(--color-navy)]">
+                <div className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+                  {/* Left 7 Cols: Greeting, Arabic Title, Active Class Summary */}
+                  <div className="lg:col-span-7 xl:col-span-8 space-y-3 min-w-0">
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-accent)]">
+                      <span>AKUN PELAJAR TERVERIFIKASI</span>
+                      <span className="text-[var(--color-strong)]">·</span>
+                      <span className="tabular-nums">NO. REG {currentRegistration.registrationNumber}</span>
+                      <span className="text-[var(--color-strong)]">·</span>
+                      <span>
+                        {isTuitionFullyPaid
+                          ? 'LUNAS 6/6'
+                          : paidInstallmentsCount > 0
+                            ? `CICILAN ${paidInstallmentsCount}/6`
+                            : 'BULAN 1'}
+                      </span>
                     </div>
-                    <span className="text-xs font-mono font-semibold text-emerald-900 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-md whitespace-nowrap">
+
+                    <h2 className="text-2xl sm:text-[30px] font-bold text-[var(--color-primary)] font-display tracking-[-0.02em] leading-tight">
+                      Ahlan wa Sahlan, {currentRegistration.fullName}
+                    </h2>
+
+                    {enrolledProgram.arabicTitle && (
+                      <div className="flex items-center gap-3 pt-0.5 min-w-0">
+                        <span className="w-8 h-[2px] bg-[var(--color-ochre-display)] shrink-0" aria-hidden="true" />
+                        <p
+                          dir="rtl"
+                          lang="ar"
+                          className="font-arabic text-lg sm:text-[22px] font-bold text-[var(--color-primary)] leading-[1.85] break-words min-w-0"
+                        >
+                          {enrolledProgram.arabicTitle}
+                        </p>
+                      </div>
+                    )}
+
+                    <p className="text-xs sm:text-sm text-[var(--color-secondary)] max-w-[62ch] leading-relaxed">
+                      Terdaftar aktif pada{' '}
+                      <strong className="text-[var(--color-primary)] font-semibold">{enrolledProgram.title}</strong> ({activeBatchLabel}). Sesi pembelajaran berlangsung secara online setiap{' '}
+                      <strong className="text-[var(--color-primary)] font-semibold">{enrolledSchedule.days}</strong> pukul{' '}
+                      <strong className="text-[var(--color-primary)] font-semibold tabular-nums">{enrolledSchedule.timeWIB}</strong>.
+                    </p>
+                  </div>
+
+                  {/* Right 5 Cols: Calm Navy Signature Progress Well */}
+                  <div className="lg:col-span-5 xl:col-span-4 atelier-obsidian border-t-[3px] border-t-[#DFBE7D] p-5 sm:p-6 space-y-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-on-obsidian-muted)]">
+                        Capaian Modul Level {enrolledProgram.levelNumber}
+                      </span>
+                      <span className="text-[11px] font-semibold text-[#DFBE7D] tabular-nums">
+                        {activeBatchLabel}
+                      </span>
+                    </div>
+
+                    <div className="flex items-baseline gap-3">
+                      <span className="font-display text-4xl font-extrabold text-[var(--color-on-obsidian)] tracking-[-0.03em] tabular-nums leading-none">
+                        {progressPercentage}%
+                      </span>
+                      <span className="text-xs font-medium text-[var(--color-on-obsidian-muted)] tabular-nums">
+                        {completedModulesForProgram} / {totalModulesForProgram} Modul Selesai
+                      </span>
+                    </div>
+
+                    <div className="w-full h-1.5 bg-white/15 overflow-hidden">
+                      <div
+                        className="h-full bg-[#DFBE7D] transition-all duration-300"
+                        style={{ width: `${progressPercentage}%` }}
+                      />
+                    </div>
+
+                    <div className="pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--color-on-obsidian-muted)] tabular-nums">
+                      <span>Presensi: {attendanceRate}% ({attendedCount}/{totalMeetingsCount})</span>
+                      <span>
+                        Biaya: {isTuitionFullyPaid ? 'Lunas 6/6' : `${paidInstallmentsCount}/6 Cicilan`}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Integrated 4-Cell Academic Metadata Strip */}
+                <div className="border-t border-[var(--color-rule)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--color-rule)]">
+                  <div className="p-4 sm:p-5 space-y-1">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--color-muted)]">
+                      Jadwal Kelas Malam
+                    </p>
+                    <p className="text-xs sm:text-[13px] font-bold text-[var(--color-primary)] tabular-nums">
                       {enrolledSchedule.days} · {enrolledSchedule.timeWIB}
-                    </span>
+                    </p>
+                    <p className="text-[11px] font-semibold text-[var(--color-accent)]">
+                      Mulai {enrolledSchedule.startDate || enrolledProgram.startDate || '19 November 2026'}
+                    </p>
                   </div>
 
-                  {/* 4 Key Academic Metrics */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="p-4 rounded-none bg-[var(--color-canvas)] border border-[var(--color-rule)] space-y-1">
-                      <div className="flex items-center justify-between">
-                        <p className="text-xs text-slate-500">
-                          Hari & Jam Kelas Malam
-                        </p>
-                        <span className="text-[11px] font-mono font-semibold text-emerald-900 bg-emerald-100/80 px-2 py-0.5 rounded border border-emerald-200">
-                          Mulai: {enrolledProgram.startDate || enrolledSchedule.startDate || '19 November 2026'}
-                        </span>
-                      </div>
-                      <p className="text-sm font-bold text-slate-900 font-mono">
-                        {enrolledSchedule.days} ({enrolledSchedule.timeWIB})
-                      </p>
-                      <p className="text-xs text-emerald-800 font-medium">
-                        Khusus Kelas Malam (8 Malam – 10 Malam)
-                      </p>
-                    </div>
-
-                    <div className="p-4 rounded-none bg-[var(--color-canvas)] border border-[var(--color-rule)] space-y-1">
-                      <p className="text-xs text-slate-500">
-                        Pengajar Pengampu
-                      </p>
-                      <p className="text-sm font-bold text-slate-900">
-                        {enrolledSchedule.instructor}
-                      </p>
-                      <p className="text-xs text-slate-600">
-                        {enrolledSchedule.modeLabel}
-                      </p>
-                    </div>
-
-                    <div className="p-4 rounded-none bg-[var(--color-canvas)] border border-[var(--color-rule)] space-y-1">
-                      <p className="text-xs text-slate-500">
-                        Kitab & Modul Pegangan
-                      </p>
-                      <p className="text-sm font-bold text-slate-900">
-                        {enrolledProgram.kitabReference}
-                      </p>
-                      <p className="text-xs text-slate-600">
-                        {enrolledProgram.durationWeeks} Pekan ({programMeetings.length || enrolledProgram.sessionsCount} Pertemuan)
-                      </p>
-                    </div>
-
-                    <div
-                      className="p-4 rounded-none bg-[var(--color-canvas)] border border-[var(--color-rule)] space-y-1 cursor-pointer hover:border-emerald-700 transition-colors"
-                      onClick={() => setActiveTab('pembayaran')}
-                      title="Klik untuk membuka rincian pembayaran & cicilan"
-                    >
-                      <div className="flex items-center justify-between">
-                        <p className="text-xs text-slate-500">
-                          Biaya & Sisa Cicilan Level {enrolledProgram.levelNumber}
-                        </p>
-                        <span className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded ${
-                          isTuitionFullyPaid ? 'bg-emerald-100 text-emerald-950' : 'bg-amber-100 text-amber-950'
-                        }`}>
-                          {isTuitionFullyPaid ? '✓ Lunas' : `${paidInstallmentsCount}/6 Bulan`}
-                        </span>
-                      </div>
-                      <p className="text-sm font-bold text-emerald-900 font-mono tabular-nums">
-                        {isTuitionFullyPaid ? `${formatIDR(totalTuition)} (Lunas)` : `Sisa: ${formatIDR(remainingTuition)}`}
-                      </p>
-                      <p className="text-xs font-mono text-slate-700 flex items-center justify-between">
-                        <span>{isTuitionFullyPaid ? 'Tuntas 100%' : `Sisa ${remainingInstallmentsCount}x (@ ${formatIDR(monthlyInstallment)}/bln)`}</span>
-                        <span className="text-emerald-800 font-semibold underline text-[11px]">Rincian →</span>
-                      </p>
-                    </div>
+                  <div className="p-4 sm:p-5 space-y-1">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--color-muted)]">
+                      Pengajar Pengampu
+                    </p>
+                    <p className="text-xs sm:text-[13px] font-bold text-[var(--color-primary)]">
+                      {enrolledSchedule.instructor}
+                    </p>
+                    <p className="text-[11px] text-[var(--color-muted)]">
+                      {enrolledSchedule.modeLabel}
+                    </p>
                   </div>
 
-                  {/* Status Biaya & Sisa Cicilan Quick Banner */}
-                  <div className="p-5 rounded-none bg-gradient-to-br from-emerald-950 to-slate-900 text-white space-y-4 shadow-sm border border-emerald-900/60">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-emerald-800/60 pb-3">
-                      <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-none bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 border border-emerald-500/30">
-                          <CreditCard className="w-4 h-4 text-emerald-300" />
-                        </div>
-                        <div>
-                          <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-400 font-bold block">
-                            INFORMASI BIAYA & STATUS CICILAN BELAJAR
-                          </span>
-                          <h4 className="text-sm sm:text-base font-bold text-white">
-                            {enrolledProgram.title}
-                          </h4>
-                        </div>
-                      </div>
+                  <div className="p-4 sm:p-5 space-y-1">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--color-muted)]">
+                      Kitab Rujukan
+                    </p>
+                    <p className="text-xs sm:text-[13px] font-bold text-[var(--color-primary)]">
+                      {enrolledProgram.kitabReference}
+                    </p>
+                    <p className="text-[11px] text-[var(--color-muted)] tabular-nums">
+                      {enrolledProgram.durationWeeks} Pekan · {programMeetings.length || enrolledProgram.sessionsCount} Pertemuan
+                    </p>
+                  </div>
 
-                      <span className={`text-xs font-mono font-bold px-3 py-1 rounded-full self-start sm:self-auto ${
-                        isTuitionFullyPaid
-                          ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                          : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-                      }`}>
-                        {isTuitionFullyPaid ? '✓ BIAYA LUNAS 100%' : `CICILAN BERJALAN (${paidInstallmentsCount} DARI 6 LUNAS)`}
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('pembayaran')}
+                    title="Klik untuk membuka rincian pembayaran & cicilan"
+                    className="p-4 sm:p-5 space-y-1 text-left hover:bg-[var(--color-elevated)] transition-colors cursor-pointer"
+                  >
+                    <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--color-muted)]">
+                      Biaya &amp; Cicilan Level {enrolledProgram.levelNumber}
+                    </p>
+                    <p className={`text-xs sm:text-[13px] font-bold tabular-nums ${isTuitionFullyPaid ? 'text-[var(--color-success)]' : 'text-[var(--color-warning)]'}`}>
+                      {isTuitionFullyPaid
+                        ? `${formatIDR(totalTuition)} · Lunas 6/6`
+                        : `Sisa ${formatIDR(remainingTuition)} (${remainingInstallmentsCount}x)`}
+                    </p>
+                    <p className="text-[11px] font-semibold text-[var(--color-accent)]">
+                      Lihat Rincian Pembayaran →
+                    </p>
+                  </button>
+                </div>
+              </section>
+
+              {/* Main 8/4 Architectural Grid */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+                {/* Left 8 Cols: Live Classroom, Presensi, Tuition Summary */}
+                <div className="lg:col-span-8 space-y-6">
+                  {/* 1. Ruang Kelas Tatap Muka Online Card */}
+                  <section className="bg-[var(--color-card)] border border-[var(--color-rule)] border-l-[3px] border-l-[var(--color-navy)] p-6 sm:p-7 space-y-5">
+                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-[var(--color-rule)]">
+                      <div className="space-y-1 min-w-0">
+                        <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-accent)]">
+                          RUANG KELAS TATAP MUKA ONLINE · {enrolledSchedule.meetingPlatform || 'GOOGLE MEET'}
+                        </p>
+                        <h3 className="text-lg sm:text-xl font-bold font-display text-[var(--color-primary)]">
+                          Tautan Kelas Malam {enrolledProgram.title}
+                        </h3>
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold bg-[var(--color-navy-soft)] text-[var(--color-navy)] shrink-0 self-start">
+                        <Lock className="w-3.5 h-3.5 shrink-0" />
+                        <span>Privat Peserta Terdaftar</span>
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-xs">
-                      <div className="bg-white/5 p-3 rounded-none border border-white/10 space-y-1">
-                        <span className="text-slate-400 text-[11px] block">Total Biaya Pendidikan:</span>
-                        <p className="font-mono font-bold text-white text-base">{formatIDR(totalTuition)}</p>
-                        <p className="text-[11px] text-slate-400">Skema cicilan 6x @ {formatIDR(monthlyInstallment)}/bln</p>
-                      </div>
-
-                      <div className="bg-white/5 p-3 rounded-none border border-white/10 space-y-1">
-                        <span className="text-slate-400 text-[11px] block">Jumlah Sudah Dibayar:</span>
-                        <p className="font-mono font-bold text-emerald-400 text-base">{formatIDR(paidTuition)}</p>
-                        <p className="text-[11px] text-emerald-300/90 font-medium">
-                          {paidInstallmentsCount} dari 6 Cicilan Bulanan
-                        </p>
-                        {extraAmount > 0 && (
-                          <p className="text-[10px] text-sky-300 font-semibold">
-                            + Uang Tambahan: {formatIDR(extraAmount)}
-                          </p>
-                        )}
-                      </div>
-
-                      <div className="bg-white/5 p-3 rounded-none border border-white/10 space-y-1">
-                        <span className="text-slate-400 text-[11px] block">Sisa Cicilan Belum Dibayar:</span>
-                        <p className={`font-mono font-extrabold text-base ${isTuitionFullyPaid ? 'text-emerald-300' : 'text-amber-400'}`}>
-                          {isTuitionFullyPaid ? 'Rp 0 (Tuntas)' : formatIDR(remainingTuition)}
-                        </p>
-                        <p className="text-[11px] text-amber-200/90">
-                          {isTuitionFullyPaid ? 'Bebas tanggungan administrasi' : `Tersisa ${remainingInstallmentsCount} kali cicilan lagi`}
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Progress Bar Pelunasan */}
-                    <div className="space-y-1.5 pt-1">
-                      <div className="flex items-center justify-between text-xs text-slate-300">
-                        <span>Progres Pelunasan Biaya Belajar ({paymentProgressPercent}%):</span>
-                        <span className="font-mono text-emerald-400 font-bold">
-                          {formatIDR(basePaidTuition)} / {formatIDR(totalTuition)}
-                        </span>
-                      </div>
-                      <div className="w-full h-2 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
-                        <div
-                          className="h-full bg-emerald-400 transition-all duration-300"
-                          style={{ width: `${paymentProgressPercent}%` }}
-                        />
-                      </div>
-                    </div>
-
-                    <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-emerald-900/60">
-                      <p className="text-[11px] text-slate-300">
-                        {!isTuitionFullyPaid
-                          ? `Jatuh tempo berikutnya: Cicilan ke-${paidInstallmentsCount + 1} sebesar ${formatIDR(monthlyInstallment)}`
-                          : 'Alhamdulillah, seluruh pembayaran program telah selesai diverifikasi.'}
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => setActiveTab('pembayaran')}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-slate-950 bg-emerald-400 hover:bg-emerald-300 rounded-none transition-colors cursor-pointer shrink-0"
-                      >
-                        <Receipt className="w-3.5 h-3.5" />
-                        <span>Buka Rincian Tagihan & Rekening Pembayaran →</span>
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Interactive Google Meet / Zoom Classroom Access Box — KHUSUS PESERTA RESMI */}
-                  <div className="p-5 sm:p-6 rounded-none bg-gradient-to-br from-emerald-950 via-slate-900 to-slate-950 text-white space-y-5 border border-emerald-800/80 shadow-none">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-emerald-800/60 pb-4">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-none bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 border border-emerald-500/30 shadow-inner">
-                          <Video className="w-5 h-5 text-emerald-300 animate-pulse" />
-                        </div>
-                        <div>
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-400 font-bold block">
-                              RUANG KELAS TATAP MUKA ONLINE · LIVE INTERAKTIF
-                            </span>
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[var(--color-accent)]/90 text-emerald-200 border border-emerald-700">
-                              {enrolledSchedule.meetingPlatform || 'Google Meet'}
-                            </span>
-                          </div>
-                          <h3 className="text-base sm:text-lg font-bold text-white mt-0.5">
-                            Tautan Kelas Malam {enrolledProgram.title}
-                          </h3>
-                        </div>
-                      </div>
-
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 self-start sm:self-auto">
-                        <Lock className="w-3.5 h-3.5 text-emerald-400" />
-                        <span>Privat Khusus Peserta Terdaftar</span>
+                    <p className="text-xs sm:text-[13px] text-[var(--color-secondary)] leading-relaxed">
+                      Ruang kelas dibuka <strong className="text-[var(--color-primary)]">15 menit sebelum kuliah dimulai</strong> (pukul{' '}
+                      <span className="font-mono font-semibold text-[var(--color-primary)]">19.45 WIB</span>) setiap hari{' '}
+                      <strong className="text-[var(--color-primary)]">{enrolledSchedule.days}</strong> ({enrolledSchedule.timeWIB}). Gunakan format nama akun:{' '}
+                      <span className="font-mono text-xs px-2 py-0.5 bg-[var(--color-elevated)] text-[var(--color-primary)] border border-[var(--color-rule)] inline-block mt-1 sm:mt-0">
+                        {currentRegistration.registrationNumber} - {studentAccount?.fullName || currentRegistration.fullName}
                       </span>
-                    </div>
-
-                    {/* Instruksi Jadwal & Format Nama */}
-                    <p className="text-xs text-emerald-100/90 leading-relaxed">
-                      Ruang kelas tatap muka online dibuka <strong>15 menit sebelum perkuliahan dimulai</strong> (pukul <span className="font-mono font-semibold text-white">19.45 WIB</span>) setiap hari <strong className="text-white">{enrolledSchedule.days}</strong> ({enrolledSchedule.timeWIB}). Mohon gunakan format nama akun Zoom/Meet: <span className="font-mono px-1.5 py-0.5 rounded bg-[var(--color-accent)]/80 text-emerald-200 border border-emerald-700">{studentRegistration.registrationNumber} - {studentAccount?.fullName || studentRegistration.fullName}</span>.
                     </p>
 
-                    {/* Area Tautan Google Meet / Zoom */}
                     {enrolledSchedule.meetingLink && enrolledSchedule.meetingLink.trim() ? (
-                      <div className="space-y-3.5 bg-white/5 p-4 sm:p-5 rounded-none border border-emerald-500/30">
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="space-y-3 bg-[var(--color-canvas)] p-4 sm:p-5 border border-[var(--color-rule)]">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                           <div className="min-w-0">
-                            <span className="text-[11px] font-mono text-emerald-300 uppercase tracking-wider block font-semibold">
-                              Tautan Resmi {enrolledSchedule.meetingPlatform || 'Google Meet'}:
+                            <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--color-muted)] block">
+                              Tautan Resmi {enrolledSchedule.meetingPlatform || 'Google Meet'}
                             </span>
                             <a
                               href={enrolledSchedule.meetingLink.trim()}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="font-mono text-xs sm:text-sm text-emerald-200 hover:text-white underline truncate block mt-0.5"
+                              className="font-mono text-xs sm:text-[13px] font-semibold text-[var(--color-primary)] hover:text-[var(--color-accent)] underline truncate block mt-1"
                               title={enrolledSchedule.meetingLink.trim()}
                             >
                               {enrolledSchedule.meetingLink.trim()}
                             </a>
                           </div>
 
-                          <div className="flex items-center gap-2 shrink-0">
+                          <div className="flex flex-wrap items-center gap-2 shrink-0">
                             <button
                               type="button"
                               onClick={() => handleCopyMeetingLink(enrolledSchedule.meetingLink!.trim())}
-                              className="px-3 py-2 text-xs font-semibold rounded-none bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all flex items-center gap-1.5 cursor-pointer"
+                              className="px-3.5 py-2 text-xs font-semibold atelier-btn-outline inline-flex items-center gap-1.5 cursor-pointer"
                               title="Salin tautan ke clipboard"
                             >
                               {copiedMeetingLink ? (
                                 <>
-                                  <Check className="w-3.5 h-3.5 text-emerald-400" />
-                                  <span className="text-emerald-300 font-bold">Tersalin ✓</span>
+                                  <Check className="w-3.5 h-3.5 text-[var(--color-success)]" />
+                                  <span>Tersalin</span>
                                 </>
                               ) : (
                                 <>
@@ -2400,216 +2288,351 @@ export default function StudentPortalApp() {
                               href={enrolledSchedule.meetingLink.trim()}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-bold text-slate-950 bg-emerald-400 hover:bg-emerald-300 rounded-none shadow-none hover:shadow-none transition-all cursor-pointer whitespace-nowrap"
+                              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold atelier-btn-accent whitespace-nowrap"
                             >
-                              <Video className="w-4 h-4 text-slate-950" />
-                              <span>Masuk Ruang Kelas Sekarang</span>
-                              <ExternalLink className="w-3.5 h-3.5" />
+                              <Video className="w-4 h-4 shrink-0" />
+                              <span>Masuk Ruang Kelas</span>
+                              <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                             </a>
                           </div>
                         </div>
 
-                        {/* Catatan Tambahan Pengajar / Meeting Passcode jika ada */}
                         {enrolledSchedule.meetingNotes && enrolledSchedule.meetingNotes.trim() && (
-                          <div className="pt-3 border-t border-white/10 flex items-start gap-2 text-xs text-amber-200 bg-amber-500/10 p-2.5 rounded-none border border-amber-500/20">
-                            <span className="font-bold text-amber-300 shrink-0">📌 Catatan / Passcode:</span>
+                          <div className="pt-3 border-t border-[var(--color-rule)] flex items-start gap-2.5 text-xs bg-[var(--color-warning-soft)] p-3 border-l-2 border-l-[var(--color-warning)] text-[var(--color-primary)]">
+                            <span className="font-bold text-[var(--color-warning)] shrink-0">Catatan / Passcode:</span>
                             <span className="leading-relaxed">{enrolledSchedule.meetingNotes.trim()}</span>
                           </div>
                         )}
                       </div>
                     ) : (
-                      /* Jika Link Belum Diisi oleh Superadmin */
-                      <div className="bg-white/5 p-4 rounded-none border border-white/10 flex items-start gap-3 text-xs">
-                        <div className="w-8 h-8 rounded-none bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0 border border-amber-500/30">
-                          <Clock className="w-4 h-4 text-amber-300" />
+                      <div className="bg-[var(--color-canvas)] p-4 border border-[var(--color-rule)] flex items-start gap-3 text-xs">
+                        <div className="w-8 h-8 bg-[var(--color-warning-soft)] text-[var(--color-warning)] flex items-center justify-center shrink-0">
+                          <Clock className="w-4 h-4" />
                         </div>
                         <div className="space-y-1">
-                          <p className="font-semibold text-white">
+                          <p className="font-semibold text-[var(--color-primary)]">
                             Tautan {enrolledSchedule.meetingPlatform || 'Google Meet / Zoom'} Sedang Disiapkan
                           </p>
-                          <p className="text-slate-300 text-[11px] leading-relaxed">
-                            Admin / Pengajar sedang menyiapkan ruang tatap muka online untuk jadwal ini. Tautan resmi akan tampil otomatis di kartu ini menjelang kelas perdana dimulai ({enrolledSchedule.days}, pukul {enrolledSchedule.timeWIB}).
+                          <p className="text-[var(--color-secondary)] text-xs leading-relaxed">
+                            Admin sedang menyiapkan ruang tatap muka online untuk jadwal ini. Tautan resmi akan tampil otomatis menjelang kelas perdana dimulai ({enrolledSchedule.days}, pukul {enrolledSchedule.timeWIB}).
                           </p>
                         </div>
                       </div>
                     )}
 
-                    {/* Tombol Aksi Tambahan */}
-                    <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-t border-emerald-900/60">
-                      <p className="text-[11px] text-slate-400">
-                        Kendala akses ruang kelas? Hubungi Admin Ma'had via WhatsApp untuk bantuan teknis.
+                    <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[var(--color-rule)]">
+                      <p className="text-xs text-[var(--color-muted)]">
+                        Kendala akses ruang kelas? Hubungi Admin Ma&apos;had via WhatsApp untuk bantuan teknis.
                       </p>
-                      <div className="flex items-center gap-2 shrink-0">
+                      <div className="flex flex-wrap items-center gap-2 shrink-0">
                         <button
                           type="button"
                           onClick={() => setActiveTab('absensi')}
-                          className="px-3.5 py-2 text-xs font-semibold text-emerald-200 bg-[var(--color-accent)]/60 hover:bg-[var(--color-accent)] border border-emerald-700/60 rounded-none transition-colors flex items-center gap-1.5"
+                          className="px-3.5 py-2 text-xs font-semibold atelier-btn-outline inline-flex items-center gap-1.5 cursor-pointer"
                         >
                           <CalendarCheck className="w-3.5 h-3.5" />
-                          <span>Presensi Online ({attendedCount}/{totalMeetingsCount})</span>
+                          <span>Presensi ({attendedCount}/{totalMeetingsCount})</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => setActiveTab('modul')}
-                          className="px-3.5 py-2 text-xs font-semibold text-white bg-[var(--color-accent)]/80 hover:bg-[var(--color-accent)] border border-emerald-700/60 rounded-none transition-colors"
+                          className="px-3.5 py-2 text-xs font-semibold atelier-btn-outline cursor-pointer"
                         >
-                          Modul & Silabus →
+                          Modul &amp; Silabus →
                         </button>
                       </div>
                     </div>
-                  </div>
+                  </section>
 
-                  {/* Status Presensi Live Zoom Kelas Malam */}
-                  <div className="p-5 rounded-none bg-white border border-[var(--color-rule)] space-y-4 shadow-xs">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--color-rule)] pb-3">
-                      <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-none bg-emerald-50 text-emerald-800 flex items-center justify-center shrink-0 border border-emerald-200">
-                          <CalendarCheck className="w-4 h-4 text-emerald-800" />
-                        </div>
-                        <div>
-                          <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-800 font-bold block">
-                            PRESENSI PERTEMUAN ONLINE LIVE ZOOM
-                          </span>
-                          <h4 className="text-sm sm:text-base font-bold text-slate-900">
-                            Kehadiran Kelas Santri · Syarat Kelulusan Min. 75%
-                          </h4>
-                        </div>
+                  {/* 2. Kehadiran & Presensi Summary Card */}
+                  <section className="bg-[var(--color-card)] border border-[var(--color-rule)] p-6 sm:p-7 space-y-5">
+                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-[var(--color-rule)]">
+                      <div className="space-y-1">
+                        <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-accent)]">
+                          PRESENSI PERTEMUAN ONLINE LIVE
+                        </p>
+                        <h3 className="text-lg font-bold font-display text-[var(--color-primary)]">
+                          Kehadiran Kelas · Syarat Kelulusan Min. 75%
+                        </h3>
                       </div>
 
-                      <div className="flex items-center gap-2 self-start sm:self-auto">
-                        <span className={`text-xs font-mono font-bold px-3 py-1 rounded-full ${
+                      <span
+                        className={`text-[11px] font-bold uppercase tracking-[0.06em] px-2.5 py-1 self-start tabular-nums ${
                           isAttendanceQualified
-                            ? 'bg-emerald-100 text-emerald-950 border border-emerald-300'
-                            : 'bg-amber-100 text-amber-950 border border-amber-300'
-                        }`}>
-                          {isAttendanceQualified ? '✓ MEMENUHI SYARAT KELULUSAN' : `KEHADIRAN: ${attendanceRate}% (MIN. 75%)`}
-                        </span>
-                      </div>
+                            ? 'bg-[var(--color-success-soft)] text-[var(--color-success)]'
+                            : 'bg-[var(--color-warning-soft)] text-[var(--color-warning)]'
+                        }`}
+                      >
+                        {isAttendanceQualified ? 'Memenuhi Syarat Kelulusan' : `Kehadiran ${attendanceRate}% · Min 75%`}
+                      </span>
                     </div>
 
-                    {/* Grid Stats Kehadiran Ringkas */}
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                      <div className="bg-[var(--color-canvas)] p-3 rounded-none border border-[var(--color-rule)] space-y-0.5">
-                        <span className="text-slate-500 text-[11px] block">Total Pertemuan:</span>
-                        <p className="font-mono font-bold text-slate-900 text-base">{totalMeetingsCount} Sesi</p>
-                        <p className="text-[10px] text-slate-500">{enrolledProgram.durationWeeks} Pekan Belajar</p>
+                    {/* 4-Cell Hairline KPI Strip */}
+                    <div className="grid grid-cols-2 sm:grid-cols-4 border border-[var(--color-rule)] bg-[var(--color-canvas)] divide-y sm:divide-y-0 sm:divide-x divide-[var(--color-rule)]">
+                      <div className="p-3.5 sm:p-4 space-y-1">
+                        <span className="text-[11px] font-semibold text-[var(--color-muted)] block">Total Pertemuan</span>
+                        <p className="font-display font-bold text-[var(--color-primary)] text-lg tabular-nums">
+                          {totalMeetingsCount} Sesi
+                        </p>
+                        <p className="text-[11px] text-[var(--color-muted)]">{enrolledProgram.durationWeeks} Pekan</p>
                       </div>
-                      <div className="bg-emerald-50/70 p-3 rounded-none border border-emerald-200 space-y-0.5">
-                        <span className="text-emerald-800 text-[11px] block font-medium">Hadir (حاضر):</span>
-                        <p className="font-mono font-bold text-emerald-950 text-base">{attendedCount} Kali</p>
-                        <p className="text-[10px] text-emerald-800">Tercatat di sistem</p>
+                      <div className="p-3.5 sm:p-4 space-y-1">
+                        <span className="text-[11px] font-semibold text-[var(--color-success)] block">Hadir (حَاضِرٌ)</span>
+                        <p className="font-display font-bold text-[var(--color-success)] text-lg tabular-nums">
+                          {attendedCount} Kali
+                        </p>
+                        <p className="text-[11px] text-[var(--color-muted)]">Tercatat di sistem</p>
                       </div>
-                      <div className="bg-amber-50/70 p-3 rounded-none border border-amber-200 space-y-0.5">
-                        <span className="text-amber-800 text-[11px] block font-medium">Izin / Sakit:</span>
-                        <p className="font-mono font-bold text-amber-950 text-base">{excusedCount} Kali</p>
-                        <p className="text-[10px] text-amber-800">Dengan udzur</p>
+                      <div className="p-3.5 sm:p-4 space-y-1">
+                        <span className="text-[11px] font-semibold text-[var(--color-warning)] block">Izin / Sakit</span>
+                        <p className="font-display font-bold text-[var(--color-warning)] text-lg tabular-nums">
+                          {excusedCount} Kali
+                        </p>
+                        <p className="text-[11px] text-[var(--color-muted)]">Dengan udzur</p>
                       </div>
-                      <div className="bg-slate-50 p-3 rounded-none border border-[var(--color-rule)] space-y-0.5">
-                        <span className="text-slate-500 text-[11px] block">Persentase Hadir:</span>
-                        <p className={`font-mono font-bold text-base ${isAttendanceQualified ? 'text-emerald-900' : 'text-amber-800'}`}>
+                      <div className="p-3.5 sm:p-4 space-y-1">
+                        <span className="text-[11px] font-semibold text-[var(--color-muted)] block">Persentase Hadir</span>
+                        <p className={`font-display font-bold text-lg tabular-nums ${isAttendanceQualified ? 'text-[var(--color-success)]' : 'text-[var(--color-warning)]'}`}>
                           {attendanceRate}%
                         </p>
-                        <p className="text-[10px] text-slate-500">Standar lulus 75%</p>
+                        <p className="text-[11px] text-[var(--color-muted)]">Standar lulus 75%</p>
                       </div>
                     </div>
 
                     {/* Progress Bar Kehadiran dengan Garis KKM 75% */}
-                    <div className="space-y-1.5 pt-1">
-                      <div className="flex items-center justify-between text-xs text-slate-600">
-                        <span>Capaian Kehadiran Santri ({attendanceRate}%):</span>
-                        <span className="font-mono font-semibold text-slate-900">
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between text-xs text-[var(--color-secondary)]">
+                        <span>Capaian Kehadiran Santri ({attendanceRate}%)</span>
+                        <span className="font-mono font-semibold text-[var(--color-primary)] tabular-nums">
                           {attendedCount} / {totalMeetingsCount} Pertemuan
                         </span>
                       </div>
-                      <div className="relative w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-[var(--color-rule)]">
+                      <div className="relative w-full h-2 bg-[var(--color-elevated)] overflow-hidden">
                         <div
                           className={`h-full transition-all duration-300 ${
-                            isAttendanceQualified ? 'bg-emerald-600' : 'bg-amber-500'
+                            isAttendanceQualified ? 'bg-[var(--color-success)]' : 'bg-[var(--color-warning)]'
                           }`}
                           style={{ width: `${Math.min(attendanceRate, 100)}%` }}
                         />
                         <div
-                          className="absolute top-0 bottom-0 w-0.5 bg-rose-500 z-10"
+                          className="absolute top-0 bottom-0 w-0.5 bg-[var(--color-danger)] z-10"
                           style={{ left: '75%' }}
                           title="Batas Minimal Kelulusan: 75%"
                         />
                       </div>
-                      <div className="flex justify-between text-[10px] text-slate-400 font-mono">
+                      <div className="flex justify-between text-[11px] text-[var(--color-muted)] font-mono">
                         <span>0%</span>
-                        <span className="text-rose-600 font-bold">Target Minimal: 75%</span>
+                        <span className="text-[var(--color-danger)] font-semibold">Target Minimal: 75%</span>
                         <span>100%</span>
                       </div>
                     </div>
 
-                    {/* Action Links & Quick Attendance Button */}
-                    <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-[var(--color-rule)]">
-                      <p className="text-[11px] text-slate-600">
-                        Presensi dibuka setiap jadwal perkuliahan online ({enrolledSchedule.days}, pukul {enrolledSchedule.timeWIB}).
+                    <div className="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[var(--color-rule)]">
+                      <p className="text-xs text-[var(--color-muted)]">
+                        Presensi dibuka setiap jadwal perkuliahan online ({enrolledSchedule.days}, {enrolledSchedule.timeWIB}).
                       </p>
                       <button
                         type="button"
                         onClick={() => setActiveTab('absensi')}
-                        className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] rounded-none transition-colors cursor-pointer"
+                        className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold atelier-btn-accent cursor-pointer shrink-0"
                       >
                         <CalendarCheck className="w-3.5 h-3.5" />
                         <span>Buka Halaman Presensi Lengkap →</span>
                       </button>
                     </div>
-                  </div>
-                </div>
-              </div>
+                  </section>
 
-              {/* Right 4 Cols: Quick Student Card & Schedule Reminder */}
-              <div className="lg:col-span-4 space-y-6">
-                <div className="bg-white border border-[var(--color-rule)] rounded-none p-6 space-y-4">
-                  <div className="flex items-center justify-between border-b border-[var(--color-rule)] pb-3">
-                    <h3 className="text-sm font-bold text-slate-900">
-                      Identitas Akun Pelajar
-                    </h3>
-                    <GraduationCap className="w-4 h-4 text-emerald-800" />
-                  </div>
-                  <dl className="space-y-2.5 text-xs">
-                    <div className="flex justify-between gap-2">
-                      <dt className="text-slate-500">Nomor Registrasi</dt>
-                      <dd className="font-mono font-semibold text-slate-900">
-                        {studentRegistration.registrationNumber}
-                      </dd>
+                  {/* 3. Ringkasan Biaya & Status Cicilan Card (Airy Architectural Surface) */}
+                  <section className="bg-[var(--color-card)] border border-[var(--color-rule)] p-6 sm:p-7 space-y-5">
+                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-[var(--color-rule)]">
+                      <div className="space-y-1">
+                        <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-accent)]">
+                          INFORMASI BIAYA &amp; STATUS CICILAN BELAJAR
+                        </p>
+                        <h3 className="text-lg font-bold font-display text-[var(--color-primary)]">
+                          {enrolledProgram.title}
+                        </h3>
+                      </div>
+
+                      <span
+                        className={`text-[11px] font-bold uppercase tracking-[0.06em] px-2.5 py-1 self-start tabular-nums ${
+                          isTuitionFullyPaid
+                            ? 'bg-[var(--color-success-soft)] text-[var(--color-success)]'
+                            : 'bg-[var(--color-warning-soft)] text-[var(--color-warning)]'
+                        }`}
+                      >
+                        {isTuitionFullyPaid ? 'Biaya Lunas 100%' : `Cicilan ${paidInstallmentsCount} dari 6 Lunas`}
+                      </span>
                     </div>
-                    <div className="flex justify-between gap-2">
-                      <dt className="text-slate-500">Nama Pelajar</dt>
-                      <dd className="font-semibold text-slate-900 text-right">
-                        {studentRegistration.fullName}
-                      </dd>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 border border-[var(--color-rule)] bg-[var(--color-canvas)] divide-y sm:divide-y-0 sm:divide-x divide-[var(--color-rule)]">
+                      <div className="p-4 space-y-1">
+                        <span className="text-[11px] font-semibold text-[var(--color-muted)] block">Total Biaya Pendidikan</span>
+                        <p className="font-display font-bold text-[var(--color-primary)] text-lg tabular-nums">
+                          {formatIDR(totalTuition)}
+                        </p>
+                        <p className="text-[11px] text-[var(--color-muted)]">
+                          Skema 6x @ {formatIDR(monthlyInstallment)}/bln
+                        </p>
+                      </div>
+
+                      <div className="p-4 space-y-1">
+                        <span className="text-[11px] font-semibold text-[var(--color-success)] block">Sudah Dibayar</span>
+                        <p className="font-display font-bold text-[var(--color-success)] text-lg tabular-nums">
+                          {formatIDR(paidTuition)}
+                        </p>
+                        <p className="text-[11px] text-[var(--color-muted)]">
+                          {paidInstallmentsCount} dari {totalInstallmentMonths} Cicilan Bulanan
+                        </p>
+                        {extraAmount > 0 && (
+                          <p className="text-[11px] text-[var(--color-navy)] font-semibold">
+                            + Tambahan: {formatIDR(extraAmount)}
+                          </p>
+                        )}
+                      </div>
+
+                      <div className="p-4 space-y-1">
+                        <span className="text-[11px] font-semibold text-[var(--color-muted)] block">Sisa Cicilan</span>
+                        <p className={`font-display font-bold text-lg tabular-nums ${isTuitionFullyPaid ? 'text-[var(--color-success)]' : 'text-[var(--color-warning)]'}`}>
+                          {isTuitionFullyPaid ? 'Rp 0 (Tuntas)' : formatIDR(remainingTuition)}
+                        </p>
+                        <p className="text-[11px] text-[var(--color-muted)]">
+                          {isTuitionFullyPaid ? 'Bebas tanggungan administrasi' : `Tersisa ${remainingInstallmentsCount} kali cicilan`}
+                        </p>
+                      </div>
                     </div>
-                    <div className="flex justify-between gap-2">
-                      <dt className="text-slate-500">Email Akun</dt>
-                      <dd className="font-mono text-slate-800 text-right break-all">
-                        {studentAccount.email}
-                      </dd>
+
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between text-xs text-[var(--color-secondary)]">
+                        <span>Progres Pelunasan Biaya Belajar ({paymentProgressPercent}%)</span>
+                        <span className="font-mono font-semibold text-[var(--color-primary)] tabular-nums">
+                          {formatIDR(basePaidTuition)} / {formatIDR(totalTuition)}
+                        </span>
+                      </div>
+                      <div className="w-full h-2 bg-[var(--color-elevated)] overflow-hidden">
+                        <div
+                          className={`h-full transition-all duration-300 ${isTuitionFullyPaid ? 'bg-[var(--color-success)]' : 'bg-[var(--color-accent)]'}`}
+                          style={{ width: `${paymentProgressPercent}%` }}
+                        />
+                      </div>
                     </div>
-                    <div className="flex justify-between gap-2">
-                      <dt className="text-slate-500">Domisili</dt>
-                      <dd className="text-slate-800 text-right">
-                        {studentRegistration.city}
-                      </dd>
+
+                    <div className="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[var(--color-rule)]">
+                      <p className="text-xs text-[var(--color-muted)]">
+                        {!isTuitionFullyPaid
+                          ? `Jatuh tempo berikutnya: Cicilan ke-${paidInstallmentsCount + 1} sebesar ${formatIDR(monthlyInstallment)}.`
+                          : 'Alhamdulillah, seluruh pembayaran program telah selesai diverifikasi.'}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => setActiveTab('pembayaran')}
+                        className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold atelier-btn-outline cursor-pointer shrink-0"
+                      >
+                        <Receipt className="w-3.5 h-3.5" />
+                        <span>Rincian Tagihan &amp; Rekening →</span>
+                      </button>
                     </div>
-                    <div className="flex justify-between gap-2">
-                      <dt className="text-slate-500">Tanggal Terdaftar</dt>
-                      <dd className="font-mono text-slate-700 text-right">
-                        {studentRegistration.registeredAt}
-                      </dd>
+                  </section>
+                </div>
+
+                {/* Right 4 Cols: Student Identity Card & Quick Learning Links */}
+                <div className="lg:col-span-4 space-y-6">
+                  <section className="bg-[var(--color-card)] border border-[var(--color-rule)] border-t-2 border-t-[var(--color-accent)] p-6 space-y-4">
+                    <div className="flex items-center justify-between border-b border-[var(--color-rule)] pb-3">
+                      <h3 className="text-sm font-bold font-display text-[var(--color-primary)]">
+                        Identitas Akun Pelajar
+                      </h3>
+                      <GraduationCap className="w-4 h-4 text-[var(--color-accent)]" />
                     </div>
-                  </dl>
-                  <div className="pt-2 flex flex-col gap-2">
-                    <button
-                      type="button"
-                      onClick={handleDownloadStudentCard}
-                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[var(--color-obsidian)] hover:bg-slate-800 rounded-none transition-colors"
-                    >
-                      <Download className="w-3.5 h-3.5" />
-                      <span>Unduh Kartu Pelajar (.TXT)</span>
-                    </button>
-                  </div>
+                    <dl className="space-y-3 text-xs">
+                      <div className="flex justify-between gap-3">
+                        <dt className="text-[var(--color-muted)] shrink-0">Nomor Registrasi</dt>
+                        <dd className="font-mono font-semibold text-[var(--color-primary)] text-right">
+                          {currentRegistration.registrationNumber}
+                        </dd>
+                      </div>
+                      <div className="flex justify-between gap-3">
+                        <dt className="text-[var(--color-muted)] shrink-0">Nama Pelajar</dt>
+                        <dd className="font-semibold text-[var(--color-primary)] text-right">
+                          {currentRegistration.fullName}
+                        </dd>
+                      </div>
+                      <div className="flex justify-between gap-3">
+                        <dt className="text-[var(--color-muted)] shrink-0">Email Akun</dt>
+                        <dd className="font-mono text-[var(--color-secondary)] text-right break-all">
+                          {studentAccount.email}
+                        </dd>
+                      </div>
+                      <div className="flex justify-between gap-3">
+                        <dt className="text-[var(--color-muted)] shrink-0">Domisili</dt>
+                        <dd className="text-[var(--color-primary)] text-right">
+                          {currentRegistration.city}
+                        </dd>
+                      </div>
+                      <div className="flex justify-between gap-3">
+                        <dt className="text-[var(--color-muted)] shrink-0">Tanggal Terdaftar</dt>
+                        <dd className="font-mono text-[var(--color-secondary)] text-right">
+                          {currentRegistration.registeredAt}
+                        </dd>
+                      </div>
+                    </dl>
+                    <div className="pt-2 flex flex-col gap-2">
+                      <button
+                        type="button"
+                        onClick={handleDownloadStudentCard}
+                        className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold atelier-btn-obsidian cursor-pointer"
+                      >
+                        <Download className="w-3.5 h-3.5" />
+                        <span>Unduh Kartu Pelajar (.TXT)</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setActiveTab('akun')}
+                        className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold atelier-btn-outline cursor-pointer"
+                      >
+                        <span>Buka Kartu Digital &amp; Keamanan →</span>
+                      </button>
+                    </div>
+                  </section>
+
+                  {/* Akses Cepat Ruang Belajar */}
+                  <section className="bg-[var(--color-card)] border border-[var(--color-rule)] p-6 space-y-3">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-muted)]">
+                      Akses Cepat Ruang Belajar
+                    </p>
+                    <nav className="divide-y divide-[var(--color-rule)]">
+                      <a
+                        href={`./materi.html?program=${encodeURIComponent(enrolledProgram.id)}&pekan=1&schedule=${encodeURIComponent(enrolledSchedule.id)}`}
+                        className="py-3 flex items-center justify-between gap-2 text-xs font-semibold text-[var(--color-primary)] hover:text-[var(--color-accent)] transition-colors"
+                      >
+                        <span className="inline-flex items-center gap-2.5">
+                          <BookOpen className="w-4 h-4 text-[var(--color-accent)] shrink-0" />
+                          <span>Materi &amp; Modul Pekan 1–{enrolledProgram.durationWeeks}</span>
+                        </span>
+                        <ArrowRight className="w-3.5 h-3.5 text-[var(--color-muted)] shrink-0" />
+                      </a>
+                      <a
+                        href={`./ujian.html?program=${encodeURIComponent(enrolledProgram.id)}&pekan=1&schedule=${encodeURIComponent(enrolledSchedule.id)}&reg=${encodeURIComponent(currentRegistration.registrationNumber)}`}
+                        className="py-3 flex items-center justify-between gap-2 text-xs font-semibold text-[var(--color-primary)] hover:text-[var(--color-accent)] transition-colors"
+                      >
+                        <span className="inline-flex items-center gap-2.5">
+                          <ClipboardCheck className="w-4 h-4 text-[var(--color-accent)] shrink-0" />
+                          <span>Ruang Ujian &amp; Rapor Evaluasi</span>
+                        </span>
+                        <ArrowRight className="w-3.5 h-3.5 text-[var(--color-muted)] shrink-0" />
+                      </a>
+                      <a
+                        href="./mutolaah.html"
+                        className="pt-3 flex items-center justify-between gap-2 text-xs font-semibold text-[var(--color-primary)] hover:text-[var(--color-accent)] transition-colors"
+                      >
+                        <span className="inline-flex items-center gap-2.5">
+                          <BookText className="w-4 h-4 text-[var(--color-accent)] shrink-0" />
+                          <span>Muthola&apos;ah Bacaan Arab</span>
+                        </span>
+                        <ArrowRight className="w-3.5 h-3.5 text-[var(--color-muted)] shrink-0" />
+                      </a>
+                    </nav>
+                  </section>
                 </div>
               </div>
             </div>
@@ -2620,43 +2643,47 @@ export default function StudentPortalApp() {
              ===================================================================== */}
           {activeTab === 'absensi' && (
             <div className="space-y-8">
-              {/* Absensi Header & Actions */}
-              <div className="bg-white border border-[var(--color-rule)] rounded-none p-6 sm:p-8 space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[var(--color-rule)]">
-                  <div className="space-y-1.5">
-                    <p className="text-xs font-mono uppercase tracking-wider text-emerald-800 font-semibold">
-                      PRESENSI AKADEMIK RESMI · KELAS ONLINE LIVE ZOOM
-                    </p>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="text-xl font-bold text-slate-900">
+              {/* Absensi Editorial Folio */}
+              <section className="bg-[var(--color-card)] border border-[var(--color-rule)] border-t-[3px] border-t-[var(--color-navy)] p-6 sm:p-8 space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-[var(--color-rule)]">
+                  <div className="space-y-2 min-w-0">
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-accent)]">
+                      <span>PRESENSI AKADEMIK RESMI · KELAS LIVE</span>
+                      {activeBatchLabel && (
+                        <>
+                          <span className="text-[var(--color-strong)]">·</span>
+                          <span>{activeBatchLabel}</span>
+                        </>
+                      )}
+                      <span className="text-[var(--color-strong)]">·</span>
+                      <span className="tabular-nums">NO. REG {currentRegistration.registrationNumber}</span>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <h2 className="text-xl sm:text-2xl font-bold font-display text-[var(--color-primary)]">
                         Absensi Pertemuan — {enrolledProgram.title}
                       </h2>
-                      {activeBatchLabel && (
-                        <span className="text-xs px-2.5 py-0.5 rounded-full font-mono font-bold bg-emerald-100 text-emerald-950 border border-emerald-300">
-                          {activeBatchLabel}
-                        </span>
-                      )}
-                      <span className="text-xs px-2 py-0.5 rounded font-mono text-slate-600 bg-slate-100 border border-[var(--color-rule)]">
-                        No. Reg: {currentRegistration.registrationNumber}
-                      </span>
-                      <span className={`text-xs px-2.5 py-0.5 rounded-full font-semibold ${
-                        isAttendanceQualified
-                          ? 'bg-emerald-800 text-white'
-                          : 'bg-amber-100 text-amber-900 border border-amber-300'
-                      }`}>
-                        {isAttendanceQualified ? '✓ Memenuhi Syarat Kelulusan' : '⚠️ Syarat Min. 75%'}
+                      <span
+                        className={`text-[11px] px-2.5 py-1 font-bold uppercase tracking-[0.06em] ${
+                          isAttendanceQualified
+                            ? 'bg-[var(--color-success-soft)] text-[var(--color-success)]'
+                            : 'bg-[var(--color-warning-soft)] text-[var(--color-warning)]'
+                        }`}
+                      >
+                        {isAttendanceQualified ? 'Memenuhi Syarat Kelulusan' : 'Target Min. 75%'}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-600">
-                      Jadwal: <strong>{enrolledSchedule.days}</strong> pukul <strong>{enrolledSchedule.timeWIB}</strong> · Pengajar: <strong>{enrolledSchedule.instructor}</strong>
+                    <p className="text-xs text-[var(--color-secondary)]">
+                      Jadwal: <strong className="text-[var(--color-primary)]">{enrolledSchedule.days}</strong> pukul{' '}
+                      <strong className="text-[var(--color-primary)] tabular-nums">{enrolledSchedule.timeWIB}</strong> · Pengajar:{' '}
+                      <strong className="text-[var(--color-primary)]">{enrolledSchedule.instructor}</strong>
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
                     <button
                       type="button"
                       onClick={handleDownloadAttendanceReport}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-none transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold atelier-btn-outline cursor-pointer"
                       title="Unduh rekap bukti presensi santri format teks resmi"
                     >
                       <Download className="w-3.5 h-3.5" />
@@ -2665,7 +2692,7 @@ export default function StudentPortalApp() {
                     <button
                       type="button"
                       onClick={() => window.print()}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-[var(--color-strong)] hover:bg-slate-50 rounded-none transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold atelier-btn-outline cursor-pointer"
                       title="Cetak halaman rekap presensi"
                     >
                       <Printer className="w-3.5 h-3.5" />
@@ -2674,142 +2701,141 @@ export default function StudentPortalApp() {
                   </div>
                 </div>
 
-                {/* Academic Attendance Policy Banner */}
-                <div className="p-4 rounded-none bg-emerald-50/70 border border-emerald-200/90 text-emerald-950 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                {/* Academic Attendance Policy Notice */}
+                <div className="p-4 bg-[var(--color-accent-soft)] border border-[var(--color-rule)] border-l-[3px] border-l-[var(--color-accent)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                   <div className="flex items-start gap-3">
-                    <ShieldAlert className="w-5 h-5 text-emerald-800 shrink-0 mt-0.5" />
+                    <ShieldAlert className="w-4 h-4 text-[var(--color-accent)] shrink-0 mt-0.5" />
                     <div className="space-y-0.5 text-xs">
-                      <p className="font-semibold text-emerald-900">
-                        Ketentuan Akademik Kehadiran Perkuliahan Tadribul Lughah:
+                      <p className="font-bold text-[var(--color-primary)]">
+                        Ketentuan Akademik Kehadiran Perkuliahan Tadribul Lughah
                       </p>
-                      <p className="text-emerald-900/90 leading-relaxed">
-                        Santri wajib mencapai minimal <strong>75% kehadiran</strong> ({Math.ceil(totalMeetingsCount * 0.75)} dari {totalMeetingsCount} pertemuan) untuk memenuhi prasyarat evaluasi akhir & diterbitkan <strong>Syahadah Kelulusan Resmi Ma’had Al-Bayan</strong>.
+                      <p className="text-[var(--color-secondary)] leading-relaxed">
+                        Santri wajib mencapai minimal <strong className="text-[var(--color-primary)]">75% kehadiran</strong> ({Math.ceil(totalMeetingsCount * 0.75)} dari {totalMeetingsCount} pertemuan) untuk memenuhi prasyarat evaluasi akhir &amp; diterbitkan <strong className="text-[var(--color-primary)]">Syahadah Kelulusan Resmi Ma&apos;had Al-Bayan</strong>.
                       </p>
                     </div>
                   </div>
-                  <span className="text-xs font-mono font-bold text-emerald-900 bg-white px-3 py-1.5 rounded-none border border-emerald-200 whitespace-nowrap self-stretch sm:self-auto text-center">
-                    Batas Minimum: 75%
+                  <span className="text-xs font-mono font-bold text-[var(--color-navy)] bg-[var(--color-card)] px-3 py-1.5 border border-[var(--color-rule)] whitespace-nowrap self-start sm:self-center">
+                    Batas Min. 75%
                   </span>
                 </div>
 
-                {/* 4 Attendance Metrics Cards */}
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
-                  <div className="bg-[var(--color-canvas)] p-4 rounded-none border border-[var(--color-rule)] space-y-1">
-                    <div className="flex items-center justify-between text-slate-500">
+                {/* 4 Attendance Metrics Hairline Strip */}
+                <div className="grid grid-cols-2 lg:grid-cols-4 border border-[var(--color-rule)] bg-[var(--color-canvas)] divide-y lg:divide-y-0 sm:divide-x divide-[var(--color-rule)]">
+                  <div className="p-4 sm:p-5 space-y-1">
+                    <div className="flex items-center justify-between text-[11px] font-semibold text-[var(--color-muted)]">
                       <span>Total Pertemuan</span>
-                      <Calendar className="w-4 h-4 text-slate-400" />
+                      <Calendar className="w-3.5 h-3.5" />
                     </div>
-                    <p className="text-2xl font-bold font-mono text-slate-900">
+                    <p className="text-2xl font-bold font-display text-[var(--color-primary)] tabular-nums">
                       {totalMeetingsCount}
                     </p>
-                    <p className="text-[11px] text-slate-500">
+                    <p className="text-[11px] text-[var(--color-muted)]">
                       {enrolledProgram.durationWeeks} Pekan Kurikulum
                     </p>
                   </div>
 
-                  <div className="bg-emerald-50/60 p-4 rounded-none border border-emerald-200 space-y-1">
-                    <div className="flex items-center justify-between text-emerald-800">
+                  <div className="p-4 sm:p-5 space-y-1">
+                    <div className="flex items-center justify-between text-[11px] font-semibold text-[var(--color-success)]">
                       <span>Hadir (حَاضِرٌ)</span>
-                      <CheckCircle2 className="w-4 h-4 text-emerald-700" />
+                      <CheckCircle2 className="w-3.5 h-3.5" />
                     </div>
-                    <p className="text-2xl font-bold font-mono text-emerald-950">
+                    <p className="text-2xl font-bold font-display text-[var(--color-success)] tabular-nums">
                       {attendedCount}
                     </p>
-                    <p className="text-[11px] text-emerald-800">
+                    <p className="text-[11px] text-[var(--color-muted)]">
                       {attendedCount > 0 ? `${Math.round((attendedCount / totalMeetingsCount) * 100)}% dari total sesi` : 'Belum ada presensi'}
                     </p>
                   </div>
 
-                  <div className="bg-amber-50/60 p-4 rounded-none border border-amber-200 space-y-1">
-                    <div className="flex items-center justify-between text-amber-800">
+                  <div className="p-4 sm:p-5 space-y-1">
+                    <div className="flex items-center justify-between text-[11px] font-semibold text-[var(--color-warning)]">
                       <span>Izin / Sakit (بِعُذْرٍ)</span>
-                      <Clock className="w-4 h-4 text-amber-700" />
+                      <Clock className="w-3.5 h-3.5" />
                     </div>
-                    <p className="text-2xl font-bold font-mono text-amber-950">
+                    <p className="text-2xl font-bold font-display text-[var(--color-warning)] tabular-nums">
                       {excusedCount}
                     </p>
-                    <p className="text-[11px] text-amber-800">
+                    <p className="text-[11px] text-[var(--color-muted)]">
                       {excusedCount > 0 ? `${excusedCount} sesi berhalangan` : 'Nihil udzur'}
                     </p>
                   </div>
 
-                  <div className="bg-slate-50 p-4 rounded-none border border-[var(--color-rule)] space-y-1">
-                    <div className="flex items-center justify-between text-slate-500">
+                  <div className="p-4 sm:p-5 space-y-1">
+                    <div className="flex items-center justify-between text-[11px] font-semibold text-[var(--color-muted)]">
                       <span>Persentase Kehadiran</span>
-                      <CalendarCheck className="w-4 h-4 text-emerald-800" />
+                      <CalendarCheck className="w-3.5 h-3.5 text-[var(--color-accent)]" />
                     </div>
-                    <p className={`text-2xl font-bold font-mono ${isAttendanceQualified ? 'text-emerald-900' : 'text-amber-800'}`}>
+                    <p className={`text-2xl font-bold font-display tabular-nums ${isAttendanceQualified ? 'text-[var(--color-success)]' : 'text-[var(--color-warning)]'}`}>
                       {attendanceRate}%
                     </p>
-                    <p className="text-[11px] text-slate-500 font-medium">
-                      {isAttendanceQualified ? '✓ Syarat Kelulusan Terpenuhi' : `Kurang ${Math.max(0, 75 - attendanceRate)}% dari standar`}
+                    <p className="text-[11px] text-[var(--color-muted)]">
+                      {isAttendanceQualified ? 'Syarat kelulusan terpenuhi' : `Kurang ${Math.max(0, 75 - attendanceRate)}% dari standar`}
                     </p>
                   </div>
                 </div>
 
                 {/* Progress Bar Kehadiran */}
-                <div className="space-y-1.5 bg-slate-50 p-4 rounded-none border border-[var(--color-rule)]">
+                <div className="space-y-1.5 bg-[var(--color-canvas)] p-4 border border-[var(--color-rule)]">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-medium text-slate-700">
-                      Progres Kehadiran Perkuliahan Santri:
+                    <span className="font-medium text-[var(--color-secondary)]">
+                      Progres Kehadiran Perkuliahan Santri
                     </span>
-                    <span className="font-mono font-bold text-slate-900">
+                    <span className="font-mono font-bold text-[var(--color-primary)] tabular-nums">
                       {attendedCount} dari {totalMeetingsCount} Pertemuan ({attendanceRate}%)
                     </span>
                   </div>
-                  <div className="relative w-full h-3 bg-slate-200 rounded-full overflow-hidden border border-[var(--color-strong)]">
+                  <div className="relative w-full h-2.5 bg-[var(--color-elevated)] overflow-hidden">
                     <div
                       className={`h-full transition-all duration-300 ${
-                        isAttendanceQualified ? 'bg-emerald-600' : 'bg-amber-500'
+                        isAttendanceQualified ? 'bg-[var(--color-success)]' : 'bg-[var(--color-warning)]'
                       }`}
                       style={{ width: `${Math.min(attendanceRate, 100)}%` }}
                     />
                     <div
-                      className="absolute top-0 bottom-0 w-0.5 bg-rose-500 z-10"
+                      className="absolute top-0 bottom-0 w-0.5 bg-[var(--color-danger)] z-10"
                       style={{ left: '75%' }}
                       title="KKM Kehadiran 75%"
                     />
                   </div>
-                  <div className="flex justify-between text-[10px] text-slate-500 font-mono">
+                  <div className="flex justify-between text-[11px] text-[var(--color-muted)] font-mono">
                     <span>0%</span>
-                    <span className="text-rose-600 font-bold">Ambang Minimal Syahadah: 75%</span>
+                    <span className="text-[var(--color-danger)] font-semibold">Ambang Minimal Syahadah: 75%</span>
                     <span>100%</span>
                   </div>
                 </div>
-              </div>
+              </section>
 
-              {/* Form Presensi Cepat Santri */}
-              <div className="bg-white border border-[var(--color-rule)] rounded-none p-6 sm:p-8 space-y-6">
-                <div className="border-b border-[var(--color-rule)] pb-4">
-                  <div className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-emerald-800 font-bold mb-1">
-                    <CalendarCheck className="w-4 h-4 text-emerald-800" />
-                    <span>FORMULIR PRESENSI MANDIRI KELAS LIVE ZOOM</span>
-                  </div>
-                  <h3 className="text-lg font-bold text-slate-900">
+              {/* Form Presensi Mandiri Santri */}
+              <section className="bg-[var(--color-card)] border border-[var(--color-rule)] p-6 sm:p-8 space-y-6">
+                <div className="border-b border-[var(--color-rule)] pb-4 space-y-1">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-accent)]">
+                    FORMULIR PRESENSI MANDIRI KELAS LIVE
+                  </p>
+                  <h3 className="text-lg font-bold font-display text-[var(--color-primary)]">
                     Isi / Perbarui Kehadiran Perkuliahan
                   </h3>
-                  <p className="text-xs text-slate-600 mt-0.5">
+                  <p className="text-xs text-[var(--color-secondary)]">
                     Pilih sesi pertemuan yang ingin dicatat, tentukan status kehadiran Anda, dan simpan. Data otomatis tercatat di sistem akademik.
                   </p>
                 </div>
 
                 {absenSuccessMsg && (
-                  <div className="p-3.5 rounded-none bg-emerald-50 border border-emerald-300 text-emerald-950 text-xs flex items-center gap-2 animate-in fade-in">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
+                  <div className="p-3.5 bg-[var(--color-success-soft)] border-l-[3px] border-l-[var(--color-success)] border border-[var(--color-rule)] text-[var(--color-primary)] text-xs flex items-center gap-2 animate-in fade-in">
+                    <CheckCircle2 className="w-4 h-4 text-[var(--color-success)] shrink-0" />
                     <span className="font-medium">{absenSuccessMsg}</span>
                   </div>
                 )}
 
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
                   {/* Select Pertemuan */}
-                  <div className="md:col-span-6 space-y-2">
-                    <label className="block text-xs font-bold text-slate-800">
-                      1. Pilih Pertemuan / Sesi Kelas:
+                  <div className="md:col-span-6 space-y-3">
+                    <label className="block text-xs font-bold text-[var(--color-primary)]">
+                      1. Pilih Pertemuan / Sesi Kelas
                     </label>
                     <select
                       value={selectedSessionForAbsen}
                       onChange={(e) => handleSelectSessionForAbsen(parseInt(e.target.value, 10))}
-                      className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-[var(--color-strong)] rounded-none text-slate-900 focus:outline-none focus:border-emerald-800 focus:bg-white"
+                      className="w-full px-3.5 py-2.5 text-xs bg-[var(--color-canvas)] border border-[var(--color-strong)] text-[var(--color-primary)] focus:outline-none focus:border-[var(--color-navy)]"
                     >
                       {programMeetings.map((m) => {
                         const key = `${(currentRegistration.registrationNumber || '').toUpperCase()}_${enrolledProgram.id}_s${m.sessionNumber}`;
@@ -2832,53 +2858,61 @@ export default function StudentPortalApp() {
                       const isSelectedSessionUnlocked = isAttendanceSessionUnlocked(enrolledProgram.id, selectedSessionForAbsen);
                       if (!curMeeting) return null;
                       return (
-                        <div className="space-y-2">
-                          <div className="p-3 rounded-none bg-[var(--color-canvas)] border border-[var(--color-rule)] text-xs space-y-1">
-                            <div className="flex items-center justify-between">
-                              <span className="font-semibold text-slate-800">
+                        <div className="space-y-2.5">
+                          <div className="p-4 bg-[var(--color-canvas)] border border-[var(--color-rule)] text-xs space-y-1.5">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="font-semibold text-[var(--color-primary)]">
                                 Pertemuan {curMeeting.sessionNumber} (Pekan {curMeeting.pekanNumber})
                               </span>
                               {rec ? (
-                                <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold ${
-                                  rec.status === 'hadir'
-                                    ? 'bg-emerald-100 text-emerald-950 border border-emerald-300'
-                                    : 'bg-amber-100 text-amber-950 border border-amber-300'
-                                }`}>
-                                  Status: {rec.status.toUpperCase()}
+                                <span
+                                  className={`px-2 py-0.5 text-[11px] font-bold uppercase ${
+                                    rec.status === 'hadir'
+                                      ? 'bg-[var(--color-success-soft)] text-[var(--color-success)]'
+                                      : rec.status === 'izin'
+                                        ? 'bg-[var(--color-warning-soft)] text-[var(--color-warning)]'
+                                        : 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
+                                  }`}
+                                >
+                                  {rec.status.toUpperCase()}
                                 </span>
                               ) : isSelectedSessionUnlocked ? (
-                                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-slate-100 text-slate-600 border border-[var(--color-rule)]">
+                                <span className="px-2 py-0.5 text-[11px] font-medium bg-[var(--color-elevated)] text-[var(--color-muted)]">
                                   Belum Absen
                                 </span>
                               ) : (
-                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-100 text-amber-900 border border-amber-300">
-                                  <Lock className="w-3 h-3 text-amber-700" />
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-semibold bg-[var(--color-warning-soft)] text-[var(--color-warning)]">
+                                  <Lock className="w-3 h-3" />
                                   Belum Diizinkan
                                 </span>
                               )}
                             </div>
-                            <p className="text-slate-700 font-medium">{curMeeting.title}</p>
+                            <p className="text-[var(--color-primary)] font-semibold">{curMeeting.title}</p>
                             {curMeeting.arabicTitle && (
-                              <p className="font-arabic text-emerald-800 text-sm" dir="rtl">
+                              <p className="font-arabic text-[var(--color-primary)] text-base leading-relaxed" dir="rtl" lang="ar">
                                 {curMeeting.arabicTitle}
                               </p>
                             )}
-                            <p className="text-[11px] text-slate-500">
+                            <p className="text-[11px] text-[var(--color-muted)] font-mono">
                               {curMeeting.dateStr} · {curMeeting.timeWIB}
                             </p>
                             {rec?.submittedAt && (
-                              <p className="text-[10px] text-emerald-800 font-mono pt-1 border-t border-[var(--color-rule)]">
+                              <p className="text-[11px] text-[var(--color-success)] font-mono pt-1.5 border-t border-[var(--color-rule)]">
                                 Tercatat: {rec.submittedAt} {rec.notes ? `(${rec.notes})` : ''}
                               </p>
                             )}
                           </div>
 
                           {!isSelectedSessionUnlocked && (
-                            <div className="p-3 rounded-none bg-amber-50 border border-amber-300 text-amber-950 text-xs flex items-center gap-2">
-                              <Lock className="w-4 h-4 text-amber-700 shrink-0" />
-                              <div className="leading-tight">
-                                <strong className="block font-semibold">Presensi Belum Diizinkan oleh Superadmin:</strong>
-                                <span>Pertemuan ke-{selectedSessionForAbsen} belum dibuka untuk pengisian presensi oleh pengajar. Santri hanya dapat mengisi presensi setelah diizinkan oleh Superadmin.</span>
+                            <div className="p-3.5 bg-[var(--color-warning-soft)] border-l-[3px] border-l-[var(--color-warning)] border border-[var(--color-rule)] text-xs flex items-start gap-2.5 text-[var(--color-primary)]">
+                              <Lock className="w-4 h-4 text-[var(--color-warning)] shrink-0 mt-0.5" />
+                              <div className="leading-relaxed">
+                                <strong className="block font-semibold text-[var(--color-warning)]">
+                                  Presensi Belum Diizinkan oleh Superadmin
+                                </strong>
+                                <span className="text-[var(--color-secondary)]">
+                                  Pertemuan ke-{selectedSessionForAbsen} belum dibuka untuk pengisian presensi oleh pengajar.
+                                </span>
                               </div>
                             </div>
                           )}
@@ -2890,25 +2924,28 @@ export default function StudentPortalApp() {
                   {/* Status Selection & Notes */}
                   <div className="md:col-span-6 space-y-4">
                     <div>
-                      <label className="block text-xs font-bold text-slate-800 mb-2">
-                        2. Pilih Status Kehadiran:
+                      <label className="block text-xs font-bold text-[var(--color-primary)] mb-2">
+                        2. Pilih Status Kehadiran
                       </label>
                       <div className="grid grid-cols-3 gap-2.5">
                         <button
                           type="button"
                           onClick={() => setAbsenStatus('hadir')}
-                          className={`p-3 rounded-none border text-left transition-all ${
+                          className={`p-3 border text-left transition-colors cursor-pointer ${
                             absenStatus === 'hadir'
-                              ? 'bg-emerald-50 border-emerald-800 text-emerald-950 ring-2 ring-emerald-800/20'
-                              : 'bg-white border-[var(--color-rule)] text-slate-700 hover:bg-slate-50'
+                              ? 'bg-[var(--color-success-soft)] border-[var(--color-success)] text-[var(--color-primary)]'
+                              : 'bg-[var(--color-card)] border-[var(--color-rule)] text-[var(--color-secondary)] hover:bg-[var(--color-elevated)]'
                           }`}
                         >
                           <div className="flex items-center justify-between mb-1">
-                            <span className="text-xs font-bold">🟢 Hadir</span>
-                            {absenStatus === 'hadir' && <Check className="w-3.5 h-3.5 text-emerald-800" />}
+                            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--color-primary)]">
+                              <span className="w-2 h-2 bg-[var(--color-success)] shrink-0" />
+                              Hadir
+                            </span>
+                            {absenStatus === 'hadir' && <Check className="w-3.5 h-3.5 text-[var(--color-success)]" />}
                           </div>
-                          <p className="text-[10px] font-arabic text-emerald-800">حَاضِرٌ</p>
-                          <p className="text-[10px] text-slate-500 mt-1 leading-tight">
+                          <p className="text-xs font-arabic text-[var(--color-success)]" lang="ar">حَاضِرٌ</p>
+                          <p className="text-[11px] text-[var(--color-muted)] mt-1 leading-tight">
                             Live Zoom aktif
                           </p>
                         </button>
@@ -2916,37 +2953,43 @@ export default function StudentPortalApp() {
                         <button
                           type="button"
                           onClick={() => setAbsenStatus('izin')}
-                          className={`p-3 rounded-none border text-left transition-all ${
+                          className={`p-3 border text-left transition-colors cursor-pointer ${
                             absenStatus === 'izin'
-                              ? 'bg-amber-50 border-amber-800 text-amber-950 ring-2 ring-amber-800/20'
-                              : 'bg-white border-[var(--color-rule)] text-slate-700 hover:bg-slate-50'
+                              ? 'bg-[var(--color-warning-soft)] border-[var(--color-warning)] text-[var(--color-primary)]'
+                              : 'bg-[var(--color-card)] border-[var(--color-rule)] text-[var(--color-secondary)] hover:bg-[var(--color-elevated)]'
                           }`}
                         >
                           <div className="flex items-center justify-between mb-1">
-                            <span className="text-xs font-bold">🟡 Izin</span>
-                            {absenStatus === 'izin' && <Check className="w-3.5 h-3.5 text-amber-800" />}
+                            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--color-primary)]">
+                              <span className="w-2 h-2 bg-[var(--color-warning)] shrink-0" />
+                              Izin
+                            </span>
+                            {absenStatus === 'izin' && <Check className="w-3.5 h-3.5 text-[var(--color-warning)]" />}
                           </div>
-                          <p className="text-[10px] font-arabic text-amber-800">مُسْتَأْذِنٌ</p>
-                          <p className="text-[10px] text-slate-500 mt-1 leading-tight">
-                            Ada udzur syar’i
+                          <p className="text-xs font-arabic text-[var(--color-warning)]" lang="ar">مُسْتَأْذِنٌ</p>
+                          <p className="text-[11px] text-[var(--color-muted)] mt-1 leading-tight">
+                            Ada udzur syar&apos;i
                           </p>
                         </button>
 
                         <button
                           type="button"
                           onClick={() => setAbsenStatus('sakit')}
-                          className={`p-3 rounded-none border text-left transition-all ${
+                          className={`p-3 border text-left transition-colors cursor-pointer ${
                             absenStatus === 'sakit'
-                              ? 'bg-sky-50 border-sky-800 text-sky-950 ring-2 ring-sky-800/20'
-                              : 'bg-white border-[var(--color-rule)] text-slate-700 hover:bg-slate-50'
+                              ? 'bg-[var(--color-navy-soft)] border-[var(--color-navy)] text-[var(--color-primary)]'
+                              : 'bg-[var(--color-card)] border-[var(--color-rule)] text-[var(--color-secondary)] hover:bg-[var(--color-elevated)]'
                           }`}
                         >
                           <div className="flex items-center justify-between mb-1">
-                            <span className="text-xs font-bold">🔵 Sakit</span>
-                            {absenStatus === 'sakit' && <Check className="w-3.5 h-3.5 text-sky-800" />}
+                            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--color-primary)]">
+                              <span className="w-2 h-2 bg-[var(--color-navy)] shrink-0" />
+                              Sakit
+                            </span>
+                            {absenStatus === 'sakit' && <Check className="w-3.5 h-3.5 text-[var(--color-navy)]" />}
                           </div>
-                          <p className="text-[10px] font-arabic text-sky-800">مَرِيْضٌ</p>
-                          <p className="text-[10px] text-slate-500 mt-1 leading-tight">
+                          <p className="text-xs font-arabic text-[var(--color-navy)]" lang="ar">مَرِيْضٌ</p>
+                          <p className="text-[11px] text-[var(--color-muted)] mt-1 leading-tight">
                             Kondisi sakit
                           </p>
                         </button>
@@ -2954,8 +2997,8 @@ export default function StudentPortalApp() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-slate-800 mb-1">
-                        3. Catatan / Alasan Kehadiran:
+                      <label className="block text-xs font-bold text-[var(--color-primary)] mb-1.5">
+                        3. Catatan / Alasan Kehadiran
                       </label>
                       <input
                         type="text"
@@ -2966,7 +3009,7 @@ export default function StudentPortalApp() {
                             ? 'Contoh: Hadir tepat waktu mengikuti pemaparan materi dari Ustadz'
                             : 'Contoh: Izin tugas dinas luar kota / sedang flu & istirahat'
                         }
-                        className="w-full px-3.5 py-2 text-xs bg-slate-50 border border-[var(--color-strong)] rounded-none text-slate-900 focus:outline-none focus:border-emerald-800 focus:bg-white"
+                        className="w-full px-3.5 py-2.5 text-xs bg-[var(--color-canvas)] border border-[var(--color-strong)] text-[var(--color-primary)] focus:outline-none focus:border-[var(--color-navy)]"
                       />
                     </div>
 
@@ -2980,11 +3023,11 @@ export default function StudentPortalApp() {
                           <button
                             type="button"
                             disabled
-                            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold text-slate-400 bg-slate-100 border border-[var(--color-rule)] rounded-none cursor-not-allowed select-none shadow-none"
+                            className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-[var(--color-muted)] bg-[var(--color-elevated)] border border-[var(--color-rule)] cursor-not-allowed select-none"
                             title="Presensi untuk pertemuan ini belum diizinkan oleh Superadmin"
                           >
-                            <Lock className="w-4 h-4 text-slate-400" />
-                            <span>Presensi Pertemuan {selectedSessionForAbsen} Belum Dibuka Superadmin</span>
+                            <Lock className="w-4 h-4" />
+                            <span>Presensi Pertemuan {selectedSessionForAbsen} Belum Dibuka</span>
                           </button>
                         );
                       }
@@ -2993,77 +3036,52 @@ export default function StudentPortalApp() {
                         <button
                           type="button"
                           onClick={() => handleOpenAttendanceModal(selectedSessionForAbsen)}
-                          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold text-white bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] rounded-none transition-colors cursor-pointer shadow-xs"
+                          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold atelier-btn-accent cursor-pointer"
                         >
                           <CalendarClock className="w-4 h-4" />
                           <span>
-                            Buka Popup Presensi Pertemuan {selectedSessionForAbsen} ({rec ? 'Ubah Status' : 'Isi Absen'})
+                            Buka Formulir Presensi Pertemuan {selectedSessionForAbsen} ({rec ? 'Ubah Status' : 'Isi Absen'})
                           </span>
                         </button>
                       );
                     })()}
                   </div>
                 </div>
-              </div>
+              </section>
 
               {/* Daftar Seluruh Pertemuan Online */}
-              <div className="bg-white border border-[var(--color-rule)] rounded-none p-6 sm:p-8 space-y-6">
+              <section className="bg-[var(--color-card)] border border-[var(--color-rule)] p-6 sm:p-8 space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--color-rule)]">
                   <div>
-                    <h3 className="text-lg font-bold text-slate-900">
-                      Daftar Riwayat Presensi Seluruh Pertemuan ({programMeetings.length} Sesi)
+                    <h3 className="text-lg font-bold font-display text-[var(--color-primary)]">
+                      Riwayat Presensi Seluruh Pertemuan ({programMeetings.length} Sesi)
                     </h3>
-                    <p className="text-xs text-slate-600 mt-0.5">
-                      Rincian presensi kehadiran kelas online live Zoom per pertemuan kurikulum.
+                    <p className="text-xs text-[var(--color-secondary)] mt-0.5">
+                      Rincian presensi kehadiran kelas online per pertemuan kurikulum.
                     </p>
                   </div>
 
-                  {/* Filter Pills */}
+                  {/* Architectural Filter Controls */}
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => setAttendanceFilter('semua')}
-                      className={`px-3 py-1.5 text-xs font-medium rounded-none transition-colors ${
-                        attendanceFilter === 'semua'
-                          ? 'bg-[var(--color-obsidian)] text-white font-semibold'
-                          : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                      }`}
-                    >
-                      Semua ({totalMeetingsCount})
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setAttendanceFilter('hadir')}
-                      className={`px-3 py-1.5 text-xs font-medium rounded-none transition-colors ${
-                        attendanceFilter === 'hadir'
-                          ? 'bg-[var(--color-accent)] text-white font-semibold'
-                          : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                      }`}
-                    >
-                      🟢 Hadir ({attendedCount})
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setAttendanceFilter('izin-sakit')}
-                      className={`px-3 py-1.5 text-xs font-medium rounded-none transition-colors ${
-                        attendanceFilter === 'izin-sakit'
-                          ? 'bg-amber-900 text-white font-semibold'
-                          : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                      }`}
-                    >
-                      🟡 Izin & Sakit ({excusedCount})
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setAttendanceFilter('belum')}
-                      className={`px-3 py-1.5 text-xs font-medium rounded-none transition-colors ${
-                        attendanceFilter === 'belum'
-                          ? 'bg-slate-700 text-white font-semibold'
-                          : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                      }`}
-                    >
-                      ⚪ Belum Absen ({unattendedCount})
-                    </button>
+                    {[
+                      { id: 'semua' as const, label: `Semua (${totalMeetingsCount})` },
+                      { id: 'hadir' as const, label: `Hadir (${attendedCount})` },
+                      { id: 'izin-sakit' as const, label: `Izin & Sakit (${excusedCount})` },
+                      { id: 'belum' as const, label: `Belum Absen (${unattendedCount})` }
+                    ].map((f) => (
+                      <button
+                        key={f.id}
+                        type="button"
+                        onClick={() => setAttendanceFilter(f.id)}
+                        className={`px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                          attendanceFilter === f.id
+                            ? 'atelier-btn-accent'
+                            : 'bg-[var(--color-elevated)] text-[var(--color-secondary)] border border-[var(--color-rule)] hover:text-[var(--color-primary)]'
+                        }`}
+                      >
+                        {f.label}
+                      </button>
+                    ))}
                   </div>
                 </div>
 
@@ -3071,8 +3089,8 @@ export default function StudentPortalApp() {
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse">
                     <thead>
-                      <tr className="border-b border-[var(--color-rule)] text-[11px] font-semibold text-slate-500 uppercase tracking-wider font-mono">
-                        <th className="py-3 pr-4">Sesi & Pekan</th>
+                      <tr className="border-b border-[var(--color-rule)] text-[11px] font-bold text-[var(--color-muted)] uppercase tracking-[0.08em]">
+                        <th className="py-3 pr-4">Sesi &amp; Pekan</th>
                         <th className="py-3 px-4">Topik Pembelajaran</th>
                         <th className="py-3 px-4">Jadwal Perkuliahan</th>
                         <th className="py-3 px-4">Status Presensi</th>
@@ -3093,38 +3111,39 @@ export default function StudentPortalApp() {
                         .map((m) => {
                           const key = `${(currentRegistration.registrationNumber || '').toUpperCase()}_${enrolledProgram.id}_s${m.sessionNumber}`;
                           const rec = studentAttendances[key];
+                          const isUnlocked = isAttendanceSessionUnlocked(enrolledProgram.id, m.sessionNumber);
                           return (
-                            <tr key={m.sessionNumber} className="hover:bg-slate-50 transition-colors">
+                            <tr key={m.sessionNumber} className="hover:bg-[var(--color-elevated)]/60 transition-colors">
                               <td className="py-4 pr-4 whitespace-nowrap">
-                                <span className="font-mono font-bold text-slate-900 block">
+                                <span className="font-mono font-bold text-[var(--color-primary)] block">
                                   Pertemuan {String(m.sessionNumber).padStart(2, '0')}
                                 </span>
-                                <span className="text-[11px] font-mono text-emerald-800">
+                                <span className="text-[11px] font-semibold text-[var(--color-accent)]">
                                   Pekan {m.pekanNumber}
                                 </span>
                               </td>
 
                               <td className="py-4 px-4 max-w-xs">
-                                <p className="font-semibold text-slate-900 leading-snug">
+                                <p className="font-semibold text-[var(--color-primary)] leading-snug">
                                   {m.title}
                                 </p>
                                 {m.arabicTitle && (
-                                  <p className="font-arabic text-emerald-800 text-sm mt-0.5" dir="rtl">
+                                  <p className="font-arabic text-[var(--color-secondary)] text-sm mt-0.5" dir="rtl" lang="ar">
                                     {m.arabicTitle}
                                   </p>
                                 )}
                                 {m.category && (
-                                  <span className="inline-block mt-1 text-[10px] text-slate-500 font-mono">
+                                  <span className="inline-block mt-1 text-[11px] text-[var(--color-muted)]">
                                     {m.category}
                                   </span>
                                 )}
                               </td>
 
                               <td className="py-4 px-4 whitespace-nowrap">
-                                <p className="font-medium text-slate-800">
+                                <p className="font-medium text-[var(--color-primary)]">
                                   {m.dateStr}
                                 </p>
-                                <p className="text-slate-500 text-[11px] font-mono mt-0.5">
+                                <p className="text-[var(--color-muted)] text-[11px] font-mono mt-0.5">
                                   {m.timeWIB}
                                 </p>
                               </td>
@@ -3132,46 +3151,55 @@ export default function StudentPortalApp() {
                               <td className="py-4 px-4 whitespace-nowrap">
                                 {rec ? (
                                   <div className="space-y-0.5">
-                                    <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold ${
-                                      rec.status === 'hadir'
-                                        ? 'bg-emerald-100 text-emerald-950 border border-emerald-300'
-                                        : rec.status === 'izin'
-                                          ? 'bg-amber-100 text-amber-950 border border-amber-300'
-                                          : 'bg-sky-100 text-sky-950 border border-sky-300'
-                                    }`}>
-                                      {rec.status === 'hadir' ? '🟢 Hadir' : rec.status === 'izin' ? '🟡 Izin' : '🔵 Sakit'}
+                                    <span
+                                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-bold uppercase ${
+                                        rec.status === 'hadir'
+                                          ? 'bg-[var(--color-success-soft)] text-[var(--color-success)]'
+                                          : rec.status === 'izin'
+                                            ? 'bg-[var(--color-warning-soft)] text-[var(--color-warning)]'
+                                            : 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
+                                      }`}
+                                    >
+                                      <span
+                                        className={`w-1.5 h-1.5 ${
+                                          rec.status === 'hadir'
+                                            ? 'bg-[var(--color-success)]'
+                                            : rec.status === 'izin'
+                                              ? 'bg-[var(--color-warning)]'
+                                              : 'bg-[var(--color-navy)]'
+                                        }`}
+                                      />
+                                      {rec.status === 'hadir' ? 'Hadir' : rec.status === 'izin' ? 'Izin' : 'Sakit'}
                                     </span>
                                     {rec.submittedAt && (
-                                      <p className="text-[10px] text-slate-400 font-mono">
+                                      <p className="text-[11px] text-[var(--color-muted)] font-mono">
                                         {rec.submittedAt}
                                       </p>
                                     )}
                                   </div>
-                                ) : isAttendanceSessionUnlocked(enrolledProgram.id, m.sessionNumber) ? (
-                                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 border border-[var(--color-rule)]">
-                                    ⚪ Belum Absen
+                                ) : isUnlocked ? (
+                                  <span className="inline-flex items-center px-2.5 py-1 text-[11px] font-medium bg-[var(--color-elevated)] text-[var(--color-muted)]">
+                                    Belum Absen
                                   </span>
                                 ) : (
-                                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-300 shadow-2xs">
-                                    <Lock className="w-3 h-3 text-amber-700" />
+                                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold bg-[var(--color-warning-soft)] text-[var(--color-warning)]">
+                                    <Lock className="w-3 h-3" />
                                     Belum Diizinkan
                                   </span>
                                 )}
                               </td>
 
-                              <td className="py-4 px-4 text-slate-600 text-[11px] max-w-[200px] truncate">
-                                {rec?.notes || '-'}
+                              <td className="py-4 px-4 text-[var(--color-secondary)] text-[11px] max-w-[200px] truncate">
+                                {rec?.notes || '—'}
                               </td>
 
                               <td className="py-4 pl-4 text-right whitespace-nowrap">
-                                {isAttendanceSessionUnlocked(enrolledProgram.id, m.sessionNumber) ? (
+                                {isUnlocked ? (
                                   <button
                                     type="button"
                                     onClick={() => handleOpenAttendanceModal(m.sessionNumber)}
-                                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-none transition-all cursor-pointer shadow-2xs ${
-                                      rec
-                                        ? 'bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-900 border border-[var(--color-rule)]'
-                                        : 'bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white shadow-xs'
+                                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                                      rec ? 'atelier-btn-outline' : 'atelier-btn-accent'
                                     }`}
                                     title={rec ? 'Klik untuk mengubah status presensi pertemuan ini' : 'Klik untuk mengisi presensi pertemuan ini'}
                                   >
@@ -3182,10 +3210,10 @@ export default function StudentPortalApp() {
                                   <button
                                     type="button"
                                     disabled
-                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-none bg-slate-100 text-slate-400 border border-[var(--color-rule)] cursor-not-allowed select-none"
+                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-[var(--color-elevated)] text-[var(--color-muted)] border border-[var(--color-rule)] cursor-not-allowed select-none"
                                     title="Pengisian presensi pertemuan ini belum diizinkan oleh Superadmin / Pengajar"
                                   >
-                                    <Lock className="w-3.5 h-3.5 text-slate-400" />
+                                    <Lock className="w-3.5 h-3.5" />
                                     <span>{rec ? 'Terkunci' : 'Belum Dibuka'}</span>
                                   </button>
                                 )}
@@ -3196,7 +3224,7 @@ export default function StudentPortalApp() {
                     </tbody>
                   </table>
                 </div>
-              </div>
+              </section>
 
               {/* =====================================================================
                   POPUP / MODAL FORMULIR PRESENSI SANTRI
@@ -3211,114 +3239,111 @@ export default function StudentPortalApp() {
                   <div
                     role="dialog"
                     aria-modal="true"
-                    className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/75 backdrop-blur-xs overflow-y-auto animate-in fade-in duration-150"
+                    className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/65 backdrop-blur-xs overflow-y-auto animate-in fade-in duration-150"
                     onClick={(e) => {
                       if (e.target === e.currentTarget) setIsAttendanceModalOpen(false);
                     }}
                   >
-                    <div className="bg-white border border-[var(--color-rule)] rounded-none max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-none flex flex-col my-auto animate-in zoom-in-95 duration-150">
+                    <div className="bg-[var(--color-card)] border border-[var(--color-rule)] border-t-[3px] border-t-[var(--color-navy)] max-w-lg w-full max-h-[92vh] overflow-y-auto flex flex-col my-auto animate-in zoom-in-95 duration-150">
                       {/* Modal Header */}
-                      <div className="p-5 sm:p-6 bg-gradient-to-r from-emerald-950 via-slate-900 to-slate-950 text-white border-b border-slate-800 flex items-start justify-between gap-4 sticky top-0 z-10 shadow-sm">
-                        <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-none bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 border border-emerald-500/30">
-                            <CalendarCheck className="w-5 h-5 text-emerald-300" />
+                      <div className="p-5 sm:p-6 bg-[var(--color-card)] border-b border-[var(--color-rule)] flex items-start justify-between gap-4 sticky top-0 z-10">
+                        <div className="space-y-1">
+                          <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-accent)]">
+                            <span>PRESENSI KELAS LIVE</span>
+                            <span className="text-[var(--color-strong)]">·</span>
+                            <span>PERTEMUAN {String(targetMeeting.sessionNumber).padStart(2, '0')}</span>
                           </div>
-                          <div>
-                            <div className="flex flex-wrap items-center gap-2">
-                              <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-400 font-bold">
-                                PRESENSI KELAS LIVE ZOOM
-                              </span>
-                              <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[var(--color-accent)] text-emerald-200 border border-emerald-700">
-                                Pertemuan {String(targetMeeting.sessionNumber).padStart(2, '0')}
-                              </span>
-                            </div>
-                            <h3 className="text-base sm:text-lg font-bold text-white mt-0.5">
-                              {existingRecord ? 'Ubah Status Presensi' : 'Isi Presensi Kehadiran'}
-                            </h3>
-                          </div>
+                          <h3 className="text-base sm:text-lg font-bold font-display text-[var(--color-primary)]">
+                            {existingRecord ? 'Ubah Status Presensi' : 'Isi Presensi Kehadiran'}
+                          </h3>
                         </div>
 
                         <button
                           type="button"
                           onClick={() => setIsAttendanceModalOpen(false)}
-                          className="p-1.5 text-slate-400 hover:text-white hover:bg-white/10 rounded-none transition-colors cursor-pointer"
+                          className="w-8 h-8 flex items-center justify-center text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--color-elevated)] border border-[var(--color-rule)] transition-colors cursor-pointer shrink-0"
                           title="Tutup Popup"
                         >
-                          <X className="w-5 h-5" />
+                          <X className="w-4 h-4" />
                         </button>
                       </div>
 
                       {/* Modal Body */}
-                      <div className="p-5 sm:p-6 space-y-5 text-slate-800 text-xs sm:text-sm leading-relaxed flex-1">
+                      <div className="p-5 sm:p-6 space-y-5 text-[var(--color-secondary)] text-xs sm:text-sm leading-relaxed flex-1">
                         {/* Card Rincian Pertemuan */}
-                        <div className="p-4 rounded-none bg-[var(--color-canvas)] border border-[var(--color-rule)] space-y-2">
-                          <div className="flex items-center justify-between text-xs">
-                            <span className="font-mono text-emerald-800 font-bold">
+                        <div className="p-4 bg-[var(--color-canvas)] border border-[var(--color-rule)] space-y-2">
+                          <div className="flex items-center justify-between gap-2 text-xs">
+                            <span className="font-mono text-[var(--color-accent)] font-bold">
                               Pekan ke-{targetMeeting.pekanNumber} · Pertemuan {targetMeeting.sessionNumber}
                             </span>
-                            <span className="text-slate-500 font-mono text-[11px]">
+                            <span className="text-[var(--color-muted)] font-mono text-[11px]">
                               {targetMeeting.dateStr} · {targetMeeting.timeWIB}
                             </span>
                           </div>
 
-                          <p className="font-bold text-slate-900 text-sm leading-snug">
+                          <p className="font-bold text-[var(--color-primary)] text-sm leading-snug">
                             {targetMeeting.title}
                           </p>
                           {targetMeeting.arabicTitle && (
-                            <p className="font-arabic text-emerald-800 text-base" dir="rtl">
+                            <p className="font-arabic text-[var(--color-primary)] text-base" dir="rtl" lang="ar">
                               {targetMeeting.arabicTitle}
                             </p>
                           )}
 
                           {/* Status Sebelumnya */}
-                          <div className="pt-2 border-t border-[var(--color-rule)]/70 flex flex-wrap items-center justify-between gap-2 text-xs">
-                            <span className="text-slate-500 text-[11px]">Status Saat Ini:</span>
+                          <div className="pt-2 border-t border-[var(--color-rule)] flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <span className="text-[var(--color-muted)] text-[11px]">Status Saat Ini</span>
                             {existingRecord ? (
-                              <div className="flex items-center gap-1.5">
-                                <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
-                                  existingRecord.status === 'hadir'
-                                    ? 'bg-emerald-100 text-emerald-950 border border-emerald-300'
-                                    : existingRecord.status === 'izin'
-                                      ? 'bg-amber-100 text-amber-950 border border-amber-300'
-                                      : 'bg-sky-100 text-sky-950 border border-sky-300'
-                                }`}>
-                                  {existingRecord.status === 'hadir' ? '🟢 Hadir' : existingRecord.status === 'izin' ? '🟡 Izin' : '🔵 Sakit'}
+                              <div className="flex items-center gap-2">
+                                <span
+                                  className={`px-2 py-0.5 text-[11px] font-bold uppercase ${
+                                    existingRecord.status === 'hadir'
+                                      ? 'bg-[var(--color-success-soft)] text-[var(--color-success)]'
+                                      : existingRecord.status === 'izin'
+                                        ? 'bg-[var(--color-warning-soft)] text-[var(--color-warning)]'
+                                        : 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
+                                  }`}
+                                >
+                                  {existingRecord.status === 'hadir' ? 'Hadir' : existingRecord.status === 'izin' ? 'Izin' : 'Sakit'}
                                 </span>
                                 {existingRecord.submittedAt && (
-                                  <span className="text-[10px] font-mono text-slate-400">
+                                  <span className="text-[11px] font-mono text-[var(--color-muted)]">
                                     ({existingRecord.submittedAt})
                                   </span>
                                 )}
                               </div>
                             ) : (
-                              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-slate-100 text-slate-600 border border-[var(--color-rule)]">
-                                ⚪ Belum Pernah Mengisi
+                              <span className="px-2 py-0.5 text-[11px] font-medium bg-[var(--color-elevated)] text-[var(--color-muted)]">
+                                Belum Pernah Mengisi
                               </span>
                             )}
                           </div>
                         </div>
 
-                        {/* Pilihan Status Kehadiran (3 Card Besar) */}
+                        {/* Pilihan Status Kehadiran */}
                         <div className="space-y-2">
-                          <label className="block text-xs font-bold text-slate-800">
-                            Pilih Status Kehadiran Anda:
+                          <label className="block text-xs font-bold text-[var(--color-primary)]">
+                            Pilih Status Kehadiran Anda
                           </label>
                           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                             <button
                               type="button"
                               onClick={() => setModalAbsenStatus('hadir')}
-                              className={`p-3.5 rounded-none border text-left transition-all cursor-pointer ${
+                              className={`p-3.5 border text-left transition-colors cursor-pointer ${
                                 modalAbsenStatus === 'hadir'
-                                  ? 'bg-emerald-50 border-emerald-700 text-emerald-950 ring-2 ring-emerald-700/30 shadow-xs'
-                                  : 'bg-white border-[var(--color-rule)] text-slate-700 hover:bg-slate-50'
+                                  ? 'bg-[var(--color-success-soft)] border-[var(--color-success)] text-[var(--color-primary)]'
+                                  : 'bg-[var(--color-card)] border-[var(--color-rule)] text-[var(--color-secondary)] hover:bg-[var(--color-elevated)]'
                               }`}
                             >
                               <div className="flex items-center justify-between mb-1">
-                                <span className="text-xs font-bold">🟢 Hadir</span>
-                                {modalAbsenStatus === 'hadir' && <Check className="w-4 h-4 text-emerald-800" />}
+                                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--color-primary)]">
+                                  <span className="w-2 h-2 bg-[var(--color-success)] shrink-0" />
+                                  Hadir
+                                </span>
+                                {modalAbsenStatus === 'hadir' && <Check className="w-4 h-4 text-[var(--color-success)]" />}
                               </div>
-                              <p className="text-xs font-arabic text-emerald-800 font-semibold">حَاضِرٌ</p>
-                              <p className="text-[10px] text-slate-500 mt-1 leading-tight">
+                              <p className="text-xs font-arabic text-[var(--color-success)] font-semibold" lang="ar">حَاضِرٌ</p>
+                              <p className="text-[11px] text-[var(--color-muted)] mt-1 leading-tight">
                                 Mengikuti Live Zoom aktif
                               </p>
                             </button>
@@ -3326,18 +3351,21 @@ export default function StudentPortalApp() {
                             <button
                               type="button"
                               onClick={() => setModalAbsenStatus('izin')}
-                              className={`p-3.5 rounded-none border text-left transition-all cursor-pointer ${
+                              className={`p-3.5 border text-left transition-colors cursor-pointer ${
                                 modalAbsenStatus === 'izin'
-                                  ? 'bg-amber-50 border-amber-700 text-amber-950 ring-2 ring-amber-700/30 shadow-xs'
-                                  : 'bg-white border-[var(--color-rule)] text-slate-700 hover:bg-slate-50'
+                                  ? 'bg-[var(--color-warning-soft)] border-[var(--color-warning)] text-[var(--color-primary)]'
+                                  : 'bg-[var(--color-card)] border-[var(--color-rule)] text-[var(--color-secondary)] hover:bg-[var(--color-elevated)]'
                               }`}
                             >
                               <div className="flex items-center justify-between mb-1">
-                                <span className="text-xs font-bold">🟡 Izin</span>
-                                {modalAbsenStatus === 'izin' && <Check className="w-4 h-4 text-amber-800" />}
+                                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--color-primary)]">
+                                  <span className="w-2 h-2 bg-[var(--color-warning)] shrink-0" />
+                                  Izin
+                                </span>
+                                {modalAbsenStatus === 'izin' && <Check className="w-4 h-4 text-[var(--color-warning)]" />}
                               </div>
-                              <p className="text-xs font-arabic text-amber-800 font-semibold">مُسْتَأْذِنٌ</p>
-                              <p className="text-[10px] text-slate-500 mt-1 leading-tight">
+                              <p className="text-xs font-arabic text-[var(--color-warning)] font-semibold" lang="ar">مُسْتَأْذِنٌ</p>
+                              <p className="text-[11px] text-[var(--color-muted)] mt-1 leading-tight">
                                 Ada udzur / berhalangan
                               </p>
                             </button>
@@ -3345,18 +3373,21 @@ export default function StudentPortalApp() {
                             <button
                               type="button"
                               onClick={() => setModalAbsenStatus('sakit')}
-                              className={`p-3.5 rounded-none border text-left transition-all cursor-pointer ${
+                              className={`p-3.5 border text-left transition-colors cursor-pointer ${
                                 modalAbsenStatus === 'sakit'
-                                  ? 'bg-sky-50 border-sky-700 text-sky-950 ring-2 ring-sky-700/30 shadow-xs'
-                                  : 'bg-white border-[var(--color-rule)] text-slate-700 hover:bg-slate-50'
+                                  ? 'bg-[var(--color-navy-soft)] border-[var(--color-navy)] text-[var(--color-primary)]'
+                                  : 'bg-[var(--color-card)] border-[var(--color-rule)] text-[var(--color-secondary)] hover:bg-[var(--color-elevated)]'
                               }`}
                             >
                               <div className="flex items-center justify-between mb-1">
-                                <span className="text-xs font-bold">🔵 Sakit</span>
-                                {modalAbsenStatus === 'sakit' && <Check className="w-4 h-4 text-sky-800" />}
+                                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--color-primary)]">
+                                  <span className="w-2 h-2 bg-[var(--color-navy)] shrink-0" />
+                                  Sakit
+                                </span>
+                                {modalAbsenStatus === 'sakit' && <Check className="w-4 h-4 text-[var(--color-navy)]" />}
                               </div>
-                              <p className="text-xs font-arabic text-sky-800 font-semibold">مَرِيْضٌ</p>
-                              <p className="text-[10px] text-slate-500 mt-1 leading-tight">
+                              <p className="text-xs font-arabic text-[var(--color-navy)] font-semibold" lang="ar">مَرِيْضٌ</p>
+                              <p className="text-[11px] text-[var(--color-muted)] mt-1 leading-tight">
                                 Kondisi fisik sedang sakit
                               </p>
                             </button>
@@ -3365,8 +3396,8 @@ export default function StudentPortalApp() {
 
                         {/* Catatan / Alasan Kehadiran */}
                         <div className="space-y-1.5">
-                          <label className="block text-xs font-bold text-slate-800">
-                            Catatan / Keterangan Santri (Opsional):
+                          <label className="block text-xs font-bold text-[var(--color-primary)]">
+                            Catatan / Keterangan Santri (Opsional)
                           </label>
                           <input
                             type="text"
@@ -3379,25 +3410,25 @@ export default function StudentPortalApp() {
                                   ? 'Contoh: Izin ada tugas kantor luar kota / acara keluarga'
                                   : 'Contoh: Sedang demam & flu, istirahat di rumah'
                             }
-                            className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-[var(--color-strong)] rounded-none text-slate-900 focus:outline-none focus:border-emerald-800 focus:bg-white"
+                            className="w-full px-3.5 py-2.5 text-xs bg-[var(--color-canvas)] border border-[var(--color-strong)] text-[var(--color-primary)] focus:outline-none focus:border-[var(--color-navy)]"
                           />
                         </div>
 
                         {/* Info Syarat Kelulusan */}
-                        <div className="p-3 bg-emerald-50/70 border border-emerald-200 rounded-none text-[11px] text-emerald-950 flex items-start gap-2">
-                          <GraduationCap className="w-4 h-4 text-emerald-800 shrink-0 mt-0.5" />
+                        <div className="p-3.5 bg-[var(--color-accent-soft)] border-l-[3px] border-l-[var(--color-accent)] border border-[var(--color-rule)] text-xs text-[var(--color-secondary)] flex items-start gap-2.5">
+                          <GraduationCap className="w-4 h-4 text-[var(--color-accent)] shrink-0 mt-0.5" />
                           <p className="leading-relaxed">
-                            <strong>Standar Kelulusan Akademik:</strong> Santri diwajibkan memenuhi minimal <strong>75% kehadiran</strong> kelas Live Zoom untuk dapat mengikuti evaluasi akhir dan memperoleh sertifikat resmi.
+                            <strong className="text-[var(--color-primary)]">Standar Kelulusan Akademik:</strong> Santri diwajibkan memenuhi minimal <strong className="text-[var(--color-primary)]">75% kehadiran</strong> kelas Live untuk mengikuti evaluasi akhir dan memperoleh sertifikat resmi.
                           </p>
                         </div>
                       </div>
 
                       {/* Modal Footer Actions */}
-                      <div className="p-4 sm:p-5 bg-slate-50 border-t border-[var(--color-rule)] flex items-center justify-end gap-2.5 sticky bottom-0">
+                      <div className="p-4 sm:p-5 bg-[var(--color-elevated)] border-t border-[var(--color-rule)] flex items-center justify-end gap-2.5 sticky bottom-0">
                         <button
                           type="button"
                           onClick={() => setIsAttendanceModalOpen(false)}
-                          className="px-4 py-2.5 text-xs font-semibold text-slate-700 bg-white border border-[var(--color-strong)] hover:bg-slate-100 rounded-none transition-colors cursor-pointer"
+                          className="px-4 py-2.5 text-xs font-semibold atelier-btn-outline cursor-pointer"
                         >
                           Batal
                         </button>
@@ -3405,13 +3436,13 @@ export default function StudentPortalApp() {
                           type="button"
                           disabled={!isAttendanceSessionUnlocked(enrolledProgram.id, targetMeeting.sessionNumber)}
                           onClick={handleSaveAttendanceFromModal}
-                          className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold text-white bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed rounded-none transition-colors shadow-sm cursor-pointer"
+                          className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold atelier-btn-accent disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
                         >
                           <CheckCircle2 className="w-4 h-4" />
                           <span>
                             {isAttendanceSessionUnlocked(enrolledProgram.id, targetMeeting.sessionNumber)
-                              ? `Simpan Presensi Pertemuan ${targetMeeting.sessionNumber} (${modalAbsenStatus.toUpperCase()})`
-                              : `Presensi Pertemuan ${targetMeeting.sessionNumber} Belum Diizinkan`}
+                              ? `Simpan Presensi (${modalAbsenStatus.toUpperCase()})`
+                              : `Presensi Belum Diizinkan`}
                           </span>
                         </button>
                       </div>
@@ -3427,48 +3458,52 @@ export default function StudentPortalApp() {
              ===================================================================== */}
           {activeTab === 'modul' && (
             <div className="space-y-8">
-              <div className="bg-white border border-[var(--color-rule)] rounded-none p-6 sm:p-8 space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[var(--color-rule)]">
-                  <div className="space-y-1.5">
-                    <p className="text-xs font-mono uppercase tracking-wider text-emerald-800 font-semibold">
-                      SILABUS & CEKLIS CAPAIAN BELAJAR MANDIRI
-                    </p>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="text-xl font-bold text-slate-900">
+              <section className="bg-[var(--color-card)] border border-[var(--color-rule)] border-t-[3px] border-t-[var(--color-navy)] p-6 sm:p-8 space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-5 border-b border-[var(--color-rule)]">
+                  <div className="space-y-2 min-w-0">
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-accent)]">
+                      <span>SILABUS &amp; CEKLIS CAPAIAN BELAJAR MANDIRI</span>
+                      {activeBatchLabel && (
+                        <>
+                          <span className="text-[var(--color-strong)]">·</span>
+                          <span>{activeBatchLabel}</span>
+                        </>
+                      )}
+                      <span className="text-[var(--color-strong)]">·</span>
+                      <span className="tabular-nums">NO. REG {currentRegistration.registrationNumber}</span>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <h2 className="text-xl sm:text-2xl font-bold font-display text-[var(--color-primary)]">
                         Modul {enrolledProgram.title}
                       </h2>
-                      {activeBatchLabel && (
-                        <span className="text-xs px-2.5 py-0.5 rounded-full font-mono font-bold bg-emerald-100 text-emerald-950 border border-emerald-300">
-                          {activeBatchLabel}
-                        </span>
-                      )}
-                      <span className="text-xs px-2 py-0.5 rounded font-mono text-slate-600 bg-slate-100 border border-[var(--color-rule)]">
-                        No. Reg: {currentRegistration.registrationNumber}
+                      <span
+                        className={`text-[11px] px-2.5 py-1 font-bold uppercase tracking-[0.06em] ${
+                          isBatchGraduated
+                            ? 'bg-[var(--color-success-soft)] text-[var(--color-success)]'
+                            : 'bg-[var(--color-navy-soft)] text-[var(--color-navy)]'
+                        }`}
+                      >
+                        {isBatchGraduated ? 'Lulus & Selesai' : 'Sedang Berjalan'}
                       </span>
-                      {isBatchGraduated ? (
-                        <span className="text-xs px-2.5 py-0.5 rounded font-semibold bg-emerald-800 text-emerald-50">
-                          ✓ Lulus & Selesai
-                        </span>
-                      ) : (
-                        <span className="text-xs px-2.5 py-0.5 rounded font-semibold bg-amber-100 text-amber-900 border border-amber-300">
-                          Sedang Berjalan (Angkatan Baru)
-                        </span>
-                      )}
                     </div>
-                    <p className="text-xs text-slate-600">
+                    <p className="text-xs text-[var(--color-secondary)] max-w-[66ch] leading-relaxed">
                       {isBatchGraduated
                         ? 'Alhamdulillah, Anda telah menyelesaikan seluruh rangkaian materi dan ujian mandiri pada angkatan ini. Riwayat kelulusan Anda tersimpan rapi.'
-                        : `Klik tombol pada setiap pekan untuk menandai materi yang sudah Anda kuasai di kelas ${enrolledSchedule.days} (${enrolledSchedule.timeWIB}). Anda dapat belajar mandiri dari awal lagi untuk angkatan baru ini.`}
+                        : `Buka halaman materi setiap pekan atau tandai modul yang sudah Anda kuasai pada jadwal ${enrolledSchedule.days} (${enrolledSchedule.timeWIB}).`}
                     </p>
                   </div>
-                  <div className="text-xs font-mono font-semibold text-emerald-900 bg-emerald-50 border border-emerald-200 px-3.5 py-2 rounded-none shrink-0">
-                    Selesai: {completedModulesForProgram} / {totalModulesForProgram} Modul ({progressPercentage}%)
+                  <div className="px-4 py-2.5 bg-[var(--color-canvas)] border border-[var(--color-rule)] shrink-0 self-start">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--color-muted)]">
+                      Capaian Modul
+                    </p>
+                    <p className="text-sm font-bold font-mono text-[var(--color-primary)] tabular-nums mt-0.5">
+                      {completedModulesForProgram} / {totalModulesForProgram} ({progressPercentage}%)
+                    </p>
                   </div>
                 </div>
 
-                {/* Pelajaran Mendengar (Istima') - Audio Google Drive (Level 1 / Program dengan Audio) */}
+                {/* Pelajaran Mendengar (Istima') - Audio Google Drive */}
                 {(() => {
-                  // Trigger re-render when materi overrides or unlock state update
                   void materiVersion;
                   void pekanUnlockVersion;
                   const maxAudioPekan = enrolledProgram.id === 'tl-level-1' ? 22 : enrolledProgram.modules.length;
@@ -3498,35 +3533,35 @@ export default function StudentPortalApp() {
                     pekanAudioEntries[0];
 
                   return (
-                    <div className="rounded-none border-2 border-emerald-200 bg-gradient-to-br from-emerald-50/80 via-[#FBF9F5] to-white p-5 sm:p-6 space-y-4">
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="border border-[var(--color-rule)] border-l-[3px] border-l-[var(--color-accent)] bg-[var(--color-canvas)] p-5 sm:p-6 space-y-4">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[var(--color-rule)]">
                         <div className="flex items-start gap-3">
-                          <div className="w-10 h-10 rounded-none bg-[var(--color-accent)] text-amber-300 flex items-center justify-center shrink-0 shadow-sm">
+                          <div className="w-10 h-10 bg-[var(--color-accent-soft)] border border-[var(--color-rule)] text-[var(--color-accent)] flex items-center justify-center shrink-0">
                             <Headphones className="w-5 h-5" />
                           </div>
                           <div>
-                            <div className="flex flex-wrap items-center gap-2">
-                              <h3 className="font-serif text-lg sm:text-xl font-bold text-slate-900">
+                            <div className="flex flex-wrap items-center gap-3">
+                              <h3 className="font-display text-base sm:text-lg font-bold text-[var(--color-primary)]">
                                 Pelajaran Mendengar (Istima&apos;)
                               </h3>
-                              <span className="font-arabic text-base font-bold text-emerald-900">
+                              <span className="font-arabic text-base font-bold text-[var(--color-accent)]" lang="ar" dir="rtl">
                                 دَرْسُ الاسْتِمَاعِ
                               </span>
                             </div>
-                            <p className="text-xs text-slate-600 mt-0.5">
-                              Dengarkan rekaman audio pelajaran Bahasa Arab (sumber Google Drive) sesuai pekan pembelajaran {enrolledProgram.title}.
+                            <p className="text-xs text-[var(--color-secondary)] mt-0.5">
+                              Dengarkan rekaman audio pelajaran Bahasa Arab sesuai pekan pembelajaran {enrolledProgram.title}.
                             </p>
                           </div>
                         </div>
-                        <span className="text-[11px] font-mono font-bold px-3 py-1.5 rounded-none bg-white border border-emerald-200 text-emerald-900 shrink-0 self-start sm:self-center">
+                        <span className="text-[11px] font-bold uppercase tracking-[0.06em] px-3 py-1 bg-[var(--color-card)] border border-[var(--color-rule)] text-[var(--color-primary)] shrink-0 self-start sm:self-center tabular-nums">
                           {totalAudioTracks > 0
                             ? `${totalAudioTracks} Audio Tersedia`
                             : 'Menunggu Upload Audio'}
                         </span>
                       </div>
 
-                      {/* Pilihan Pekan Audio */}
-                      <div className="flex items-center gap-2 overflow-x-auto pb-1">
+                      {/* Pilihan Pekan Audio (Clean Scroll Strip without Native Scrollbar) */}
+                      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
                         {pekanAudioEntries.map((entry) => {
                           const isSelected = activeAudioEntry?.pekanNum === entry.pekanNum;
                           const hasAudio = entry.audioItems.length > 0;
@@ -3535,22 +3570,22 @@ export default function StudentPortalApp() {
                               key={entry.pekanNum}
                               type="button"
                               onClick={() => setSelectedAudioPekan(entry.pekanNum)}
-                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-semibold border whitespace-nowrap transition-all shrink-0 ${
+                              className={`inline-flex items-center gap-1.5 h-8 px-3 text-xs font-semibold border whitespace-nowrap transition-colors shrink-0 cursor-pointer ${
                                 isSelected
-                                  ? 'bg-[var(--color-accent)] text-white border-emerald-900 shadow-sm'
+                                  ? 'atelier-btn-accent border-transparent'
                                   : hasAudio
-                                    ? 'bg-white text-emerald-950 border-emerald-300 hover:bg-emerald-50'
-                                    : 'bg-slate-50 text-slate-500 border-[var(--color-rule)] hover:bg-slate-100'
+                                    ? 'bg-[var(--color-card)] text-[var(--color-primary)] border-[var(--color-strong)] hover:border-[var(--color-navy)]'
+                                    : 'bg-[var(--color-card)] text-[var(--color-muted)] border-[var(--color-rule)] hover:text-[var(--color-primary)]'
                               }`}
                             >
-                              {!entry.isUnlocked && <Lock className="w-3 h-3 shrink-0 opacity-75" />}
+                              {!entry.isUnlocked && <Lock className="w-3 h-3 shrink-0 opacity-70" />}
                               <span>Pekan {entry.pekanNum}</span>
                               {hasAudio && (
                                 <span
-                                  className={`px-1.5 py-0.5 rounded text-[10px] font-mono ${
+                                  className={`px-1.5 py-0.5 text-[11px] font-mono tabular-nums ${
                                     isSelected
-                                      ? 'bg-amber-400 text-slate-950 font-bold'
-                                      : 'bg-emerald-100 text-emerald-900'
+                                      ? 'bg-black/15 text-current font-bold'
+                                      : 'bg-[var(--color-accent-soft)] text-[var(--color-accent)] font-bold'
                                   }`}
                                 >
                                   {entry.audioItems.length}
@@ -3563,23 +3598,23 @@ export default function StudentPortalApp() {
 
                       {/* Pemutar Audio Pekan Terpilih */}
                       {activeAudioEntry && (
-                        <div className="space-y-2">
-                          <div className="flex items-center justify-between gap-2 text-xs text-slate-700">
-                            <span className="font-semibold text-emerald-950">
+                        <div className="space-y-2.5">
+                          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <span className="font-semibold text-[var(--color-primary)]">
                               Pekan {activeAudioEntry.pekanNum}: {activeAudioEntry.title}
                             </span>
                             {activeAudioEntry.arabicTitle && (
-                              <span dir="rtl" className="font-arabic font-bold text-emerald-900">
+                              <span dir="rtl" lang="ar" className="font-arabic font-bold text-[var(--color-primary)] text-base">
                                 {activeAudioEntry.arabicTitle}
                               </span>
                             )}
                           </div>
 
                           {!activeAudioEntry.isUnlocked ? (
-                            <div className="p-4 rounded-none bg-amber-50 border border-amber-200 text-amber-950 text-xs flex items-center gap-2.5">
-                              <Lock className="w-4 h-4 shrink-0 text-amber-700" />
-                              <span>
-                                Audio pelajaran mendengar untuk <strong>Pekan {activeAudioEntry.pekanNum}</strong> saat ini masih dikunci oleh Asatidz/Superadmin. Audio akan otomatis aktif saat pekan ini dibuka.
+                            <div className="p-4 bg-[var(--color-warning-soft)] border-l-[3px] border-l-[var(--color-warning)] border border-[var(--color-rule)] text-[var(--color-primary)] text-xs flex items-center gap-2.5">
+                              <Lock className="w-4 h-4 shrink-0 text-[var(--color-warning)]" />
+                              <span className="text-[var(--color-secondary)]">
+                                Audio pelajaran mendengar untuk <strong className="text-[var(--color-primary)]">Pekan {activeAudioEntry.pekanNum}</strong> saat ini masih dikunci oleh Asatidz/Superadmin. Audio akan otomatis aktif saat pekan ini dibuka.
                               </span>
                             </div>
                           ) : (
@@ -3611,10 +3646,10 @@ export default function StudentPortalApp() {
                     return (
                       <div
                         key={mod.weekRange}
-                        className={`p-5 rounded-none border transition-all flex flex-col justify-between gap-4 ${
+                        className={`p-5 border transition-colors flex flex-col justify-between gap-4 ${
                           isDone
-                            ? 'bg-emerald-50/60 border-emerald-300'
-                            : 'bg-[var(--color-canvas)] border-[var(--color-rule)] hover:border-emerald-700 hover:shadow-xs'
+                            ? 'bg-[var(--color-success-soft)]/50 border-[var(--color-success)]/50'
+                            : 'bg-[var(--color-canvas)] border-[var(--color-rule)] hover:border-[var(--color-strong)]'
                         }`}
                       >
                         <div
@@ -3623,87 +3658,83 @@ export default function StudentPortalApp() {
                           }`}
                           onClick={() => {
                             if (!isUnlocked) {
-                              showToast(`Materi untuk ${mod.weekRange} (${enrolledSchedule.batchCode}) saat ini masih OFF / dikunci oleh Asatidz. Akses akan dibuka sesuai jadwal kelas Zoom Anda.`);
+                              showToast(`Materi untuk ${mod.weekRange} (${enrolledSchedule.batchCode}) saat ini masih dikunci oleh Asatidz. Akses akan dibuka sesuai jadwal kelas Anda.`);
                               return;
                             }
                             window.location.href = `./materi.html?program=${encodeURIComponent(enrolledProgram.id)}&pekan=${pekanNum}&schedule=${encodeURIComponent(enrolledSchedule.id)}`;
                           }}
                         >
-                          <div className="flex items-center justify-between gap-2">
-                            <div className="flex items-center gap-1.5">
-                              <span className="text-xs font-mono font-semibold text-emerald-900 bg-emerald-100/80 px-2 py-0.5 rounded">
+                          <div className="flex items-start justify-between gap-3">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--color-accent)] bg-[var(--color-accent-soft)] px-2 py-0.5">
                                 {mod.weekRange}
                               </span>
                               {!isUnlocked && (
-                                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300">
-                                  🔒 Belum Dibuka
+                                <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 bg-[var(--color-warning-soft)] text-[var(--color-warning)]">
+                                  <Lock className="w-3 h-3" />
+                                  <span>Terkunci</span>
                                 </span>
                               )}
                             </div>
                             <span
-                              className="font-arabic text-base font-semibold text-slate-800"
+                              className="font-arabic text-base font-bold text-[var(--color-primary)] text-right"
                               dir="rtl"
+                              lang="ar"
                             >
                               {mod.arabicTerm}
                             </span>
                           </div>
-                          <h3 className="text-sm font-bold text-slate-900 leading-snug hover:text-emerald-900 transition-colors flex items-center justify-between gap-2">
-                            <span>{mod.topic}</span>
-                            {!isUnlocked ? (
-                              <span className="text-xs font-mono text-amber-800 font-semibold flex items-center gap-1 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
-                                <Lock className="w-3.5 h-3.5 shrink-0" />
-                                <span>Materi Terkunci</span>
-                              </span>
-                            ) : (
-                              <span className="text-xs font-mono text-emerald-800 font-semibold flex items-center gap-1">
-                                <span>Buka Halaman (materi.html)</span>
-                                <Eye className="w-3.5 h-3.5 shrink-0" />
-                              </span>
-                            )}
+
+                          <h3 className="text-sm sm:text-[15px] font-bold font-display text-[var(--color-primary)] leading-snug">
+                            {mod.topic}
                           </h3>
-                          <p className="text-xs text-slate-600 leading-relaxed">
+
+                          <p className="text-xs text-[var(--color-secondary)] leading-relaxed">
                             Target: {mod.outcome}
                           </p>
 
+                          {/* Quiz Score or Exam Link (Clean human labels, zero raw filenames) */}
                           {quizScore !== undefined ? (
-                            <div className="pt-1 flex items-center gap-2 text-[11px] font-mono">
+                            <div className="pt-1 flex items-center gap-2 text-xs">
                               <a
-                                href={`./latihan.html?program=${encodeURIComponent(enrolledProgram.id)}&pekan=${pekanNum}&schedule=${encodeURIComponent(enrolledSchedule.id)}&reg=${encodeURIComponent(currentRegistration.registrationNumber)}`}
+                                href={`./ujian.html?program=${encodeURIComponent(enrolledProgram.id)}&pekan=${pekanNum}&schedule=${encodeURIComponent(enrolledSchedule.id)}&reg=${encodeURIComponent(currentRegistration.registrationNumber)}`}
                                 onClick={(e) => e.stopPropagation()}
-                                className={`px-2.5 py-1 rounded-md font-bold flex items-center gap-1.5 border transition-all ${
+                                className={`px-2.5 py-1 text-[11px] font-bold inline-flex items-center gap-1.5 transition-opacity hover:opacity-85 ${
                                   quizScore >= 70
-                                    ? 'bg-emerald-100 text-emerald-950 border-emerald-300 hover:bg-emerald-200'
-                                    : 'bg-rose-100 text-rose-950 border-rose-300 hover:bg-rose-200'
+                                    ? 'bg-[var(--color-success-soft)] text-[var(--color-success)]'
+                                    : 'bg-[var(--color-danger-soft)] text-[var(--color-danger)]'
                                 }`}
-                                title="Buka rapor dan evaluasi jawaban di latihan.html"
+                                title="Buka rapor dan evaluasi jawaban ujian"
                               >
-                                <span>Nilai Latihan:</span>
-                                <span className="font-extrabold">{quizScore} / 100</span>
-                                <span>{quizScore >= 70 ? '✓ Lulus' : '✕ Belum KKM'}</span>
-                                <span className="underline ml-1">Rapor →</span>
+                                <span className="tabular-nums">Nilai Ujian: {quizScore}/100</span>
+                                <span>·</span>
+                                <span>{quizScore >= 70 ? 'Lulus' : 'Belum KKM'}</span>
+                                <span className="underline ml-0.5">Rapor →</span>
                               </a>
                             </div>
                           ) : !isUnlocked ? (
-                            <div className="pt-1 flex items-center gap-2 text-[11px] font-mono">
-                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded font-semibold text-slate-400 bg-slate-100 border border-[var(--color-rule)]" title="Ujian latihan pekan ini belum dibuka oleh Asatidz">
-                                <span>🔒 Ujian Mandiri Belum Dibuka</span>
+                            <div className="pt-1 flex items-center gap-2 text-xs">
+                              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium text-[var(--color-muted)] bg-[var(--color-elevated)]">
+                                <Lock className="w-3 h-3" />
+                                <span>Ujian Mandiri Belum Dibuka</span>
                               </span>
                             </div>
                           ) : (
-                            <div className="pt-1 flex items-center gap-2 text-[11px] font-mono">
+                            <div className="pt-1 flex items-center gap-2 text-xs">
                               <a
-                                href={`./latihan.html?program=${encodeURIComponent(enrolledProgram.id)}&pekan=${pekanNum}&schedule=${encodeURIComponent(enrolledSchedule.id)}&reg=${encodeURIComponent(currentRegistration.registrationNumber)}`}
+                                href={`./ujian.html?program=${encodeURIComponent(enrolledProgram.id)}&pekan=${pekanNum}&schedule=${encodeURIComponent(enrolledSchedule.id)}&reg=${encodeURIComponent(currentRegistration.registrationNumber)}`}
                                 onClick={(e) => e.stopPropagation()}
-                                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded font-bold text-amber-900 bg-amber-50 hover:bg-amber-100 border border-amber-300 transition-colors"
-                                title="Buka halaman latihan di file terpisah (latihan.html)"
+                                className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-bold text-[var(--color-warning)] bg-[var(--color-warning-soft)] hover:opacity-85 transition-opacity"
+                                title="Kerjakan ujian mandiri pekan ini"
                               >
-                                <span>📝 Ujian Mandiri (latihan.html) →</span>
+                                <ClipboardCheck className="w-3.5 h-3.5" />
+                                <span>Ujian Mandiri →</span>
                               </a>
                             </div>
                           )}
                         </div>
 
-                        <div className="pt-2 border-t border-[var(--color-rule)] flex items-center gap-2">
+                        <div className="pt-3 border-t border-[var(--color-rule)] flex items-center gap-2">
                           <button
                             type="button"
                             onClick={(e) => {
@@ -3714,16 +3745,16 @@ export default function StudentPortalApp() {
                               }
                               window.location.href = `./materi.html?program=${encodeURIComponent(enrolledProgram.id)}&pekan=${pekanNum}&schedule=${encodeURIComponent(enrolledSchedule.id)}`;
                             }}
-                            className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-none transition-colors shadow-xs ${
+                            className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold transition-colors ${
                               !isUnlocked
-                                ? 'bg-slate-100 text-slate-500 hover:bg-slate-200 border border-[var(--color-strong)] cursor-not-allowed'
-                                : 'bg-[var(--color-accent)] text-white hover:bg-[var(--color-accent-hover)] cursor-pointer'
+                                ? 'bg-[var(--color-elevated)] text-[var(--color-muted)] border border-[var(--color-rule)] cursor-not-allowed'
+                                : 'atelier-btn-accent cursor-pointer'
                             }`}
                             title={!isUnlocked ? `Materi Pekan ${pekanNum} masih dikunci oleh Asatidz` : `Buka Materi Pekan ${pekanNum}`}
                           >
                             {!isUnlocked ? (
                               <>
-                                <Lock className="w-3.5 h-3.5 text-amber-700" />
+                                <Lock className="w-3.5 h-3.5" />
                                 <span>Materi Pekan {pekanNum} (Terkunci)</span>
                               </>
                             ) : (
@@ -3731,7 +3762,7 @@ export default function StudentPortalApp() {
                                 <BookOpen className="w-3.5 h-3.5" />
                                 <span>
                                   {pekanNum === 1
-                                    ? 'Buka Materi Muqaddimah (Pekan 1) →'
+                                    ? 'Buka Materi Muqaddimah →'
                                     : `Buka Materi Pekan ${pekanNum} →`}
                                 </span>
                               </>
@@ -3743,14 +3774,14 @@ export default function StudentPortalApp() {
                               e.stopPropagation();
                               handleToggleModuleComplete(idx);
                             }}
-                            title={isDone ? 'Sudah Tuntas' : 'Tandai Selesai'}
-                            className={`inline-flex items-center justify-center p-2 text-xs font-semibold rounded-none transition-colors border ${
+                            title={isDone ? 'Tuntas — klik untuk batalkan tanda' : 'Tandai modul selesai dipelajari'}
+                            className={`inline-flex items-center justify-center w-9 h-9 border transition-colors cursor-pointer shrink-0 ${
                               isDone
-                                ? 'bg-emerald-100 text-emerald-900 border-emerald-300 hover:bg-emerald-200'
-                                : 'bg-white text-slate-600 border-[var(--color-strong)] hover:bg-slate-100'
+                                ? 'bg-[var(--color-success-soft)] text-[var(--color-success)] border-[var(--color-success)]/50'
+                                : 'bg-[var(--color-card)] text-[var(--color-muted)] border-[var(--color-strong)] hover:text-[var(--color-primary)]'
                             }`}
                           >
-                            <CheckCircle2 className={`w-4 h-4 ${isDone ? 'text-emerald-800' : 'text-slate-400'}`} />
+                            <CheckCircle2 className="w-4 h-4" />
                           </button>
                         </div>
                       </div>
@@ -3770,61 +3801,60 @@ export default function StudentPortalApp() {
                     <div
                       role="dialog"
                       aria-modal="true"
-                      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/75 backdrop-blur-xs overflow-y-auto"
+                      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/65 backdrop-blur-xs overflow-y-auto"
                     >
-                      <div className="bg-white border border-[var(--color-rule)] rounded-none max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-none flex flex-col my-auto">
+                      <div className="bg-[var(--color-card)] border border-[var(--color-rule)] border-t-[3px] border-t-[var(--color-navy)] max-w-3xl w-full max-h-[92vh] overflow-y-auto flex flex-col my-auto">
                         {/* Modal Header */}
-                        <div className="p-6 bg-[var(--color-obsidian)] text-white border-b border-slate-800 flex items-start justify-between gap-4 sticky top-0 z-10">
-                          <div className="space-y-1">
-                            <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-emerald-400">
-                              <span className="px-2 py-0.5 rounded bg-[var(--color-accent)] font-bold">
-                                {mod.weekRange}
-                              </span>
-                              <span>·</span>
+                        <div className="p-6 bg-[var(--color-card)] border-b border-[var(--color-rule)] flex items-start justify-between gap-4 sticky top-0 z-10">
+                          <div className="space-y-1.5 min-w-0">
+                            <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-accent)]">
+                              <span>{mod.weekRange}</span>
+                              <span className="text-[var(--color-strong)]">·</span>
                               <span>{enrolledProgram.title}</span>
                             </div>
-                            <h2 className="text-xl sm:text-2xl font-bold font-display text-white mt-1">
+                            <h2 className="text-xl sm:text-2xl font-bold font-display text-[var(--color-primary)]">
                               {mod.topic}
                             </h2>
-                            <p dir="rtl" className="font-arabic text-xl text-emerald-300 pt-0.5">
+                            <p dir="rtl" lang="ar" className="font-arabic text-xl font-bold text-[var(--color-primary)] pt-0.5">
                               {details.arabicBab || mod.arabicTerm}
                             </p>
                           </div>
                           <button
                             type="button"
                             onClick={() => setOpenedModuleIndex(null)}
-                            className="p-2 text-slate-400 hover:text-white rounded-none hover:bg-slate-800 transition-colors shrink-0"
+                            className="w-8 h-8 flex items-center justify-center text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--color-elevated)] border border-[var(--color-rule)] transition-colors shrink-0 cursor-pointer"
                             aria-label="Tutup Modul"
                           >
-                            <X className="w-5 h-5" />
+                            <X className="w-4 h-4" />
                           </button>
                         </div>
 
                         {/* Modal Body */}
-                        <div className="p-6 sm:p-8 space-y-6 text-slate-800 text-xs sm:text-sm leading-relaxed flex-1">
+                        <div className="p-6 sm:p-8 space-y-6 text-[var(--color-secondary)] text-xs sm:text-sm leading-relaxed flex-1">
                           {!isPekanUnlocked(enrolledProgram.id, openedPekanNum, enrolledSchedule?.id) && (
-                            <div className="p-3.5 bg-amber-50 border border-amber-300 rounded-none text-amber-950 text-xs flex items-center gap-2.5">
-                              <Lock className="w-4 h-4 shrink-0 text-amber-800" />
+                            <div className="p-3.5 bg-[var(--color-warning-soft)] border-l-[3px] border-l-[var(--color-warning)] border border-[var(--color-rule)] text-[var(--color-primary)] text-xs flex items-center gap-2.5">
+                              <Lock className="w-4 h-4 shrink-0 text-[var(--color-warning)]" />
                               <span>
-                                <strong>Pemberitahuan Asatidz:</strong> Materi untuk modul {mod.weekRange} ini saat ini berstatus <strong>TERKUNCI</strong> untuk kelas {enrolledSchedule.batchCode}. Asatidz akan membuka akses materi sesuai jadwal perkuliahan berjalan.
+                                <strong>Pemberitahuan Asatidz:</strong> Materi untuk modul {mod.weekRange} saat ini berstatus <strong>TERKUNCI</strong> untuk kelas {enrolledSchedule.batchCode}.
                               </span>
                             </div>
                           )}
+
                           {/* Target Box */}
-                          <div className="p-4 rounded-none bg-[var(--color-canvas)] border border-[var(--color-rule)] space-y-1.5">
-                            <div className="flex items-center gap-2 font-mono text-xs font-bold text-emerald-900 uppercase">
-                              <BookOpen className="w-4 h-4 text-emerald-800" />
+                          <div className="p-4 bg-[var(--color-canvas)] border border-[var(--color-rule)] space-y-1.5">
+                            <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--color-accent)]">
+                              <BookOpen className="w-4 h-4" />
                               <span>Kitab Rujukan: {details.kitabChapter}</span>
                             </div>
-                            <p className="text-slate-700">
+                            <p className="text-[var(--color-primary)]">
                               <strong>Target Capaian Pembelajaran:</strong> {mod.outcome}
                             </p>
-                            <p className="text-xs text-slate-600 mt-1">
+                            <p className="text-xs text-[var(--color-secondary)] mt-1">
                               {details.intro}
                             </p>
                           </div>
 
-                          {/* Audio Pelajaran Mendengar untuk Pekan Ini */}
+                          {/* Audio Pelajaran Mendengar */}
                           {(() => {
                             if (!isPekanUnlocked(enrolledProgram.id, openedPekanNum, enrolledSchedule?.id)) return null;
                             const pekanAudioContent = getWeeklyPekanContent(enrolledProgram.id, openedPekanNum, enrolledSchedule?.id);
@@ -3832,9 +3862,9 @@ export default function StudentPortalApp() {
                             if (openedAudioItems.length === 0) return null;
                             return (
                               <div className="space-y-2.5">
-                                <h3 className="text-sm font-bold text-slate-900 uppercase font-mono tracking-wider text-emerald-900 border-b border-[var(--color-rule)] pb-2 flex items-center gap-2">
-                                  <Headphones className="w-4 h-4 text-emerald-800" />
-                                  <span>Pelajaran Mendengar (Istima&apos; — Google Drive)</span>
+                                <h3 className="text-xs font-bold uppercase tracking-[0.1em] text-[var(--color-accent)] border-b border-[var(--color-rule)] pb-2 flex items-center gap-2">
+                                  <Headphones className="w-4 h-4" />
+                                  <span>Pelajaran Mendengar (Istima&apos;)</span>
                                 </h3>
                                 <GoogleDriveAudioPlayer
                                   items={openedAudioItems}
@@ -3847,19 +3877,19 @@ export default function StudentPortalApp() {
 
                           {/* Pekanan Syllabus Breakdown */}
                           <div className="space-y-3">
-                            <h3 className="text-sm font-bold text-slate-900 uppercase font-mono tracking-wider text-emerald-900 border-b border-[var(--color-rule)] pb-2">
+                            <h3 className="text-xs font-bold uppercase tracking-[0.1em] text-[var(--color-accent)] border-b border-[var(--color-rule)] pb-2">
                               Materi Perkuliahan Kelas Malam ({mod.weekRange})
                             </h3>
                             <div className="space-y-2.5">
                               {details.lessons.map((lesson, lIdx) => (
                                 <div
                                   key={lIdx}
-                                  className="p-3.5 rounded-none bg-slate-50 border border-[var(--color-rule)] space-y-1"
+                                  className="p-3.5 bg-[var(--color-canvas)] border border-[var(--color-rule)] space-y-1"
                                 >
-                                  <p className="font-semibold text-slate-900 text-xs sm:text-sm">
+                                  <p className="font-semibold text-[var(--color-primary)] text-xs sm:text-sm">
                                     {lesson.title}
                                   </p>
-                                  <p className="text-xs text-slate-600">
+                                  <p className="text-xs text-[var(--color-secondary)]">
                                     {lesson.desc}
                                   </p>
                                 </div>
@@ -3869,10 +3899,10 @@ export default function StudentPortalApp() {
 
                           {/* Qawa'id / Rules */}
                           <div className="space-y-3">
-                            <h3 className="text-sm font-bold text-slate-900 uppercase font-mono tracking-wider text-emerald-900 border-b border-[var(--color-rule)] pb-2">
-                              Kaidah Nahwu & Shorof Penting (الْقَوَاعِدُ)
+                            <h3 className="text-xs font-bold uppercase tracking-[0.1em] text-[var(--color-accent)] border-b border-[var(--color-rule)] pb-2">
+                              Kaidah Nahwu &amp; Shorof Penting (الْقَوَاعِدُ)
                             </h3>
-                            <ul className="space-y-2 list-disc list-inside text-xs sm:text-sm text-slate-700">
+                            <ul className="space-y-2 list-disc list-inside text-xs sm:text-sm text-[var(--color-secondary)]">
                               {details.rules.map((rule, rIdx) => (
                                 <li key={rIdx} className="leading-relaxed">
                                   {rule}
@@ -3883,22 +3913,23 @@ export default function StudentPortalApp() {
 
                           {/* Examples (Al-Amtsilah) */}
                           <div className="space-y-3">
-                            <h3 className="text-sm font-bold text-slate-900 uppercase font-mono tracking-wider text-emerald-900 border-b border-[var(--color-rule)] pb-2">
-                              Contoh Kalimat Ber-harokat & Terjemah (الأَمْثِلَةُ)
+                            <h3 className="text-xs font-bold uppercase tracking-[0.1em] text-[var(--color-accent)] border-b border-[var(--color-rule)] pb-2">
+                              Contoh Kalimat Ber-harokat &amp; Terjemah (الأَمْثِلَةُ)
                             </h3>
                             <div className="space-y-2.5">
                               {details.examples.map((ex, exIdx) => (
                                 <div
                                   key={exIdx}
-                                  className="p-4 rounded-none bg-emerald-50/60 border border-emerald-200 space-y-1.5"
+                                  className="p-4 bg-[var(--color-canvas)] border border-[var(--color-rule)] border-r-[3px] border-r-[var(--color-accent)] space-y-1.5"
                                 >
                                   <p
                                     dir="rtl"
-                                    className="font-arabic text-lg sm:text-xl font-semibold text-emerald-950 text-right leading-loose"
+                                    lang="ar"
+                                    className="font-arabic text-lg sm:text-xl font-bold text-[var(--color-primary)] text-right leading-loose"
                                   >
                                     {ex.ar}
                                   </p>
-                                  <p className="text-xs text-slate-700 italic border-t border-emerald-200/60 pt-1.5">
+                                  <p className="text-xs text-[var(--color-secondary)] italic border-t border-[var(--color-rule)] pt-1.5">
                                     Artinya: {ex.tr}
                                   </p>
                                 </div>
@@ -3907,29 +3938,29 @@ export default function StudentPortalApp() {
                           </div>
 
                           {/* Classroom Schedule Notice */}
-                          <div className="p-4 rounded-none bg-[var(--color-obsidian)] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                          <div className="p-4 atelier-obsidian flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                             <div>
-                              <span className="font-mono text-emerald-400 font-semibold block">
-                                KELAS LIVE ZOOM ({enrolledSchedule.days}, {enrolledSchedule.timeWIB})
+                              <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#DFBE7D] block">
+                                KELAS LIVE ({enrolledSchedule.days}, {enrolledSchedule.timeWIB})
                               </span>
-                              <span className="text-slate-300">
+                              <span className="text-[var(--color-on-obsidian-muted)]">
                                 Pengampu: {enrolledSchedule.instructor} · Kode: {enrolledSchedule.batchCode}
                               </span>
                             </div>
-                            <span className="px-2.5 py-1 rounded bg-emerald-800 text-emerald-100 font-mono text-[11px] shrink-0">
+                            <span className="px-2.5 py-1 bg-white/10 text-[var(--color-on-obsidian)] font-mono text-[11px] shrink-0 self-start sm:self-center">
                               {currentRegistration.registrationNumber}
                             </span>
                           </div>
                         </div>
 
                         {/* Modal Footer Actions */}
-                        <div className="p-5 sm:p-6 bg-slate-50 border-t border-[var(--color-rule)] flex flex-wrap items-center justify-between gap-3 sticky bottom-0">
+                        <div className="p-5 sm:p-6 bg-[var(--color-elevated)] border-t border-[var(--color-rule)] flex flex-wrap items-center justify-between gap-3 sticky bottom-0">
                           <button
                             type="button"
                             onClick={() => handleDownloadModuleContent(mod)}
-                            className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-slate-800 bg-white border border-[var(--color-strong)] hover:bg-slate-100 rounded-none transition-colors"
+                            className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold atelier-btn-outline cursor-pointer"
                           >
-                            <Download className="w-4 h-4 text-emerald-800" />
+                            <Download className="w-4 h-4" />
                             <span>Unduh Ringkasan Modul (.TXT)</span>
                           </button>
 
@@ -3939,21 +3970,21 @@ export default function StudentPortalApp() {
                               onClick={() => {
                                 handleToggleModuleComplete(openedModuleIndex);
                               }}
-                              className={`inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold rounded-none transition-colors ${
+                              className={`inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
                                 isDone
-                                  ? 'bg-emerald-100 text-emerald-900 border border-emerald-300'
-                                  : 'bg-[var(--color-accent)] text-white hover:bg-[var(--color-accent-hover)]'
+                                  ? 'bg-[var(--color-success-soft)] text-[var(--color-success)] border border-[var(--color-success)]/50'
+                                  : 'atelier-btn-accent'
                               }`}
                             >
                               <CheckCircle2 className="w-4 h-4" />
                               <span>
-                                {isDone ? 'Tuntas Dipelajari ✓' : 'Tandai Selesai'}
+                                {isDone ? 'Tuntas Dipelajari' : 'Tandai Selesai'}
                               </span>
                             </button>
                             <button
                               type="button"
                               onClick={() => setOpenedModuleIndex(null)}
-                              className="px-4 py-2.5 text-xs font-semibold text-slate-700 hover:text-slate-900 bg-white border border-[var(--color-strong)] rounded-none hover:bg-slate-100 transition-colors"
+                              className="px-4 py-2.5 text-xs font-semibold atelier-btn-outline cursor-pointer"
                             >
                               Tutup
                             </button>
@@ -3963,206 +3994,218 @@ export default function StudentPortalApp() {
                     </div>
                   );
                 })()}
-              </div>
+              </section>
 
               {/* Switch / Enroll Next Level Directly with Existing Student Account */}
-              <div className="bg-white border border-[var(--color-rule)] rounded-none p-6 sm:p-8 space-y-5">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-800 font-semibold">
-                    <Sparkles className="w-4 h-4 shrink-0" />
-                    <span>DAFTAR / AMBIL LEVEL LAINNYA (1 AKUN UNTUK 4 PROGRAM)</span>
-                  </div>
-                  <h3 className="text-lg font-bold text-slate-900">
+              <section className="bg-[var(--color-card)] border border-[var(--color-rule)] p-6 sm:p-8 space-y-5">
+                <div className="space-y-1.5 pb-4 border-b border-[var(--color-rule)]">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-accent)]">
+                    DAFTAR / AMBIL LEVEL LAINNYA (1 AKUN UNTUK 4 PROGRAM)
+                  </p>
+                  <h3 className="text-lg font-bold font-display text-[var(--color-primary)]">
                     Pilihan Program Kurikulum Tadribul Lughah (Level 1–4)
                   </h3>
-                  <p className="text-xs text-slate-600">
-                    Dengan 1 akun pelajar Anda (<span className="font-mono text-emerald-900">{studentAccount.email}</span>), Anda dapat mengambil hingga 4 level tanpa membuat akun baru lagi. Biaya per level{' '}
-                    <strong>Rp 510.000 / Level</strong> (bisa dicicil per bulan dibagi 6: <strong>Rp 85.000 / bulan</strong>).
+                  <p className="text-xs text-[var(--color-secondary)] max-w-[70ch]">
+                    Dengan 1 akun pelajar Anda (<span className="font-mono text-[var(--color-primary)] font-semibold">{studentAccount.email}</span>), Anda dapat mengambil hingga 4 level tanpa membuat akun baru. Biaya per level{' '}
+                    <strong className="text-[var(--color-primary)]">Rp 510.000 / Level</strong> (cicilan 6x: <strong className="text-[var(--color-primary)]">Rp 85.000 / bulan</strong>).
                   </p>
                 </div>
 
                 {upgradeBanner && (
-                  <div className="p-4 rounded-none bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs font-medium flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-800 shrink-0" />
+                  <div className="p-4 bg-[var(--color-success-soft)] border-l-[3px] border-l-[var(--color-success)] border border-[var(--color-rule)] text-[var(--color-primary)] text-xs font-medium flex items-center gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-[var(--color-success)] shrink-0" />
                     <span>{upgradeBanner}</span>
                   </div>
                 )}
 
                 {upgradeErrorBanner && (
-                  <div className="p-4 rounded-none bg-rose-50 border border-rose-200 text-rose-950 text-xs font-medium flex items-center gap-2">
-                    <AlertCircle className="w-4 h-4 text-rose-700 shrink-0" />
+                  <div className="p-4 bg-[var(--color-danger-soft)] border-l-[3px] border-l-[var(--color-danger)] border border-[var(--color-rule)] text-[var(--color-danger)] text-xs font-medium flex items-center gap-2.5">
+                    <AlertCircle className="w-4 h-4 shrink-0" />
                     <span>{upgradeErrorBanner}</span>
                   </div>
                 )}
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                  {programs
-                    .filter(
-                      (prog) =>
-                        prog.id === activeEnrolledProgramId ||
-                        enrolledRegistrations.some((r) => r.selectedProgramId === prog.id) ||
-                        isProgramHasAnyOpenSchedule(prog, schedules)
-                    )
-                    .map((prog) => {
-                    const isCurrent = prog.id === activeEnrolledProgramId;
-                    const progRegs = enrolledRegistrations.filter(
-                      (r) => r.selectedProgramId === prog.id
-                    );
-                    const existingReg = progRegs[0];
-                    const isAlreadyEnrolled = Boolean(existingReg);
-                    const otherRegs = progRegs.filter(
-                      (r) => r.registrationNumber !== currentRegistration.registrationNumber
-                    );
-                    const preferredSchedule = getPreferredScheduleForProgram(prog, schedules);
-                    const nextAvailableSchedule = getNextAvailableOpenScheduleForProgram(
-                      prog,
-                      schedules,
-                      progRegs,
-                      programs
-                    );
-                    const hasAnyOpenSchedule = isProgramHasAnyOpenSchedule(prog, schedules);
-                    const displayBatchLabel =
-                      nextAvailableSchedule?.angkatan?.trim() ||
-                      preferredSchedule?.angkatan?.trim() ||
-                      prog.angkatan ||
-                      'Angkatan 1';
+                {(() => {
+                  const visibleCurriculumPrograms = programs.filter(
+                    (prog) =>
+                      prog.id === activeEnrolledProgramId ||
+                      enrolledRegistrations.some((r) => r.selectedProgramId === prog.id) ||
+                      isProgramHasAnyOpenSchedule(prog, schedules)
+                  );
+                  const gridColsClass =
+                    visibleCurriculumPrograms.length === 1
+                      ? 'grid-cols-1 md:grid-cols-2'
+                      : visibleCurriculumPrograms.length === 2
+                        ? 'grid-cols-1 md:grid-cols-2'
+                        : 'grid-cols-1 sm:grid-cols-2 xl:grid-cols-4';
 
-                    return (
-                      <div
-                        key={prog.id}
-                        className={`p-4 rounded-none border flex flex-col justify-between gap-4 ${
-                          isCurrent
-                            ? 'bg-emerald-50/70 border-emerald-800 shadow-xs'
-                            : isAlreadyEnrolled
-                              ? 'bg-emerald-50/30 border-emerald-300'
-                              : 'bg-white border-[var(--color-rule)]'
-                        }`}
-                      >
-                        <div className="space-y-1.5">
-                          <div className="flex items-center justify-between">
-                            <span className="text-[11px] font-mono font-semibold text-emerald-800">
-                              {prog.categoryLabel}
-                            </span>
-                            {isAlreadyEnrolled && (
-                              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-semibold">
-                                Terdaftar
-                              </span>
-                            )}
-                          </div>
-                          <h4 className="text-xs font-bold text-slate-900 leading-snug">
-                            {prog.title}
-                          </h4>
-                          <p className="text-[11px] font-semibold text-emerald-800">
-                            {displayBatchLabel}
-                          </p>
-                          <p className="text-[11px] font-mono text-slate-600">
-                            {(nextAvailableSchedule || preferredSchedule)?.days || prog.scheduleDays} · {(nextAvailableSchedule || preferredSchedule)?.timeWIB || prog.scheduleTime}
-                          </p>
-                          <p className="text-xs font-mono font-bold text-emerald-900">
-                            {formatIDR((nextAvailableSchedule || preferredSchedule)?.feeIDR || prog.tuitionIDR)} / Level
-                          </p>
-                          <p className="text-[11px] font-mono text-slate-600">
-                            Cicilan 6x: {formatIDR(Math.round(((nextAvailableSchedule || preferredSchedule)?.feeIDR || prog.tuitionIDR) / 6))}/bln
-                          </p>
-                        </div>
+                  return (
+                    <div className={`grid ${gridColsClass} gap-5`}>
+                      {visibleCurriculumPrograms.map((prog) => {
+                        const isCurrent = prog.id === activeEnrolledProgramId;
+                        const progRegs = enrolledRegistrations.filter(
+                          (r) => r.selectedProgramId === prog.id
+                        );
+                        const existingReg = progRegs[0];
+                        const isAlreadyEnrolled = Boolean(existingReg);
+                        const otherRegs = progRegs.filter(
+                          (r) => r.registrationNumber !== currentRegistration.registrationNumber
+                        );
+                        const preferredSchedule = getPreferredScheduleForProgram(prog, schedules);
+                        const nextAvailableSchedule = getNextAvailableOpenScheduleForProgram(
+                          prog,
+                          schedules,
+                          progRegs,
+                          programs
+                        );
+                        const hasAnyOpenSchedule = isProgramHasAnyOpenSchedule(prog, schedules);
+                        const displayBatchLabel =
+                          nextAvailableSchedule?.angkatan?.trim() ||
+                          preferredSchedule?.angkatan?.trim() ||
+                          prog.angkatan ||
+                          'Angkatan 1';
 
-                        {isCurrent ? (
-                          <div className="space-y-1.5 w-full">
-                            <button
-                              type="button"
-                              disabled
-                              className="w-full px-3 py-2 text-xs font-semibold rounded-none bg-[var(--color-accent)] text-white cursor-default"
-                            >
-                              Sedang Dibuka
-                            </button>
-                            {otherRegs.map((oReg) => {
-                              const oBatch = oReg.selectedProgramName?.match(/(Angkatan\s*\d+)/i)?.[1] || oReg.registrationNumber;
-                              return (
-                                <button
-                                  key={oReg.registrationNumber}
-                                  type="button"
-                                  onClick={() => handleSelectRegistration(oReg)}
-                                  className="w-full px-3 py-1.5 text-[11px] font-semibold rounded-none bg-emerald-100/70 text-emerald-900 hover:bg-emerald-200 transition-colors border border-emerald-300 flex items-center justify-center gap-1 cursor-pointer"
-                                  title={`Buka ${oBatch} (${oReg.registrationNumber})`}
-                                >
-                                  <span>Buka {oBatch} ({oReg.registrationNumber}) →</span>
-                                </button>
-                              );
-                            })}
-                            {nextAvailableSchedule ? (
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  handleRequestAdditionalEnrollConfirm(prog, true, nextAvailableSchedule)
-                                }
-                                className="w-full px-3 py-1.5 text-[11px] font-semibold rounded-none text-emerald-950 bg-white hover:bg-emerald-50 border border-emerald-300 transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
-                                title="Daftar ulang untuk mengikuti kelas Live Zoom di angkatan baru tanpa menghapus data sebelumnya"
-                              >
-                                <RotateCcw className="w-3 h-3 text-emerald-700" />
-                                <span>Daftar Ulang ({nextAvailableSchedule.angkatan?.trim() || prog.angkatan || 'Angkatan Baru'})</span>
-                              </button>
-                            ) : (
-                              <div className="w-full px-3 py-1.5 text-[11px] font-medium rounded-none text-emerald-900 bg-emerald-50 border border-emerald-200 text-center">
-                                {hasAnyOpenSchedule
-                                  ? `✓ Sudah Terdaftar (${displayBatchLabel})`
-                                  : 'Pendaftaran Angkatan Baru Ditutup (OFF)'}
-                              </div>
-                            )}
-                          </div>
-                        ) : isAlreadyEnrolled && existingReg ? (
-                          <div className="space-y-1.5 w-full">
-                            <button
-                              type="button"
-                              onClick={() => {
-                                handleSelectRegistration(existingReg);
-                              }}
-                              className="w-full px-3 py-2 text-xs font-semibold rounded-none bg-emerald-100 text-emerald-900 hover:bg-emerald-200 transition-colors border border-emerald-300"
-                            >
-                              Buka Kelas Ini →
-                            </button>
-                            {nextAvailableSchedule ? (
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  handleRequestAdditionalEnrollConfirm(prog, true, nextAvailableSchedule)
-                                }
-                                className="w-full px-3 py-1.5 text-[11px] font-semibold rounded-none text-emerald-950 bg-white hover:bg-emerald-50 border border-emerald-300 transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs"
-                                title="Daftar ulang untuk mengikuti kelas Live Zoom di angkatan baru tanpa menghapus data sebelumnya"
-                              >
-                                <RotateCcw className="w-3 h-3 text-emerald-700" />
-                                <span>Daftar Ulang ({nextAvailableSchedule.angkatan?.trim() || prog.angkatan || 'Angkatan Baru'})</span>
-                              </button>
-                            ) : (
-                              <div className="w-full px-3 py-1.5 text-[11px] font-medium rounded-none text-emerald-900 bg-emerald-50 border border-emerald-200 text-center">
-                                {hasAnyOpenSchedule
-                                  ? `✓ Sudah Terdaftar (${displayBatchLabel})`
-                                  : 'Pendaftaran Angkatan Baru Ditutup (OFF)'}
-                              </div>
-                            )}
-                          </div>
-                        ) : (
-                          <button
-                            type="button"
-                            disabled={!hasAnyOpenSchedule}
-                            onClick={() =>
-                              handleRequestAdditionalEnrollConfirm(prog, false, preferredSchedule)
-                            }
-                            className={`w-full px-3 py-2 text-xs font-semibold rounded-none transition-colors ${
-                              !hasAnyOpenSchedule
-                                ? 'bg-rose-100 text-rose-900 border border-rose-300 cursor-not-allowed'
-                                : 'bg-[var(--color-obsidian)] text-white hover:bg-[var(--color-accent)] cursor-pointer'
+                        return (
+                          <div
+                            key={prog.id}
+                            className={`p-5 border flex flex-col justify-between gap-5 ${
+                              isCurrent
+                                ? 'bg-[var(--color-canvas)] border-[var(--color-navy)] border-t-[3px]'
+                                : isAlreadyEnrolled
+                                  ? 'bg-[var(--color-canvas)] border-[var(--color-strong)]'
+                                  : 'bg-[var(--color-card)] border-[var(--color-rule)]'
                             }`}
                           >
-                            {!hasAnyOpenSchedule
-                              ? 'Pendaftaran Ditutup (OFF)'
-                              : `+ Daftar Level ${prog.levelNumber} (${displayBatchLabel})`}
-                          </button>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
+                            <div className="space-y-2">
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--color-accent)]">
+                                  {prog.categoryLabel}
+                                </span>
+                                {isAlreadyEnrolled && (
+                                  <span className="text-[11px] font-bold px-2 py-0.5 bg-[var(--color-success-soft)] text-[var(--color-success)]">
+                                    Terdaftar
+                                  </span>
+                                )}
+                              </div>
+                              <h4 className="text-sm font-bold font-display text-[var(--color-primary)] leading-snug">
+                                {prog.title}
+                              </h4>
+                              <p className="text-xs font-semibold text-[var(--color-navy)]">
+                                {displayBatchLabel}
+                              </p>
+                              <p className="text-xs font-mono text-[var(--color-secondary)]">
+                                {(nextAvailableSchedule || preferredSchedule)?.days || prog.scheduleDays} · {(nextAvailableSchedule || preferredSchedule)?.timeWIB || prog.scheduleTime}
+                              </p>
+                              <div className="pt-2 border-t border-[var(--color-rule)] space-y-0.5">
+                                <p className="text-xs font-mono font-bold text-[var(--color-primary)] tabular-nums">
+                                  {formatIDR((nextAvailableSchedule || preferredSchedule)?.feeIDR || prog.tuitionIDR)} / Level
+                                </p>
+                                <p className="text-[11px] font-mono text-[var(--color-muted)] tabular-nums">
+                                  Cicilan 6x: {formatIDR(Math.round(((nextAvailableSchedule || preferredSchedule)?.feeIDR || prog.tuitionIDR) / 6))}/bln
+                                </p>
+                              </div>
+                            </div>
+
+                            {isCurrent ? (
+                              <div className="space-y-2 w-full">
+                                <button
+                                  type="button"
+                                  disabled
+                                  className="w-full px-3.5 py-2 text-xs font-semibold atelier-btn-accent cursor-default"
+                                >
+                                  Sedang Dibuka
+                                </button>
+                                {otherRegs.map((oReg) => {
+                                  const oBatch = oReg.selectedProgramName?.match(/(Angkatan\s*\d+)/i)?.[1] || oReg.registrationNumber;
+                                  return (
+                                    <button
+                                      key={oReg.registrationNumber}
+                                      type="button"
+                                      onClick={() => handleSelectRegistration(oReg)}
+                                      className="w-full px-3.5 py-2 text-xs font-semibold atelier-btn-outline flex items-center justify-center gap-1.5 cursor-pointer"
+                                      title={`Buka ${oBatch} (${oReg.registrationNumber})`}
+                                    >
+                                      <span>Buka {oBatch}</span>
+                                      <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                                    </button>
+                                  );
+                                })}
+                                {nextAvailableSchedule ? (
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      handleRequestAdditionalEnrollConfirm(prog, true, nextAvailableSchedule)
+                                    }
+                                    className="w-full px-3.5 py-2 text-xs font-semibold atelier-btn-outline flex items-center justify-center gap-1.5 cursor-pointer"
+                                    title="Daftar ulang untuk mengikuti kelas Live di angkatan baru tanpa menghapus data sebelumnya"
+                                  >
+                                    <RotateCcw className="w-3.5 h-3.5 shrink-0" />
+                                    <span>Daftar Ulang ({nextAvailableSchedule.angkatan?.trim() || prog.angkatan || 'Angkatan Baru'})</span>
+                                  </button>
+                                ) : (
+                                  <div className="w-full px-3 py-2 text-[11px] font-semibold text-[var(--color-muted)] bg-[var(--color-elevated)] border border-[var(--color-rule)] text-center">
+                                    {hasAnyOpenSchedule
+                                      ? `Sudah Terdaftar (${displayBatchLabel})`
+                                      : 'Pendaftaran Angkatan Baru Ditutup'}
+                                  </div>
+                                )}
+                              </div>
+                            ) : isAlreadyEnrolled && existingReg ? (
+                              <div className="space-y-2 w-full">
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    handleSelectRegistration(existingReg);
+                                  }}
+                                  className="w-full px-3.5 py-2 text-xs font-semibold atelier-btn-outline cursor-pointer"
+                                >
+                                  Buka Kelas Ini →
+                                </button>
+                                {nextAvailableSchedule ? (
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      handleRequestAdditionalEnrollConfirm(prog, true, nextAvailableSchedule)
+                                    }
+                                    className="w-full px-3.5 py-2 text-xs font-semibold atelier-btn-outline flex items-center justify-center gap-1.5 cursor-pointer"
+                                    title="Daftar ulang untuk mengikuti kelas Live di angkatan baru tanpa menghapus data sebelumnya"
+                                  >
+                                    <RotateCcw className="w-3.5 h-3.5 shrink-0" />
+                                    <span>Daftar Ulang ({nextAvailableSchedule.angkatan?.trim() || prog.angkatan || 'Angkatan Baru'})</span>
+                                  </button>
+                                ) : (
+                                  <div className="w-full px-3 py-2 text-[11px] font-semibold text-[var(--color-muted)] bg-[var(--color-elevated)] border border-[var(--color-rule)] text-center">
+                                    {hasAnyOpenSchedule
+                                      ? `Sudah Terdaftar (${displayBatchLabel})`
+                                      : 'Pendaftaran Angkatan Baru Ditutup'}
+                                  </div>
+                                )}
+                              </div>
+                            ) : (
+                              <button
+                                type="button"
+                                disabled={!hasAnyOpenSchedule}
+                                onClick={() =>
+                                  handleRequestAdditionalEnrollConfirm(prog, false, preferredSchedule)
+                                }
+                                className={`w-full px-3.5 py-2 text-xs font-semibold transition-colors ${
+                                  !hasAnyOpenSchedule
+                                    ? 'bg-[var(--color-danger-soft)] text-[var(--color-danger)] border border-[var(--color-rule)] cursor-not-allowed'
+                                    : 'atelier-btn-accent cursor-pointer'
+                                }`}
+                              >
+                                {!hasAnyOpenSchedule
+                                  ? 'Pendaftaran Ditutup (OFF)'
+                                  : `+ Daftar Level ${prog.levelNumber} (${displayBatchLabel})`}
+                              </button>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  );
+                })()}
+              </section>
             </div>
           )}
 
@@ -4171,150 +4214,130 @@ export default function StudentPortalApp() {
              ===================================================================== */}
           {activeTab === 'pembayaran' && (
             <div className="space-y-8">
-              {/* Toast banner */}
-              {toastMsg && (
-                <div className="bg-[var(--color-accent)] text-white text-xs px-4 py-2.5 rounded-none flex items-center justify-between shadow-none">
-                  <div className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-emerald-300" />
-                    <span>{toastMsg}</span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setToastMsg(null)}
-                    className="text-emerald-200 hover:text-white font-bold ml-4"
-                  >
-                    ✕
-                  </button>
-                </div>
-              )}
-
-              {/* Header Box */}
-              <div className="bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 text-white rounded-none p-6 sm:p-8 shadow-sm">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                  <div>
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-white/10 text-emerald-200 border border-white/15 mb-3">
-                      <CreditCard className="w-3.5 h-3.5" />
-                      <span>Sistem Keuangan & Biaya Santri</span>
+              {/* Editorial Finance Folio */}
+              <section className="bg-[var(--color-card)] border border-[var(--color-rule)] border-t-[3px] border-t-[var(--color-navy)] p-6 sm:p-8 space-y-6">
+                <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-5 border-b border-[var(--color-rule)]">
+                  <div className="space-y-2 min-w-0">
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-accent)]">
+                      <span>SISTEM KEUANGAN &amp; BIAYA SANTRI</span>
+                      <span className="text-[var(--color-strong)]">·</span>
+                      <span className="tabular-nums">NO. REG {currentRegistration.registrationNumber}</span>
                     </div>
-                    <h2 className="text-xl sm:text-2xl font-serif font-bold tracking-tight">
-                      Informasi Biaya Pendidikan & Sisa Cicilan
+                    <h2 className="text-xl sm:text-2xl font-display font-bold text-[var(--color-primary)] tracking-tight">
+                      Informasi Biaya Pendidikan &amp; Sisa Cicilan
                     </h2>
-                    <p className="text-xs sm:text-sm text-slate-300 mt-1">
-                      Program: <span className="text-emerald-300 font-semibold">{enrolledProgram.title}</span> · Santri: <span className="text-white font-medium">{currentRegistration.fullName}</span> ({currentRegistration.registrationNumber})
+                    <p className="text-xs sm:text-sm text-[var(--color-secondary)]">
+                      Program: <strong className="text-[var(--color-primary)]">{enrolledProgram.title}</strong> ({activeBatchLabel}) · Santri:{' '}
+                      <strong className="text-[var(--color-primary)]">{currentRegistration.fullName}</strong>
                     </p>
                   </div>
-                  <div className="flex flex-wrap items-center gap-3">
-                    <a
-                      href={getConfirmationWaUrl(remainingTuition > 0 ? monthlyInstallment : totalTuition)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-none bg-emerald-600 hover:bg-emerald-500 text-white transition-colors shadow"
-                    >
-                      <MessageCircle className="w-4 h-4" />
-                      <span>Konfirmasi Pembayaran via WA</span>
-                    </a>
-                  </div>
+
+                  <a
+                    href={getConfirmationWaUrl(remainingTuition > 0 ? monthlyInstallment : totalTuition)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold atelier-btn-accent shrink-0 self-start"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    <span>Konfirmasi Pembayaran via WA</span>
+                  </a>
                 </div>
 
-                {/* 3 Metric Cards */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6 pt-6 border-t border-white/15">
-                  <div className="bg-white/5 border border-white/10 rounded-none p-4">
-                    <div className="flex items-center justify-between text-xs text-slate-300 mb-1">
+                {/* 3 Metric Hairline Strip */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 border border-[var(--color-rule)] bg-[var(--color-canvas)] divide-y sm:divide-y-0 sm:divide-x divide-[var(--color-rule)]">
+                  <div className="p-4 sm:p-5 space-y-1">
+                    <div className="flex items-center justify-between text-[11px] font-semibold text-[var(--color-muted)]">
                       <span>Total Biaya Level Ini</span>
-                      <Receipt className="w-4 h-4 text-slate-400" />
+                      <Receipt className="w-4 h-4" />
                     </div>
-                    <div className="text-xl font-bold font-mono text-white">
+                    <div className="text-xl sm:text-2xl font-bold font-display text-[var(--color-primary)] tabular-nums">
                       {formatIDR(totalTuition)}
                     </div>
-                    <div className="text-[11px] text-slate-400 mt-1">
+                    <div className="text-[11px] text-[var(--color-muted)]">
                       Skema 6 Bulan (@ {formatIDR(monthlyInstallment)}/bln)
                     </div>
                   </div>
 
-                  <div className="bg-white/5 border border-white/10 rounded-none p-4">
-                    <div className="flex items-center justify-between text-xs text-emerald-300 mb-1">
+                  <div className="p-4 sm:p-5 space-y-1">
+                    <div className="flex items-center justify-between text-[11px] font-semibold text-[var(--color-success)]">
                       <span>Sudah Dibayarkan</span>
-                      <Wallet className="w-4 h-4 text-emerald-400" />
+                      <Wallet className="w-4 h-4" />
                     </div>
-                    <div className="text-xl font-bold font-mono text-emerald-300">
+                    <div className="text-xl sm:text-2xl font-bold font-display text-[var(--color-success)] tabular-nums">
                       {formatIDR(paidTuition)}
                     </div>
-                    <div className="text-[11px] text-emerald-200/80 mt-1 flex items-center gap-1">
-                      <Check className="w-3 h-3 text-emerald-400" />
+                    <div className="text-[11px] text-[var(--color-muted)] flex items-center gap-1">
+                      <Check className="w-3.5 h-3.5 text-[var(--color-success)] shrink-0" />
                       <span>{paidInstallmentsCount} dari {totalInstallmentMonths} cicilan lunas</span>
                     </div>
                     {extraAmount > 0 && (
-                      <div className="mt-1.5 inline-block px-2 py-0.5 rounded bg-sky-500/20 border border-sky-400/40 text-[10px] font-semibold text-sky-200">
-                        + Uang Tambahan: {formatIDR(extraAmount)} (tidak memotong bulan berikutnya)
+                      <div className="mt-1.5 inline-block px-2 py-0.5 bg-[var(--color-navy-soft)] text-[11px] font-semibold text-[var(--color-navy)]">
+                        + Tambahan: {formatIDR(extraAmount)} (tidak memotong bulan berikutnya)
                       </div>
                     )}
                   </div>
 
-                  <div className={`border rounded-none p-4 ${
-                    isTuitionFullyPaid
-                      ? 'bg-emerald-950/40 border-emerald-500/30'
-                      : 'bg-amber-950/30 border-amber-500/30'
-                  }`}>
-                    <div className="flex items-center justify-between text-xs text-slate-300 mb-1">
+                  <div className="p-4 sm:p-5 space-y-1">
+                    <div className="flex items-center justify-between text-[11px] font-semibold text-[var(--color-muted)]">
                       <span>Sisa Tagihan Belajar</span>
-                      <AlertCircle className={`w-4 h-4 ${isTuitionFullyPaid ? 'text-emerald-400' : 'text-amber-400'}`} />
+                      <AlertCircle className={`w-4 h-4 ${isTuitionFullyPaid ? 'text-[var(--color-success)]' : 'text-[var(--color-warning)]'}`} />
                     </div>
-                    <div className={`text-xl font-bold font-mono ${isTuitionFullyPaid ? 'text-emerald-300' : 'text-amber-300'}`}>
+                    <div className={`text-xl sm:text-2xl font-bold font-display tabular-nums ${isTuitionFullyPaid ? 'text-[var(--color-success)]' : 'text-[var(--color-warning)]'}`}>
                       {formatIDR(remainingTuition)}
                     </div>
-                    <div className="text-[11px] mt-1 font-medium">
+                    <div className="text-[11px] font-medium">
                       {isTuitionFullyPaid ? (
-                        <span className="text-emerald-300">Lunas Sepenuhnya (Alhamdulillah)</span>
+                        <span className="text-[var(--color-success)]">Lunas Sepenuhnya (Alhamdulillah)</span>
                       ) : (
-                        <span className="text-amber-300">Sisa {remainingInstallmentsCount}x Cicilan (@ {formatIDR(monthlyInstallment)})</span>
+                        <span className="text-[var(--color-warning)]">Sisa {remainingInstallmentsCount}x Cicilan (@ {formatIDR(monthlyInstallment)})</span>
                       )}
                     </div>
                   </div>
                 </div>
 
                 {/* Progress Bar */}
-                <div className="mt-6 pt-5 border-t border-white/10">
-                  <div className="flex items-center justify-between text-xs text-slate-300 mb-2">
+                <div className="space-y-1.5 bg-[var(--color-canvas)] p-4 border border-[var(--color-rule)]">
+                  <div className="flex items-center justify-between text-xs text-[var(--color-secondary)]">
                     <span className="font-medium">Kemajuan Pelunasan Biaya ({paymentProgressPercent}%)</span>
-                    <span className="font-mono text-emerald-300">{formatIDR(basePaidTuition)} / {formatIDR(totalTuition)}</span>
+                    <span className="font-mono font-bold text-[var(--color-primary)] tabular-nums">
+                      {formatIDR(basePaidTuition)} / {formatIDR(totalTuition)}
+                    </span>
                   </div>
-                  <div className="w-full bg-slate-800 rounded-full h-3 overflow-hidden border border-white/10">
+                  <div className="w-full bg-[var(--color-elevated)] h-2 overflow-hidden">
                     <div
                       className={`h-full transition-all duration-500 ${
-                        isTuitionFullyPaid
-                          ? 'bg-gradient-to-r from-emerald-500 to-teal-400'
-                          : 'bg-gradient-to-r from-amber-500 to-emerald-500'
+                        isTuitionFullyPaid ? 'bg-[var(--color-success)]' : 'bg-[var(--color-accent)]'
                       }`}
                       style={{ width: `${paymentProgressPercent}%` }}
                     />
                   </div>
-                  <p className="text-[11px] text-slate-400 mt-2">
+                  <p className="text-xs text-[var(--color-muted)] pt-1">
                     {isTuitionFullyPaid
                       ? 'Barakallahu fiikum! Seluruh kewajiban biaya pendidikan Anda untuk tingkatan ini telah berstatus Lunas.'
-                      : `Biaya pendidikan di Ma'had Al-Bayan dapat dicicil per bulan santai tanpa bunga dan denda. Sisa cicilan Anda: ${remainingInstallmentsCount} bulan lagi.`}
+                      : `Biaya pendidikan di Ma'had Al-Bayan dapat dicicil per bulan tanpa bunga dan denda. Sisa cicilan Anda: ${remainingInstallmentsCount} bulan lagi.`}
                   </p>
                 </div>
-              </div>
+              </section>
 
               {/* Grid 2 Kolom: Jadwal Cicilan (Kiri) & Info Transfer Bank + Panduan (Kanan) */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
                 {/* Kolom Kiri: Rincian Jadwal 6 Bulan Cicilan */}
-                <div className="lg:col-span-7 bg-white border border-[var(--color-rule)] rounded-none p-6 space-y-5">
-                  <div className="flex items-center justify-between pb-3 border-b border-[var(--color-rule)]">
+                <section className="lg:col-span-7 bg-[var(--color-card)] border border-[var(--color-rule)] p-6 sm:p-7 space-y-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[var(--color-rule)]">
                     <div>
-                      <h3 className="text-sm font-bold text-slate-900">
-                        Jadwal & Riwayat Cicilan 6 Bulan
+                      <h3 className="text-base font-bold font-display text-[var(--color-primary)]">
+                        Jadwal &amp; Riwayat Cicilan 6 Bulan
                       </h3>
-                      <p className="text-xs text-slate-500 mt-0.5">
+                      <p className="text-xs text-[var(--color-muted)] mt-0.5">
                         Rincian jatuh tempo dan status pelunasan per bulan belajar
                       </p>
                     </div>
-                    <span className="px-2.5 py-1 text-[11px] font-mono font-semibold rounded-md bg-slate-100 text-slate-700">
+                    <span className="px-2.5 py-1 text-[11px] font-mono font-semibold bg-[var(--color-elevated)] text-[var(--color-secondary)] border border-[var(--color-rule)]">
                       Total 6 Bulan / Periode
                     </span>
                   </div>
 
-                  <div className="space-y-3">
+                  <div className="space-y-2.5">
                     {installmentMonthsList.map((item) => {
                       const isPaid = item.monthIndex <= paidInstallmentsCount;
                       const isNextDue = item.monthIndex === paidInstallmentsCount + 1 && !isTuitionFullyPaid;
@@ -4324,70 +4347,70 @@ export default function StudentPortalApp() {
                       return (
                         <div
                           key={item.monthIndex}
-                          className={`p-4 rounded-none border transition-all ${
+                          className={`p-4 border transition-colors ${
                             isPaid
-                              ? 'bg-emerald-50/50 border-emerald-200'
+                              ? 'bg-[var(--color-success-soft)]/45 border-[var(--color-rule)] border-l-[3px] border-l-[var(--color-success)]'
                               : isNextDue
-                              ? 'bg-amber-50/70 border-amber-300 ring-1 ring-amber-200'
-                              : 'bg-slate-50/50 border-[var(--color-rule)] opacity-80'
+                                ? 'bg-[var(--color-warning-soft)]/50 border-[var(--color-rule)] border-l-[3px] border-l-[var(--color-warning)]'
+                                : 'bg-[var(--color-canvas)] border-[var(--color-rule)]'
                           }`}
                         >
-                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div className="flex items-start gap-3">
                               <div
-                                className={`w-8 h-8 rounded-full flex items-center justify-center font-mono font-bold text-xs shrink-0 mt-0.5 ${
+                                className={`w-8 h-8 flex items-center justify-center font-mono font-bold text-xs shrink-0 mt-0.5 ${
                                   isPaid
-                                    ? 'bg-emerald-800 text-white'
+                                    ? 'bg-[var(--color-success-soft)] text-[var(--color-success)] border border-[var(--color-success)]/40'
                                     : isNextDue
-                                    ? 'bg-amber-700 text-white ring-2 ring-amber-200'
-                                    : 'bg-slate-200 text-slate-700'
+                                      ? 'bg-[var(--color-warning-soft)] text-[var(--color-warning)] border border-[var(--color-warning)]/40'
+                                      : 'bg-[var(--color-elevated)] text-[var(--color-muted)] border border-[var(--color-rule)]'
                                 }`}
                               >
-                                {isPaid ? '✓' : item.monthIndex}
+                                {isPaid ? <Check className="w-4 h-4" /> : item.monthIndex}
                               </div>
                               <div>
                                 <div className="flex flex-wrap items-center gap-2">
-                                  <span className="text-xs font-bold text-slate-900">
+                                  <span className="text-xs font-bold text-[var(--color-primary)]">
                                     {item.monthLabel}
                                   </span>
                                   {isPaid ? (
-                                    <span className="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
+                                    <span className="px-2 py-0.5 text-[11px] font-bold bg-[var(--color-success-soft)] text-[var(--color-success)]">
                                       Lunas
                                     </span>
                                   ) : isNextDue ? (
-                                    <span className="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-amber-100 text-amber-900 border border-amber-300 animate-pulse">
+                                    <span className="px-2 py-0.5 text-[11px] font-bold bg-[var(--color-warning-soft)] text-[var(--color-warning)]">
                                       Jatuh Tempo Berikutnya
                                     </span>
                                   ) : (
-                                    <span className="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-slate-200 text-slate-700">
+                                    <span className="px-2 py-0.5 text-[11px] font-semibold bg-[var(--color-elevated)] text-[var(--color-muted)]">
                                       Belum Jatuh Tempo
                                     </span>
                                   )}
                                   {monthExtra > 0 && (
-                                    <span className="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-sky-100 text-sky-900 border border-sky-200">
+                                    <span className="px-2 py-0.5 text-[11px] font-semibold bg-[var(--color-navy-soft)] text-[var(--color-navy)]">
                                       + Kelebihan {formatIDR(monthExtra)}
                                     </span>
                                   )}
                                 </div>
-                                <p className="text-[11px] text-slate-500 mt-0.5">
-                                  {item.note} · <span className="font-medium text-slate-600">Estimasi: {item.dueDate}</span>
+                                <p className="text-[11px] text-[var(--color-muted)] mt-0.5">
+                                  {item.note} · <span className="font-medium text-[var(--color-secondary)]">Estimasi: {item.dueDate}</span>
                                 </p>
                               </div>
                             </div>
 
-                            <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-[var(--color-rule)]">
+                            <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-1.5 pt-2 sm:pt-0 border-t sm:border-t-0 border-[var(--color-rule)] shrink-0">
                               <div className="text-right">
-                                <span className="text-xs font-mono font-bold text-slate-900">
+                                <span className="text-xs font-mono font-bold text-[var(--color-primary)] tabular-nums">
                                   {formatIDR(monthDisplayTotal)}
                                 </span>
                                 {monthExtra > 0 && (
-                                  <span className="block text-[10px] font-medium text-sky-800">
+                                  <span className="block text-[11px] font-medium text-[var(--color-navy)] tabular-nums">
                                     Pokok {formatIDR(monthlyInstallment)} + {formatIDR(monthExtra)}
                                   </span>
                                 )}
                               </div>
                               {isPaid ? (
-                                <span className="text-[11px] text-emerald-700 font-medium flex items-center gap-1">
+                                <span className="text-[11px] text-[var(--color-success)] font-semibold inline-flex items-center gap-1">
                                   <Check className="w-3 h-3" />
                                   <span>Terverifikasi</span>
                                 </span>
@@ -4396,7 +4419,7 @@ export default function StudentPortalApp() {
                                   href={getConfirmationWaUrl(monthlyInstallment, item.monthIndex)}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold rounded-md bg-emerald-800 hover:bg-[var(--color-accent)] text-white transition-colors"
+                                  className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold atelier-btn-accent"
                                 >
                                   <span>Bayar / Konfirmasi</span>
                                   <ExternalLink className="w-3 h-3" />
@@ -4410,123 +4433,123 @@ export default function StudentPortalApp() {
                   </div>
 
                   {/* Catatan Muamalah */}
-                  <div className="p-3.5 bg-slate-50 rounded-none border border-[var(--color-rule)] text-xs text-slate-600 space-y-1">
-                    <div className="font-semibold text-slate-800 flex items-center gap-1.5">
-                      <AlertCircle className="w-3.5 h-3.5 text-emerald-800" />
-                      <span>Akad & Kebijakan Cicilan Syar'i:</span>
+                  <div className="p-4 bg-[var(--color-canvas)] border border-[var(--color-rule)] border-l-[3px] border-l-[var(--color-accent)] text-xs text-[var(--color-secondary)] space-y-1.5">
+                    <div className="font-bold text-[var(--color-primary)] flex items-center gap-1.5">
+                      <AlertCircle className="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" />
+                      <span>Akad &amp; Kebijakan Cicilan Syar&apos;i</span>
                     </div>
-                    <p className="text-[11px] text-slate-600">
-                      1. Ma'had tidak mengenakan denda atau bunga atas keterlambatan cicilan demi menjaga kesucian muamalah.
+                    <p className="text-xs leading-relaxed">
+                      1. Ma&apos;had tidak mengenakan denda atau bunga atas keterlambatan cicilan demi menjaga kesucian muamalah.
                     </p>
-                    <p className="text-[11px] text-slate-600">
+                    <p className="text-xs leading-relaxed">
                       2. Santri diperbolehkan melunasi sisa seluruh cicilan sekaligus kapan saja selama masa pembelajaran aktif.
                     </p>
                   </div>
-                </div>
+                </section>
 
                 {/* Kolom Kanan: Rekening Resmi Pembayaran & Tata Cara */}
                 <div className="lg:col-span-5 space-y-6">
                   {/* Rekening Pembayaran Card */}
-                  <div className="bg-white border border-[var(--color-rule)] rounded-none p-6 space-y-4 shadow-sm">
+                  <section className="bg-[var(--color-card)] border border-[var(--color-rule)] border-t-2 border-t-[var(--color-accent)] p-6 space-y-4">
                     <div className="pb-3 border-b border-[var(--color-rule)]">
-                      <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                        <Wallet className="w-4 h-4 text-emerald-800" />
-                        <span>Rekening Resmi Ma'had</span>
+                      <h3 className="text-sm font-bold font-display text-[var(--color-primary)] flex items-center gap-2">
+                        <Wallet className="w-4 h-4 text-[var(--color-accent)]" />
+                        <span>Rekening Resmi Ma&apos;had</span>
                       </h3>
-                      <p className="text-xs text-slate-500 mt-0.5">
+                      <p className="text-xs text-[var(--color-muted)] mt-0.5">
                         Transfer pembayaran cicilan hanya ditujukan ke rekening resmi berikut:
                       </p>
                     </div>
 
                     {/* Bank 1: BSI */}
-                    <div className="p-4 bg-emerald-50/70 border border-emerald-200 rounded-none space-y-2">
-                      <div className="flex items-center justify-between">
+                    <div className="p-4 bg-[var(--color-canvas)] border border-[var(--color-rule)] space-y-2.5">
+                      <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <span className="font-bold text-xs text-emerald-950 px-2 py-0.5 rounded bg-emerald-200/80">
+                          <span className="font-bold text-[11px] text-[var(--color-navy)] px-2 py-0.5 bg-[var(--color-navy-soft)]">
                             BSI
                           </span>
-                          <span className="text-xs font-semibold text-slate-800">
+                          <span className="text-xs font-semibold text-[var(--color-primary)]">
                             Bank Syariah Indonesia
                           </span>
                         </div>
-                        <span className="text-[10px] font-mono text-slate-500">Kode: 451</span>
+                        <span className="text-[11px] font-mono text-[var(--color-muted)]">Kode: 451</span>
                       </div>
-                      <div className="flex items-center justify-between bg-white px-3 py-2 rounded-none border border-emerald-200">
+                      <div className="flex items-center justify-between bg-[var(--color-card)] px-3.5 py-2.5 border border-[var(--color-rule)]">
                         <div>
-                          <p className="text-[10px] text-slate-400 font-medium">Nomor Rekening</p>
-                          <p className="text-sm font-mono font-bold text-slate-900 tracking-wider">
+                          <p className="text-[11px] text-[var(--color-muted)] font-medium">Nomor Rekening</p>
+                          <p className="text-sm font-mono font-bold text-[var(--color-primary)] tracking-wider tabular-nums">
                             7198234551
                           </p>
                         </div>
                         <button
                           type="button"
                           onClick={() => handleCopyText('7198234551', 'No. Rekening BSI')}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded bg-emerald-800 text-white hover:bg-[var(--color-accent)] transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold atelier-btn-outline cursor-pointer"
                         >
-                          <Copy className="w-3 h-3" />
+                          <Copy className="w-3.5 h-3.5" />
                           <span>Salin</span>
                         </button>
                       </div>
-                      <p className="text-[11px] text-slate-600">
-                        Atas Nama: <strong className="text-slate-900">Ma'had Tadribul Lughah Al-Bayan</strong>
+                      <p className="text-xs text-[var(--color-secondary)]">
+                        Atas Nama: <strong className="text-[var(--color-primary)]">Ma&apos;had Tadribul Lughah Al-Bayan</strong>
                       </p>
                     </div>
 
                     {/* Bank 2: BCA */}
-                    <div className="p-4 bg-slate-50 border border-[var(--color-rule)] rounded-none space-y-2">
-                      <div className="flex items-center justify-between">
+                    <div className="p-4 bg-[var(--color-canvas)] border border-[var(--color-rule)] space-y-2.5">
+                      <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <span className="font-bold text-xs text-blue-900 px-2 py-0.5 rounded bg-blue-100">
+                          <span className="font-bold text-[11px] text-[var(--color-accent)] px-2 py-0.5 bg-[var(--color-accent-soft)]">
                             BCA
                           </span>
-                          <span className="text-xs font-semibold text-slate-800">
+                          <span className="text-xs font-semibold text-[var(--color-primary)]">
                             Bank Central Asia
                           </span>
                         </div>
-                        <span className="text-[10px] font-mono text-slate-500">Kode: 014</span>
+                        <span className="text-[11px] font-mono text-[var(--color-muted)]">Kode: 014</span>
                       </div>
-                      <div className="flex items-center justify-between bg-white px-3 py-2 rounded-none border border-[var(--color-rule)]">
+                      <div className="flex items-center justify-between bg-[var(--color-card)] px-3.5 py-2.5 border border-[var(--color-rule)]">
                         <div>
-                          <p className="text-[10px] text-slate-400 font-medium">Nomor Rekening</p>
-                          <p className="text-sm font-mono font-bold text-slate-900 tracking-wider">
+                          <p className="text-[11px] text-[var(--color-muted)] font-medium">Nomor Rekening</p>
+                          <p className="text-sm font-mono font-bold text-[var(--color-primary)] tracking-wider tabular-nums">
                             8410294821
                           </p>
                         </div>
                         <button
                           type="button"
                           onClick={() => handleCopyText('8410294821', 'No. Rekening BCA')}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded bg-slate-800 text-white hover:bg-[var(--color-obsidian)] transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold atelier-btn-outline cursor-pointer"
                         >
-                          <Copy className="w-3 h-3" />
+                          <Copy className="w-3.5 h-3.5" />
                           <span>Salin</span>
                         </button>
                       </div>
-                      <p className="text-[11px] text-slate-600">
-                        Atas Nama: <strong className="text-slate-900">Tadribul Lughah Al-Bayan</strong>
+                      <p className="text-xs text-[var(--color-secondary)]">
+                        Atas Nama: <strong className="text-[var(--color-primary)]">Tadribul Lughah Al-Bayan</strong>
                       </p>
                     </div>
-                  </div>
+                  </section>
 
                   {/* Panduan Konfirmasi */}
-                  <div className="bg-white border border-[var(--color-rule)] rounded-none p-6 space-y-4">
-                    <h3 className="text-sm font-bold text-slate-900">
-                      Cara Konfirmasi Setelah Transfer:
+                  <section className="bg-[var(--color-card)] border border-[var(--color-rule)] p-6 space-y-4">
+                    <h3 className="text-sm font-bold font-display text-[var(--color-primary)]">
+                      Cara Konfirmasi Setelah Transfer
                     </h3>
-                    <ol className="text-xs text-slate-600 space-y-2.5 list-decimal pl-4">
+                    <ol className="text-xs text-[var(--color-secondary)] space-y-2.5 list-decimal pl-4 leading-relaxed">
                       <li>
-                        Transfer nominal cicilan (sebesar <strong className="text-slate-900">{formatIDR(monthlyInstallment)}</strong>) ke rekening BSI atau BCA di atas.
+                        Transfer nominal cicilan (sebesar <strong className="text-[var(--color-primary)]">{formatIDR(monthlyInstallment)}</strong>) ke rekening BSI atau BCA di atas.
                       </li>
                       <li>
-                        Simpan bukti transfer (struk ATM, screenshot m-banking, atau mutasi).
+                        Simpan bukti transfer (struk ATM, tangkapan layar m-banking, atau mutasi).
                       </li>
                       <li>
-                        Klik tombol hijau <strong>"Konfirmasi via WhatsApp"</strong> di bawah ini atau kirim manual ke nomor resmi <strong className="text-slate-900">+62 812-8841-9023</strong>.
+                        Klik tombol <strong className="text-[var(--color-primary)]">&ldquo;Kirim Bukti Pembayaran ke WhatsApp Admin&rdquo;</strong> di bawah ini atau kirim manual ke nomor resmi <strong className="text-[var(--color-primary)]">+62 812-8841-9023</strong>.
                       </li>
                       <li>
-                        Sertakan foto bukti transfer dan nomor registrasi Anda: <strong className="font-mono text-emerald-800">{currentRegistration.registrationNumber}</strong>.
+                        Sertakan foto bukti transfer dan nomor registrasi Anda: <strong className="font-mono text-[var(--color-accent)]">{currentRegistration.registrationNumber}</strong>.
                       </li>
                       <li>
-                        Bagian keuangan Ma'had akan memperbarui data cicilan Anda di portal ini dalam waktu maksimal 1x24 jam kerja.
+                        Bagian keuangan Ma&apos;had akan memperbarui data cicilan Anda di portal ini maksimal 1×24 jam kerja.
                       </li>
                     </ol>
 
@@ -4534,12 +4557,12 @@ export default function StudentPortalApp() {
                       href={getConfirmationWaUrl(remainingTuition > 0 ? monthlyInstallment : totalTuition)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-emerald-800 hover:bg-[var(--color-accent)] rounded-none transition-colors shadow-sm"
+                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold atelier-btn-accent"
                     >
                       <MessageCircle className="w-4 h-4" />
                       <span>Kirim Bukti Pembayaran ke WhatsApp Admin</span>
                     </a>
-                  </div>
+                  </section>
                 </div>
               </div>
             </div>
@@ -4549,63 +4572,72 @@ export default function StudentPortalApp() {
               TAB 3: KARTU TANDA PELAJAR & PENGATURAN AKUN
              ===================================================================== */}
           {activeTab === 'akun' && (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
               {/* Digital Student ID Card */}
-              <div className="lg:col-span-7 bg-white border border-[var(--color-rule)] rounded-none p-6 sm:p-8 space-y-6">
-                <div className="flex items-center justify-between pb-4 border-b border-[var(--color-rule)]">
-                  <div>
-                    <p className="text-xs font-mono text-emerald-800 font-semibold">
+              <section className="lg:col-span-7 bg-[var(--color-card)] border border-[var(--color-rule)] border-t-[3px] border-t-[var(--color-navy)] p-6 sm:p-8 space-y-6">
+                <div className="flex items-start justify-between gap-4 pb-4 border-b border-[var(--color-rule)]">
+                  <div className="space-y-1">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-accent)]">
                       DOKUMEN AKADEMIK RESMI
                     </p>
-                    <h2 className="text-xl font-bold text-slate-900 mt-0.5">
+                    <h2 className="text-xl font-bold font-display text-[var(--color-primary)]">
                       Kartu Tanda Pelajar Tadribul Lughah
                     </h2>
                   </div>
-                  <BookOpen className="w-5 h-5 text-emerald-800" />
+                  <GraduationCap className="w-5 h-5 text-[var(--color-accent)] shrink-0 mt-1" />
                 </div>
 
-                <div className="p-6 rounded-none bg-[var(--color-obsidian)] text-white space-y-5 border border-slate-800">
-                  <div className="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
-                    <div>
-                      <p className="text-xs font-mono text-emerald-400">
-                        PROGRAM PEMBELAJARAN BAHASA ARAB TADRIBUL LUGHAH
+                {/* Dignified Calm Navy Signature Credential Card */}
+                <div className="p-6 sm:p-7 atelier-obsidian border-t-[3px] border-t-[#DFBE7D] space-y-5">
+                  <div className="space-y-2 border-b border-white/15 pb-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#DFBE7D]">
+                        MA&apos;HAD TADRIBUL LUGHAH · KARTU PELAJAR
                       </p>
-                      <h3 className="text-lg font-bold text-white font-display mt-1">
-                        {studentRegistration.fullName}
-                      </h3>
-                      <p className="text-xs font-mono text-slate-300 mt-0.5">
-                        {studentAccount.email} · {formatWhatsAppNumber(studentAccount.whatsapp) || studentAccount.whatsapp}
-                      </p>
+                      <span className="px-2.5 py-0.5 bg-white/10 text-[var(--color-on-obsidian)] font-mono text-xs font-semibold shrink-0 tabular-nums">
+                        {currentRegistration.registrationNumber}
+                      </span>
                     </div>
-                    <span className="px-3 py-1 rounded-md bg-[var(--color-accent)] text-emerald-200 font-mono text-xs font-semibold shrink-0">
-                      {studentRegistration.registrationNumber}
-                    </span>
+                    <h3 className="text-xl font-bold text-[var(--color-on-obsidian)] font-display">
+                      {currentRegistration.fullName}
+                    </h3>
+                    <p className="text-xs font-mono text-[var(--color-on-obsidian-muted)] break-all">
+                      {studentAccount.email} · {formatWhatsAppNumber(studentAccount.whatsapp) || studentAccount.whatsapp}
+                    </p>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                     <div>
-                      <p className="text-slate-400">Level Terdaftar</p>
-                      <p className="font-semibold text-white mt-0.5">
-                        {enrolledProgram.categoryLabel}
+                      <p className="text-[11px] uppercase tracking-[0.08em] text-[var(--color-on-obsidian-muted)]">
+                        Level Terdaftar
+                      </p>
+                      <p className="font-semibold text-[var(--color-on-obsidian)] mt-1">
+                        {enrolledProgram.categoryLabel} · {activeBatchLabel}
                       </p>
                     </div>
                     <div>
-                      <p className="text-slate-400">Jadwal Kelas Malam Online</p>
-                      <p className="font-mono font-semibold text-emerald-300 mt-0.5">
+                      <p className="text-[11px] uppercase tracking-[0.08em] text-[var(--color-on-obsidian-muted)]">
+                        Jadwal Kelas Malam Online
+                      </p>
+                      <p className="font-mono font-semibold text-[#DFBE7D] mt-1">
                         {enrolledSchedule.days} ({enrolledSchedule.timeWIB})
                       </p>
                     </div>
                     <div>
-                      <p className="text-slate-400">Profesi & Domisili</p>
-                      <p className="text-white mt-0.5">
-                        {studentRegistration.occupation} — {studentRegistration.city}
+                      <p className="text-[11px] uppercase tracking-[0.08em] text-[var(--color-on-obsidian-muted)]">
+                        Profesi &amp; Domisili
+                      </p>
+                      <p className="text-[var(--color-on-obsidian)] mt-1">
+                        {currentRegistration.occupation} — {currentRegistration.city}
                       </p>
                     </div>
                     <div>
-                      <p className="text-slate-400">Status Pembayaran</p>
-                      <p className="text-emerald-300 font-semibold mt-0.5">
+                      <p className="text-[11px] uppercase tracking-[0.08em] text-[var(--color-on-obsidian-muted)]">
+                        Status Pembayaran
+                      </p>
+                      <p className="text-[#DFBE7D] font-semibold mt-1">
                         {isTuitionFullyPaid
-                          ? '✓ Lunas Penuh (6/6)'
+                          ? 'Lunas Penuh (6/6)'
                           : paidInstallmentsCount > 0
                             ? `Cicilan ${paidInstallmentsCount}/6 Lunas`
                             : 'Belum Lunas (Bulan 1)'}
@@ -4618,7 +4650,7 @@ export default function StudentPortalApp() {
                   <button
                     type="button"
                     onClick={handleDownloadStudentCard}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-white bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] rounded-none transition-colors"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold atelier-btn-accent cursor-pointer"
                   >
                     <Download className="w-4 h-4" />
                     <span>Unduh Kartu Pelajar (.TXT)</span>
@@ -4626,34 +4658,34 @@ export default function StudentPortalApp() {
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-none transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold atelier-btn-outline cursor-pointer"
                   >
                     <Printer className="w-4 h-4" />
                     <span>Cetak Kartu Pelajar</span>
                   </button>
                 </div>
-              </div>
+              </section>
 
               {/* Account Security & Password Settings */}
-              <div className="lg:col-span-5 bg-white border border-[var(--color-rule)] rounded-none p-6 sm:p-8 space-y-5">
-                <div className="flex items-center gap-2.5 pb-4 border-b border-[var(--color-rule)]">
-                  <KeyRound className="w-5 h-5 text-emerald-800 shrink-0" />
+              <section className="lg:col-span-5 bg-[var(--color-card)] border border-[var(--color-rule)] border-t-2 border-t-[var(--color-accent)] p-6 sm:p-8 space-y-5">
+                <div className="flex items-start gap-3 pb-4 border-b border-[var(--color-rule)]">
+                  <KeyRound className="w-5 h-5 text-[var(--color-accent)] shrink-0 mt-0.5" />
                   <div>
-                    <h3 className="text-base font-bold text-slate-900">
+                    <h3 className="text-base font-bold font-display text-[var(--color-primary)]">
                       Keamanan Akun Pelajar
                     </h3>
-                    <p className="text-xs text-slate-500">
-                      Perbarui kata sandi untuk akses halaman pelajar.html
+                    <p className="text-xs text-[var(--color-muted)] mt-0.5">
+                      Perbarui kata sandi untuk akses Portal Pelajar Tadribul Lughah
                     </p>
                   </div>
                 </div>
 
                 {passwordBanner && (
                   <div
-                    className={`p-3.5 rounded-none text-xs font-medium border ${
+                    className={`p-3.5 text-xs font-medium border border-[var(--color-rule)] border-l-[3px] ${
                       passwordBanner.type === 'success'
-                        ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
-                        : 'bg-rose-50 border-rose-200 text-rose-900'
+                        ? 'bg-[var(--color-success-soft)] border-l-[var(--color-success)] text-[var(--color-primary)]'
+                        : 'bg-[var(--color-danger-soft)] border-l-[var(--color-danger)] text-[var(--color-danger)]'
                     }`}
                   >
                     {passwordBanner.text}
@@ -4662,21 +4694,21 @@ export default function StudentPortalApp() {
 
                 <form onSubmit={handleUpdatePassword} className="space-y-4">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-700 mb-1">
+                    <label className="block text-xs font-semibold text-[var(--color-secondary)] mb-1.5">
                       Email / Nomor Registrasi Akun
                     </label>
                     <input
                       type="text"
                       disabled
-                      value={`${studentAccount.email} (${studentRegistration.registrationNumber})`}
-                      className="w-full px-3.5 py-2 text-xs font-mono bg-slate-100 text-slate-600 border border-[var(--color-rule)] rounded-none"
+                      value={`${studentAccount.email} (${currentRegistration.registrationNumber})`}
+                      className="w-full px-3.5 py-2.5 text-xs font-mono bg-[var(--color-elevated)] text-[var(--color-muted)] border border-[var(--color-rule)]"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="new-student-pass"
-                      className="block text-xs font-semibold text-slate-800 mb-1"
+                      className="block text-xs font-semibold text-[var(--color-primary)] mb-1.5"
                     >
                       Kata Sandi Baru (Minimal 6 Karakter) *
                     </label>
@@ -4687,14 +4719,14 @@ export default function StudentPortalApp() {
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
                       placeholder="Masukkan kata sandi baru"
-                      className="w-full px-3.5 py-2.5 text-sm bg-white border border-[var(--color-strong)] rounded-none focus:outline-none focus:border-emerald-800"
+                      className="w-full px-3.5 py-2.5 text-sm bg-[var(--color-canvas)] text-[var(--color-primary)] border border-[var(--color-strong)] focus:outline-none focus:border-[var(--color-navy)]"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="confirm-student-pass"
-                      className="block text-xs font-semibold text-slate-800 mb-1"
+                      className="block text-xs font-semibold text-[var(--color-primary)] mb-1.5"
                     >
                       Ulangi Kata Sandi Baru *
                     </label>
@@ -4705,20 +4737,28 @@ export default function StudentPortalApp() {
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="Ketik ulang kata sandi baru"
-                      className="w-full px-3.5 py-2.5 text-sm bg-white border border-[var(--color-strong)] rounded-none focus:outline-none focus:border-emerald-800"
+                      className="w-full px-3.5 py-2.5 text-sm bg-[var(--color-canvas)] text-[var(--color-primary)] border border-[var(--color-strong)] focus:outline-none focus:border-[var(--color-navy)]"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-semibold text-white bg-[var(--color-obsidian)] hover:bg-slate-800 rounded-none transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-semibold atelier-btn-obsidian cursor-pointer"
                   >
                     Simpan Kata Sandi Akun Pelajar
                   </button>
                 </form>
-              </div>
+              </section>
             </div>
           )}
+
+          {/* Minimal Architectural Footer */}
+          <footer className="pt-6 border-t border-[var(--color-rule)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-[var(--color-muted)]">
+            <span>Portal Akademik Tadribul Lughah · Ma&apos;had Al-Bayan</span>
+            <span className="font-mono">
+              {enrolledProgram.code} · {activeBatchLabel} · {currentRegistration.registrationNumber}
+            </span>
+          </footer>
           </div>
         </div>
       </div>

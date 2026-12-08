@@ -29,37 +29,39 @@ class PelajarErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#FBF9F5] flex flex-col items-center justify-center p-6 text-slate-800">
-          <div className="max-w-md w-full bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4 text-center">
-            <div className="w-12 h-12 bg-amber-100 text-amber-800 rounded-xl flex items-center justify-center mx-auto text-xl font-bold">
-              ⚠️
+        <div className="min-h-screen bg-[var(--color-canvas)] flex flex-col items-center justify-center p-6 text-[var(--color-primary)]">
+          <div className="max-w-md w-full bg-[var(--color-card)] p-7 border border-[var(--color-rule)] border-t-[3px] border-t-[var(--color-navy)] space-y-5 text-center">
+            <div className="space-y-2">
+              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-accent)]">
+                SINKRONISASI PORTAL PELAJAR
+              </p>
+              <h2 className="text-lg font-bold font-display text-[var(--color-primary)]">
+                Portal Pelajar Tadribul Lughah
+              </h2>
+              <p className="text-xs text-[var(--color-secondary)] leading-relaxed">
+                Terjadi gangguan sementara saat memuat data akun. Silakan muat ulang halaman untuk melanjutkan.
+              </p>
             </div>
-            <h2 className="text-base font-bold text-slate-900">
-              Portal Pelajar Tadribul Lughah
-            </h2>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Sedang memperbarui sinkronisasi akun. Silakan klik tombol di bawah untuk memuat portal pelajar.
-            </p>
             {this.state.error?.message && (
-              <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg text-left font-mono text-[11px] text-slate-600 overflow-x-auto">
+              <div className="p-3 bg-[var(--color-elevated)] border border-[var(--color-rule)] text-left font-mono text-[11px] text-[var(--color-secondary)] overflow-x-auto">
                 {this.state.error.message}
               </div>
             )}
-            <div className="flex flex-col gap-2 pt-2">
+            <div className="flex flex-col gap-2.5 pt-1">
               <button
                 type="button"
                 onClick={() => {
                   window.location.reload();
                 }}
-                className="w-full py-2.5 px-4 bg-emerald-900 text-white rounded-lg text-xs font-semibold hover:bg-emerald-800 transition-colors cursor-pointer"
+                className="w-full py-2.5 px-4 atelier-btn-accent text-xs font-semibold cursor-pointer"
               >
-                Muat Ulang Halaman (Refresh)
+                Muat Ulang Halaman
               </button>
               <a
                 href="./login.html?role=pelajar"
-                className="w-full py-2 px-4 bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-lg text-xs font-semibold transition-colors"
+                className="w-full py-2.5 px-4 atelier-btn-outline text-xs font-semibold text-center"
               >
-                Kembali ke Halaman Login (login.html)
+                Kembali ke Halaman Login
               </a>
             </div>
           </div>
