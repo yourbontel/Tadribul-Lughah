@@ -1,6 +1,6 @@
-import heroLibraryAsset from '../assets/images/hero_arabic_academy_1794208634346.jpg';
-import turatsImageAsset from '../assets/images/program_classical_turats_1794208633759.jpg';
-import hiwarImageAsset from '../assets/images/program_modern_hiwar_1794208635088.jpg';
+import heroLibraryAsset from '../assets/images/hero_arabic_academy_opt.jpg';
+import turatsImageAsset from '../assets/images/program_classical_turats_opt.jpg';
+import hiwarImageAsset from '../assets/images/program_modern_hiwar_opt.jpg';
 
 export interface ProgramTrack {
   id: string;

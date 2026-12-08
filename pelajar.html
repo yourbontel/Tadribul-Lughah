@@ -11,9 +11,7 @@
     <script>
       (function () {
         try {
-          if (localStorage.getItem('tl_theme_mode_v1') === 'Dark') {
-            document.documentElement.setAttribute('data-theme', 'Dark');
-          }
+          document.documentElement.setAttribute('data-theme', localStorage.getItem('tl_theme_mode_v1') === 'Dark' ? 'Dark' : 'Light');
         } catch (e) {}
       })();
     </script>

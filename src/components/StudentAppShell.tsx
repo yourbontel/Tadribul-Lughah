@@ -112,7 +112,7 @@ export const StudentAppShell: React.FC<StudentAppShellProps> = ({
         >
           <a
             href="./pelajar.html"
-            className="min-w-0 focus:outline-none"
+            className="min-w-0"
             title="Portal Pelajar Tadribul Lughah"
           >
             <BrandLogo

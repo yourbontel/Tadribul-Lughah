@@ -34,12 +34,17 @@
     color-scheme: dark;
   }
 
+  html.theme-switching *,
+  html.theme-switching *::before,
+  html.theme-switching *::after {
+    transition: none !important;
+  }
+
   body {
     font-family: var(--font-sans);
     background-color: var(--color-canvas);
     color: var(--color-primary);
     font-feature-settings: "ss01" 1, "cv01" 1;
-    transition: background-color 160ms ease, color 160ms ease;
   }
 
   h1, h2, h3, .font-display {
@@ -51,10 +56,24 @@
     color: inherit;
   }
 
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
   .font-mono,
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 .font-arabic {
@@ -300,6 +319,15 @@
   background-color: var(--color-accent-hover);
 }
 
+/* Guarantee WCAG AAA dark ink on pale Sand Ochre (#DFBE7D) filled badges/buttons in Dark Mode */
+[data-theme="Dark"] .bg-\[var\(--color-accent\)\] {
+  color: #101722 !important;
+}
+
+[data-theme="Dark"] .bg-\[var\(--color-accent\)\] * {
+  color: inherit !important;
+}
+
 [data-theme="Dark"] .atelier-btn-obsidian {
   background-color: #274060;
   color: #F1F4F8;
@@ -307,6 +335,17 @@
 
 [data-theme="Dark"] .atelier-btn-obsidian:hover {
   background-color: #325178;
+}
+
+[data-theme="Dark"] .atelier-btn-outline {
+  color: var(--color-primary);
+  border-color: var(--color-strong);
+}
+
+[data-theme="Dark"] .atelier-btn-outline:hover {
+  background-color: var(--color-elevated);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
 }
 
 /* Mobile bottom navigation safe-area padding helper */

@@ -18,11 +18,21 @@ export function getStoredThemeMode(): ThemeMode {
 
 export function applyThemeMode(mode: ThemeMode): void {
   if (typeof document === 'undefined') return;
-  if (mode === 'Dark') {
-    document.documentElement.setAttribute('data-theme', 'Dark');
-  } else {
-    document.documentElement.removeAttribute('data-theme');
-  }
+  const root = document.documentElement;
+
+  // Suppress transitions for 1 paint frame to prevent Chromium stale/mid-transition
+  // custom-property colors on <button> elements when toggling Light <-> Dark.
+  root.classList.add('theme-switching');
+  root.setAttribute('data-theme', mode);
+
+  // Force synchronous style recalculation & repaint before restoring transitions
+  void root.offsetHeight;
+  window.requestAnimationFrame(() => {
+    window.requestAnimationFrame(() => {
+      root.classList.remove('theme-switching');
+    });
+  });
+
   try {
     window.localStorage.setItem(THEME_STORAGE_KEY, mode);
   } catch {
@@ -35,6 +45,12 @@ export function useThemeMode() {
   const [mode, setMode] = useState<ThemeMode>(() => getStoredThemeMode());
 
   useEffect(() => {
+    // Ensure html[data-theme] is always explicitly populated ("Light" or "Dark")
+    const current = getStoredThemeMode();
+    if (document.documentElement.getAttribute('data-theme') !== current) {
+      document.documentElement.setAttribute('data-theme', current);
+    }
+
     const sync = () => setMode(getStoredThemeMode());
     const onCustom = (e: Event) => {
       const custom = e as CustomEvent<ThemeMode>;

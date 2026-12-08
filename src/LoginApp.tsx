@@ -244,18 +244,23 @@ export default function LoginApp() {
   return (
     <div className="min-h-screen flex flex-col bg-[var(--color-canvas)] text-[var(--color-primary)]">
       {/* Top Architectural Bar */}
-      <header className="sticky top-0 z-30 h-[60px] bg-[var(--color-card)] border-b border-[var(--color-rule)] px-5 sm:px-8 lg:px-12 flex items-center justify-between gap-4">
-        <a href="./index.html" className="shrink-0">
+      <header className="sticky top-0 z-30 h-[60px] bg-[var(--color-card)] border-b border-[var(--color-rule)] px-4 sm:px-8 lg:px-12 flex items-center justify-between gap-2 sm:gap-4">
+        <a href="./index.html" className="min-w-0 shrink">
           <BrandLogo size="sm" />
         </a>
 
-        <div className="flex items-center gap-3 shrink-0">
-          <ThemeToggle variant="text" />
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="hidden sm:block">
+            <ThemeToggle variant="text" />
+          </div>
+          <div className="sm:hidden">
+            <ThemeToggle variant="compact" />
+          </div>
           <a
             href="./index.html"
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold border border-[var(--color-rule)] bg-[var(--color-card)] text-[var(--color-primary)] hover:border-[var(--color-primary)] transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 h-9 sm:h-auto sm:py-1.5 text-xs font-semibold border border-[var(--color-rule)] bg-[var(--color-card)] text-[var(--color-primary)] hover:border-[var(--color-primary)] transition-colors whitespace-nowrap"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
+            <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
             <span className="hidden sm:inline">Kembali ke Beranda</span>
             <span className="sm:hidden">Beranda</span>
           </a>
@@ -302,6 +307,8 @@ export default function LoginApp() {
               <img
                 src={TURATS_IMAGE_PATH}
                 alt="Kitab Klasik Bahasa Arab Tadribul Lughah"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover block"
               />
             </div>
@@ -405,7 +412,7 @@ export default function LoginApp() {
                           value={studentIdentifier}
                           onChange={(e) => setStudentIdentifier(e.target.value)}
                           placeholder="TL-2026-8419 atau email Anda"
-                          className="w-full h-11 px-3.5 text-sm bg-[var(--color-card)] text-[var(--color-primary)] border border-[var(--color-strong)] focus:outline-none focus:border-[var(--color-accent)]"
+                          className="w-full h-11 px-3.5 text-sm bg-[var(--color-card)] text-[var(--color-primary)] border border-[var(--color-strong)] focus:border-[var(--color-accent)]"
                         />
                       </div>
 
@@ -424,7 +431,7 @@ export default function LoginApp() {
                             value={studentPassword}
                             onChange={(e) => setStudentPassword(e.target.value)}
                             placeholder="Masukkan kata sandi akun pelajar"
-                            className="w-full h-11 px-3.5 pr-11 text-sm bg-[var(--color-card)] text-[var(--color-primary)] border border-[var(--color-strong)] focus:outline-none focus:border-[var(--color-accent)]"
+                            className="w-full h-11 px-3.5 pr-11 text-sm bg-[var(--color-card)] text-[var(--color-primary)] border border-[var(--color-strong)] focus:border-[var(--color-accent)]"
                           />
                           <button
                             type="button"
@@ -563,7 +570,7 @@ export default function LoginApp() {
                           value={emailInput}
                           onChange={(e) => setEmailInput(e.target.value)}
                           placeholder="Masukkan email Superadmin"
-                          className="w-full h-11 px-3.5 text-sm bg-[var(--color-card)] text-[var(--color-primary)] border border-[var(--color-strong)] focus:outline-none focus:border-[var(--color-accent)]"
+                          className="w-full h-11 px-3.5 text-sm bg-[var(--color-card)] text-[var(--color-primary)] border border-[var(--color-strong)] focus:border-[var(--color-accent)]"
                         />
                       </div>
 
@@ -582,7 +589,7 @@ export default function LoginApp() {
                             value={passwordInput}
                             onChange={(e) => setPasswordInput(e.target.value)}
                             placeholder="••••••••"
-                            className="w-full h-11 px-3.5 pr-11 text-sm bg-[var(--color-card)] text-[var(--color-primary)] border border-[var(--color-strong)] focus:outline-none focus:border-[var(--color-accent)]"
+                            className="w-full h-11 px-3.5 pr-11 text-sm bg-[var(--color-card)] text-[var(--color-primary)] border border-[var(--color-strong)] focus:border-[var(--color-accent)]"
                           />
                           <button
                             type="button"

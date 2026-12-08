@@ -70,7 +70,7 @@ export const EnrollmentConfirmModal: React.FC<EnrollmentConfirmModalProps> = ({
         }
       }}
     >
-      <div className="bg-white border border-emerald-200 rounded-none max-w-lg w-full overflow-hidden shadow-none animate-in zoom-in-95 duration-150">
+      <div className="bg-[var(--color-card)] border border-[var(--color-navy)]/30 rounded-none max-w-lg w-full overflow-hidden shadow-none animate-in zoom-in-95 duration-150">
         {/* Modal Header */}
         <div className="p-5 bg-gradient-to-r from-emerald-950 to-emerald-900 text-white border-b border-emerald-800 flex items-start gap-3">
           <div className="w-10 h-10 rounded-none bg-emerald-800/80 border border-emerald-500/40 text-emerald-200 flex items-center justify-center shrink-0">
@@ -93,7 +93,7 @@ export const EnrollmentConfirmModal: React.FC<EnrollmentConfirmModalProps> = ({
             type="button"
             disabled={isSubmitting}
             onClick={onCancel}
-            className="p-1 text-emerald-200 hover:text-white hover:bg-white/10 rounded-none transition-colors cursor-pointer disabled:opacity-50"
+            className="p-1 text-emerald-200 hover:text-white hover:bg-[var(--color-card)]/10 rounded-none transition-colors cursor-pointer disabled:opacity-50"
             title="Tutup & Periksa Kembali"
           >
             <X className="w-4 h-4" />
@@ -101,35 +101,35 @@ export const EnrollmentConfirmModal: React.FC<EnrollmentConfirmModalProps> = ({
         </div>
 
         {/* Summary Content */}
-        <div className="p-5 space-y-4 text-xs text-slate-700">
-          <div className="p-4 bg-slate-50 border border-[var(--color-rule)] rounded-none space-y-2.5">
+        <div className="p-5 space-y-4 text-xs text-[var(--color-secondary)]">
+          <div className="p-4 bg-[var(--color-elevated)] border border-[var(--color-rule)] rounded-none space-y-2.5">
             <div className="flex items-start justify-between gap-3">
-              <span className="text-slate-500 shrink-0">Nama Peserta</span>
-              <span className="font-bold text-slate-900 text-right">{studentName}</span>
+              <span className="text-[var(--color-muted)] shrink-0">Nama Peserta</span>
+              <span className="font-bold text-[var(--color-primary)] text-right">{studentName}</span>
             </div>
             <div className="flex items-start justify-between gap-3">
-              <span className="text-slate-500 shrink-0">Email / WhatsApp</span>
-              <span className="font-mono text-slate-800 text-right break-all">
+              <span className="text-[var(--color-muted)] shrink-0">Email / WhatsApp</span>
+              <span className="font-mono text-[var(--color-primary)] text-right break-all">
                 {studentEmail} · {formattedWa}
               </span>
             </div>
 
             <div className="border-t border-[var(--color-rule)] pt-2.5 flex items-start justify-between gap-3">
-              <span className="text-slate-500 shrink-0">Program / Level</span>
-              <span className="font-bold text-slate-900 text-right">{program.title}</span>
+              <span className="text-[var(--color-muted)] shrink-0">Program / Level</span>
+              <span className="font-bold text-[var(--color-primary)] text-right">{program.title}</span>
             </div>
 
             <div className="flex items-center justify-between gap-3">
-              <span className="text-slate-500 shrink-0">Angkatan</span>
-              <span className="inline-flex items-center gap-1 font-bold text-emerald-950 bg-emerald-100 px-2.5 py-0.5 rounded-md border border-emerald-300">
+              <span className="text-[var(--color-muted)] shrink-0">Angkatan</span>
+              <span className="inline-flex items-center gap-1 font-bold text-[var(--color-navy)] bg-[var(--color-navy-soft)] px-2.5 py-0.5 rounded-none border border-[var(--color-navy)]/30">
                 <GraduationCap className="w-3.5 h-3.5 text-[var(--color-accent)]" />
                 <span>{angkatan}</span>
               </span>
             </div>
 
             <div className="flex items-start justify-between gap-3">
-              <span className="text-slate-500 shrink-0">Jadwal Kelas</span>
-              <span className="font-medium text-slate-900 text-right inline-flex items-center gap-1 justify-end">
+              <span className="text-[var(--color-muted)] shrink-0">Jadwal Kelas</span>
+              <span className="font-medium text-[var(--color-primary)] text-right inline-flex items-center gap-1 justify-end">
                 <Clock className="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" />
                 <span>
                   {schedule.batchCode} · Hari {schedule.days} ({schedule.timeWIB})
@@ -138,8 +138,8 @@ export const EnrollmentConfirmModal: React.FC<EnrollmentConfirmModalProps> = ({
             </div>
 
             <div className="flex items-center justify-between gap-3">
-              <span className="text-slate-500 shrink-0">Mulai Program</span>
-              <span className="font-mono font-semibold text-emerald-900 inline-flex items-center gap-1">
+              <span className="text-[var(--color-muted)] shrink-0">Mulai Program</span>
+              <span className="font-mono font-semibold text-[var(--color-navy)] inline-flex items-center gap-1">
                 <Calendar className="w-3.5 h-3.5 text-[var(--color-accent)]" />
                 <span>{schedule.startDate || program.startDate}</span>
               </span>
@@ -147,20 +147,20 @@ export const EnrollmentConfirmModal: React.FC<EnrollmentConfirmModalProps> = ({
 
             {learningGoal?.trim() && (
               <div className="flex items-start justify-between gap-3">
-                <span className="text-slate-500 shrink-0">Target Belajar</span>
-                <span className="text-slate-800 italic text-right">
+                <span className="text-[var(--color-muted)] shrink-0">Target Belajar</span>
+                <span className="text-[var(--color-primary)] italic text-right">
                   "{learningGoal.trim()}"
                 </span>
               </div>
             )}
 
             <div className="border-t border-[var(--color-rule)] pt-2.5 flex items-center justify-between gap-3">
-              <span className="font-semibold text-slate-900">Biaya Pendidikan</span>
+              <span className="font-semibold text-[var(--color-primary)]">Biaya Pendidikan</span>
               <div className="text-right">
-                <span className="font-mono font-bold text-emerald-900 text-sm">
+                <span className="font-mono font-bold text-[var(--color-navy)] text-sm">
                   {formatIDR(schedule.feeIDR ?? program.tuitionIDR)}
                 </span>
-                <span className="block text-[11px] font-mono text-slate-500">
+                <span className="block text-[11px] font-mono text-[var(--color-muted)]">
                   Cicilan 6x: {formatIDR(Math.round((schedule.feeIDR ?? program.tuitionIDR) / 6))}/bln
                 </span>
               </div>
@@ -176,12 +176,12 @@ export const EnrollmentConfirmModal: React.FC<EnrollmentConfirmModalProps> = ({
         </div>
 
         {/* Footer Actions */}
-        <div className="p-4 bg-slate-50 border-t border-[var(--color-rule)] flex items-center justify-end gap-2.5">
+        <div className="p-4 bg-[var(--color-elevated)] border-t border-[var(--color-rule)] flex items-center justify-end gap-2.5">
           <button
             type="button"
             disabled={isSubmitting}
             onClick={onCancel}
-            className="px-4 py-2 text-xs font-semibold text-slate-700 bg-white border border-[var(--color-strong)] hover:bg-slate-100 rounded-none transition-colors cursor-pointer disabled:opacity-50"
+            className="px-4 py-2 text-xs font-semibold text-[var(--color-secondary)] bg-[var(--color-card)] border border-[var(--color-strong)] hover:bg-[var(--color-elevated)] rounded-none transition-colors cursor-pointer disabled:opacity-50"
           >
             Periksa Kembali
           </button>
@@ -189,7 +189,7 @@ export const EnrollmentConfirmModal: React.FC<EnrollmentConfirmModalProps> = ({
             type="button"
             disabled={isSubmitting}
             onClick={onConfirm}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] rounded-none transition-colors cursor-pointer shadow-xs disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold atelier-btn-accent rounded-none transition-colors cursor-pointer  disabled:opacity-50"
           >
             <CheckCircle2 className="w-4 h-4" />
             <span>

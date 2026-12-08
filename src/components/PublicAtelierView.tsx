@@ -149,7 +149,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
               e.preventDefault();
               handleNavClick('beranda');
             }}
-            className="block focus:outline-none"
+            className="block"
           >
             <BrandLogo
               stacked
@@ -260,7 +260,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
         </div>
 
         {/* Mobile Quick Index Bar */}
-        <div className="border-t border-[var(--color-rule)] bg-[var(--color-canvas)] px-4 flex items-center gap-5 overflow-x-auto">
+        <div className="border-t border-[var(--color-rule)] bg-[var(--color-canvas)] px-4 flex items-center gap-5 overflow-x-auto no-scrollbar">
           {NAV_ITEMS.map((item) => {
             const isCurrent = activePage === item.id;
             return (
@@ -458,6 +458,8 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                   <img
                     src={HERO_IMAGE_PATH}
                     alt="Ruang Perpustakaan dan Kajian Bahasa Arab Tadribul Lughah"
+                    fetchPriority="high"
+                    decoding="async"
                     className="w-full h-full object-cover object-center block"
                   />
                 </div>
@@ -519,7 +521,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                       >
                         <div className="space-y-4">
                           <p
-                            className={`text-[11px] font-bold uppercase tracking-[0.13em] tabular-nums ${
+                            className={`text-[10px] font-bold uppercase tracking-[0.09em] tabular-nums whitespace-nowrap ${
                               isHighlighted
                                 ? 'text-[var(--color-accent)]'
                                 : 'text-[var(--color-navy)]'
@@ -585,6 +587,8 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                   <img
                     src={TURATS_IMAGE_PATH}
                     alt="Manuskrip dan Kitab Klasik Qawaid al-Lughah al-Arabiyyah"
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover block"
                   />
                 </div>
@@ -686,12 +690,12 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                 <div
                   role="tablist"
                   aria-label="Filter kategori kurikulum"
-                  className="inline-flex flex-wrap border border-[var(--color-rule)] bg-[var(--color-card)] self-start xl:self-auto"
+                  className="grid grid-cols-3 sm:inline-flex sm:flex-nowrap border border-[var(--color-rule)] bg-[var(--color-card)] w-full sm:w-auto self-start xl:self-auto shrink-0"
                 >
                   {[
-                    { id: 'all', label: 'Semua Level (1–4)' },
-                    { id: 'nahwu', label: 'Level 1–3: Nahwu' },
-                    { id: 'shorof', label: 'Level 4: Shorof' }
+                    { id: 'all', label: 'Semua (1–4)' },
+                    { id: 'nahwu', label: 'Nahwu 1–3' },
+                    { id: 'shorof', label: 'Shorof 4' }
                   ].map((tab, idx) => (
                     <button
                       key={tab.id}
@@ -703,11 +707,11 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                           tab.id as 'all' | 'nahwu' | 'shorof'
                         )
                       }
-                      className={`px-4 py-2.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                      className={`px-3 sm:px-4 py-2.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer text-center ${
                         idx > 0 ? 'border-l border-[var(--color-rule)]' : ''
                       } ${
                         programCategoryFilter === tab.id
-                          ? 'bg-[var(--color-obsidian)] text-[var(--color-on-obsidian)]'
+                          ? 'atelier-btn-accent'
                           : 'text-[var(--color-secondary)] hover:text-[var(--color-primary)] hover:bg-[var(--color-elevated)]'
                       }`}
                     >
@@ -752,6 +756,8 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                               <img
                                 src={prog.image}
                                 alt={prog.title}
+                                loading="lazy"
+                                decoding="async"
                                 referrerPolicy="no-referrer"
                                 onError={() =>
                                   setBrokenImages((prev) => ({
@@ -775,10 +781,10 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                             </dd>
                           </div>
                           <div className="py-2.5 flex justify-between gap-3">
-                            <dt className="text-[var(--color-muted)]">
+                            <dt className="text-[var(--color-muted)] shrink-0">
                               Jadwal Malam
                             </dt>
-                            <dd className="font-semibold text-[var(--color-primary)] tabular-nums text-right">
+                            <dd className="font-semibold text-[var(--color-primary)] tabular-nums text-right whitespace-nowrap">
                               {prog.scheduleDays} · {prog.scheduleTime}
                             </dd>
                           </div>
@@ -862,20 +868,20 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                               <div className="mt-4 border border-[var(--color-rule)]">
                                 {prog.levelNumber === 1 ? (
                                   <div className="overflow-x-auto max-h-[380px] overflow-y-auto">
-                                    <table className="w-full text-left border-collapse text-xs">
+                                    <table className="w-full text-left border-collapse text-[11px] sm:text-xs">
                                       <thead className="sticky top-0 bg-[var(--color-elevated)] border-b border-[var(--color-rule)] text-[10px] font-bold text-[var(--color-muted)] uppercase tracking-[0.12em]">
                                         <tr>
-                                          <th className="py-3 pl-4 pr-2 w-12">
+                                          <th className="hidden sm:table-cell py-3 pl-4 pr-2 w-12">
                                             No
                                           </th>
-                                          <th className="py-3 px-3 w-24">
+                                          <th className="py-3 pl-3 sm:pl-3 pr-2 w-20 sm:w-24">
                                             Pekan
                                           </th>
-                                          <th className="py-3 px-3">
-                                            Materi Level 1 (1 Pekan 1 Materi)
+                                          <th className="py-3 px-2 sm:px-3">
+                                            Materi Level 1
                                           </th>
-                                          <th className="py-3 pl-3 pr-4 text-right">
-                                            Istilah Kaidah
+                                          <th className="py-3 pl-2 pr-3 sm:pr-4 text-right">
+                                            Kaidah
                                           </th>
                                         </tr>
                                       </thead>
@@ -885,18 +891,18 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                                             key={row.code}
                                             className="hover:bg-[var(--color-canvas)] transition-colors"
                                           >
-                                            <td className="py-2.5 pl-4 pr-2 tabular-nums font-semibold text-[var(--color-muted)]">
+                                            <td className="hidden sm:table-cell py-2.5 pl-4 pr-2 tabular-nums font-semibold text-[var(--color-muted)]">
                                               {row.no}
                                             </td>
-                                            <td className="py-2.5 px-3 tabular-nums font-semibold text-[var(--color-accent)] whitespace-nowrap">
+                                            <td className="py-2.5 pl-3 pr-2 tabular-nums font-semibold text-[var(--color-accent)] whitespace-nowrap">
                                               {row.pekan}
                                             </td>
-                                            <td className="py-2.5 px-3 font-medium text-[var(--color-primary)]">
+                                            <td className="py-2.5 px-2 sm:px-3 font-medium text-[var(--color-primary)]">
                                               {row.title}
                                             </td>
                                             <td
                                               dir="rtl"
-                                              className="py-2.5 pl-3 pr-4 font-arabic text-base text-[var(--color-primary)] text-right whitespace-nowrap"
+                                              className="py-2.5 pl-2 pr-3 sm:pr-4 font-arabic text-sm sm:text-base text-[var(--color-primary)] text-right"
                                             >
                                               {row.arabicTerm}
                                             </td>
@@ -1026,7 +1032,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                 <div
                   role="tablist"
                   aria-label="Filter jadwal berdasarkan level"
-                  className="inline-flex flex-wrap border border-[var(--color-rule)] bg-[var(--color-card)] self-start xl:self-auto"
+                  className="grid grid-cols-2 sm:inline-flex sm:flex-nowrap border border-[var(--color-rule)] bg-[var(--color-card)] w-full sm:w-auto self-start xl:self-auto shrink-0"
                 >
                   {[
                     { id: 'all', label: `Semua (${openSchedules.length})` },
@@ -1044,11 +1050,15 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                           tab.id as 'all' | 'lv1' | 'lv2' | 'lv3-4'
                         )
                       }
-                      className={`px-4 py-2.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
-                        idx > 0 ? 'border-l border-[var(--color-rule)]' : ''
+                      className={`px-3 sm:px-4 py-2.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer text-center ${
+                        idx % 2 === 1 ? 'border-l border-[var(--color-rule)]' : ''
+                      } ${
+                        idx >= 2
+                          ? 'border-t sm:border-t-0 sm:border-l border-[var(--color-rule)]'
+                          : ''
                       } ${
                         scheduleLevelFilter === tab.id
-                          ? 'bg-[var(--color-obsidian)] text-[var(--color-on-obsidian)]'
+                          ? 'atelier-btn-accent'
                           : 'text-[var(--color-secondary)] hover:text-[var(--color-primary)] hover:bg-[var(--color-elevated)]'
                       }`}
                     >
@@ -1058,8 +1068,100 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                 </div>
               </div>
 
-              {/* Seamless Full-Width Schedule Table */}
-              <div className="overflow-x-auto bg-[var(--color-card)] border-b border-[var(--color-rule)]">
+              {/* Mobile Architectural Schedule Cards (< md: 0px horizontal overflow) */}
+              <div className="md:hidden divide-y divide-[var(--color-rule)] bg-[var(--color-card)] border-b border-[var(--color-rule)]">
+                {filteredSchedules.length === 0 ? (
+                  <p className="py-10 px-5 text-center text-sm text-[var(--color-muted)]">
+                    Belum ada jadwal kelas dengan pendaftaran terbuka pada
+                    kategori ini.
+                  </p>
+                ) : (
+                  filteredSchedules.map((sch) => {
+                    const remainingSeats = Math.max(
+                      0,
+                      sch.capacity - sch.enrolled
+                    );
+                    const isSelected = selectedScheduleId === sch.id;
+                    const isOpen = isScheduleRegistrationOpen(
+                      sch,
+                      programs.find((p) => p.id === sch.programId)
+                    );
+                    return (
+                      <div
+                        key={sch.id}
+                        className={`p-5 space-y-4 ${
+                          isSelected ? 'bg-[var(--color-accent-soft)]' : ''
+                        }`}
+                      >
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="space-y-0.5">
+                            <p className="text-[10px] font-bold uppercase tracking-[0.13em] text-[var(--color-accent)] tabular-nums">
+                              {sch.batchCode} · {sch.modeLabel}
+                            </p>
+                            <h2 className="font-display font-bold text-base text-[var(--color-primary)]">
+                              {sch.programName}
+                            </h2>
+                            <p className="text-xs text-[var(--color-muted)]">
+                              {sch.levelName} · Mulai {sch.startDate}
+                            </p>
+                          </div>
+                        </div>
+
+                        <dl className="grid grid-cols-2 gap-3 pt-3 border-t border-[var(--color-rule)] text-xs tabular-nums">
+                          <div>
+                            <dt className="text-[10px] uppercase tracking-[0.1em] text-[var(--color-muted)]">
+                              Hari &amp; Jam
+                            </dt>
+                            <dd className="font-semibold text-[var(--color-primary)] mt-0.5">
+                              {sch.days}
+                            </dd>
+                            <dd className="text-[var(--color-secondary)]">
+                              {sch.timeWIB}
+                            </dd>
+                          </div>
+                          <div>
+                            <dt className="text-[10px] uppercase tracking-[0.1em] text-[var(--color-muted)]">
+                              Kuota &amp; Pengajar
+                            </dt>
+                            <dd className="font-semibold text-[var(--color-primary)] mt-0.5">
+                              {remainingSeats} Kursi Tersisa ({sch.enrolled}/
+                              {sch.capacity})
+                            </dd>
+                            <dd className="text-[var(--color-secondary)] truncate">
+                              {sch.instructor}
+                            </dd>
+                          </div>
+                        </dl>
+
+                        {!isOpen ? (
+                          <span className="block text-center py-2.5 text-xs font-semibold bg-[var(--color-danger-soft)] text-[var(--color-danger)]">
+                            Pendaftaran Ditutup
+                          </span>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              handleChooseSchedule(sch.id, sch.programId)
+                            }
+                            className={`w-full py-2.5 text-xs font-semibold cursor-pointer ${
+                              isSelected
+                                ? 'atelier-btn-accent'
+                                : 'atelier-btn-obsidian'
+                            }`}
+                          >
+                            {isSelected
+                              ? 'Lanjut Daftar →'
+                              : 'Pilih & Daftar →'}
+                          </button>
+                        )}
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+
+              {/* Desktop Seamless Full-Width Schedule Table */}
+              <div className="hidden md:block overflow-x-auto bg-[var(--color-card)] border-b border-[var(--color-rule)]">
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="bg-[var(--color-elevated)] border-b border-[var(--color-rule)] text-[10px] font-bold text-[var(--color-muted)] uppercase tracking-[0.14em]">

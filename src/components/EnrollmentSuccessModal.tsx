@@ -59,19 +59,19 @@ export const EnrollmentSuccessModal: React.FC<EnrollmentSuccessModalProps> = ({
         }
       }}
     >
-      <div className="bg-white border border-emerald-200 rounded-none max-w-md w-full overflow-hidden shadow-none animate-in zoom-in-95 duration-150">
+      <div className="bg-[var(--color-card)] border border-[var(--color-navy)]/30 rounded-none max-w-md w-full overflow-hidden shadow-none animate-in zoom-in-95 duration-150">
         {/* Header */}
         <div className="p-6 bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-800 text-white relative text-center">
           <button
             type="button"
             onClick={onClose}
-            className="absolute top-4 right-4 p-1.5 text-emerald-200 hover:text-white hover:bg-white/10 rounded-none transition-colors cursor-pointer"
+            className="absolute top-4 right-4 p-1.5 text-emerald-200 hover:text-white hover:bg-[var(--color-card)]/10 rounded-none transition-colors cursor-pointer"
             title="Tutup"
           >
             <X className="w-4 h-4" />
           </button>
 
-          <div className="w-14 h-14 rounded-none bg-emerald-500/20 border border-emerald-400/40 text-[#DFBE7D] flex items-center justify-center mx-auto mb-3 shadow-inner">
+          <div className="w-14 h-14 rounded-none bg-emerald-500/20 border border-[var(--color-navy)]/30/40 text-[#DFBE7D] flex items-center justify-center mx-auto mb-3 shadow-inner">
             <CheckCircle2 className="w-8 h-8" />
           </div>
 
@@ -96,42 +96,42 @@ export const EnrollmentSuccessModal: React.FC<EnrollmentSuccessModalProps> = ({
         </div>
 
         {/* Details */}
-        <div className="p-5 space-y-4 text-xs text-slate-700">
-          <div className="p-4 bg-emerald-50/70 border border-emerald-200 rounded-none space-y-2.5">
+        <div className="p-5 space-y-4 text-xs text-[var(--color-secondary)]">
+          <div className="p-4 bg-[var(--color-navy-soft)]/70 border border-[var(--color-navy)]/30 rounded-none space-y-2.5">
             <div className="flex items-center justify-between gap-3">
-              <span className="text-slate-500">Nomor Registrasi</span>
-              <span className="font-mono font-bold text-emerald-900 bg-white px-2.5 py-0.5 rounded border border-emerald-200">
+              <span className="text-[var(--color-muted)]">Nomor Registrasi</span>
+              <span className="font-mono font-bold text-[var(--color-navy)] bg-[var(--color-card)] px-2.5 py-0.5 rounded border border-[var(--color-navy)]/30">
                 {success.registrationNumber}
               </span>
             </div>
 
-            <div className="flex items-start justify-between gap-3 pt-2 border-t border-emerald-200/70">
-              <span className="text-slate-500 shrink-0">Level Program</span>
-              <span className="font-bold text-slate-900 text-right">
+            <div className="flex items-start justify-between gap-3 pt-2 border-t border-[var(--color-navy)]/30/70">
+              <span className="text-[var(--color-muted)] shrink-0">Level Program</span>
+              <span className="font-bold text-[var(--color-primary)] text-right">
                 {success.programTitle}
               </span>
             </div>
 
             <div className="flex items-center justify-between gap-3">
-              <span className="text-slate-500">Angkatan</span>
-              <span className="inline-flex items-center gap-1 font-semibold text-emerald-900">
+              <span className="text-[var(--color-muted)]">Angkatan</span>
+              <span className="inline-flex items-center gap-1 font-semibold text-[var(--color-navy)]">
                 <GraduationCap className="w-3.5 h-3.5 text-[var(--color-accent)]" />
                 <span>{success.angkatan}</span>
               </span>
             </div>
 
             {(success.days || success.timeWIB) && (
-              <div className="flex items-start justify-between gap-3 pt-2 border-t border-emerald-200/70">
-                <span className="text-slate-500 shrink-0">Jadwal Kelas</span>
+              <div className="flex items-start justify-between gap-3 pt-2 border-t border-[var(--color-navy)]/30/70">
+                <span className="text-[var(--color-muted)] shrink-0">Jadwal Kelas</span>
                 <div className="text-right space-y-0.5">
                   {success.days && (
-                    <div className="inline-flex items-center justify-end gap-1 font-medium text-slate-800">
+                    <div className="inline-flex items-center justify-end gap-1 font-medium text-[var(--color-primary)]">
                       <Calendar className="w-3 h-3 text-[var(--color-accent)]" />
                       <span>{success.days}</span>
                     </div>
                   )}
                   {success.timeWIB && (
-                    <div className="flex items-center justify-end gap-1 font-mono text-[11px] text-slate-600">
+                    <div className="flex items-center justify-end gap-1 font-mono text-[11px] text-[var(--color-secondary)]">
                       <Clock className="w-3 h-3 text-[var(--color-accent)]" />
                       <span>{success.timeWIB}</span>
                     </div>
@@ -145,7 +145,7 @@ export const EnrollmentSuccessModal: React.FC<EnrollmentSuccessModalProps> = ({
             {portalHref && (
               <a
                 href={portalHref}
-                className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] rounded-none transition-colors shadow-xs"
+                className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold atelier-btn-accent rounded-none transition-colors "
               >
                 <span>Buka Portal Pelajar</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -158,8 +158,8 @@ export const EnrollmentSuccessModal: React.FC<EnrollmentSuccessModalProps> = ({
                 portalHref ? 'sm:w-auto px-4' : 'flex-1 px-4'
               } py-2.5 text-xs font-semibold rounded-none transition-colors cursor-pointer ${
                 portalHref
-                  ? 'text-slate-700 bg-slate-100 hover:bg-slate-200 border border-[var(--color-rule)]'
-                  : 'text-white bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] shadow-xs'
+                  ? 'text-[var(--color-secondary)] bg-[var(--color-elevated)] hover:bg-slate-200 border border-[var(--color-rule)]'
+                  : 'atelier-btn-accent '
               }`}
             >
               {primaryButtonLabel}
