@@ -175,7 +175,12 @@ export function firestoreDocToProgram(
 
   const categoryStr = String(data.category || '');
   const isShorof = categoryStr === 'Ilmu Shorof' || order === 4;
-  const durationWeeks = Number(data.durationWeeks) || fallback.durationWeeks;
+  const rawSummary = String(data.summary || '');
+  const isLegacyLevel2Doc =
+    order === 2 && /Manshubatul Asma|Nawasikh & Manshubat/i.test(rawSummary + ' ' + String(data.title || ''));
+  const durationWeeks = isLegacyLevel2Doc
+    ? fallback.durationWeeks
+    : Number(data.durationWeeks) || fallback.durationWeeks;
   const sessionsPerWeek = Number(data.sessionsPerWeek) || 2;
   const imageKey = String(data.imageKey || '');
 
@@ -184,13 +189,15 @@ export function firestoreDocToProgram(
     code: `TL-LV${order}`,
     indexNumber: String(order).padStart(2, '0'),
     levelNumber: order,
-    title: String(data.title || fallback.title),
+    title: isLegacyLevel2Doc ? fallback.title : String(data.title || fallback.title),
     arabicTitle: String(data.arabicTitle || fallback.arabicTitle),
     category: isShorof ? 'shorof' : 'nahwu',
     categoryLabel: String(data.levelBadge || fallback.categoryLabel),
     scheduleDays: String(data.scheduleDays || fallback.scheduleDays),
     scheduleTime: String(data.scheduleTime || fallback.scheduleTime),
-    levelRecommendation: String(data.subtitle || fallback.levelRecommendation),
+    levelRecommendation: isLegacyLevel2Doc
+      ? fallback.levelRecommendation
+      : String(data.subtitle || fallback.levelRecommendation),
     durationWeeks,
     sessionsCount: durationWeeks * sessionsPerWeek,
     sessionMinutes: Number(data.sessionMinutes) || fallback.sessionMinutes,
@@ -198,9 +205,13 @@ export function firestoreDocToProgram(
       typeof data.tuitionIDR === 'number' && data.tuitionIDR !== 85000
         ? data.tuitionIDR
         : fallback.tuitionIDR,
-    summary: String(data.summary || fallback.summary),
-    targetOutcome: String(data.targetOutcome || fallback.targetOutcome),
-    kitabReference: String(data.kitabReference || fallback.kitabReference),
+    summary: isLegacyLevel2Doc ? fallback.summary : String(data.summary || fallback.summary),
+    targetOutcome: isLegacyLevel2Doc
+      ? fallback.targetOutcome
+      : String(data.targetOutcome || fallback.targetOutcome),
+    kitabReference: isLegacyLevel2Doc
+      ? fallback.kitabReference
+      : String(data.kitabReference || fallback.kitabReference),
     image:
       order === 1
         ? HIWAR_IMAGE_PATH

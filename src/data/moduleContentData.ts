@@ -1,4 +1,4 @@
-import { LEVEL_1_MATERI_TABLE } from './arabicAcademyData';
+import { LEVEL_1_MATERI_TABLE, LEVEL_2_MATERI_TABLE } from './arabicAcademyData';
 
 export interface LessonItem {
   title: string;
@@ -2146,7 +2146,9 @@ export function savePekanUnlockState(
 }
 
 export function getProgramTotalPekan(programId: string): number {
-  return programId === 'tl-level-1' ? 22 : 16;
+  if (programId === 'tl-level-1') return LEVEL_1_MATERI_TABLE.length;
+  if (programId === 'tl-level-2') return LEVEL_2_MATERI_TABLE.length;
+  return 16;
 }
 
 export function setPekanUnlockBatch(
@@ -2397,7 +2399,83 @@ export function getWeeklyPekanContent(
     }
   }
 
-  // Fallback for Level 2, 3, 4 with authentic level-specific contents
+  if (safeProgId === 'tl-level-2') {
+    const tableItem = LEVEL_2_MATERI_TABLE[safePekan - 1];
+    if (tableItem) {
+      return {
+        pekanNumber: safePekan,
+        moduleIndex: safePekan - 1,
+        title: `${tableItem.pekan}: ${tableItem.title}`,
+        arabicTitle: tableItem.arabicTerm,
+        kitabReference: `Modul Tadribul Lughah Jilid 2 — ${tableItem.code}`,
+        youtubeVideoId: '',
+        youtubeTitle: `${tableItem.title} (${tableItem.arabicTerm})`,
+        youtubeChannel: 'Tadribul Lughah Official',
+        targetOutcome: `Memahami dan menguasai kaidah ${tableItem.title} (${tableItem.category}) secara menyeluruh dan aplikatif.`,
+        summary: `Pembahasan silabus kurikulum Tadribul Lughah Level 2 pada ${tableItem.pekan} (${tableItem.code}) yang mendalami kaidah ${tableItem.title} (${tableItem.arabicTerm}).`,
+        points: [
+          `Pengenalan konsep utama ${tableItem.title}`,
+          `Tanda identifikasi dan ketentuan I'rab pada ${tableItem.arabicTerm}`,
+          `Contoh penerapan kalimat bahasa Arab fusha dan ayat Al-Qur'an`,
+          `Latihan analisis tarkib dan kedudukan kata dalam jumlah mufidah`
+        ],
+        rules: [
+          `Definisi & Konsep Kaidah: Memahami esensi ${tableItem.title} (${tableItem.arabicTerm}) dalam susunan kalimat bahasa Arab.`,
+          `Ketentuan I'rab & Tarkib: Penerapan hukum ${tableItem.arabicTerm} secara tepat pada kalimat sempurna.`,
+          `Cakupan Pembahasan: Bagian dari kelompok kaidah ${tableItem.category} pada Level 2 Tadribul Lughah.`
+        ],
+        examples: [
+          {
+            ar: 'العِلْمُ نُورٌ يَهْدِي الطَّالِبَ إِلَى الحَقِّ',
+            tr: 'Ilmu adalah cahaya yang membimbing penuntut ilmu menuju kebenaran.',
+            breakdown: `Aplikasi kaidah ${tableItem.arabicTerm} dalam jumlah mufidah.`
+          },
+          {
+            ar: 'كَانَ الطَّالِبُ مُجْتَهِدًا فِي دِرَاسَتِهِ',
+            tr: 'Santri itu senantiasa bersungguh-sungguh dalam pelajarannya.',
+            breakdown: 'Contoh analisis tarkib dan kedudukan isim marfu’ dalam kalimat.'
+          }
+        ],
+        quizzes: [
+          {
+            id: 1,
+            question: `Apa pokok bahasan utama pada ${tableItem.code} Level 2?`,
+            arabicPrompt: tableItem.arabicTerm,
+            options: [
+              `Kaidah seputar ${tableItem.arabicTerm}`,
+              'Pengenalan huruf hijaiyyah dasar',
+              'Ilmu Arudh dan Qafiyah',
+              'Sejarah aksara Arab kuno'
+            ],
+            correctIndex: 0,
+            explanation: `${tableItem.code} pada Level 2 berfokus secara khusus pada ${tableItem.title} (${tableItem.arabicTerm}).`
+          },
+          {
+            id: 2,
+            question: `Termasuk kelompok bahasan apakah ${tableItem.code} pada silabus Level 2?`,
+            arabicPrompt: tableItem.category,
+            options: [
+              tableItem.category,
+              'Ilmu Balaghah',
+              'Ilmu Mantiq',
+              'Khat & Kaligrafi'
+            ],
+            correctIndex: 0,
+            explanation: `Sesuai silabus resmi Tadribul Lughah Level 2, materi ini termasuk kelompok ${tableItem.category}.`
+          }
+        ],
+        vocabularies: [
+          { ar: 'تَرْكِيبٌ', id: 'Susunan / Tarkib Kalimat', type: 'Isim' },
+          { ar: 'إِعْرَابٌ', id: 'Perubahan Harakat Akhir', type: 'Isim' },
+          { ar: 'مَرْفُوعٌ', id: 'Berstatus Rafa’', type: 'Isim' },
+          { ar: 'تَابِعٌ', id: 'Kata Pengikut (Tawabi’)', type: 'Isim' }
+        ],
+        isUnlocked: unlocked
+      };
+    }
+  }
+
+  // Fallback for Level 3 & 4 with authentic level-specific contents
   const modIdx = Math.floor((safePekan - 1) / 3);
   const titlesLevel2 = [
     'Marfu\'atul Asma & Fa\'il (Pekan 1)',

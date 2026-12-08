@@ -12,6 +12,7 @@ import {
   ClassSchedule,
   HERO_IMAGE_PATH,
   LEVEL_1_MATERI_TABLE,
+  LEVEL_2_MATERI_TABLE,
   ProgramTrack,
   RegistrationRecord,
   TURATS_IMAGE_PATH,
@@ -883,7 +884,9 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                                   : `Buka Silabus (${
                                       prog.levelNumber === 1
                                         ? `${LEVEL_1_MATERI_TABLE.length} Materi Pekanan`
-                                        : `${prog.modules.length} Tahap`
+                                        : prog.levelNumber === 2
+                                          ? `${LEVEL_2_MATERI_TABLE.length} Materi Pekanan`
+                                          : `${prog.modules.length} Tahap`
                                     })`}
                               </span>
                               {isExpanded ? (
@@ -895,7 +898,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
 
                             {isExpanded && (
                               <div className="mt-4 border border-[var(--color-rule)]">
-                                {prog.levelNumber === 1 ? (
+                                {prog.levelNumber === 1 || prog.levelNumber === 2 ? (
                                   <div className="overflow-x-auto max-h-[380px] overflow-y-auto">
                                     <table className="w-full text-left border-collapse text-[11px] sm:text-xs">
                                       <thead className="sticky top-0 bg-[var(--color-elevated)] border-b border-[var(--color-rule)] text-[11px] font-bold text-[var(--color-muted)] uppercase tracking-[0.1em]">
@@ -907,7 +910,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                                             Pekan
                                           </th>
                                           <th className="py-3 px-2 sm:px-3">
-                                            Materi Level 1
+                                            Materi Level {prog.levelNumber}
                                           </th>
                                           <th className="py-3 pl-2 pr-3 sm:pr-4 text-right">
                                             Kaidah
@@ -915,7 +918,10 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                                         </tr>
                                       </thead>
                                       <tbody className="divide-y divide-[var(--color-rule)] bg-[var(--color-card)]">
-                                        {LEVEL_1_MATERI_TABLE.map((row) => (
+                                        {(prog.levelNumber === 1
+                                          ? LEVEL_1_MATERI_TABLE
+                                          : LEVEL_2_MATERI_TABLE
+                                        ).map((row) => (
                                           <tr
                                             key={row.code}
                                             className="hover:bg-[var(--color-canvas)] transition-colors"

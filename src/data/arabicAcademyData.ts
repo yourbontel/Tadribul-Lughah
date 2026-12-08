@@ -94,6 +94,138 @@ export interface Level1MateriRow {
   arabicTerm: string;
 }
 
+export interface Level2MateriRow {
+  no: string;
+  pekan: string;
+  code: string;
+  title: string;
+  category: 'Pengantar & I’rab' | 'Marfu’atul Asma’' | 'Tawabi’ Marfu’ah';
+  arabicTerm: string;
+}
+
+export const LEVEL_2_MATERI_TABLE: Level2MateriRow[] = [
+  {
+    no: '01',
+    pekan: 'Pekan 1',
+    code: 'MATERI 1',
+    title: 'MATERI 1: Muqaddimah (Jumlah dan Syibhul Jumlah)',
+    category: 'Pengantar & I’rab',
+    arabicTerm: 'مُقَدِّمَةٌ (الجُمْلَةُ وَشِبْهُ الجُمْلَة)'
+  },
+  {
+    no: '02',
+    pekan: 'Pekan 2',
+    code: 'MATERI 2',
+    title: 'MATERI 2: Identifikasi Tarkib',
+    category: 'Pengantar & I’rab',
+    arabicTerm: 'تَحْدِيدُ التَّرْكِيب'
+  },
+  {
+    no: '03',
+    pekan: 'Pekan 3',
+    code: 'MATERI 3',
+    title: "MATERI 3: I'rab",
+    category: 'Pengantar & I’rab',
+    arabicTerm: 'الإِعْرَاب'
+  },
+  {
+    no: '04',
+    pekan: 'Pekan 4',
+    code: 'MATERI 4',
+    title: "MATERI 4: I'rab dalam Isim",
+    category: 'Pengantar & I’rab',
+    arabicTerm: 'الإِعْرَابُ فِي الاسْم'
+  },
+  {
+    no: '05',
+    pekan: 'Pekan 5',
+    code: 'MATERI 5',
+    title: 'MATERI 5: Isim yang Tidak Boleh Ditanwin',
+    category: 'Pengantar & I’rab',
+    arabicTerm: 'المَمْنُوعُ مِنَ الصَّرْف'
+  },
+  {
+    no: '06',
+    pekan: 'Pekan 6',
+    code: 'MATERI 6',
+    title: "MATERI 6: Mubtada' dan Khabar",
+    category: 'Marfu’atul Asma’',
+    arabicTerm: 'المُبْتَدَأُ وَالخَبَر'
+  },
+  {
+    no: '07',
+    pekan: 'Pekan 7',
+    code: 'MATERI 7',
+    title: 'MATERI 7: Macam-Macam Khabar',
+    category: 'Marfu’atul Asma’',
+    arabicTerm: 'أَنْوَاعُ الخَبَر'
+  },
+  {
+    no: '08',
+    pekan: 'Pekan 8',
+    code: 'MATERI 8',
+    title: 'MATERI 8: Isim Kaana',
+    category: 'Marfu’atul Asma’',
+    arabicTerm: 'اسْمُ كَانَ وَأَخَوَاتِهَا'
+  },
+  {
+    no: '09',
+    pekan: 'Pekan 9',
+    code: 'MATERI 9',
+    title: 'MATERI 9: Khabar Inna',
+    category: 'Marfu’atul Asma’',
+    arabicTerm: 'خَبَرُ إِنَّ وَأَخَوَاتِهَا'
+  },
+  {
+    no: '10',
+    pekan: 'Pekan 10',
+    code: 'MATERI 10',
+    title: "MATERI 10: Fa'il",
+    category: 'Marfu’atul Asma’',
+    arabicTerm: 'الفَاعِل'
+  },
+  {
+    no: '11',
+    pekan: 'Pekan 11',
+    code: 'MATERI 11',
+    title: "MATERI 11: Naibul Fa'il",
+    category: 'Marfu’atul Asma’',
+    arabicTerm: 'نَائِبُ الفَاعِل'
+  },
+  {
+    no: '12',
+    pekan: 'Pekan 12',
+    code: 'MATERI 12',
+    title: "MATERI 12: Pengikut Isim yang Marfu' Bagian Na'at",
+    category: 'Tawabi’ Marfu’ah',
+    arabicTerm: 'التَّوَابِعُ المَرْفُوعَةُ (النَّعْت)'
+  },
+  {
+    no: '13',
+    pekan: 'Pekan 13',
+    code: 'MATERI 13',
+    title: "MATERI 13: Pengikut Isim yang Marfu' Bagian Athaf",
+    category: 'Tawabi’ Marfu’ah',
+    arabicTerm: 'التَّوَابِعُ المَرْفُوعَةُ (العَطْف)'
+  },
+  {
+    no: '14',
+    pekan: 'Pekan 14',
+    code: 'MATERI 14',
+    title: "MATERI 14: Pengikut Isim yang Marfu' Bagian Taukid",
+    category: 'Tawabi’ Marfu’ah',
+    arabicTerm: 'التَّوَابِعُ المَرْفُوعَةُ (التَّوْكِيد)'
+  },
+  {
+    no: '15',
+    pekan: 'Pekan 15',
+    code: 'MATERI 15',
+    title: "MATERI 15: Pengikut Isim yang Marfu' Bagian Badal",
+    category: 'Tawabi’ Marfu’ah',
+    arabicTerm: 'التَّوَابِعُ المَرْفُوعَةُ (البَدَل)'
+  }
+];
+
 export const LEVEL_1_MATERI_TABLE: Level1MateriRow[] = [
   {
     no: '00',
@@ -312,52 +444,32 @@ export const PROGRAM_TRACKS: ProgramTrack[] = [
     code: 'TL-LV2',
     indexNumber: '02',
     levelNumber: 2,
-    title: 'Tadribul Lughah Level 2 — Nahwu Menengah (Marfu’at & Manshubat)',
+    title: 'Tadribul Lughah Level 2 — Nahwu Menengah (I’rab, Marfu’at & Tawabi’)',
     arabicTitle: 'تَدْرِيبُ اللُّغَةِ — المُسْتَوَى الثَّانِي: النَّحْوُ المُتَوَسِّط',
     category: 'nahwu',
     categoryLabel: 'Level 2 · Nahwu Menengah',
     scheduleDays: 'Selasa & Rabu',
     scheduleTime: '20.00 – 22.00 WIB',
-    levelRecommendation: 'Lulusan Tadribul Lughah Level 1 / Memahami Mubtada’-Khabar & Fa’il',
-    durationWeeks: 8,
-    sessionsCount: 16,
+    levelRecommendation: 'Lulusan Tadribul Lughah Level 1 / Memahami klasifikasi dasar Isim dan Fi’il',
+    durationWeeks: 15,
+    sessionsCount: 30,
     sessionMinutes: 120,
     tuitionIDR: 510000,
     summary:
-      'Tahap kedua kurikulum Nahwu Tadribul Lughah yang mengupas tuntas amil-amil perusak Mubtada’-Khabar (Kana & Inna), Na’ibul Fa’il, serta seluruh bab Manshubatul Asma’ (kata benda berstatus Nashab) dalam kalimat.',
+      'Tahap kedua kurikulum Nahwu Tadribul Lughah (1 pekan 1 materi selama 15 pekan) yang membahas Jumlah & Syibhul Jumlah, identifikasi tarkib, I’rab dan Isim yang tidak boleh ditanwin, seluruh bab Marfu’atul Asma’ (Mubtada’-Khabar, Isim Kaana, Khabar Inna, Fa’il, Naibul Fa’il), hingga Pengikut Isim Marfu’ (Na’at, Athaf, Taukid, dan Badal).',
     targetOutcome:
-      'Mampu menganalisis kalimat majemuk yang memuat Kana, Inna, Maf’ul Bih, Maf’ul Muthlaq, Maf’ul Li Ajlih, Zharaf, Hal, dan Tamyiz.',
-    kitabReference: 'Modul Tadribul Lughah Jilid 2 (Nawasikh & Manshubatul Asma’)',
+      'Mampu mengidentifikasi tarkib kalimat, menerapkan hukum I’rab pada Isim dan Isim Ghairu Munsharif, serta menguasai seluruh kedudukan Isim Marfu’ beserta Tawabi’-nya.',
+    kitabReference: 'Modul Tadribul Lughah Jilid 2 (Materi 1–15: I’rab, Marfu’at & Tawabi’)',
     featuredSpan: false,
     registrationOpen: false,
     angkatan: 'Angkatan 1',
     startDate: '17 November 2026',
-    modules: [
-      {
-        weekRange: 'Pekan 1–2',
-        topic: 'Na’ibul Fa’il (Kalimat Pasif) & Nawasikh: Kana wa Akhawatuha serta Inna wa Akhawatuha',
-        arabicTerm: 'نَائِبُ الفَاعِلِ وَكَانَ وَإِنَّ وَأَخَوَاتُهُمَا',
-        outcome: 'Tepat mengubah harakat Mubtada’ dan Khabar ketika dimasuki Kana atau Inna.'
-      },
-      {
-        weekRange: 'Pekan 3–4',
-        topic: 'Maf’ul Bih (Objek), Maf’ul Muthlaq, dan Maf’ul Li Ajlih (Keterangan Tujuan)',
-        arabicTerm: 'المَفْعُولُ بِهِ وَالمُطْلَقُ وَلِأَجْلِهِ',
-        outcome: 'Mengidentifikasi ragam objek dan keterangan alasan dalam wacana Arab.'
-      },
-      {
-        weekRange: 'Pekan 5–6',
-        topic: 'Maf’ul Fih (Zharaf Zaman & Makan) serta Maf’ul Ma’ah',
-        arabicTerm: 'ظَرْفُ الزَّمَانِ وَالمَكَانِ',
-        outcome: 'Menentukan keterangan waktu dan tempat beserta hukum I’rab-nya.'
-      },
-      {
-        weekRange: 'Pekan 7–8',
-        topic: 'Al-Hal (Keterangan Keadaan), At-Tamyiz, dan Al-Mustatsna (Pengecualian)',
-        arabicTerm: 'الحَالُ وَالتَّمْيِيزُ وَالاسْتِثْنَاءُ',
-        outcome: 'Mampu membedah struktur kalimat menengah secara lengkap dalam latihan Tadribat.'
-      }
-    ]
+    modules: LEVEL_2_MATERI_TABLE.map((item) => ({
+      weekRange: `${item.pekan} (${item.code})`,
+      topic: item.title,
+      arabicTerm: item.arabicTerm,
+      outcome: `Kategori: ${item.category}`
+    }))
   },
   {
     id: 'tl-level-3',

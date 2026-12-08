@@ -2,7 +2,8 @@ import {
   ProgramTrack,
   ClassSchedule,
   RegistrationRecord,
-  LEVEL_1_MATERI_TABLE
+  LEVEL_1_MATERI_TABLE,
+  LEVEL_2_MATERI_TABLE
 } from '../data/arabicAcademyData';
 import {
   CpanelDbConfig,
@@ -148,7 +149,8 @@ function generateStandaloneCpanelHtml(
     programs,
     schedules,
     registrations,
-    level1Materi: LEVEL_1_MATERI_TABLE
+    level1Materi: LEVEL_1_MATERI_TABLE,
+    level2Materi: LEVEL_2_MATERI_TABLE
   });
 
   return `<!DOCTYPE html>
@@ -667,23 +669,23 @@ function generateStandaloneCpanelHtml(
                     </div>
                     <div class="mt-4">
                       <button type="button" onclick="state.expandedSyllabusProgramId = state.expandedSyllabusProgramId === '\${p.id}' ? '' : '\${p.id}'; render();" class="text-xs font-semibold text-emerald-900 hover:underline">
-                        \${isExpanded ? 'Sembunyikan Rincian Silabus ↑' : 'Lihat Silabus ' + ((p.modules && p.modules.length) || (p.levelNumber === 1 ? 22 : 4)) + ' Tahap Pembelajaran ↓'}
+                        \${isExpanded ? 'Sembunyikan Rincian Silabus ↑' : 'Lihat Silabus ' + ((p.modules && p.modules.length) || (p.levelNumber === 1 ? 22 : p.levelNumber === 2 ? 15 : 4)) + ' Tahap Pembelajaran ↓'}
                       </button>
                       \${isExpanded ? \`
                         <div class="mt-4 pt-4 border-t border-slate-200">
-                          \${p.levelNumber === 1 ? \`
+                          \${p.levelNumber === 1 || p.levelNumber === 2 ? \`
                             <div class="overflow-x-auto border border-slate-200 rounded-lg max-h-[340px] overflow-y-auto">
                               <table class="w-full text-left border-collapse text-xs">
                                 <thead class="sticky top-0 bg-slate-100 border-b border-slate-200 text-[11px] font-semibold text-slate-600 uppercase">
                                   <tr>
                                     <th class="py-2 pl-3 pr-2 w-10">No</th>
                                     <th class="py-2 px-2 w-24">Pekan</th>
-                                    <th class="py-2 px-2">Daftar Materi Level 1 (1 Pekan 1 Materi)</th>
+                                    <th class="py-2 px-2">Daftar Materi Level \${p.levelNumber} (1 Pekan 1 Materi)</th>
                                     <th class="py-2 pl-2 pr-3 text-right">Pokok Kaidah</th>
                                   </tr>
                                 </thead>
                                 <tbody class="divide-y divide-slate-200 bg-white">
-                                  \${(INITIAL_DATA.level1Materi || []).map(row => \`
+                                  \${((p.levelNumber === 1 ? INITIAL_DATA.level1Materi : INITIAL_DATA.level2Materi) || []).map(row => \`
                                     <tr class="hover:bg-slate-50">
                                       <td class="py-2 pl-3 pr-2 font-mono font-semibold text-slate-500">\${row.no}</td>
                                       <td class="py-2 px-2 font-mono font-semibold text-emerald-900 whitespace-nowrap">\${row.pekan}</td>
