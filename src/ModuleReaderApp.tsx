@@ -697,39 +697,39 @@ export default function ModuleReaderApp() {
 
   if (!authChecking && !studentSession && !isSuperAdmin) {
     return (
-      <div className="min-h-screen bg-[var(--color-obsidian)] flex items-center justify-center p-6 text-slate-100">
-        <div className="max-w-md w-full bg-white text-slate-900 border border-[var(--color-rule)] rounded-none p-8 space-y-6 text-center shadow-none">
-          <div className="w-14 h-14 rounded-none bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-center justify-center mx-auto">
-            <Lock className="w-7 h-7" />
+      <div className="min-h-screen bg-[var(--color-canvas)] flex items-center justify-center p-6 text-[var(--color-primary)]">
+        <div className="max-w-md w-full bg-[var(--color-card)] border border-[var(--color-rule)] border-t-[3px] border-t-[var(--color-navy)] p-8 space-y-6 text-center">
+          <div className="w-12 h-12 bg-[var(--color-navy-soft)] border border-[var(--color-rule)] text-[var(--color-navy)] flex items-center justify-center mx-auto">
+            <Lock className="w-5 h-5" />
           </div>
           <div className="space-y-2">
-            <p className="text-xs font-mono font-semibold text-emerald-900 uppercase tracking-wider">
-              HALAMAN TERPISAH: materi.html
+            <p className="text-[11px] font-bold text-[var(--color-accent)] uppercase tracking-[0.14em]">
+              Ruang Materi Pembelajaran
             </p>
-            <h1 className="text-xl font-bold font-display">
-              Akses Khusus Pelajar Terdaftar & Superadmin
+            <h1 className="text-xl font-bold font-display text-[var(--color-primary)]">
+              Akses Khusus Pelajar Terdaftar
             </h1>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Halaman materi pembelajaran ini terpisah khusus untuk pelajar yang sudah memiliki akun atau Superadmin. Silakan login terlebih dahulu untuk membaca materi.
+            <p className="text-xs sm:text-sm text-[var(--color-secondary)] leading-relaxed">
+              Halaman materi pembelajaran ini khusus untuk pelajar yang sudah memiliki akun aktif atau Superadmin. Silakan masuk terlebih dahulu untuk membuka materi.
             </p>
           </div>
-          <div className="space-y-2">
+          <div className="space-y-2.5">
             <a
               href="./login.html?role=pelajar"
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-semibold text-white bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] rounded-none transition-colors shadow-xs"
+              className="w-full h-11 inline-flex items-center justify-center gap-2 px-5 text-xs font-semibold atelier-btn-accent"
             >
-              <span>Login Akun Pelajar (login.html) →</span>
+              <span>Masuk Akun Pelajar →</span>
             </a>
             <a
               href="./login.html?role=superadmin"
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-semibold text-amber-950 bg-amber-100 hover:bg-amber-200 rounded-none transition-colors"
+              className="w-full h-10 inline-flex items-center justify-center gap-2 px-5 text-xs font-semibold text-[var(--color-warning)] bg-[var(--color-warning-soft)] border border-[var(--color-rule)] hover:border-[var(--color-strong)] transition-colors"
             >
-              <ShieldCheck className="w-3.5 h-3.5 text-amber-800" />
-              <span>Login Superadmin (mazharhajid@gmail.com) →</span>
+              <ShieldCheck className="w-3.5 h-3.5" />
+              <span>Masuk sebagai Superadmin →</span>
             </a>
             <a
               href="./index.html"
-              className="w-full inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold text-slate-600 hover:text-slate-900 rounded-none transition-colors"
+              className="w-full h-10 inline-flex items-center justify-center px-5 text-xs font-semibold text-[var(--color-secondary)] hover:text-[var(--color-primary)] transition-colors"
             >
               Kembali ke Beranda Utama
             </a>
@@ -741,6 +741,8 @@ export default function ModuleReaderApp() {
 
   const prevPekan = selectedPekan > 1 ? selectedPekan - 1 : null;
   const nextPekan = selectedPekan < allPekanList.length ? selectedPekan + 1 : null;
+  const audioItems = getNormalizedPekanAudioItems(pekanData);
+  const showAudioTab = activeProgram.id === 'tl-level-1' || audioItems.length > 0;
 
   return (
     <StudentAppShell
@@ -752,30 +754,31 @@ export default function ModuleReaderApp() {
           <button
             type="button"
             onClick={handleToggleComplete}
-            className={`hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-none border transition-colors cursor-pointer ${
+            className={`hidden sm:inline-flex items-center gap-1.5 h-9 px-3 text-xs font-semibold border transition-colors cursor-pointer ${
               isPekanDone
-                ? 'bg-[var(--color-success-soft)] text-[var(--color-success)] border-[var(--color-rule)]'
+                ? 'bg-[var(--color-success-soft)] text-[var(--color-success)] border-[var(--color-success)]/30'
                 : 'bg-[var(--color-card)] text-[var(--color-primary)] border-[var(--color-strong)] hover:bg-[var(--color-elevated)]'
             }`}
           >
             <CheckCircle2 className="w-3.5 h-3.5" />
-            <span>{isPekanDone ? 'Pekan Tuntas ✓' : 'Tandai Tuntas'}</span>
+            <span>{isPekanDone ? 'Pekan Tuntas' : 'Tandai Tuntas'}</span>
           </button>
 
           <button
             type="button"
             onClick={handleDownloadNotes}
-            className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] rounded-none transition-colors cursor-pointer"
+            className="hidden md:inline-flex items-center gap-1.5 h-9 px-3.5 text-xs font-semibold atelier-btn-accent cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
-            <span>Unduh (.TXT)</span>
+            <span>Unduh Catatan</span>
           </button>
 
           <button
             type="button"
             onClick={() => window.print()}
-            className="hidden md:inline-flex p-1.5 text-[var(--color-secondary)] hover:text-[var(--color-primary)] hover:bg-[var(--color-elevated)] rounded-none transition-colors cursor-pointer"
+            className="hidden md:inline-flex items-center justify-center w-9 h-9 border border-[var(--color-rule)] text-[var(--color-secondary)] hover:text-[var(--color-primary)] hover:bg-[var(--color-elevated)] transition-colors cursor-pointer"
             title="Cetak Halaman Materi"
+            aria-label="Cetak Halaman Materi"
           >
             <Printer className="w-4 h-4" />
           </button>
@@ -784,20 +787,20 @@ export default function ModuleReaderApp() {
     >
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed top-5 right-5 z-50 atelier-obsidian px-5 py-3 rounded-none shadow-none text-xs flex items-center gap-3 border border-white/15 animate-in fade-in slide-in-from-top-2">
-          <CheckCircle2 className="w-4 h-4 text-[var(--color-accent)] shrink-0" />
+        <div className="fixed top-5 right-5 z-50 atelier-obsidian px-5 py-3 text-xs flex items-center gap-3 border border-white/15 animate-in fade-in slide-in-from-top-2">
+          <CheckCircle2 className="w-4 h-4 text-[#DFBE7D] shrink-0" />
           <span>{toastMessage}</span>
         </div>
       )}
 
-      {/* Sub-Header: Level Switcher & Pekan Selector */}
-      <section className="bg-[var(--color-card)] border-b border-[var(--color-rule)] py-3 shadow-2xs">
-        <div className="max-w-[1240px] mx-auto px-6 space-y-3">
-          {/* Level Switcher */}
-          <div className="flex flex-wrap items-center justify-between gap-3">
+      {/* Sub-Header: Sharjah Atelier Level & Pekan Architectural Index */}
+      <section className="bg-[var(--color-card)] border-b border-[var(--color-rule)]">
+        <div className="max-w-5xl mx-auto px-4 sm:px-8">
+          {/* Row 1: Level Switcher */}
+          <div className="py-3 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 font-semibold mr-1">
-                Pilih Level:
+              <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-muted)] mr-2">
+                Level
               </span>
               {PROGRAM_TRACKS.map((prog) => {
                 const isEnrolled =
@@ -810,11 +813,11 @@ export default function ModuleReaderApp() {
                       key={prog.id}
                       type="button"
                       disabled
-                      title={`Level ${prog.code} (${prog.title}) belum Anda ikuti. Hanya level yang Anda ikuti yang dapat dibuka.`}
-                      className="px-2.5 py-1 text-xs font-semibold rounded-md bg-slate-100 text-slate-400 border border-[var(--color-rule)] cursor-not-allowed opacity-40 inline-flex items-center gap-1 select-none"
+                      title={`Level ${prog.code} (${prog.title}) belum Anda ikuti.`}
+                      className="h-8 px-2.5 text-xs font-medium bg-[var(--color-elevated)] text-[var(--color-muted)] border border-[var(--color-rule)] cursor-not-allowed opacity-55 inline-flex items-center gap-1.5 select-none"
                     >
                       <span>{prog.code}</span>
-                      <Lock className="w-2.5 h-2.5 opacity-60" />
+                      <Lock className="w-3 h-3 opacity-70" />
                     </button>
                   );
                 }
@@ -825,96 +828,106 @@ export default function ModuleReaderApp() {
                     type="button"
                     onClick={() => handleSelectPekan(prog.id, 1)}
                     title={`Buka materi ${prog.code} (${prog.title})`}
-                    className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
+                    className={`h-8 px-3 text-xs font-semibold transition-colors cursor-pointer ${
                       isSelected
-                        ? 'bg-[var(--color-accent)] text-white shadow-xs'
-                        : 'bg-slate-100 text-slate-800 hover:bg-emerald-100 hover:text-emerald-900 border border-emerald-300'
+                        ? 'atelier-btn-accent'
+                        : 'bg-[var(--color-canvas)] text-[var(--color-secondary)] hover:text-[var(--color-primary)] border border-[var(--color-rule)] hover:border-[var(--color-strong)]'
                     }`}
                   >
-                    {prog.code} ({prog.levelNumber === 4 ? 'Shorof' : 'Nahwu'})
+                    {prog.code} · {prog.levelNumber === 4 ? 'Shorof' : 'Nahwu'}
                   </button>
                 );
               })}
-              <span className="text-[10px] font-mono text-slate-400 hidden sm:inline ml-1">
-                (Level yang belum diikuti terkunci 🔒)
-              </span>
             </div>
 
-            <span className="text-xs font-mono text-emerald-900 font-semibold bg-emerald-50 px-2.5 py-1 rounded border border-emerald-200">
-              Menampilkan Khusus: Pekan ke-{selectedPekan}
-            </span>
+            <div className="text-xs text-[var(--color-muted)] tabular-nums">
+              Aktif:{' '}
+              <strong className="text-[var(--color-primary)] font-semibold">
+                Pekan {selectedPekan}
+              </strong>{' '}
+              dari {allPekanList.length}
+            </div>
           </div>
 
-          {/* Pekan Switcher Tabs (dinamis sesuai total pekan per level: 22 Pekan untuk Level 1, 16 Pekan untuk Level 2–4) */}
-          <div className="pt-2 border-t border-[var(--color-rule)]">
-            <div className="flex items-center gap-2 overflow-x-auto pb-1.5 text-xs">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 font-semibold shrink-0">
-                Daftar Pekan:
-              </span>
-              {allPekanList.map((item) => {
-                const isCurrent = item.pekanNumber === selectedPekan;
-                const isCompleted =
-                  Array.isArray(studentAccount?.completedModuleKeys) &&
-                  studentAccount.completedModuleKeys.includes(
-                    `${activeProgram.id}-pekan-${item.pekanNumber}`
-                  );
-                const unlocked = isPekanUnlocked(activeProgram.id, item.pekanNumber, activeScheduleId);
-                return (
-                  <button
-                    key={item.pekanNumber}
-                    type="button"
-                    onClick={() => handleSelectPekan(activeProgram.id, item.pekanNumber)}
-                    className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none border font-semibold transition-all cursor-pointer ${
-                      isCurrent
-                        ? 'bg-[var(--color-accent)] text-white border-emerald-900 shadow-xs'
-                        : isCompleted
-                          ? 'bg-emerald-50 text-emerald-900 border-emerald-300 hover:bg-emerald-100'
-                          : !unlocked && !isSuperAdmin
-                            ? 'bg-slate-100/80 text-slate-400 border-[var(--color-rule)] hover:bg-slate-200/60'
-                            : 'bg-white text-slate-700 border-[var(--color-rule)] hover:bg-slate-100'
-                    }`}
-                  >
-                    <span>Pekan {item.pekanNumber}</span>
-                    {!unlocked && (
-                      <span className="text-[10px]" title="Pekan ini belum dibuka oleh Superadmin/Asatidz">
-                        🔒
-                      </span>
-                    )}
-                    {item.pekanNumber === 1 && (
-                      <span className="text-[10px] font-mono px-1 rounded bg-emerald-800 text-emerald-100">
-                        Muqaddimah
-                      </span>
-                    )}
-                    {isCompleted && <span className="text-[10px]">✓</span>}
-                  </button>
+          {/* Row 2: Pekan Horizontal Index */}
+          <div className="border-t border-[var(--color-rule)] py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs">
+            <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-muted)] shrink-0 mr-1">
+              Pekan
+            </span>
+            {allPekanList.map((item) => {
+              const isCurrent = item.pekanNumber === selectedPekan;
+              const isCompleted =
+                Array.isArray(studentAccount?.completedModuleKeys) &&
+                studentAccount.completedModuleKeys.includes(
+                  `${activeProgram.id}-pekan-${item.pekanNumber}`
                 );
-              })}
-            </div>
+              const unlocked = isPekanUnlocked(activeProgram.id, item.pekanNumber, activeScheduleId);
+              return (
+                <button
+                  key={item.pekanNumber}
+                  type="button"
+                  onClick={() => handleSelectPekan(activeProgram.id, item.pekanNumber)}
+                  className={`shrink-0 h-8 inline-flex items-center gap-1.5 px-3 border text-xs font-semibold transition-colors cursor-pointer tabular-nums ${
+                    isCurrent
+                      ? 'atelier-btn-obsidian border-transparent'
+                      : isCompleted
+                        ? 'bg-[var(--color-success-soft)] text-[var(--color-success)] border-[var(--color-success)]/30 hover:border-[var(--color-success)]'
+                        : !unlocked && !isSuperAdmin
+                          ? 'bg-[var(--color-elevated)] text-[var(--color-muted)] border-[var(--color-rule)] opacity-70 hover:opacity-100'
+                          : 'bg-[var(--color-card)] text-[var(--color-secondary)] border-[var(--color-rule)] hover:border-[var(--color-strong)] hover:text-[var(--color-primary)]'
+                  }`}
+                >
+                  <span>Pekan {item.pekanNumber}</span>
+                  {item.pekanNumber === 1 && (
+                    <span className="text-[10px] opacity-80 font-medium">
+                      · Muqaddimah
+                    </span>
+                  )}
+                  {!unlocked && (
+                    <Lock
+                      className="w-3 h-3 opacity-70"
+                      aria-label="Pekan ini belum dibuka"
+                    />
+                  )}
+                  {isCompleted && <Check className="w-3 h-3" />}
+                </button>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Main Container: ONLY displays content related to selectedPekan */}
-      <main className="flex-1 max-w-[1240px] w-full mx-auto px-6 py-8 space-y-8">
+      {/* Main Content Container (not nested <main> because StudentAppShell already wraps in <main>) */}
+      <div className="max-w-5xl w-full mx-auto px-4 sm:px-8 py-6 sm:py-8 space-y-6">
         {/* Banner Status Akses Pekan Khusus Superadmin */}
         {isSuperAdmin && (
-          <div className={`p-4 rounded-none border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs ${
-            !isCurrentPekanOpen
-              ? 'bg-amber-50 border-amber-300 text-amber-950 shadow-xs'
-              : 'bg-emerald-50/70 border-emerald-200 text-emerald-950'
-          }`}>
-            <div className="flex items-center gap-2.5">
-              <div className={`p-2 rounded-none shrink-0 ${!isCurrentPekanOpen ? 'bg-amber-200 text-amber-900' : 'bg-emerald-200 text-emerald-900'}`}>
+          <div
+            className={`p-4 border border-[var(--color-rule)] border-l-[3px] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs bg-[var(--color-card)] ${
+              !isCurrentPekanOpen
+                ? 'border-l-[var(--color-warning)]'
+                : 'border-l-[var(--color-success)]'
+            }`}
+          >
+            <div className="flex items-start sm:items-center gap-3">
+              <div
+                className={`w-8 h-8 flex items-center justify-center shrink-0 ${
+                  !isCurrentPekanOpen
+                    ? 'bg-[var(--color-warning-soft)] text-[var(--color-warning)]'
+                    : 'bg-[var(--color-success-soft)] text-[var(--color-success)]'
+                }`}
+              >
                 {!isCurrentPekanOpen ? <Lock className="w-4 h-4" /> : <Unlock className="w-4 h-4" />}
               </div>
               <div>
-                <p className="font-bold font-mono uppercase tracking-wide">
-                  {!isCurrentPekanOpen ? `Status Akses Santri: Pekan ${selectedPekan} TERKUNCI 🔒` : `Status Akses Santri: Pekan ${selectedPekan} TERBUKA 🔓`}
-                </p>
-                <p className="text-[11px] opacity-80 mt-0.5">
+                <p className="font-bold uppercase tracking-[0.08em] text-[var(--color-primary)]">
                   {!isCurrentPekanOpen
-                    ? 'Santri tidak dapat membuka materi pekan ini sebelum Anda membukanya. Anda sedang melihat pratinjau sebagai Superadmin.'
-                    : 'Semua santri yang terdaftar dapat membaca materi dan mengerjakan latihan pekan ini.'}
+                    ? `Status Akses Santri: Pekan ${selectedPekan} Terkunci`
+                    : `Status Akses Santri: Pekan ${selectedPekan} Terbuka`}
+                </p>
+                <p className="text-xs text-[var(--color-secondary)] mt-0.5">
+                  {!isCurrentPekanOpen
+                    ? 'Santri belum dapat membuka materi pekan ini. Anda sedang melihat pratinjau Superadmin.'
+                    : 'Semua santri terdaftar dapat membaca materi dan mengerjakan latihan pekan ini.'}
                 </p>
               </div>
             </div>
@@ -927,7 +940,7 @@ export default function ModuleReaderApp() {
                     setMateriVersion((v) => v + 1);
                     showToast(`Akses Pekan ${selectedPekan} (${activeSchedule?.batchCode || activeProgram.code}) berhasil DIBUKA (ON) untuk santri!`);
                   }}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] rounded-none shadow-xs cursor-pointer"
+                  className="inline-flex items-center gap-1.5 h-9 px-3.5 text-xs font-semibold atelier-btn-accent cursor-pointer"
                 >
                   <Unlock className="w-3.5 h-3.5" />
                   <span>Buka Akses Pekan {selectedPekan}</span>
@@ -940,7 +953,7 @@ export default function ModuleReaderApp() {
                     setMateriVersion((v) => v + 1);
                     showToast(`Akses Pekan ${selectedPekan} (${activeSchedule?.batchCode || activeProgram.code}) telah DIKUNCI (OFF) kembali.`);
                   }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-rose-800 bg-white hover:bg-rose-50 border border-rose-300 rounded-none cursor-pointer"
+                  className="inline-flex items-center gap-1.5 h-9 px-3.5 text-xs font-semibold text-[var(--color-danger)] bg-[var(--color-danger-soft)] border border-[var(--color-danger)]/30 hover:border-[var(--color-danger)] transition-colors cursor-pointer"
                 >
                   <Lock className="w-3.5 h-3.5" />
                   <span>Kunci Pekan {selectedPekan}</span>
@@ -952,21 +965,23 @@ export default function ModuleReaderApp() {
 
         {/* Tampilan Terkunci Jika Santri Mencoba Membuka Pekan yang Belum Dibuka */}
         {!isCurrentPekanOpen && !isSuperAdmin ? (
-          <section className="bg-white rounded-none border border-amber-200 p-8 sm:p-12 text-center max-w-2xl mx-auto space-y-6 shadow-sm my-8">
-            <div className="w-16 h-16 rounded-none bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center mx-auto shadow-xs">
-              <Lock className="w-8 h-8" />
+          <section className="bg-[var(--color-card)] border border-[var(--color-rule)] border-t-[3px] border-t-[var(--color-warning)] p-8 sm:p-12 text-center max-w-2xl mx-auto space-y-6 my-6">
+            <div className="w-14 h-14 bg-[var(--color-warning-soft)] border border-[var(--color-rule)] text-[var(--color-warning)] flex items-center justify-center mx-auto">
+              <Lock className="w-6 h-6" />
             </div>
-            <div className="space-y-2">
-              <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-amber-100 text-amber-900 border border-amber-300 inline-block">
+            <div className="space-y-2.5">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-warning)]">
                 Pekan {selectedPekan} Terkunci
-              </span>
-              <h2 className="text-xl sm:text-2xl font-bold font-display text-slate-900">
+              </p>
+              <h2 className="text-xl sm:text-2xl font-bold font-display text-[var(--color-primary)]">
                 Materi Pekan ke-{selectedPekan} Belum Dibuka
               </h2>
-              <p className="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto leading-relaxed">
-                Afwan, materi pembelajaran, rekaman video, kaidah, dan latihan untuk <strong>Pekan ke-{selectedPekan} ({activeProgram.code} — {activeProgram.title})</strong> belum dibuka oleh Superadmin/Asatidz.
-                <br /><br />
-                Materi dibuka secara bertahap setiap pekannya sesuai dengan jadwal perkuliahan berjalan.
+              <p className="text-xs sm:text-sm text-[var(--color-secondary)] max-w-lg mx-auto leading-relaxed">
+                Afwan, materi pembelajaran, rekaman video, kaidah, dan latihan untuk{' '}
+                <strong className="text-[var(--color-primary)]">
+                  Pekan ke-{selectedPekan} ({activeProgram.code} — {activeProgram.title})
+                </strong>{' '}
+                belum dibuka oleh Asatidz. Materi dibuka secara bertahap setiap pekan sesuai jadwal perkuliahan berjalan.
               </p>
             </div>
 
@@ -974,233 +989,228 @@ export default function ModuleReaderApp() {
               <button
                 type="button"
                 onClick={() => handleSelectPekan(activeProgram.id, 1)}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-semibold text-white bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] rounded-none transition-colors shadow-xs"
+                className="w-full sm:w-auto h-10 inline-flex items-center justify-center gap-2 px-5 text-xs font-semibold atelier-btn-accent cursor-pointer"
               >
                 <span>← Buka Materi Pekan 1 (Muqaddimah)</span>
               </button>
               <a
                 href="./pelajar.html"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-none transition-colors"
+                className="w-full sm:w-auto h-10 inline-flex items-center justify-center gap-2 px-5 text-xs font-semibold atelier-btn-outline"
               >
-                <span>Ke Portal Pelajar (pelajar.html) →</span>
+                <span>Ke Portal Pelajar →</span>
               </a>
             </div>
           </section>
         ) : (
           <>
-            {/* Focused Hero Banner for Selected Pekan */}
-        <section className="bg-[var(--color-obsidian)] text-white rounded-none border border-slate-800 p-6 sm:p-8 relative overflow-hidden shadow-sm">
-          <div className="relative z-10 space-y-4">
-            <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono text-emerald-400">
-              <span className="bg-emerald-950/80 border border-emerald-800 px-2.5 py-0.5 rounded text-emerald-300 font-semibold">
-                KHUSUS PEKAN {pekanData.pekanNumber} · FILE: materi.html
-              </span>
-              <span>·</span>
-              <span>{activeProgram.code} ({activeProgram.categoryLabel})</span>
-              <span>·</span>
-              <span>{activeProgram.angkatan || 'Angkatan 1'}</span>
-            </div>
+            {/* Sharjah Atelier Editorial Lesson Folio Header (Airy, Balanced, Restful) */}
+            <section className="bg-[var(--color-card)] border border-[var(--color-rule)] border-t-[3px] border-t-[var(--color-navy)]">
+              <div className="p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+                {/* Left 7 Cols: Eyebrow, Title & Comfortable Reading Measure */}
+                <div className="lg:col-span-7 space-y-3.5 min-w-0">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]">
+                    Pekan {pekanData.pekanNumber} · {activeProgram.code} ({activeProgram.categoryLabel}) ·{' '}
+                    {activeProgram.angkatan || 'Angkatan 1'}
+                  </p>
+                  <h2 className="font-display font-bold text-2xl sm:text-[28px] lg:text-[32px] tracking-[-0.025em] leading-[1.15] text-[var(--color-primary)]">
+                    {pekanData.title}
+                  </h2>
+                  <p className="text-sm sm:text-[15px] text-[var(--color-secondary)] leading-[1.7] max-w-[60ch]">
+                    {pekanData.summary}
+                  </p>
+                </div>
 
-            <div className="space-y-2">
-              <p
-                dir="rtl"
-                className="font-arabic text-2xl sm:text-3xl text-emerald-300 leading-relaxed font-semibold"
-              >
-                {pekanData.arabicTitle}
-              </p>
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white font-display">
-                {pekanData.title}
-              </h1>
-            </div>
-
-            <p className="text-sm text-slate-300 max-w-3xl leading-relaxed">
-              {pekanData.summary}
-            </p>
-
-            <div className="pt-4 border-t border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-mono text-slate-300">
-              <div className="flex items-center gap-2">
-                <BookOpen className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Rujukan: <strong className="text-white">{pekanData.kitabReference}</strong></span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Video className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Kelas Live: <strong className="text-white">{activeSchedule.timeWIB} ({activeSchedule.days})</strong></span>
-              </div>
-              <div className="flex items-center gap-2">
-                <GraduationCap className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Pengampu: <strong className="text-white">{activeSchedule.instructor}</strong></span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Learning Navigation Tabs */}
-        <section className="bg-white border border-[var(--color-rule)] rounded-none p-2.5 shadow-2xs">
-          <nav className="flex flex-wrap items-center gap-2">
-            {/* Tombol Khusus: Menyimak Video Materi dari YouTube */}
-            <button
-              type="button"
-              onClick={() => setActiveTab('video')}
-              className={`flex-1 min-w-[210px] inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold rounded-none transition-all cursor-pointer ${
-                activeTab === 'video'
-                  ? 'bg-[var(--color-accent)] text-white shadow-sm ring-2 ring-emerald-400'
-                  : 'bg-emerald-50 text-emerald-900 hover:bg-emerald-100 border border-emerald-200'
-              }`}
-              title="Simak penjelasan video materi pekan ini langsung dari YouTube"
-            >
-              <Video className="w-4 h-4 shrink-0" />
-              <span>Simak Video Materi (YouTube)</span>
-              <span
-                className={`text-[10px] font-mono px-1.5 py-0.5 rounded font-bold ${
-                  activeTab === 'video' ? 'bg-emerald-700 text-white' : 'bg-emerald-200 text-emerald-950'
-                }`}
-              >
-                {hasPlayableVideo ? '▶ HD' : 'Belum Ada'}
-              </span>
-            </button>
-
-            {(activeProgram.id === 'tl-level-1' || getNormalizedPekanAudioItems(pekanData).length > 0) && (
-              <button
-                type="button"
-                onClick={() => setActiveTab('audio')}
-                className={`flex-1 min-w-[210px] inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-bold rounded-none transition-all cursor-pointer ${
-                  activeTab === 'audio'
-                    ? 'bg-[var(--color-accent)] text-white shadow-sm ring-2 ring-emerald-400'
-                    : 'bg-emerald-50 text-emerald-900 hover:bg-emerald-100 border border-emerald-200'
-                }`}
-                title="Simak audio pelajaran mendengar (Istima') dari Google Drive"
-              >
-                <Headphones className="w-4 h-4 shrink-0" />
-                <span>Audio Istima&apos; (Google Drive)</span>
-                {getNormalizedPekanAudioItems(pekanData).length > 0 && (
-                  <span
-                    className={`text-[10px] font-mono px-1.5 py-0.5 rounded font-bold ${
-                      activeTab === 'audio'
-                        ? 'bg-amber-400 text-slate-950'
-                        : 'bg-emerald-200 text-emerald-950'
-                    }`}
+                {/* Right 5 Cols: Dedicated Classical Arabic Masthead */}
+                <div className="lg:col-span-5 lg:border-l lg:border-[var(--color-rule)] lg:pl-8 pt-5 lg:pt-0 border-t lg:border-t-0 border-[var(--color-rule)] space-y-2.5 min-w-0">
+                  <div className="w-11 h-[2px] bg-[var(--color-ochre-display)] ml-auto" aria-hidden="true" />
+                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-muted)] text-right">
+                    Judul Materi Arab
+                  </p>
+                  <p
+                    dir="rtl"
+                    lang="ar"
+                    className="font-arabic text-2xl sm:text-[26px] leading-[1.9] text-[var(--color-primary)] text-right font-bold break-words"
                   >
-                    {getNormalizedPekanAudioItems(pekanData).length}
-                  </span>
-                )}
-              </button>
-            )}
+                    {pekanData.arabicTitle}
+                  </p>
+                </div>
+              </div>
 
-            {[
-              { id: 'silabus', label: `Uraian Materi Pekan ${pekanData.pekanNumber}`, icon: BookOpen },
-              { id: 'kaidah', label: `Kaidah Khusus Pekan ${pekanData.pekanNumber}`, icon: Sparkles },
-              { id: 'contoh', label: `Contoh & Amtsilah Pekan ${pekanData.pekanNumber}`, icon: FileText },
-              { id: 'kuis', label: `Latihan Pekan ${pekanData.pekanNumber}`, icon: HelpCircle },
-              { id: 'mufradat', label: `Kosakata Pekan ${pekanData.pekanNumber}`, icon: ListChecks }
-            ].map((tab) => {
-              const Icon = tab.icon;
-              const isActive = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setActiveTab(tab.id as typeof activeTab)}
-                  className={`flex-1 min-w-[150px] inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-none transition-all cursor-pointer ${
-                    isActive
-                      ? 'bg-[var(--color-accent)] text-white shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
-                  }`}
+              {/* Integrated 3-Cell Architectural Metadata Strip */}
+              <div className="border-t border-[var(--color-rule)] bg-[var(--color-canvas)] grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[var(--color-rule)]">
+                <div className="px-6 py-4 space-y-1">
+                  <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-muted)]">
+                    <BookOpen className="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" />
+                    <span>Kitab Rujukan</span>
+                  </p>
+                  <p className="text-[13px] font-semibold text-[var(--color-primary)] leading-snug">
+                    {pekanData.kitabReference}
+                  </p>
+                </div>
+                <div className="px-6 py-4 space-y-1">
+                  <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-muted)]">
+                    <Video className="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" />
+                    <span>Jadwal Kelas Live</span>
+                  </p>
+                  <p className="text-[13px] font-semibold text-[var(--color-primary)] leading-snug tabular-nums">
+                    {activeSchedule.timeWIB} · {activeSchedule.days}
+                  </p>
+                </div>
+                <div className="px-6 py-4 space-y-1">
+                  <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-muted)]">
+                    <GraduationCap className="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" />
+                    <span>Pengampu</span>
+                  </p>
+                  <p className="text-[13px] font-semibold text-[var(--color-primary)] leading-snug">
+                    {activeSchedule.instructor}
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            {/* Sharjah Atelier Hairline Lesson Tab Bar (Zero Pill Soup) */}
+            <section className="bg-[var(--color-card)] border border-[var(--color-rule)]">
+              <div className="px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+                <nav
+                  aria-label="Bagian Materi Pekan"
+                  className="flex items-center gap-5 sm:gap-6 overflow-x-auto no-scrollbar flex-1 min-w-0"
                 >
-                  <Icon className="w-4 h-4" />
-                  <span>{tab.label}</span>
-                </button>
-              );
-            })}
+                  {[
+                    {
+                      id: 'video' as const,
+                      label: 'Video Materi',
+                      icon: Video,
+                      badge: hasPlayableVideo ? 'HD' : undefined
+                    },
+                    ...(showAudioTab
+                      ? [
+                          {
+                            id: 'audio' as const,
+                            label: "Audio Istima'",
+                            icon: Headphones,
+                            badge: audioItems.length > 0 ? String(audioItems.length) : undefined
+                          }
+                        ]
+                      : []),
+                    { id: 'silabus' as const, label: 'Uraian Materi', icon: BookOpen },
+                    { id: 'kaidah' as const, label: 'Kaidah', icon: Sparkles },
+                    { id: 'contoh' as const, label: "Contoh & I'rab", icon: FileText },
+                    { id: 'kuis' as const, label: 'Latihan', icon: HelpCircle },
+                    { id: 'mufradat' as const, label: 'Kosakata', icon: ListChecks }
+                  ].map((tab) => {
+                    const Icon = tab.icon;
+                    const isActive = activeTab === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => setActiveTab(tab.id)}
+                        className={`py-3.5 text-xs sm:text-[13px] whitespace-nowrap inline-flex items-center gap-1.5 border-b-2 transition-colors cursor-pointer shrink-0 ${
+                          isActive
+                            ? 'border-[var(--color-accent)] text-[var(--color-primary)] font-bold'
+                            : 'border-transparent text-[var(--color-muted)] hover:text-[var(--color-primary)] font-medium'
+                        }`}
+                      >
+                        <Icon
+                          className={`w-3.5 h-3.5 shrink-0 ${
+                            isActive ? 'text-[var(--color-accent)]' : 'opacity-70'
+                          }`}
+                        />
+                        <span>{tab.label}</span>
+                        {tab.badge && (
+                          <span className="text-[11px] font-semibold px-1.5 py-0.5 bg-[var(--color-elevated)] text-[var(--color-secondary)] tabular-nums">
+                            {tab.badge}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </nav>
 
-            {/* Tombol Cepat Tonton di YouTube */}
-            {hasPlayableVideo && (
-              <a
-                href={youtubeWatchUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-emerald-800 bg-white hover:bg-emerald-50 border border-emerald-200 rounded-none transition-colors shrink-0"
-                title="Buka langsung video materi di YouTube"
-              >
-                <ExternalLink className="w-3.5 h-3.5 text-emerald-700" />
-                <span className="hidden xl:inline">Tonton di YouTube ↗</span>
-              </a>
-            )}
+                <div className="flex items-center gap-2 py-2 shrink-0">
+                  {hasPlayableVideo && (
+                    <a
+                      href={youtubeWatchUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 h-8 px-3 text-xs font-semibold text-[var(--color-navy)] bg-[var(--color-navy-soft)] border border-[var(--color-rule)] hover:border-[var(--color-navy)] transition-colors whitespace-nowrap"
+                      title="Buka langsung video materi di YouTube"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                      <span className="hidden xl:inline">YouTube</span>
+                    </a>
+                  )}
 
-            {/* Tombol Khusus: HANYA TAMPIL UNTUK SUPERADMIN */}
+                  {isSuperAdmin && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={handleOpenQuickEdit}
+                        className="inline-flex items-center gap-1.5 h-8 px-3 text-xs font-semibold text-[var(--color-primary)] bg-[var(--color-elevated)] hover:bg-[var(--color-rule)] border border-[var(--color-strong)] transition-colors cursor-pointer whitespace-nowrap"
+                        title="Edit cepat link video YouTube materi ini (Khusus Superadmin)"
+                      >
+                        <Edit3 className="w-3.5 h-3.5" />
+                        <span className="hidden sm:inline">Edit Video</span>
+                      </button>
+                      <a
+                        href={`./superadmin.html?tab=materi&program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}`}
+                        className="inline-flex items-center gap-1.5 h-8 px-3 text-xs font-semibold text-[var(--color-warning)] bg-[var(--color-warning-soft)] border border-[var(--color-rule)] hover:border-[var(--color-warning)] transition-colors whitespace-nowrap"
+                        title="Edit materi dan video YouTube ini di Panel Superadmin"
+                      >
+                        <ShieldCheck className="w-3.5 h-3.5" />
+                        <span className="hidden sm:inline">Kelola Admin</span>
+                      </a>
+                    </>
+                  )}
+                </div>
+              </div>
+            </section>
+
+            {/* Banner Mode Superadmin */}
             {isSuperAdmin && (
-              <>
+              <div className="bg-[var(--color-warning-soft)] border border-[var(--color-rule)] border-l-[3px] border-l-[var(--color-warning)] px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                <div className="flex items-center gap-2.5 text-[var(--color-primary)]">
+                  <ShieldCheck className="w-4 h-4 text-[var(--color-warning)] shrink-0" />
+                  <div>
+                    <p className="font-bold">Mode Superadmin Aktif ({SUPERADMIN_EMAIL})</p>
+                    <p className="text-[11px] text-[var(--color-secondary)]">
+                      Anda memiliki hak akses untuk mengedit tautan video YouTube dan konten kurikulum pekan ini.
+                    </p>
+                  </div>
+                </div>
                 <a
                   href={`./superadmin.html?tab=materi&program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}`}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-amber-950 bg-amber-100 hover:bg-amber-200 border border-amber-300 rounded-none transition-colors shrink-0 shadow-2xs"
-                  title="Edit materi dan video YouTube ini di Halaman Superadmin (superadmin.html)"
+                  className="inline-flex items-center gap-1.5 h-8 px-3.5 atelier-btn-obsidian font-semibold text-xs shrink-0 self-start sm:self-auto"
                 >
-                  <ShieldCheck className="w-3.5 h-3.5 text-amber-800" />
-                  <span>Edit di Superadmin ⚙</span>
+                  <Settings className="w-3.5 h-3.5" />
+                  <span>Kelola di Superadmin →</span>
                 </a>
-
-                <button
-                  type="button"
-                  onClick={handleOpenQuickEdit}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-[var(--color-strong)] rounded-none transition-colors shrink-0 cursor-pointer"
-                  title="Edit cepat link video YouTube materi ini (Khusus Superadmin)"
-                >
-                  <Edit3 className="w-3.5 h-3.5 text-slate-600" />
-                  <span className="hidden sm:inline">Edit Cepat Video</span>
-                </button>
-              </>
-            )}
-          </nav>
-        </section>
-
-        {/* Banner Mode Superadmin jika sedang login sebagai Superadmin */}
-        {isSuperAdmin && (
-          <div className="bg-amber-50 border border-amber-300 rounded-none p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shadow-2xs">
-            <div className="flex items-center gap-2.5 text-amber-950">
-              <ShieldCheck className="w-5 h-5 text-amber-700 shrink-0" />
-              <div>
-                <p className="font-bold text-amber-900">
-                  Mode Superadmin Aktif ({SUPERADMIN_EMAIL})
-                </p>
-                <p className="text-[11px] text-amber-800">
-                  Hanya Superadmin yang memiliki hak akses untuk mengedit link video YouTube dan konten kurikulum pekan ini.
-                </p>
               </div>
-            </div>
-            <a
-              href={`./superadmin.html?tab=materi&program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}`}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-900 text-white hover:bg-amber-800 rounded-none font-semibold text-xs shrink-0 self-start sm:self-auto shadow-xs"
-            >
-              <Settings className="w-3.5 h-3.5" />
-              <span>Kelola di superadmin.html →</span>
-            </a>
-          </div>
-        )}
+            )}
 
         {/* Tab Audio: Pelajaran Mendengar (Istima') dari Google Drive */}
         {activeTab === 'audio' && (
-          <section className="bg-white border border-[var(--color-rule)] rounded-none p-6 sm:p-8 space-y-5 shadow-2xs">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--color-rule)] pb-4">
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-mono font-bold text-emerald-800 uppercase tracking-wider flex items-center gap-1.5">
-                    <Headphones className="w-4 h-4 text-emerald-700" />
-                    PELAJARAN MENDENGAR (ISTIMA&apos;) PEKAN {pekanData.pekanNumber}
-                  </span>
-                </div>
-                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
+          <section className="bg-[var(--color-card)] border border-[var(--color-rule)] p-6 sm:p-8 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[var(--color-rule)] pb-5">
+              <div className="space-y-1.5">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-accent)] flex items-center gap-1.5">
+                  <Headphones className="w-3.5 h-3.5" />
+                  <span>Pelajaran Mendengar (Istima&apos;) · Pekan {pekanData.pekanNumber}</span>
+                </p>
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-[var(--color-primary)]">
                   Audio Bahasa Arab: {pekanData.title}
-                </h2>
-                <p className="text-xs text-slate-600 mt-1">
-                  Putar rekaman audio pembelajaran (Google Drive) dengan seksama untuk melatih pendengaran Bahasa Arab Anda.
+                </h3>
+                <p className="text-xs sm:text-sm text-[var(--color-secondary)]">
+                  Putar rekaman audio pembelajaran dengan saksama untuk melatih pendengaran Bahasa Arab Anda.
                 </p>
               </div>
-              <span dir="rtl" className="font-arabic text-xl font-bold text-emerald-900 shrink-0">
+              <span dir="rtl" lang="ar" className="font-arabic text-2xl font-bold text-[var(--color-primary)] shrink-0">
                 دَرْسُ الاسْتِمَاعِ
               </span>
             </div>
 
             <GoogleDriveAudioPlayer
-              items={getNormalizedPekanAudioItems(pekanData)}
+              items={audioItems}
               pekanNumber={pekanData.pekanNumber}
             />
           </section>
@@ -1208,25 +1218,20 @@ export default function ModuleReaderApp() {
 
         {/* Tab Video: Video Pembelajaran Langsung dari YouTube */}
         {activeTab === 'video' && (
-          <section className="bg-white border border-[var(--color-rule)] rounded-none p-6 sm:p-8 space-y-6 shadow-2xs">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--color-rule)] pb-5">
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-mono font-bold text-emerald-800 uppercase tracking-wider flex items-center gap-1.5">
-                    <Video className="w-4 h-4 text-emerald-700" />
-                    VIDEO MATERI YOUTUBE PEKAN {pekanData.pekanNumber}
-                  </span>
-                  <span className="text-slate-300">·</span>
-                  <span className="text-xs font-mono text-slate-500">
+          <section className="bg-[var(--color-card)] border border-[var(--color-rule)] p-6 sm:p-8 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[var(--color-rule)] pb-5">
+              <div className="space-y-1.5 min-w-0">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-accent)] flex flex-wrap items-center gap-1.5">
+                  <Video className="w-3.5 h-3.5 shrink-0" />
+                  <span>Video Materi · Pekan {pekanData.pekanNumber}</span>
+                  <span className="text-[var(--color-strong)]">·</span>
+                  <span className="text-[var(--color-muted)] normal-case tracking-normal font-medium">
                     {displayVideoChannel}
                   </span>
-                </div>
-                <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
-                  {displayVideoTitle}
-                </h2>
-                <p className="text-xs text-slate-600 mt-1">
-                  Kitab Rujukan: <strong>{pekanData.kitabReference}</strong> · Jadwal Kelas: <strong>{activeSchedule.timeWIB} ({activeSchedule.days})</strong>
                 </p>
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-[var(--color-primary)]">
+                  {displayVideoTitle}
+                </h3>
               </div>
 
               <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -1235,20 +1240,19 @@ export default function ModuleReaderApp() {
                     href={youtubeWatchUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-emerald-800 hover:bg-[var(--color-accent)] rounded-none transition-colors shadow-xs"
+                    className="inline-flex items-center gap-1.5 h-9 px-3.5 text-xs font-semibold atelier-btn-accent"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                     <span>Tonton di YouTube ↗</span>
                   </a>
                 )}
 
-                {/* Tombol Edit: HANYA TAMPIL JIKA SUPERADMIN */}
                 {isSuperAdmin && (
                   <>
                     <button
                       type="button"
                       onClick={handleOpenQuickEdit}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-[var(--color-strong)] rounded-none transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 h-9 px-3.5 text-xs font-semibold text-[var(--color-primary)] bg-[var(--color-elevated)] hover:bg-[var(--color-rule)] border border-[var(--color-strong)] transition-colors cursor-pointer"
                       title="Edit video YouTube ini (Khusus Superadmin)"
                     >
                       <Edit3 className="w-3.5 h-3.5" />
@@ -1256,11 +1260,11 @@ export default function ModuleReaderApp() {
                     </button>
                     <a
                       href={`./superadmin.html?tab=materi&program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}`}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-amber-950 bg-amber-100 hover:bg-amber-200 border border-amber-300 rounded-none transition-colors shadow-2xs"
-                      title="Buka panel lengkap Superadmin di superadmin.html"
+                      className="inline-flex items-center gap-1.5 h-9 px-3.5 text-xs font-semibold text-[var(--color-warning)] bg-[var(--color-warning-soft)] border border-[var(--color-rule)] hover:border-[var(--color-warning)] transition-colors"
+                      title="Buka panel lengkap Superadmin"
                     >
-                      <ShieldCheck className="w-3.5 h-3.5 text-amber-800" />
-                      <span className="hidden sm:inline">Halaman Superadmin</span>
+                      <ShieldCheck className="w-3.5 h-3.5" />
+                      <span className="hidden sm:inline">Superadmin</span>
                     </a>
                   </>
                 )}
@@ -1269,7 +1273,7 @@ export default function ModuleReaderApp() {
 
             {/* Embedded YouTube Player Container */}
             {hasPlayableVideo ? (
-              <div className="w-full bg-slate-950 rounded-none overflow-hidden shadow-none border border-slate-800">
+              <div className="w-full bg-[#0C121B] border border-[var(--color-rule)] overflow-hidden">
                 <div className="relative aspect-video w-full">
                   <iframe
                     key={effectiveYouTubeId}
@@ -1280,14 +1284,14 @@ export default function ModuleReaderApp() {
                     allowFullScreen
                   />
                 </div>
-                <div className="px-5 py-3.5 bg-[var(--color-obsidian)] border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-300">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <span className="font-mono text-white font-semibold">Video Pembelajaran YouTube</span>
+                <div className="px-5 py-3.5 bg-[var(--color-canvas)] border-t border-[var(--color-rule)] flex flex-wrap items-center justify-between gap-3 text-xs">
+                  <div className="flex items-center gap-2 text-[var(--color-secondary)]">
+                    <span className="w-2 h-2 bg-[var(--color-accent)] shrink-0" aria-hidden="true" />
+                    <span className="font-semibold text-[var(--color-primary)]">Video Pembelajaran YouTube</span>
                     {effectiveYouTubeId && (
                       <>
-                        <span className="text-slate-500">·</span>
-                        <span className="font-mono text-slate-400 truncate max-w-[180px]">
+                        <span className="text-[var(--color-strong)]">·</span>
+                        <span className="text-[var(--color-muted)] tabular-nums truncate max-w-[180px]">
                           ID: {effectiveYouTubeId}
                         </span>
                       </>
@@ -1300,106 +1304,106 @@ export default function ModuleReaderApp() {
                         navigator.clipboard.writeText(youtubeWatchUrl);
                         showToast('Tautan video YouTube berhasil disalin!');
                       }}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-mono text-slate-200 bg-slate-800 hover:bg-slate-700 rounded transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 h-8 px-3 text-xs font-medium text-[var(--color-secondary)] hover:text-[var(--color-primary)] bg-[var(--color-card)] border border-[var(--color-rule)] hover:border-[var(--color-strong)] transition-colors cursor-pointer"
                     >
-                      <Share2 className="w-3 h-3 text-slate-400" />
-                      <span>Salin Link YouTube</span>
+                      <Share2 className="w-3.5 h-3.5" />
+                      <span>Salin Tautan</span>
                     </button>
                     <button
                       type="button"
                       onClick={handleToggleComplete}
-                      className={`inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold rounded transition-colors cursor-pointer ${
+                      className={`inline-flex items-center gap-1.5 h-8 px-3 text-xs font-semibold transition-colors cursor-pointer ${
                         isPekanDone
-                          ? 'bg-emerald-800/80 text-emerald-200'
-                          : 'bg-emerald-600 hover:bg-emerald-500 text-white'
+                          ? 'bg-[var(--color-success-soft)] text-[var(--color-success)] border border-[var(--color-success)]/30'
+                          : 'atelier-btn-accent'
                       }`}
                     >
-                      <CheckCircle2 className="w-3 h-3" />
-                      <span>{isPekanDone ? 'Sudah Tuntas ✓' : 'Tandai Tuntas'}</span>
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      <span>{isPekanDone ? 'Sudah Tuntas' : 'Tandai Tuntas'}</span>
                     </button>
                   </div>
                 </div>
               </div>
             ) : (
-              <div className="rounded-none border border-dashed border-[var(--color-strong)] bg-slate-50 p-8 sm:p-10 text-center space-y-3">
-                <div className="w-12 h-12 rounded-none bg-emerald-100 text-emerald-800 flex items-center justify-center mx-auto">
-                  <Video className="w-6 h-6" />
+              <div className="border border-dashed border-[var(--color-strong)] bg-[var(--color-canvas)] p-8 sm:p-10 text-center space-y-3">
+                <div className="w-12 h-12 bg-[var(--color-navy-soft)] text-[var(--color-navy)] flex items-center justify-center mx-auto">
+                  <Video className="w-5 h-5" />
                 </div>
                 <div className="space-y-1 max-w-md mx-auto">
-                  <h3 className="text-sm font-bold text-slate-900">
+                  <h4 className="text-sm font-bold text-[var(--color-primary)]">
                     Video YouTube Pekan {pekanData.pekanNumber} Belum Diatur
-                  </h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    Superadmin belum menautkan link video YouTube untuk pekan ini. Silakan pelajari{' '}
-                    <strong>Uraian Materi</strong>, <strong>Kaidah Khusus</strong>, atau hubungi Asatidz/Admin.
+                  </h4>
+                  <p className="text-xs text-[var(--color-secondary)] leading-relaxed">
+                    Video pembelajaran untuk pekan ini belum ditautkan. Silakan pelajari{' '}
+                    <strong className="text-[var(--color-primary)]">Uraian Materi</strong> atau{' '}
+                    <strong className="text-[var(--color-primary)]">Kaidah</strong> terlebih dahulu.
                   </p>
                 </div>
                 {isSuperAdmin && (
                   <button
                     type="button"
                     onClick={handleOpenQuickEdit}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-white bg-emerald-800 hover:bg-[var(--color-accent)] rounded-none transition-colors cursor-pointer shadow-xs"
+                    className="inline-flex items-center gap-1.5 h-9 px-4 text-xs font-semibold atelier-btn-accent cursor-pointer"
                   >
                     <Edit3 className="w-3.5 h-3.5" />
-                    <span>Masukkan Link Video YouTube</span>
+                    <span>Masukkan Tautan Video YouTube</span>
                   </button>
                 )}
               </div>
             )}
 
-            {/* Video Study Tips & Summary */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-              <div className="p-4 rounded-none border border-[var(--color-rule)] bg-[var(--color-canvas)] space-y-1.5">
-                <div className="flex items-center gap-2 text-emerald-900 font-bold text-xs font-mono uppercase">
-                  <BookOpen className="w-3.5 h-3.5 text-emerald-700" />
-                  <span>1. Siapkan Catatan</span>
-                </div>
-                <p className="text-xs text-slate-600 leading-relaxed">
+            {/* Video Study Tips — Seamless 3-Cell Architectural Strip */}
+            <div className="grid grid-cols-1 md:grid-cols-3 border border-[var(--color-rule)] divide-y md:divide-y-0 md:divide-x divide-[var(--color-rule)] bg-[var(--color-canvas)]">
+              <div className="p-5 space-y-1.5">
+                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-accent)]">
+                  01 · Siapkan Catatan
+                </p>
+                <p className="text-xs sm:text-[13px] text-[var(--color-secondary)] leading-relaxed">
                   Catat setiap rukun dan definisi yang disampaikan pemateri. Ulangi pelafalan kalimat Arab hingga fasih.
                 </p>
               </div>
-
-              <div className="p-4 rounded-none border border-[var(--color-rule)] bg-[var(--color-canvas)] space-y-1.5">
-                <div className="flex items-center gap-2 text-emerald-900 font-bold text-xs font-mono uppercase">
-                  <Sparkles className="w-3.5 h-3.5 text-emerald-700" />
-                  <span>2. Pause & Analisis</span>
-                </div>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Hentikan video pada bagian contoh kalimat untuk menebak i'rab dan harakatnya sebelum dijelaskan ustadz.
+              <div className="p-5 space-y-1.5">
+                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-accent)]">
+                  02 · Jeda &amp; Analisis
+                </p>
+                <p className="text-xs sm:text-[13px] text-[var(--color-secondary)] leading-relaxed">
+                  Hentikan video pada contoh kalimat untuk menebak i&apos;rab dan harakatnya sebelum dijelaskan ustadz.
                 </p>
               </div>
-
-              <div className="p-4 rounded-none border border-[var(--color-rule)] bg-[var(--color-canvas)] space-y-1.5">
-                <div className="flex items-center gap-2 text-emerald-900 font-bold text-xs font-mono uppercase">
-                  <HelpCircle className="w-3.5 h-3.5 text-emerald-700" />
-                  <span>3. Kerjakan Latihan</span>
-                </div>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  Setelah selesai menyimak video, uji pemahaman Anda pada tab Latihan Pekan dan pelajari Kaidah Khusus.
+              <div className="p-5 space-y-1.5">
+                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-accent)]">
+                  03 · Kerjakan Latihan
+                </p>
+                <p className="text-xs sm:text-[13px] text-[var(--color-secondary)] leading-relaxed">
+                  Setelah selesai menyimak, uji pemahaman Anda di tab Latihan dan hafalkan Kaidah pekan ini.
                 </p>
               </div>
             </div>
 
-            {/* Next Steps Buttons */}
-            <div className="p-4 rounded-none bg-slate-50 border border-[var(--color-rule)] flex flex-col sm:flex-row items-center justify-between gap-3">
+            {/* Next Steps Strip */}
+            <div className="pt-4 border-t border-[var(--color-rule)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <span className="text-xs font-bold text-slate-900 block">Selesai Menyimak Video?</span>
-                <span className="text-xs text-slate-600">Lanjutkan membaca uraian lengkap silabus atau hafalkan kaidah pekan ini.</span>
+                <span className="text-xs font-bold text-[var(--color-primary)] block">
+                  Selesai Menyimak Video?
+                </span>
+                <span className="text-xs text-[var(--color-secondary)]">
+                  Lanjutkan membaca uraian lengkap silabus atau hafalkan kaidah pekan ini.
+                </span>
               </div>
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={() => setActiveTab('silabus')}
-                  className="px-4 py-2 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-[var(--color-rule)] rounded-none transition-colors cursor-pointer"
+                  className="h-9 px-4 text-xs font-semibold atelier-btn-outline cursor-pointer"
                 >
-                  Baca Uraian Silabus →
+                  Baca Uraian Materi →
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveTab('kaidah')}
-                  className="px-4 py-2 text-xs font-semibold text-white bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] rounded-none transition-colors shadow-xs cursor-pointer"
+                  className="h-9 px-4 text-xs font-semibold atelier-btn-accent cursor-pointer"
                 >
-                  Kaidah Khusus Pekan {pekanData.pekanNumber} →
+                  Pelajari Kaidah →
                 </button>
               </div>
             </div>
@@ -1408,44 +1412,45 @@ export default function ModuleReaderApp() {
 
         {/* Tab 1: Silabus & Uraian Khusus Pekan Ini */}
         {activeTab === 'silabus' && (
-          <section className="bg-white border border-[var(--color-rule)] rounded-none p-6 sm:p-8 space-y-6 shadow-2xs">
-            <div className="border-b border-[var(--color-rule)] pb-4">
-              <span className="text-xs font-mono font-semibold text-emerald-900 uppercase tracking-wider">
-                BAGIAN 1 · POKOK BAHASAN KHUSUS PEKAN {pekanData.pekanNumber}
-              </span>
-              <h2 className="text-xl font-bold text-slate-900 mt-1">
+          <section className="bg-[var(--color-card)] border border-[var(--color-rule)] p-6 sm:p-8 space-y-6">
+            <div className="border-b border-[var(--color-rule)] pb-5 space-y-1.5">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]">
+                Bagian 1 · Pokok Bahasan Pekan {pekanData.pekanNumber}
+              </p>
+              <h3 className="font-display text-xl sm:text-2xl font-bold text-[var(--color-primary)]">
                 {pekanData.title}
-              </h2>
-              <p className="text-xs text-slate-600 mt-1">
-                Target Capaian: <strong>{pekanData.targetOutcome}</strong>
+              </h3>
+              <p className="text-xs sm:text-sm text-[var(--color-secondary)]">
+                Target Capaian:{' '}
+                <strong className="text-[var(--color-primary)]">{pekanData.targetOutcome}</strong>
               </p>
             </div>
 
-            <div className="p-5 rounded-none border border-[var(--color-rule)] bg-[var(--color-canvas)] space-y-4">
-              <div>
-                <span className="text-xs font-mono font-bold text-emerald-900 uppercase">
-                  Pengantar Pokok Bahasan Pekan {pekanData.pekanNumber}:
-                </span>
-                <p className="text-sm text-slate-800 leading-relaxed mt-1">
+            <div className="space-y-6">
+              <div className="border-l-2 border-[var(--color-accent)] pl-4 space-y-1">
+                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-muted)]">
+                  Pengantar Pokok Bahasan
+                </p>
+                <p className="text-sm sm:text-[15px] text-[var(--color-primary)] leading-[1.7] max-w-[68ch]">
                   {pekanData.summary}
                 </p>
               </div>
 
               {pekanData.points && pekanData.points.length > 0 && (
-                <div className="pt-3 border-t border-[var(--color-rule)]">
-                  <p className="text-xs font-semibold text-emerald-900 font-mono uppercase tracking-wider mb-2.5">
-                    Poin Pembahasan Khusus Pekan {pekanData.pekanNumber}:
+                <div className="pt-5 border-t border-[var(--color-rule)] space-y-3">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-muted)]">
+                    Poin Pembahasan Pekan {pekanData.pekanNumber}
                   </p>
-                  <ul className="space-y-2 text-xs sm:text-sm text-slate-700">
+                  <ol className="divide-y divide-[var(--color-rule)] border-y border-[var(--color-rule)]">
                     {pekanData.points.map((pt, pIdx) => (
-                      <li key={pIdx} className="flex items-start gap-2.5">
-                        <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-900 font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
-                          {pIdx + 1}
+                      <li key={pIdx} className="py-3.5 flex items-start gap-4 text-sm text-[var(--color-secondary)]">
+                        <span className="font-display font-bold text-xs text-[var(--color-accent)] tabular-nums w-6 shrink-0 pt-0.5">
+                          {String(pIdx + 1).padStart(2, '0')}
                         </span>
-                        <span className="leading-relaxed">{pt}</span>
+                        <span className="leading-relaxed text-[var(--color-primary)]">{pt}</span>
                       </li>
                     ))}
-                  </ul>
+                  </ol>
                 </div>
               )}
             </div>
@@ -1454,33 +1459,38 @@ export default function ModuleReaderApp() {
 
         {/* Tab 2: Kaidah Inti Khusus Pekan Ini */}
         {activeTab === 'kaidah' && (
-          <section className="bg-white border border-[var(--color-rule)] rounded-none p-6 sm:p-8 space-y-6 shadow-2xs">
-            <div className="border-b border-[var(--color-rule)] pb-4">
-              <span className="text-xs font-mono font-semibold text-emerald-900 uppercase tracking-wider">
-                BAGIAN 2 · KAIDAH TATA BAHASA PEKAN {pekanData.pekanNumber}
+          <section className="bg-[var(--color-card)] border border-[var(--color-rule)] p-6 sm:p-8 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[var(--color-rule)] pb-5">
+              <div className="space-y-1">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]">
+                  Bagian 2 · Kaidah Tata Bahasa Pekan {pekanData.pekanNumber}
+                </p>
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-[var(--color-primary)]">
+                  Kaidah Pokok
+                </h3>
+                <p className="text-xs sm:text-sm text-[var(--color-secondary)]">
+                  Ringkasan kaidah inti yang berkaitan langsung dengan materi Pekan ke-{pekanData.pekanNumber}.
+                </p>
+              </div>
+              <span dir="rtl" lang="ar" className="font-arabic text-xl sm:text-2xl font-bold text-[var(--color-primary)] shrink-0">
+                القَوَاعِدُ المُقَرَّرَةُ لِهَذَا الأُسْبُوعِ
               </span>
-              <h2 className="text-xl font-bold text-slate-900 mt-1">
-                Kaidah Pokok (القَوَاعِدُ المُقَرَّرَةُ لِهَذَا الأُسْبُوعِ)
-              </h2>
-              <p className="text-xs text-slate-600 mt-1">
-                Hanya menampilkan kaidah yang berkaitan langsung dengan materi Pekan ke-{pekanData.pekanNumber}.
-              </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-4">
+            <div className="divide-y divide-[var(--color-rule)] border border-[var(--color-rule)]">
               {pekanData.rules.map((rule, idx) => (
                 <div
                   key={idx}
-                  className="p-5 rounded-none border border-emerald-200 bg-emerald-50/50 flex items-start gap-4"
+                  className="p-5 sm:p-6 bg-[var(--color-canvas)] flex items-start gap-4"
                 >
-                  <div className="w-8 h-8 rounded-none bg-[var(--color-accent)] text-white font-mono text-sm font-bold flex items-center justify-center shrink-0">
-                    {idx + 1}
+                  <div className="w-8 h-8 atelier-btn-obsidian text-xs font-bold tabular-nums flex items-center justify-center shrink-0">
+                    {String(idx + 1).padStart(2, '0')}
                   </div>
-                  <div className="space-y-1">
-                    <h4 className="text-sm font-bold text-emerald-950">
-                      Kaidah Pekan {pekanData.pekanNumber} #{idx + 1}
+                  <div className="space-y-1 min-w-0">
+                    <h4 className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-accent)]">
+                      Kaidah {idx + 1} · Pekan {pekanData.pekanNumber}
                     </h4>
-                    <p className="text-xs sm:text-sm text-slate-800 leading-relaxed font-medium">
+                    <p className="text-sm sm:text-[15px] text-[var(--color-primary)] leading-[1.7]">
                       {rule}
                     </p>
                   </div>
@@ -1492,43 +1502,53 @@ export default function ModuleReaderApp() {
 
         {/* Tab 3: Contoh Khusus Pekan Ini */}
         {activeTab === 'contoh' && (
-          <section className="bg-white border border-[var(--color-rule)] rounded-none p-6 sm:p-8 space-y-6 shadow-2xs">
-            <div className="border-b border-[var(--color-rule)] pb-4">
-              <span className="text-xs font-mono font-semibold text-emerald-900 uppercase tracking-wider">
-                BAGIAN 3 · CONTOH KALIMAT PEKAN {pekanData.pekanNumber}
+          <section className="bg-[var(--color-card)] border border-[var(--color-rule)] p-6 sm:p-8 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[var(--color-rule)] pb-5">
+              <div className="space-y-1">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]">
+                  Bagian 3 · Contoh Kalimat Pekan {pekanData.pekanNumber}
+                </p>
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-[var(--color-primary)]">
+                  Contoh Kalimat Terapan &amp; Bedah Tarkib
+                </h3>
+                <p className="text-xs sm:text-sm text-[var(--color-secondary)]">
+                  Penerapan kaidah dan analisis kedudukan kata (i&apos;rab) pada Pekan ke-{pekanData.pekanNumber}.
+                </p>
+              </div>
+              <span dir="rtl" lang="ar" className="font-arabic text-xl sm:text-2xl font-bold text-[var(--color-primary)] shrink-0">
+                الأَمْثِلَةُ التَّطْبِيقِيَّةُ
               </span>
-              <h2 className="text-xl font-bold text-slate-900 mt-1">
-                Contoh Kalimat Terapan (الأَمْثِلَةُ التَّطْبِيقِيَّةُ)
-              </h2>
-              <p className="text-xs text-slate-600 mt-1">
-                Contoh dan bedah tarkib yang sesuai dengan kaidah Pekan ke-{pekanData.pekanNumber}.
-              </p>
             </div>
 
             <div className="space-y-4">
               {pekanData.examples.map((item, idx) => (
                 <div
                   key={idx}
-                  className="p-5 rounded-none border border-[var(--color-rule)] bg-[var(--color-canvas)] space-y-3"
+                  className="border border-[var(--color-rule)] bg-[var(--color-canvas)]"
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--color-rule)] pb-3">
-                    <span className="text-xs font-mono font-semibold text-emerald-900">
-                      Contoh Pekan {pekanData.pekanNumber} #{idx + 1}
+                  <div className="px-5 py-4 border-b border-[var(--color-rule)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[var(--color-card)]">
+                    <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-accent)] tabular-nums shrink-0">
+                      Contoh {String(idx + 1).padStart(2, '0')}
                     </span>
                     <p
                       dir="rtl"
-                      className="font-arabic text-xl sm:text-2xl text-slate-950 font-semibold"
+                      lang="ar"
+                      className="font-arabic text-2xl sm:text-[26px] text-[var(--color-primary)] font-bold text-right leading-[1.9]"
                     >
                       {item.ar}
                     </p>
                   </div>
-                  <div className="space-y-1.5 text-xs">
-                    <p className="text-slate-800">
-                      <strong className="text-emerald-950 font-semibold">Arti Terjemahan:</strong> {item.tr}
+                  <div className="p-5 space-y-2.5 text-xs sm:text-sm">
+                    <p className="text-[var(--color-primary)] leading-relaxed">
+                      <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--color-muted)] mr-2">
+                        Terjemahan:
+                      </span>
+                      {item.tr}
                     </p>
                     {item.breakdown && (
-                      <p className="text-slate-600 bg-white p-3 rounded-none border border-[var(--color-rule)] font-mono text-[11px] leading-relaxed">
-                        <strong className="text-slate-900">Analisis Kedudukan:</strong> {item.breakdown}
+                      <p className="text-[var(--color-secondary)] bg-[var(--color-card)] px-4 py-3 border-l-2 border-[var(--color-navy)] text-xs leading-relaxed">
+                        <strong className="text-[var(--color-primary)] mr-1.5">Analisis Kedudukan:</strong>
+                        {item.breakdown}
                       </p>
                     )}
                   </div>
@@ -1540,209 +1560,201 @@ export default function ModuleReaderApp() {
 
         {/* Tab 4: Latihan & Kuis Khusus Pekan Ini */}
         {activeTab === 'kuis' && (
-          <section className="bg-white border border-[var(--color-rule)] rounded-none p-6 sm:p-8 space-y-6 shadow-2xs">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--color-rule)] pb-4">
-              <div>
-                <span className="text-xs font-mono font-semibold text-emerald-900 uppercase tracking-wider">
-                  BAGIAN 4 · UJI PEMAHAMAN BERBOBOT NILAI PEKAN {pekanData.pekanNumber}
-                </span>
-                <h2 className="text-xl font-bold text-slate-900 mt-1 flex items-center gap-2">
-                  <span>Latihan Soal & Kuis Mandiri</span>
-                  <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-950 border border-emerald-300">
-                    KKM {passingThreshold}
-                  </span>
-                </h2>
-                <p className="text-xs text-slate-600 mt-1">
-                  Evaluasi pemahaman kaidah pekan ini dengan sistem penilaian otomatis, bobot poin, predikat, dan pencatatan ke rapor.
+          <section className="bg-[var(--color-card)] border border-[var(--color-rule)] p-6 sm:p-8 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[var(--color-rule)] pb-5">
+              <div className="space-y-1">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]">
+                  Bagian 4 · Uji Pemahaman Pekan {pekanData.pekanNumber} · KKM {passingThreshold}
+                </p>
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-[var(--color-primary)]">
+                  Latihan Soal &amp; Evaluasi Mandiri
+                </h3>
+                <p className="text-xs sm:text-sm text-[var(--color-secondary)]">
+                  Evaluasi pemahaman kaidah pekan ini dengan penilaian otomatis, predikat, dan pencatatan ke rapor.
                 </p>
               </div>
 
-              {/* Action Button for SuperAdmin */}
               {isSuperAdmin && (
                 <a
                   href={`./superadmin.html?tab=materi&program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}#section-latihan`}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-amber-950 bg-amber-100 hover:bg-amber-200 border border-amber-300 rounded-none transition-colors shadow-2xs shrink-0 self-start sm:self-auto"
-                  title="Buat atau edit soal latihan pekan ini di panel Superadmin (superadmin.html)"
+                  className="inline-flex items-center gap-1.5 h-9 px-3.5 text-xs font-semibold text-[var(--color-warning)] bg-[var(--color-warning-soft)] border border-[var(--color-rule)] hover:border-[var(--color-warning)] transition-colors shrink-0 self-start sm:self-auto"
+                  title="Buat atau edit soal latihan pekan ini di panel Superadmin"
                 >
-                  <ShieldCheck className="w-4 h-4 text-amber-800" />
-                  <span>Buat / Kelola Latihan di Superadmin ⚙</span>
+                  <ShieldCheck className="w-4 h-4" />
+                  <span>Kelola Latihan</span>
                 </a>
               )}
             </div>
 
             {quizzes && quizzes.length > 0 ? (
               <div className="space-y-6">
-                {/* JIKA SUDAH DISUBMIT: TAMPILKAN STATUS TERKUNCI & NILAI RAPOR */}
                 {isExamLocked ? (
-                  <div className="bg-[var(--color-obsidian)] text-white rounded-none p-6 sm:p-8 border border-slate-800 space-y-5 shadow-none">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
-                      <div className="flex items-center gap-2.5">
-                        <div className="w-9 h-9 rounded-none bg-amber-500/20 text-amber-400 border border-amber-500/30 flex items-center justify-center shrink-0">
-                          <Lock className="w-5 h-5 text-amber-400" />
+                  <div className="atelier-obsidian p-6 sm:p-8 border border-white/10 space-y-5">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/15 pb-4">
+                      <div className="flex items-center gap-3">
+                        <div className="w-9 h-9 bg-[#DFBE7D]/15 text-[#DFBE7D] border border-[#DFBE7D]/30 flex items-center justify-center shrink-0">
+                          <Lock className="w-4 h-4" />
                         </div>
                         <div>
-                          <span className="text-[11px] font-mono uppercase tracking-wider text-amber-400 font-bold block">
-                            STATUS: SELESAI DIKERJAKAN & TERKUNCI
+                          <span className="text-[11px] uppercase tracking-[0.12em] text-[#DFBE7D] font-bold block">
+                            Selesai Dikerjakan &amp; Terkunci
                           </span>
-                          <h3 className="text-lg font-bold text-white">
+                          <h4 className="font-display text-lg font-bold text-white">
                             Rapor Resmi Latihan Pekan {pekanData.pekanNumber}
-                          </h3>
+                          </h4>
                         </div>
                       </div>
-
-                      <span className="text-xs font-mono px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300">
+                      <span className="text-xs px-3 py-1 bg-white/10 border border-white/15 text-[var(--color-on-obsidian-muted)]">
                         1 Kali Kesempatan (Selesai)
                       </span>
                     </div>
 
-                    <div className="p-4 bg-amber-500/10 border border-amber-500/20 rounded-none text-xs text-amber-200/90 leading-relaxed">
+                    <p className="p-4 bg-white/5 border border-white/10 text-xs text-[var(--color-on-obsidian-muted)] leading-relaxed">
                       Latihan pekan ini telah Anda selesaikan{' '}
-                      {submissionDateFormatted ? `pada ${submissionDateFormatted}` : ''}
-                      . Sesuai ketentuan Ma'had, latihan ini bersifat <strong>satu kali pengerjaan</strong> dan <strong>tidak dapat diulang kembali</strong>.
-                    </div>
+                      {submissionDateFormatted ? `pada ${submissionDateFormatted}` : ''}. Sesuai ketentuan Ma&apos;had, latihan ini bersifat{' '}
+                      <strong className="text-white">satu kali pengerjaan</strong> dan tidak dapat diulang kembali.
+                    </p>
 
-                    {/* Nilai Rapor Mini */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center bg-slate-800/80 rounded-none p-4 border border-slate-700">
-                      <div className="flex items-center gap-3.5">
-                        <div className="w-14 h-14 rounded-none bg-white flex items-center justify-center shrink-0">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center bg-white/5 p-5 border border-white/15">
+                      <div className="flex items-center gap-4">
+                        <div className="w-12 h-12 bg-white/10 flex items-center justify-center shrink-0">
                           {isPassed ? (
-                            <Trophy className="w-7 h-7 text-amber-500" />
+                            <Trophy className="w-6 h-6 text-[#DFBE7D]" />
                           ) : (
-                            <Award className="w-7 h-7 text-slate-600" />
+                            <Award className="w-6 h-6 text-[var(--color-on-obsidian-muted)]" />
                           )}
                         </div>
                         <div>
-                          <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider block">
-                            NILAI TERSIMPAN:
+                          <span className="text-[11px] text-[var(--color-on-obsidian-muted)] uppercase tracking-wider block">
+                            Nilai Tersimpan
                           </span>
-                          <div className="flex items-baseline gap-1">
-                            <span className="text-3xl font-extrabold font-mono text-white">
-                              {displayScore}
-                            </span>
-                            <span className="text-xs font-mono text-slate-400">/ 100</span>
+                          <div className="flex items-baseline gap-1 tabular-nums">
+                            <span className="text-3xl font-bold font-display text-white">{displayScore}</span>
+                            <span className="text-xs text-[var(--color-on-obsidian-muted)]">/ 100</span>
                           </div>
                           <span
-                            className={`inline-block px-2 py-0.5 rounded text-[10px] font-mono font-bold mt-0.5 ${
-                              isPassed ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'
+                            className={`inline-block px-2 py-0.5 text-[11px] font-bold mt-1 ${
+                              isPassed ? 'bg-[#1E6B43] text-white' : 'bg-[#A62424] text-white'
                             }`}
                           >
-                            {isPassed ? '✓ LULUS KKM' : '✕ BELUM KKM'}
+                            {isPassed ? 'Lulus KKM' : 'Belum KKM'}
                           </span>
                         </div>
                       </div>
 
-                      <div className="space-y-1 sm:border-l sm:border-slate-700 sm:pl-4">
-                        <span dir="rtl" className="font-arabic text-xl font-bold text-amber-300 block">
+                      <div className="space-y-1 sm:border-l sm:border-white/15 sm:pl-5">
+                        <span dir="rtl" lang="ar" className="font-arabic text-xl font-bold text-[#DFBE7D] block">
                           {gradeInfo.arabic}
                         </span>
-                        <p className="text-xs font-semibold text-slate-200">{gradeInfo.label}</p>
-                        <p className="text-[11px] text-slate-400 leading-relaxed">{gradeInfo.desc}</p>
+                        <p className="text-xs font-semibold text-white">{gradeInfo.label}</p>
+                        <p className="text-xs text-[var(--color-on-obsidian-muted)] leading-relaxed">{gradeInfo.desc}</p>
                       </div>
                     </div>
 
-                    <div className="pt-1">
+                    <div>
                       <a
                         href={`./latihan.html?program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}${activeScheduleId ? `&schedule=${encodeURIComponent(activeScheduleId)}` : ''}`}
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-none bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors shadow-xs"
+                        className="inline-flex items-center gap-2 h-10 px-5 bg-[#DFBE7D] hover:bg-[#E9CE99] text-[#101722] text-xs font-bold transition-colors"
                       >
-                        <span>Buka & Tinjau Hasil Lengkap di Halaman Latihan (latihan.html) →</span>
+                        <span>Tinjau Hasil Lengkap Latihan →</span>
                       </a>
                     </div>
                   </div>
                 ) : (
-                  /* JIKA BELUM DISUBMIT: GERBANG UJIAN TERPISAH (LATIHAN.HTML) */
-                  <div className="bg-[var(--color-canvas)] border border-[var(--color-strong)] rounded-none p-6 sm:p-8 space-y-6 shadow-xs">
+                  <div className="bg-[var(--color-canvas)] border border-[var(--color-rule)] p-6 sm:p-8 space-y-6">
                     <div className="space-y-2">
-                      <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
-                        <span className="px-2.5 py-0.5 rounded bg-[var(--color-obsidian)] text-white font-bold">
-                          HALAMAN KHUSUS: latihan.html
-                        </span>
-                        <span className="text-slate-400">·</span>
-                        <span className="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold border border-amber-300">
-                          1 Kali Pengerjaan (Single Attempt)
-                        </span>
-                      </div>
-                      <h3 className="text-lg sm:text-xl font-bold text-slate-900">
+                      <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]">
+                        Evaluasi Mandiri · 1 Kali Pengerjaan (Single Attempt)
+                      </p>
+                      <h4 className="font-display text-lg sm:text-xl font-bold text-[var(--color-primary)]">
                         Ruang Latihan Mandiri Pekan {pekanData.pekanNumber}
-                      </h3>
-                      <p className="text-xs text-slate-600 leading-relaxed max-w-2xl">
-                        Ujian evaluasi pekanan ini dilaksanakan secara mandiri pada halaman web terpisah (<strong>latihan.html</strong>). Pastikan Anda telah menguasai materi sebelum memulai.
+                      </h4>
+                      <p className="text-xs sm:text-sm text-[var(--color-secondary)] leading-relaxed max-w-2xl">
+                        Ujian evaluasi pekanan ini dilaksanakan secara mandiri di halaman ujian khusus. Pastikan Anda telah menguasai materi dan kaidah sebelum memulai.
                       </p>
                     </div>
 
-                    {/* Ringkasan Ketentuan */}
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                      <div className="p-3.5 rounded-none bg-white border border-[var(--color-rule)]">
-                        <span className="text-[10px] font-mono text-slate-500 uppercase block">Jumlah Soal</span>
-                        <span className="text-base font-extrabold font-mono text-slate-900">{totalQuestions} Butir</span>
-                        <span className="text-[11px] text-slate-500 block">Pilihan Ganda</span>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 border border-[var(--color-rule)] divide-y sm:divide-y-0 sm:divide-x divide-[var(--color-rule)] bg-[var(--color-card)]">
+                      <div className="p-4 space-y-0.5">
+                        <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--color-muted)] block">
+                          Jumlah Soal
+                        </span>
+                        <span className="text-base font-bold font-display text-[var(--color-primary)] tabular-nums block">
+                          {totalQuestions} Butir
+                        </span>
+                        <span className="text-xs text-[var(--color-muted)] block">Pilihan Ganda</span>
                       </div>
-                      <div className="p-3.5 rounded-none bg-white border border-[var(--color-rule)]">
-                        <span className="text-[10px] font-mono text-slate-500 uppercase block">Standar KKM</span>
-                        <span className="text-base font-extrabold font-mono text-emerald-900">{passingThreshold} / 100</span>
-                        <span className="text-[11px] text-slate-500 block">Batas Kelulusan</span>
+                      <div className="p-4 space-y-0.5">
+                        <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--color-muted)] block">
+                          Standar KKM
+                        </span>
+                        <span className="text-base font-bold font-display text-[var(--color-navy)] tabular-nums block">
+                          {passingThreshold} / 100
+                        </span>
+                        <span className="text-xs text-[var(--color-muted)] block">Batas Kelulusan</span>
                       </div>
-                      <div className="p-3.5 rounded-none bg-white border border-[var(--color-rule)]">
-                        <span className="text-[10px] font-mono text-slate-500 uppercase block">Ketentuan</span>
-                        <span className="text-base font-extrabold font-mono text-rose-700">1 Kali Ujian</span>
-                        <span className="text-[11px] text-slate-500 block">Tidak dapat diulang</span>
+                      <div className="p-4 space-y-0.5">
+                        <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--color-muted)] block">
+                          Ketentuan
+                        </span>
+                        <span className="text-base font-bold font-display text-[var(--color-danger)] block">
+                          1 Kali Ujian
+                        </span>
+                        <span className="text-xs text-[var(--color-muted)] block">Tidak dapat diulang</span>
                       </div>
                     </div>
 
-                    {/* Alert Box Konfirmasi */}
-                    <div className="p-4 rounded-none bg-amber-50 border border-amber-300 text-xs text-amber-900 flex items-start gap-3">
-                      <AlertTriangle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
+                    <div className="p-4 bg-[var(--color-warning-soft)] border border-[var(--color-rule)] border-l-[3px] border-l-[var(--color-warning)] text-xs text-[var(--color-primary)] flex items-start gap-3">
+                      <AlertTriangle className="w-4 h-4 text-[var(--color-warning)] shrink-0 mt-0.5" />
                       <div className="space-y-1">
-                        <p className="font-bold text-amber-950">
-                          Perhatian Sebelum Membuka Halaman Ujian:
-                        </p>
-                        <p className="leading-relaxed">
-                          Ketika Anda membuka halaman ujian dan menyelesaikan latihan, jawaban Anda akan langsung dikunci dan <strong>tidak dapat dikerjakan ulang</strong>. Sistem akan menanyakan konfirmasi kepastian kesiapan Anda sebelum soal dimulai.
+                        <p className="font-bold">Perhatian Sebelum Membuka Halaman Ujian</p>
+                        <p className="text-[var(--color-secondary)] leading-relaxed">
+                          Setelah Anda membuka halaman ujian dan menyelesaikan latihan, jawaban akan langsung dikunci dan{' '}
+                          <strong className="text-[var(--color-primary)]">tidak dapat dikerjakan ulang</strong>. Sistem akan menanyakan konfirmasi kesiapan sebelum soal dimulai.
                         </p>
                       </div>
                     </div>
 
-                    <div className="pt-2 flex flex-col sm:flex-row items-center gap-3">
+                    <div>
                       <button
                         type="button"
                         onClick={() => setShowExamConfirmModal(true)}
-                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-none bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] text-white text-xs font-bold shadow-none transition-all cursor-pointer"
+                        className="w-full sm:w-auto h-11 inline-flex items-center justify-center gap-2 px-6 atelier-btn-accent text-xs font-semibold cursor-pointer"
                       >
-                        <span>Buka Halaman Ujian (latihan.html) →</span>
+                        <span>Buka Halaman Ujian Pekan {pekanData.pekanNumber}</span>
                         <ChevronRight className="w-4 h-4" />
                       </button>
-                      <span className="text-[11px] font-mono text-slate-500">
-                        File terpisah: <code>latihan.html</code> / <code>ujian.html</code>
-                      </span>
                     </div>
                   </div>
                 )}
               </div>
             ) : isSuperAdmin ? (
-              <div className="p-8 text-center bg-amber-50/80 rounded-none border border-amber-300 space-y-4">
-                <div className="w-12 h-12 rounded-none bg-amber-100 border border-amber-300 text-amber-900 flex items-center justify-center mx-auto">
-                  <ShieldCheck className="w-6 h-6 text-amber-800" />
+              <div className="p-8 text-center bg-[var(--color-warning-soft)] border border-[var(--color-rule)] space-y-4">
+                <div className="w-12 h-12 bg-[var(--color-card)] border border-[var(--color-rule)] text-[var(--color-warning)] flex items-center justify-center mx-auto">
+                  <ShieldCheck className="w-5 h-5" />
                 </div>
                 <div className="space-y-1">
-                  <h4 className="text-sm font-bold text-amber-950">
+                  <h4 className="text-sm font-bold text-[var(--color-primary)]">
                     Belum Ada Soal Latihan untuk Pekan ke-{pekanData.pekanNumber}
                   </h4>
-                  <p className="text-xs text-amber-800 max-w-md mx-auto leading-relaxed">
-                    Sebagai Superadmin, Anda dapat membuat latihan soal mandiri baru (pilihan ganda, bobot nilai poin, teks Arab, kunci jawaban & pembahasan) untuk pekan ini di halaman panel Superadmin.
+                  <p className="text-xs text-[var(--color-secondary)] max-w-md mx-auto leading-relaxed">
+                    Sebagai Superadmin, Anda dapat membuat latihan soal mandiri baru untuk pekan ini di panel Superadmin.
                   </p>
                 </div>
                 <a
                   href={`./superadmin.html?tab=materi&program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}#section-latihan`}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-white bg-amber-900 hover:bg-amber-800 rounded-none shadow-xs transition-colors"
+                  className="inline-flex items-center gap-2 h-10 px-5 text-xs font-semibold atelier-btn-obsidian"
                 >
                   <Plus className="w-4 h-4" />
-                  <span>+ Buat Latihan Pekan Ini Sekarang</span>
+                  <span>Buat Latihan Pekan Ini</span>
                 </a>
               </div>
             ) : (
-              <div className="p-8 text-center text-xs text-slate-500 bg-slate-50 rounded-none border border-[var(--color-rule)] space-y-2">
+              <div className="p-8 text-center text-xs sm:text-sm text-[var(--color-secondary)] bg-[var(--color-canvas)] border border-[var(--color-rule)] space-y-2">
                 <p>Latihan mandiri untuk materi pekan ini akan dibahas langsung bersama Ustadz Pengampu di ruang kelas Zoom.</p>
-                <p className="font-semibold text-slate-700">Waktu Kelas Malam: {activeSchedule.timeWIB} ({activeSchedule.days})</p>
+                <p className="font-semibold text-[var(--color-primary)] tabular-nums">
+                  Waktu Kelas Malam: {activeSchedule.timeWIB} · {activeSchedule.days}
+                </p>
               </div>
             )}
           </section>
@@ -1750,42 +1762,47 @@ export default function ModuleReaderApp() {
 
         {/* Tab 5: Kosakata Khusus Pekan Ini */}
         {activeTab === 'mufradat' && (
-          <section className="bg-white border border-[var(--color-rule)] rounded-none p-6 sm:p-8 space-y-6 shadow-2xs">
-            <div className="border-b border-[var(--color-rule)] pb-4">
-              <span className="text-xs font-mono font-semibold text-emerald-900 uppercase tracking-wider">
-                BAGIAN 5 · KOSAKATA PEKAN {pekanData.pekanNumber}
+          <section className="bg-[var(--color-card)] border border-[var(--color-rule)] p-6 sm:p-8 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[var(--color-rule)] pb-5">
+              <div className="space-y-1">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]">
+                  Bagian 5 · Kosakata Pekan {pekanData.pekanNumber}
+                </p>
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-[var(--color-primary)]">
+                  Kosakata Terkait (Mufradat)
+                </h3>
+                <p className="text-xs sm:text-sm text-[var(--color-secondary)]">
+                  Daftar istilah penting yang dipelajari pada Pekan ke-{pekanData.pekanNumber}.
+                </p>
+              </div>
+              <span dir="rtl" lang="ar" className="font-arabic text-xl sm:text-2xl font-bold text-[var(--color-primary)] shrink-0">
+                المُفْرَدَاتُ الخَاصَّةُ
               </span>
-              <h2 className="text-xl font-bold text-slate-900 mt-1">
-                Kosakata Terkait (المُفْرَدَاتُ الخَاصَّةُ)
-              </h2>
-              <p className="text-xs text-slate-600 mt-1">
-                Daftar istilah penting yang dipelajari pada Pekan ke-{pekanData.pekanNumber}.
-              </p>
             </div>
 
             {pekanData.vocabularies && pekanData.vocabularies.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 border-t border-l border-[var(--color-rule)]">
                 {pekanData.vocabularies.map((v, idx) => (
                   <div
                     key={idx}
-                    className="p-4 rounded-none border border-[var(--color-rule)] bg-[var(--color-canvas)] flex flex-col justify-between gap-2"
+                    className="p-5 border-r border-b border-[var(--color-rule)] bg-[var(--color-canvas)] flex flex-col justify-between gap-3"
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-semibold">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-bold uppercase tracking-[0.08em] px-2 py-0.5 bg-[var(--color-accent-soft)] text-[var(--color-accent)]">
                         {v.type}
                       </span>
-                      <span dir="rtl" className="font-arabic text-xl font-bold text-slate-950">
+                      <span dir="rtl" lang="ar" className="font-arabic text-2xl font-bold text-[var(--color-primary)]">
                         {v.ar}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-700 font-medium">
+                    <p className="text-xs sm:text-sm text-[var(--color-secondary)] font-medium">
                       {v.id}
                     </p>
                   </div>
                 ))}
               </div>
             ) : (
-              <div className="p-8 text-center text-xs text-slate-500 bg-slate-50 rounded-none border border-[var(--color-rule)]">
+              <div className="p-8 text-center text-xs sm:text-sm text-[var(--color-secondary)] bg-[var(--color-canvas)] border border-[var(--color-rule)]">
                 Kosakata untuk pekan ini diselaraskan dengan teks kitab rujukan {pekanData.kitabReference}.
               </div>
             )}
@@ -1793,27 +1810,27 @@ export default function ModuleReaderApp() {
         )}
 
         {/* Bottom Pagination & Navigation */}
-        <section className="bg-white border border-[var(--color-rule)] rounded-none p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-2xs">
+        <section className="bg-[var(--color-card)] border border-[var(--color-rule)] p-5 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div>
             {prevPekan !== null ? (
               <button
                 type="button"
                 onClick={() => handleSelectPekan(activeProgram.id, prevPekan)}
-                className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-none transition-colors"
+                className="inline-flex items-center gap-2 h-10 px-4 text-xs font-semibold atelier-btn-outline cursor-pointer"
               >
-                <ArrowLeft className="w-4 h-4" />
-                <span>← Pekan Sebelumnya (Pekan {prevPekan})</span>
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>Pekan {prevPekan}</span>
               </button>
             ) : (
-              <span className="text-xs font-mono text-slate-400">Pekan pertama (Muqaddimah)</span>
+              <span className="text-xs text-[var(--color-muted)]">Pekan pertama (Muqaddimah)</span>
             )}
           </div>
 
           <a
             href="./pelajar.html"
-            className="px-5 py-2.5 text-xs font-semibold text-emerald-900 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 rounded-none transition-colors"
+            className="text-xs font-semibold text-[var(--color-secondary)] hover:text-[var(--color-accent)] transition-colors"
           >
-            ← Kembali ke Portal Pelajar (pelajar.html)
+            ← Kembali ke Portal Pelajar
           </a>
 
           <div>
@@ -1821,49 +1838,39 @@ export default function ModuleReaderApp() {
               <button
                 type="button"
                 onClick={() => handleSelectPekan(activeProgram.id, nextPekan)}
-                className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-white bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] rounded-none transition-colors shadow-xs"
+                className="inline-flex items-center gap-2 h-10 px-4 text-xs font-semibold atelier-btn-accent cursor-pointer"
               >
-                <span>Pekan Selanjutnya (Pekan {nextPekan}) →</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>Pekan {nextPekan}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
               </button>
             ) : (
-              <span className="text-xs font-mono text-slate-400">Pekan terakhir pada level ini</span>
+              <span className="text-xs text-[var(--color-muted)]">Pekan terakhir pada level ini</span>
             )}
           </div>
         </section>
           </>
         )}
-      </main>
+      </div>
 
-      {/* Footer */}
-      <footer className="bg-slate-950 text-slate-400 py-8 border-t border-slate-800 text-xs mt-12">
-        <div className="max-w-[1240px] mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="space-y-1">
-            <p>
-              Halaman Terpisah Khusus Materi Pembelajaran (<span className="font-mono text-slate-200">materi.html</span>) — Tadribul Lughah
-            </p>
-            <p className="text-[11px] text-slate-500">
-              {isSuperAdmin ? (
-                <span className="text-amber-400 font-medium">
-                  Terotentikasi sebagai Superadmin ({SUPERADMIN_EMAIL}). Hak akses edit link video aktif.
-                </span>
-              ) : (
-                <span>
-                  Video dan materi pembelajaran dikelola khusus oleh Superadmin melalui{' '}
-                  <a href="./login.html?role=superadmin" className="text-slate-400 hover:text-amber-300 underline">
-                    superadmin.html
-                  </a>
-                </span>
-              )}
-            </p>
-          </div>
-          <div className="flex items-center gap-4">
-            <a href="./pelajar.html" className="text-emerald-400 hover:text-emerald-300 font-medium">
-              Portal Pelajar (pelajar.html)
+      {/* Minimal Architectural Footer */}
+      <footer className="bg-[var(--color-card)] border-t border-[var(--color-rule)] py-6 text-xs mt-8">
+        <div className="max-w-5xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <p className="text-[var(--color-muted)]">
+            {isSuperAdmin ? (
+              <span className="text-[var(--color-warning)] font-medium">
+                Mode Superadmin aktif ({SUPERADMIN_EMAIL})
+              </span>
+            ) : (
+              <span>Tadribul Lughah · Ruang Materi &amp; Modul Pembelajaran</span>
+            )}
+          </p>
+          <div className="flex items-center gap-4 text-[var(--color-secondary)]">
+            <a href="./pelajar.html" className="hover:text-[var(--color-accent)] font-medium transition-colors">
+              Portal Pelajar
             </a>
-            <span>·</span>
-            <a href="./index.html" className="text-slate-400 hover:text-white">
-              Website Utama (index.html)
+            <span className="text-[var(--color-rule)]">·</span>
+            <a href="./index.html" className="hover:text-[var(--color-primary)] transition-colors">
+              Beranda Utama
             </a>
           </div>
         </div>
@@ -1874,15 +1881,15 @@ export default function ModuleReaderApp() {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
         >
-          <div className="bg-white border border-[var(--color-rule)] rounded-none max-w-lg w-full shadow-none overflow-hidden animate-in fade-in zoom-in-95">
-            <div className="bg-[var(--color-obsidian)] text-white px-6 py-4 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Video className="w-5 h-5 text-emerald-400" />
+          <div className="bg-[var(--color-card)] border border-[var(--color-rule)] max-w-lg w-full overflow-hidden animate-in fade-in zoom-in-95">
+            <div className="atelier-obsidian px-6 py-4 flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <Video className="w-4 h-4 text-[#DFBE7D]" />
                 <div>
-                  <span className="text-[10px] font-mono text-emerald-400 block uppercase font-semibold">
-                    MODAL EDIT CEPAT VIDEO YOUTUBE
+                  <span className="text-[11px] text-[#DFBE7D] block uppercase tracking-[0.12em] font-bold">
+                    Edit Cepat Video YouTube
                   </span>
                   <h3 className="text-sm font-bold text-white">
                     Pekan {selectedPekan} ({activeProgram.code})
@@ -1892,7 +1899,8 @@ export default function ModuleReaderApp() {
               <button
                 type="button"
                 onClick={() => setIsQuickEditOpen(false)}
-                className="p-1 rounded-none text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+                className="p-1.5 text-[var(--color-on-obsidian-muted)] hover:text-white transition-colors cursor-pointer"
+                aria-label="Tutup modal"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1900,8 +1908,8 @@ export default function ModuleReaderApp() {
 
             <form onSubmit={handleSaveQuickEdit} className="p-6 space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-800 mb-1">
-                  Link Video YouTube atau Video ID <span className="text-rose-600">*</span>
+                <label className="block text-xs font-semibold text-[var(--color-primary)] mb-1">
+                  Link Video YouTube atau Video ID <span className="text-[var(--color-danger)]">*</span>
                 </label>
                 <input
                   type="text"
@@ -1909,17 +1917,17 @@ export default function ModuleReaderApp() {
                   value={quickEditYoutubeInput}
                   onChange={(e) => setQuickEditYoutubeInput(e.target.value)}
                   placeholder="https://www.youtube.com/watch?v=... atau https://youtu.be/..."
-                  className="w-full px-3 py-2 text-xs font-mono bg-white border border-[var(--color-strong)] rounded-none focus:outline-none focus:border-emerald-700"
+                  className="w-full px-3 py-2 text-xs bg-[var(--color-card)] border border-[var(--color-strong)] text-[var(--color-primary)] focus:outline-none focus:border-[var(--color-accent)]"
                 />
-                <p className="text-[11px] text-slate-500 mt-1 flex items-center justify-between gap-2">
+                <p className="text-[11px] text-[var(--color-muted)] mt-1 flex items-center justify-between gap-2">
                   <span>
                     YouTube ID:{' '}
-                    <strong className="font-mono text-emerald-800">
+                    <strong className="text-[var(--color-primary)] tabular-nums">
                       {extractOptionalYouTubeId(quickEditYoutubeInput) || '—'}
                     </strong>
                   </span>
                   {isQuickFetchingMeta && (
-                    <span className="text-emerald-700 font-medium inline-flex items-center gap-1">
+                    <span className="text-[var(--color-accent)] font-medium inline-flex items-center gap-1">
                       <Loader2 className="w-3 h-3 animate-spin" />
                       Mengambil judul &amp; channel...
                     </span>
@@ -1927,11 +1935,10 @@ export default function ModuleReaderApp() {
                 </p>
               </div>
 
-              {/* Preview YouTube */}
               {(() => {
                 const previewYtId = extractOptionalYouTubeId(quickEditYoutubeInput);
                 return (
-                  <div className="aspect-video w-full rounded-none overflow-hidden bg-black border border-slate-800 shadow-sm flex items-center justify-center">
+                  <div className="aspect-video w-full overflow-hidden bg-black border border-[var(--color-rule)] flex items-center justify-center">
                     {previewYtId ? (
                       <iframe
                         key={previewYtId}
@@ -1943,7 +1950,7 @@ export default function ModuleReaderApp() {
                       />
                     ) : (
                       <div className="text-center p-4 text-slate-400 text-xs">
-                        <Video className="w-8 h-8 mx-auto mb-1.5 text-emerald-400 opacity-70" />
+                        <Video className="w-8 h-8 mx-auto mb-1.5 text-[#DFBE7D] opacity-70" />
                         <p>Tempel link atau ID YouTube di atas (judul &amp; channel terisi otomatis).</p>
                       </div>
                     )}
@@ -1952,7 +1959,7 @@ export default function ModuleReaderApp() {
               })()}
 
               <div>
-                <label className="block text-xs font-semibold text-slate-800 mb-1">
+                <label className="block text-xs font-semibold text-[var(--color-primary)] mb-1">
                   Judul Video YouTube
                 </label>
                 <input
@@ -1960,12 +1967,12 @@ export default function ModuleReaderApp() {
                   value={quickEditTitle}
                   onChange={(e) => setQuickEditTitle(e.target.value)}
                   placeholder="Judul Video Pembahasan"
-                  className="w-full px-3 py-2 text-xs bg-white border border-[var(--color-strong)] rounded-none focus:outline-none focus:border-emerald-700"
+                  className="w-full px-3 py-2 text-xs bg-[var(--color-card)] border border-[var(--color-strong)] text-[var(--color-primary)] focus:outline-none focus:border-[var(--color-accent)]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-800 mb-1">
+                <label className="block text-xs font-semibold text-[var(--color-primary)] mb-1">
                   Nama Channel / Pemateri
                 </label>
                 <input
@@ -1973,30 +1980,30 @@ export default function ModuleReaderApp() {
                   value={quickEditChannel}
                   onChange={(e) => setQuickEditChannel(e.target.value)}
                   placeholder="Nama Channel YouTube / Tadribul Lughah Official"
-                  className="w-full px-3 py-2 text-xs bg-white border border-[var(--color-strong)] rounded-none focus:outline-none focus:border-emerald-700"
+                  className="w-full px-3 py-2 text-xs bg-[var(--color-card)] border border-[var(--color-strong)] text-[var(--color-primary)] focus:outline-none focus:border-[var(--color-accent)]"
                 />
               </div>
 
               <div className="pt-3 border-t border-[var(--color-rule)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <a
                   href={`./superadmin.html?tab=materi&program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}`}
-                  className="text-xs text-amber-800 hover:underline font-semibold flex items-center gap-1"
+                  className="text-xs text-[var(--color-accent)] hover:underline font-semibold flex items-center gap-1"
                 >
                   <ShieldCheck className="w-3.5 h-3.5" />
-                  <span>Editor Lengkap di superadmin.html →</span>
+                  <span>Editor Lengkap di Superadmin →</span>
                 </a>
 
                 <div className="flex items-center gap-2 self-end sm:self-auto">
                   <button
                     type="button"
                     onClick={() => setIsQuickEditOpen(false)}
-                    className="px-3 py-1.5 text-xs text-slate-600 hover:bg-slate-100 rounded-none border border-[var(--color-strong)] cursor-pointer"
+                    className="h-9 px-3.5 text-xs font-medium text-[var(--color-secondary)] hover:bg-[var(--color-elevated)] border border-[var(--color-strong)] cursor-pointer"
                   >
                     Batal
                   </button>
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold text-white bg-emerald-800 hover:bg-[var(--color-accent)] rounded-none shadow-xs cursor-pointer"
+                    className="inline-flex items-center gap-1.5 h-9 px-4 text-xs font-semibold atelier-btn-accent cursor-pointer"
                   >
                     <Save className="w-3.5 h-3.5" />
                     <span>Simpan Video</span>
@@ -2007,33 +2014,45 @@ export default function ModuleReaderApp() {
           </div>
         </div>
       )}
-      {/* Modal Konfirmasi Buka Halaman Ujian (Yakin Ingin Mengerjakan?) */}
+
+      {/* Modal Konfirmasi Buka Halaman Ujian */}
       {showExamConfirmModal && (
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-xs animate-in fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-xs animate-in fade-in"
         >
-          <div className="bg-white border border-[var(--color-rule)] rounded-none max-w-md w-full p-6 space-y-5 shadow-none">
+          <div className="bg-[var(--color-card)] border border-[var(--color-rule)] border-t-[3px] border-t-[var(--color-warning)] max-w-md w-full p-6 space-y-5">
             <div className="flex items-start gap-3.5">
-              <div className="w-11 h-11 rounded-none bg-amber-100 text-amber-800 border border-amber-300 flex items-center justify-center shrink-0">
-                <AlertTriangle className="w-6 h-6 text-amber-700" />
+              <div className="w-10 h-10 bg-[var(--color-warning-soft)] text-[var(--color-warning)] border border-[var(--color-rule)] flex items-center justify-center shrink-0">
+                <AlertTriangle className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-slate-900">
+                <h3 className="font-display text-base font-bold text-[var(--color-primary)]">
                   Apakah Anda Yakin Ingin Mengerjakan?
                 </h3>
-                <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                  Latihan Pekan ke-{pekanData.pekanNumber} di halaman <code className="font-bold text-slate-800">latihan.html</code> hanya dapat dikerjakan <strong className="text-rose-700">SATU KALI (1 KALI)</strong>. Jika sudah dikerjakan, Anda <strong className="text-rose-700">TIDAK BISA MENGERJAKAN ULANG</strong>.
+                <p className="text-xs text-[var(--color-secondary)] mt-1 leading-relaxed">
+                  Latihan Pekan ke-{pekanData.pekanNumber} hanya dapat dikerjakan{' '}
+                  <strong className="text-[var(--color-danger)]">satu kali</strong>. Setelah selesai, Anda tidak dapat mengerjakan ulang.
                 </p>
               </div>
             </div>
 
-            <div className="p-3.5 bg-slate-50 border border-[var(--color-rule)] rounded-none text-xs text-slate-700 space-y-1">
-              <p>✓ Level: <strong>{activeProgram.title}</strong></p>
-              <p>✓ Pekan: <strong>Pekan ke-{pekanData.pekanNumber} ({totalQuestions} Butir Soal)</strong></p>
-              <p>✓ Batas KKM: <strong>{passingThreshold} / 100 Poin</strong></p>
-              <p className="text-[11px] text-amber-800 pt-0.5">
+            <div className="p-4 bg-[var(--color-canvas)] border border-[var(--color-rule)] text-xs text-[var(--color-secondary)] space-y-1.5">
+              <p>
+                Level: <strong className="text-[var(--color-primary)]">{activeProgram.title}</strong>
+              </p>
+              <p>
+                Pekan:{' '}
+                <strong className="text-[var(--color-primary)]">
+                  Pekan ke-{pekanData.pekanNumber} ({totalQuestions} Butir Soal)
+                </strong>
+              </p>
+              <p>
+                Batas KKM:{' '}
+                <strong className="text-[var(--color-primary)]">{passingThreshold} / 100 Poin</strong>
+              </p>
+              <p className="text-[11px] text-[var(--color-warning)] pt-1">
                 Pastikan koneksi internet stabil dan Anda telah memahami kaidah sebelum memulai.
               </p>
             </div>
@@ -2042,16 +2061,16 @@ export default function ModuleReaderApp() {
               <button
                 type="button"
                 onClick={() => setShowExamConfirmModal(false)}
-                className="px-4 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-none transition-colors cursor-pointer"
+                className="h-9 px-4 text-xs font-semibold text-[var(--color-secondary)] bg-[var(--color-elevated)] hover:bg-[var(--color-rule)] transition-colors cursor-pointer"
               >
-                Batal / Pelajari Lagi
+                Batal
               </button>
 
               <a
                 href={`./latihan.html?program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}${activeScheduleId ? `&schedule=${encodeURIComponent(activeScheduleId)}` : ''}`}
-                className="px-5 py-2 text-xs font-bold text-white bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] rounded-none shadow-xs transition-colors"
+                className="inline-flex items-center h-9 px-5 text-xs font-semibold atelier-btn-accent"
               >
-                ✓ Ya, Saya Yakin Mulai Mengerjakan
+                Ya, Mulai Mengerjakan →
               </a>
             </div>
           </div>

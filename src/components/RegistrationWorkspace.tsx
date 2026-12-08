@@ -1439,71 +1439,72 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
                       return (
                         <div
                           key={prog.id}
-                          className={`rounded-none border transition-all flex flex-col justify-between relative ${
+                          className={`rounded-none border transition-all flex flex-col justify-between relative overflow-hidden ${
                             isEnrolled
                               ? 'bg-[var(--color-navy-soft)]/50 border-[var(--color-navy)]/30'
                               : isSelectedToEnroll
-                                ? 'bg-[var(--color-card)] border-emerald-900 ring-2 ring-emerald-800 shadow-none'
+                                ? 'bg-[var(--color-card)] border-[var(--color-navy)] ring-2 ring-[var(--color-navy)]/30 shadow-none'
                                 : 'bg-[var(--color-card)] border-[var(--color-rule)] hover:border-[var(--color-strong)]'
                           }`}
                         >
                           {/* Card Header */}
-                          <div className="p-5 sm:p-6 border-b border-[var(--color-rule)] space-y-2 rounded-t-xl">
+                          <div className="p-5 sm:p-6 border-b border-[var(--color-rule)] space-y-2.5 min-w-0">
                             <div className="flex items-center justify-between gap-2">
-                              <span className="text-xs font-mono font-bold text-[var(--color-accent)] px-2.5 py-0.5 rounded-none bg-[var(--color-navy-soft)]">
+                              <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--color-accent)] px-2.5 py-0.5 bg-[var(--color-accent-soft)]">
                                 {prog.code} · {displayAngkatan}
                               </span>
-                              <span className="text-xs font-semibold text-[var(--color-muted)]">
+                              <span className="text-xs font-semibold text-[var(--color-muted)] shrink-0">
                                 {prog.category === 'shorof' ? 'Morfologi Arab' : 'Sintaksis Nahwu'}
                               </span>
                             </div>
 
-                            <div className="pt-1 flex items-baseline justify-between gap-4">
-                              <h4 className="text-base sm:text-lg font-bold text-[var(--color-primary)]">
+                            <div className="pt-0.5 space-y-1.5 min-w-0">
+                              <h4 className="font-display text-base sm:text-lg font-bold text-[var(--color-primary)] leading-snug">
                                 {prog.title}
                               </h4>
-                              <span
+                              <p
                                 dir="rtl"
-                                className="font-arabic text-lg text-[var(--color-secondary)] shrink-0"
+                                lang="ar"
+                                className="font-arabic text-base sm:text-lg text-[var(--color-secondary)] text-right leading-[1.85] break-words"
                               >
                                 {prog.arabicTitle}
-                              </span>
+                              </p>
                             </div>
 
-                            <p className="text-xs text-[var(--color-secondary)] line-clamp-2">
+                            <p className="text-xs text-[var(--color-secondary)] leading-relaxed line-clamp-2">
                               {prog.summary}
                             </p>
                           </div>
 
                           {/* Card Body: Schedule & Pricing */}
                           <div className="p-5 sm:p-6 space-y-3 text-xs text-[var(--color-secondary)] bg-[var(--color-elevated)]/50">
-                            <div className="flex items-center justify-between">
-                              <span className="text-[var(--color-muted)]">Angkatan Program</span>
-                              <span className="font-semibold text-[var(--color-navy)] bg-[var(--color-navy-soft)]/70 px-2 py-0.5 rounded border border-[var(--color-navy)]/30">
+                            <div className="flex items-center justify-between gap-3">
+                              <span className="text-[var(--color-muted)] shrink-0">Angkatan Program</span>
+                              <span className="font-semibold text-[var(--color-navy)] bg-[var(--color-navy-soft)] px-2 py-0.5 border border-[var(--color-navy)]/30 text-right">
                                 {displayAngkatan}
                               </span>
                             </div>
-                            <div className="flex items-center justify-between">
-                              <span className="text-[var(--color-muted)]">Mulai Program</span>
-                              <span className="font-mono font-bold text-[var(--color-navy)] flex items-center gap-1.5 bg-[var(--color-navy-soft)] px-2 py-0.5 rounded border border-[var(--color-navy)]/30">
-                                <Calendar className="w-3.5 h-3.5 text-[var(--color-accent)]" />
+                            <div className="flex items-center justify-between gap-3">
+                              <span className="text-[var(--color-muted)] shrink-0">Mulai Program</span>
+                              <span className="font-mono font-bold text-[var(--color-navy)] flex items-center gap-1.5 bg-[var(--color-navy-soft)] px-2 py-0.5 border border-[var(--color-navy)]/30">
+                                <Calendar className="w-3.5 h-3.5 text-[var(--color-accent)] shrink-0" />
                                 <span>{displayStartDate}</span>
                               </span>
                             </div>
-                            <div className="flex items-center justify-between">
-                              <span className="text-[var(--color-muted)]">Jadwal Kelas Malam</span>
-                              <span className="font-mono font-semibold text-[var(--color-primary)]">
+                            <div className="flex items-center justify-between gap-3">
+                              <span className="text-[var(--color-muted)] shrink-0">Jadwal Kelas Malam</span>
+                              <span className="font-mono font-semibold text-[var(--color-primary)] text-right">
                                 {displayDays} ({displayTime})
                               </span>
                             </div>
-                            <div className="flex items-center justify-between">
-                              <span className="text-[var(--color-muted)]">Kitab Rujukan</span>
-                              <span className="font-medium text-[var(--color-primary)]">
+                            <div className="flex items-center justify-between gap-3">
+                              <span className="text-[var(--color-muted)] shrink-0">Kitab Rujukan</span>
+                              <span className="font-medium text-[var(--color-primary)] text-right">
                                 {prog.kitabReference}
                               </span>
                             </div>
-                            <div className="flex items-center justify-between pt-2 border-t border-[var(--color-rule)]">
-                              <span className="font-semibold text-[var(--color-primary)]">Biaya Level</span>
+                            <div className="flex items-center justify-between gap-3 pt-2 border-t border-[var(--color-rule)]">
+                              <span className="font-semibold text-[var(--color-primary)] shrink-0">Biaya Level</span>
                               <div className="text-right">
                                 <span className="font-mono font-bold text-[var(--color-navy)] text-sm">
                                   {formatIDR(displaySchedule?.feeIDR || prog.tuitionIDR)}
@@ -1516,7 +1517,7 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
                           </div>
 
                           {/* Card Footer: Status & Actions */}
-                          <div className="p-5 sm:p-6 bg-[var(--color-card)] border-t border-[var(--color-rule)] space-y-3 rounded-b-xl">
+                          <div className="p-5 sm:p-6 bg-[var(--color-card)] border-t border-[var(--color-rule)] space-y-3">
                             {isClosed ? (
                               <div className="p-3 bg-rose-50 border border-rose-200 rounded-none text-xs text-rose-900 flex items-center gap-2 font-medium">
                                 <AlertCircle className="w-4 h-4 text-rose-700 shrink-0" />

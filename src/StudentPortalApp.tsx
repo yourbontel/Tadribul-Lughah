@@ -932,36 +932,37 @@ export default function StudentPortalApp() {
                 return (
                   <div
                     key={prog.id}
-                    className={`rounded-none border transition-all flex flex-col justify-between relative ${
+                    className={`rounded-none border transition-all flex flex-col justify-between relative overflow-hidden ${
                       isSelectedToEnroll
-                        ? 'bg-white border-emerald-900 ring-2 ring-emerald-800 shadow-none'
-                        : 'bg-white border-[var(--color-rule)] hover:border-[var(--color-strong)]'
+                        ? 'bg-[var(--color-card)] border-[var(--color-navy)] ring-2 ring-[var(--color-navy)]/30 shadow-none'
+                        : 'bg-[var(--color-card)] border-[var(--color-rule)] hover:border-[var(--color-strong)]'
                     }`}
                   >
                     {/* Card Header */}
-                    <div className="p-5 sm:p-6 border-b border-[var(--color-rule)] space-y-2 rounded-t-xl">
+                    <div className="p-5 sm:p-6 border-b border-[var(--color-rule)] space-y-2.5 min-w-0">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-mono font-bold text-emerald-800 px-2.5 py-0.5 rounded-md bg-emerald-100">
+                        <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--color-accent)] px-2.5 py-0.5 bg-[var(--color-accent-soft)]">
                           {prog.code} · {displayAngkatan}
                         </span>
-                        <span className="text-xs font-semibold text-slate-500">
+                        <span className="text-xs font-semibold text-[var(--color-muted)] shrink-0">
                           {prog.category === 'shorof' ? 'Morfologi Arab' : 'Sintaksis Nahwu'}
                         </span>
                       </div>
 
-                      <div className="pt-1 flex items-baseline justify-between gap-4">
-                        <h3 className="text-base sm:text-lg font-bold text-slate-900">
+                      <div className="pt-0.5 space-y-1.5 min-w-0">
+                        <h3 className="font-display text-base sm:text-lg font-bold text-[var(--color-primary)] leading-snug">
                           {prog.title}
                         </h3>
-                        <span
+                        <p
                           dir="rtl"
-                          className="font-arabic text-lg text-slate-600 shrink-0"
+                          lang="ar"
+                          className="font-arabic text-base sm:text-lg text-[var(--color-secondary)] text-right leading-[1.85] break-words"
                         >
                           {prog.arabicTitle || prog.title}
-                        </span>
+                        </p>
                       </div>
 
-                      <p className="text-xs text-slate-600 line-clamp-2">
+                      <p className="text-xs text-[var(--color-secondary)] leading-relaxed line-clamp-2">
                         {prog.summary || prog.targetOutcome}
                       </p>
                     </div>
