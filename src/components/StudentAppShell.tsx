@@ -153,7 +153,7 @@ export const StudentAppShell: React.FC<StudentAppShellProps> = ({
         <div className="flex-1 overflow-y-auto py-5 space-y-6">
           <div>
             {!collapsed && (
-              <p className="px-5 mb-2.5 text-[10px] font-bold uppercase tracking-[0.15em] text-[var(--color-muted)]">
+              <p className="px-5 mb-2.5 text-[11px] font-bold uppercase tracking-[0.15em] text-[var(--color-muted)]">
                 Ruang Belajar
               </p>
             )}
@@ -247,7 +247,7 @@ export const StudentAppShell: React.FC<StudentAppShellProps> = ({
 
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             {headerRight}
-            <div className="hidden sm:block">
+            <div className="hidden sm:block lg:hidden">
               <ThemeToggle variant="text" />
             </div>
             <div className="sm:hidden">
@@ -276,7 +276,7 @@ export const StudentAppShell: React.FC<StudentAppShellProps> = ({
       {/* Mobile Bottom 4-Tab Architectural Bar */}
       <nav
         aria-label="Navigasi Cepat Mobile"
-        className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[var(--color-card)] border-t border-[var(--color-rule)] grid grid-cols-4"
+        className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[var(--color-card)] border-t border-[var(--color-strong)] shadow-[0_-4px_16px_rgba(15,23,42,0.08)] grid grid-cols-4"
         style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
       >
         {PRIMARY_NAV.map((item) => {

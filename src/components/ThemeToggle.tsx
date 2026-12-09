@@ -37,7 +37,7 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({
           )}
         </span>
         {!collapsed && (
-          <span className="text-[10px] uppercase tracking-[0.12em] text-[var(--color-muted)]">
+          <span className="text-[11px] uppercase tracking-[0.12em] text-[var(--color-muted)]">
             {isDark ? 'Gelap' : 'Terang'}
           </span>
         )}
