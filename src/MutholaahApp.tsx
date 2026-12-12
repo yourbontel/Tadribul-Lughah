@@ -22,6 +22,10 @@ import {
   MutholaahItem
 } from './data/mutolaahLevel1';
 import {
+  MUTHOLAAH_LEVEL_2_ITEMS,
+  MUTHOLAAH_LEVEL_2_SEASONS
+} from './data/mutolaahLevel2';
+import {
   getActiveStudentSession,
   getStudentAccounts,
   getStudentRegistrations,
@@ -51,8 +55,8 @@ const MUTHOLAAH_LEVEL_META: Record<
   'tl-level-2': {
     levelNumber: 2,
     title: "Muthola'ah Level 2",
-    subtitle: 'Latihan Bacaan Arab · Nahwu Menengah',
-    hasContent: false
+    subtitle: 'Tadribat Mukhtarat Durus al-Lughah Season 2 · Nahwu Menengah',
+    hasContent: true
   },
   'tl-level-3': {
     levelNumber: 3,
@@ -326,10 +330,25 @@ export function MutholaahApp() {
   const nomorRailRef = useRef<HTMLDivElement | null>(null);
   const activeTileRef = useRef<HTMLButtonElement | null>(null);
 
-  const seasonItems = useMemo(
+  const activeLevelItems = useMemo(
     () =>
-      MUTHOLAAH_LEVEL_1_ITEMS.filter((item) => item.season === activeSeason),
-    [activeSeason]
+      selectedLevelId === 'tl-level-2'
+        ? MUTHOLAAH_LEVEL_2_ITEMS
+        : MUTHOLAAH_LEVEL_1_ITEMS,
+    [selectedLevelId]
+  );
+
+  const activeLevelSeasons = useMemo(
+    () =>
+      selectedLevelId === 'tl-level-2'
+        ? MUTHOLAAH_LEVEL_2_SEASONS
+        : MUTHOLAAH_SEASONS,
+    [selectedLevelId]
+  );
+
+  const seasonItems = useMemo(
+    () => activeLevelItems.filter((item) => item.season === activeSeason),
+    [activeLevelItems, activeSeason]
   );
 
   const currentIndex = Math.min(
@@ -338,7 +357,9 @@ export function MutholaahApp() {
   );
 
   const currentItem: MutholaahItem | undefined = seasonItems[currentIndex];
-  const seasonMeta = MUTHOLAAH_SEASONS.find((s) => s.season === activeSeason)!;
+  const seasonMeta =
+    activeLevelSeasons.find((s) => s.season === activeSeason) ??
+    activeLevelSeasons[0];
 
   useEffect(() => {
     try {
@@ -493,11 +514,14 @@ export function MutholaahApp() {
   const seasonCompletedCount = seasonItems.filter((item) =>
     completedIds.includes(item.id)
   ).length;
-  const totalCompletedCount = completedIds.length;
-  const totalItemsCount = MUTHOLAAH_LEVEL_1_ITEMS.length;
-  const overallProgressPercent = Math.round(
-    (totalCompletedCount / totalItemsCount) * 100
-  );
+  const totalCompletedCount = activeLevelItems.filter((item) =>
+    completedIds.includes(item.id)
+  ).length;
+  const totalItemsCount = activeLevelItems.length;
+  const overallProgressPercent =
+    totalItemsCount > 0
+      ? Math.round((totalCompletedCount / totalItemsCount) * 100)
+      : 0;
   const isCurrentCompleted = currentItem
     ? completedIds.includes(currentItem.id)
     : false;
@@ -848,9 +872,9 @@ export function MutholaahApp() {
               aria-label="Pilih Season Muthola'ah"
               className="flex items-center gap-5 sm:gap-7"
             >
-              {MUTHOLAAH_SEASONS.map((s) => {
+              {activeLevelSeasons.map((s) => {
                 const isActive = activeSeason === s.season;
-                const sItems = MUTHOLAAH_LEVEL_1_ITEMS.filter(
+                const sItems = activeLevelItems.filter(
                   (i) => i.season === s.season
                 );
                 const sDone = sItems.filter((i) =>

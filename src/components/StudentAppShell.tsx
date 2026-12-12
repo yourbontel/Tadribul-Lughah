@@ -61,7 +61,7 @@ const PRIMARY_NAV: Array<{
   },
   {
     key: 'mutolaah',
-    label: "Muthola'ah Level 1",
+    label: "Muthola'ah",
     shortLabel: 'Mutholaah',
     href: './mutolaah.html',
     icon: BookText
