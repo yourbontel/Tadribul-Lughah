@@ -2502,6 +2502,626 @@ export const LEVEL_2_PEKAN_MAP: Record<number, WeeklyPekanData> = {
       { ar: 'رُبَاعُ', id: 'Empat-empat', type: 'Isim' },
       { ar: 'مَدَارِسُ', id: 'Sekolah-sekolah', type: 'Isim' }
     ]
+  },
+  6: {
+    pekanNumber: 6,
+    moduleIndex: 5,
+    title: "Pekan 6: MATERI 6: Mubtada' dan Khabar",
+    arabicTitle: 'المُبْتَدَأُ وَالخَبَر',
+    kitabReference:
+      "Mukhtarot Qawa'id al-Lughah al-'Arabiyyah — Bab 2 Pasal 3: Al-Marfu'at (Mubtada' & Khabar) & Tatbiqat Mukhtarot (hlm. 31)",
+    youtubeVideoId: 'po_dS-EnFC8',
+    youtubeTitle: 'MUBTADA KHOBAR VIDEO KE 7',
+    youtubeChannel: 'Tadribul Lughah',
+    targetOutcome:
+      "Memahami definisi Mubtada' (rumus IMAM) dan Khabar sebagai penyusun Jumlah Ismiyah, syarat kesesuaian bilangan dan jenis, 3 bentuk Mubtada' (Mu'rab, Mabni, Mashdar Muawwal), 3 pengecualian Mubtada' Nakirah, serta praktik identifikasi I'rabnya.",
+    summary:
+      "Video Pasal Ketiga dari kitab Mukhtarot ini memulai pembahasan tujuh golongan Isim Marfu' (Al-Marfu'at minal Asma') dengan membedah Mubtada' dan Khabar sebagai penyusun utama Jumlah Ismiyah. Materi menjelaskan rumus mudah mengingat Mubtada' melalui akronim IMAM (Isim, Ma'rifah, Awal kalimat, Marfu'), peran Khabar sebagai penyempurna makna Mubtada', syarat kesesuaian antara Mubtada' dan Khabar dalam bilangan ('adad) dan jenis (nau'), tiga bentuk Mubtada' (Isim Mu'rab, Isim Mabni, dan Mashdar Muawwal), serta tiga pengecualian kapan Mubtada' boleh berupa Isim Nakirah. Di bagian akhir, video melatih identifikasi Mubtada' dan Khabar secara langsung dari buku Tatbiqat Mukhtarot halaman 31 sambil menegaskan bahwa status Marfu' ditentukan oleh kedudukan kata dalam kalimat, bukan semata harakat lahiriahnya.",
+    points: [
+      "Pengantar Pasal 3: Tujuh golongan Isim yang dihukumi Marfu' (Fa'il, Naibul Fa'il, Mubtada', Khabar, Isim Kaana, Khabar Inna, dan Tawabi': Na'at, Taukid, 'Athaf, Badal)",
+      "Definisi Mubtada' (rumus huruf م di kitab Mukhtarot) dengan 4 ketentuan yang disingkat IMAM: Isim, Ma'rifah, Awal kalimat, dan Marfu'",
+      "Definisi Khabar sebagai penyempurna makna Mubtada' serta penegasan bahwa Jumlah Ismiyah adalah kalimat yang terdiri dari Mubtada' dan Khabar",
+      "Aturan penyusunan Mubtada' dan Khabar: wajib selaras dalam bilangan (Mufrad, Mutsanna, Jamak) dan jenis (Mudzakkar, Mu'annats), disertai contoh susunan benar dan keliru",
+      "Tiga bentuk Mubtada': Isim Mu'rab (9 kategori Isim Mu'rab hlm. 58), Isim Mabni (Dhamir, Isyarah, Maushul, Syarth), dan Mashdar Muawwal (أَنْ + Fi'il Mudhari')",
+      "Tiga pengecualian Mubtada' boleh berupa Isim Nakirah: didahului huruf Nafi (مَا) atau Istifham (أَ), disifati (memiliki Na'at), atau di-idhafahkan (sebagai Mudhaf)",
+      "Latihan identifikasi Mubtada' dan Khabar dari buku Tatbiqat Mukhtarot halaman 31 (أَحْمَدُ طَالِبُ الجَامِعَةِ، أَنْتَ مُدَرِّسِي، اِسْمُ التَّاجِرِ مَحْمُودٌ)",
+      "Prinsip penting penentuan I'rab: status Marfu' pada Mubtada' dan Khabar ditentukan oleh posisinya dalam kalimat, bukan semata-mata tampak tidaknya harakat dhammah"
+    ],
+    rules: [
+      "Kaidah Mubtada' (IMAM): Mubtada' adalah Isim Ma'rifah di Awal kalimat yang hukumnya Marfu' (dilambangkan huruf م dalam kitab Mukhtarot).",
+      "Kaidah Khabar & Jumlah Ismiyah: Setiap Mubtada' pasti membutuhkan Khabar sebagai penyempurna maknanya, dan susunan Mubtada' + Khabar membentuk Jumlah Ismiyah.",
+      "Kaidah Kesesuaian (Muthabaqah): Mubtada' dan Khabar wajib sesuai dalam bilangan (عَدَدُهُمَا: Mufrad, Mutsanna, Jamak) dan jenis (نَوْعُهُمَا: Mudzakkar, Mu'annats).",
+      "Kaidah Bentuk Mubtada': Mubtada' dapat berupa (1) Isim Mu'rab dari 9 kategori Isim Mu'rab, (2) Isim Mabni (Dhamir, Isyarah, Maushul, Syarth), atau (3) Mashdar Muawwal (أَنْ + Fi'il Mudhari').",
+      "Kaidah Mubtada' Nakirah: Pada asalnya Mubtada' wajib Ma'rifah, tetapi boleh Nakirah jika didahului Nafi/Istifham, diberi sifat (Na'at), atau di-idhafahkan.",
+      "Kaidah Penentuan I'rab: Penentuan status Marfu' pada Mubtada' dan Khabar dilihat dari kedudukannya dalam kalimat, bukan semata dari harakat akhir yang tampak."
+    ],
+    examples: [
+      {
+        ar: 'مُحَمَّدٌ قَائِمٌ — مُحَمَّدَانِ قَائِمَانِ — مُحَمَّدُونَ قَائِمُونَ',
+        tr: 'Muhammad berdiri — Dua Muhammad berdiri — Para Muhammad berdiri',
+        breakdown:
+          "Contoh Mubtada' dan Khabar Mudzakkar yang selaras bilangannya (Mufrad, Mutsanna, dan Jamak Mudzakkar Salim); bentuk seperti مُحَمَّدٌ قَائِمَةٌ atau مُحَمَّدَانِ قَائِمٌ adalah keliru."
+      },
+      {
+        ar: 'المُسْلِمَةُ قَائِمَةٌ — المُسْلِمَتَانِ قَائِمَتَانِ — المُسْلِمَاتُ قَائِمَاتٌ',
+        tr: 'Muslimah itu berdiri — Dua muslimah itu berdiri — Para muslimah itu berdiri',
+        breakdown:
+          "Contoh Mubtada' dan Khabar Mu'annats yang selaras jenis dan bilangannya; susunan seperti المُسْلِمَاتُ قَائِمُونَ keliru karena berbeda jenis."
+      },
+      {
+        ar: 'نَحْنُ مُسْلِمَانِ — هٰذَا فَضْلٌ مِنَ اللهِ',
+        tr: 'Kami adalah dua orang muslim — Ini adalah karunia dari Allah',
+        breakdown:
+          "Mubtada' berupa Isim Mabni: نَحْنُ (Isim Dhamir) dengan Khabar مُسْلِمَانِ, serta هٰذَا (Isim Isyarah) dengan Khabar فَضْلٌ."
+      },
+      {
+        ar: 'الَّذِي فِي البَيْتِ أُسْتَاذٌ — مَنْ يَزْرَعْ يَحْصُدْ',
+        tr: 'Orang yang di dalam rumah itu adalah ustadz — Barang siapa menanam, ia akan menuai',
+        breakdown:
+          "Mubtada' berupa Isim Mabni: الَّذِي (Isim Maushul, Khabarnya أُسْتَاذٌ) dan مَنْ (Isim Syarth, Khabarnya يَزْرَعْ يَحْصُدْ)."
+      },
+      {
+        ar: 'وَأَنْ تَصُومُوا خَيْرٌ لَكُمْ',
+        tr: 'Dan berpuasa itu lebih baik bagi kalian',
+        breakdown:
+          "Mubtada' berupa Mashdar Muawwal (أَنْ + Fi'il Mudhari') yang ditakwil menjadi Mashdar صَوْمُكُمْ (puasa kalian), sedangkan خَيْرٌ sebagai Khabar."
+      },
+      {
+        ar: 'مَا إِلٰهٌ ظَالِمٌ — أَإِلٰهٌ ظَالِمٌ',
+        tr: 'Tidak ada tuhan yang zalim — Apakah ada tuhan yang zalim?',
+        breakdown:
+          "Pengecualian 1 Mubtada' Nakirah: إِلٰهٌ boleh Nakirah karena didahului huruf Nafi (مَا) atau Istifham (أَ)."
+      },
+      {
+        ar: 'طَالِبٌ مُجْتَهِدٌ فِي الفَصْلِ — خَاتَمُ ذَهَبٍ حَرَامٌ',
+        tr: 'Seorang siswa yang rajin ada di kelas — Cincin emas itu haram',
+        breakdown:
+          "Pengecualian 2 & 3 Mubtada' Nakirah: طَالِبٌ boleh Nakirah karena disifati (مُجْتَهِدٌ), dan خَاتَمُ boleh Nakirah karena di-idhafahkan kepada ذَهَبٍ."
+      },
+      {
+        ar: 'أَحْمَدُ طَالِبُ الجَامِعَةِ',
+        tr: 'Ahmad adalah mahasiswa universitas itu',
+        breakdown:
+          "Latihan 1 (hlm. 31): أَحْمَدُ sebagai Mubtada' (tanpa tanwin karena Mamnu' minash Sharf); طَالِبُ sebagai Khabar (tanpa tanwin karena menjadi Mudhaf kepada الجَامِعَةِ)."
+      },
+      {
+        ar: 'أَنْتَ مُدَرِّسِي',
+        tr: 'Kamu adalah guruku',
+        breakdown:
+          "Latihan 2 (hlm. 31): أَنْتَ sebagai Mubtada' (Isim Mabni, tetap berstatus Marfu') dan مُدَرِّسِي sebagai Khabar (tetap Marfu', berharakat kasrah karena bersambung dengan ya' mutakallim)."
+      },
+      {
+        ar: 'اِسْمُ التَّاجِرِ مَحْمُودٌ',
+        tr: 'Nama pedagang itu adalah Mahmud',
+        breakdown:
+          "Latihan 3 (hlm. 31): اِسْمُ sebagai Mubtada' (menjadi Ma'rifah dan tanpa tanwin karena di-idhafahkan kepada التَّاجِرِ) dan مَحْمُودٌ sebagai Khabar."
+      }
+    ],
+    quizzes: [
+      {
+        id: 1,
+        question: "Apa empat ketentuan Mubtada' yang dirangkum dalam akronim IMAM?",
+        options: [
+          "Isim, Ma'rifah, Awal kalimat, dan Marfu'",
+          "Isim, Manshub, Akhir kalimat, dan Mufrad",
+          "Fi'il, Ma'rifah, Awal kalimat, dan Majrur",
+          "Isim, Nakirah, Awal kalimat, dan Mabni"
+        ],
+        correctIndex: 0,
+        explanation:
+          "IMAM adalah singkatan dari Isim, Ma'rifah, Awal kalimat, dan Marfu' sebagai empat ketentuan dasar Mubtada'."
+      },
+      {
+        id: 2,
+        question: "Manakah susunan Mubtada' dan Khabar berikut yang BENAR sesuai kaidah kesesuaian bilangan dan jenis?",
+        options: [
+          'المُسْلِمَتَانِ قَائِمَتَانِ',
+          'مُحَمَّدٌ قَائِمَةٌ',
+          'مُحَمَّدَانِ قَائِمٌ',
+          'المُسْلِمَاتُ قَائِمُونَ'
+        ],
+        correctIndex: 0,
+        explanation:
+          "المُسْلِمَتَانِ قَائِمَتَانِ sama-sama Mutsanna dan Mu'annats, sedangkan tiga pilihan lain menyelisihi bilangan atau jenisnya."
+      },
+      {
+        id: 3,
+        question: "Pada kalimat \"أَنْتَ مُدَرِّسِي\", mengapa أَنْتَ dan مُدَرِّسِي tetap dihukumi Marfu' meskipun tidak berharakat dhammah?",
+        arabicPrompt: 'أَنْتَ مُدَرِّسِي',
+        options: [
+          "Karena status Marfu' ditentukan oleh kedudukannya sebagai Mubtada' dan Khabar (أَنْتَ Mabni dan مُدَرِّسِي di-idhafahkan ke ya' mutakallim)",
+          "Karena keduanya termasuk Al-Mamnu' minash Sharf",
+          "Karena keduanya merupakan Fi'il Mudhari'",
+          'Karena keduanya didahului huruf Jar'
+        ],
+        correctIndex: 0,
+        explanation:
+          "Penentuan I'rab dilihat dari posisi dalam kalimat: أَنْتَ tetap Marfu' secara kedudukan (Isim Mabni) sebagai Mubtada', dan مُدَرِّسِي tetap Marfu' sebagai Khabar meski kasrah karena bersambung dengan ya' mutakallim."
+      }
+    ],
+    vocabularies: [
+      { ar: 'المُبْتَدَأُ', id: 'Subjek di awal Jumlah Ismiyah', type: 'Isim' },
+      { ar: 'الخَبَرُ', id: "Predikat penyempurna makna Mubtada'", type: 'Isim' },
+      { ar: 'الجُمْلَةُ الاِسْمِيَّةُ', id: "Kalimat nominal (Mubtada' + Khabar)", type: 'Isim' },
+      { ar: 'التَّوَابِعُ', id: "Kata pengikut (Na'at, Taukid, 'Athaf, Badal)", type: 'Isim' },
+      { ar: 'المَصْدَرُ المُؤَوَّلُ', id: "Mashdar takwilan (أَنْ + Fi'il Mudhari')", type: 'Isim' },
+      { ar: 'قَائِمٌ', id: 'Berdiri', type: 'Isim' },
+      { ar: 'فَضْلٌ', id: 'Karunia / keutamaan', type: 'Isim' },
+      { ar: 'يَزْرَعُ', id: 'Menanam', type: "Fi'il Mudhari'" },
+      { ar: 'يَحْصُدُ', id: 'Menuai / memanen', type: "Fi'il Mudhari'" },
+      { ar: 'صَوْمٌ', id: 'Puasa', type: 'Isim' },
+      { ar: 'ظَالِمٌ', id: 'Zalim', type: 'Isim Sifat' },
+      { ar: 'مُجْتَهِدٌ', id: 'Rajin / bersungguh-sungguh', type: 'Isim Sifat' },
+      { ar: 'خَاتَمُ ذَهَبٍ', id: 'Cincin emas', type: 'Idhafah' },
+      { ar: 'طَالِبُ الجَامِعَةِ', id: 'Mahasiswa universitas', type: 'Idhafah' },
+      { ar: 'مُدَرِّسٌ', id: 'Guru / pengajar', type: 'Isim' },
+      { ar: 'التَّاجِرُ', id: 'Pedagang', type: 'Isim' }
+    ]
+  },
+  7: {
+    pekanNumber: 7,
+    moduleIndex: 6,
+    title: 'Pekan 7: MATERI 7: Macam-Macam Khabar',
+    arabicTitle: 'أَنْوَاعُ الخَبَر',
+    kitabReference:
+      "Mukhtarot Qawa'id al-Lughah al-'Arabiyyah — Bab 2 Pasal 3: Macam-Macam Khabar (hlm. 64)",
+    youtubeVideoId: 'V2imLyCojWY',
+    youtubeTitle: 'Macam  macam Khabar video ke 8',
+    youtubeChannel: 'Tadribul Lughah',
+    targetOutcome:
+      "Membedakan 3 macam Khabar (Isim Zhahir, Jumlah Ismiyah/Fi'liyah, dan Syibhul Jumlah) serta memahami kaidah Khabar Muqaddam dan Mubtada' Muakhkhar.",
+    summary:
+      "Video kedelapan dari kitab Mukhtarot ini membedah secara sistematis tiga macam Khabar dalam Jumlah Ismiyah: (1) Khabar Isim Zhahir yang berupa satu kata dari sembilan kategori Isim Mu'rab (hlm. 58), (2) Khabar Jumlah yang terbagi menjadi Jumlah Ismiyah (Mubtada' + Khabar) dan Jumlah Fi'liyah (Fi'il + Fa'il), serta (3) Khabar Syibhul Jumlah yang tersusun dari Zharaf + Majrur atau Jar + Majrur. Materi juga menjelaskan kaidah penting Khabar Muqaddam dan Mubtada' Muakhkhar—yaitu kewajiban mengedepankan Khabar Syibhul Jumlah ketika Mubtada'-nya Nakirah (sekaligus menjadi syarat keempat Mubtada' Nakirah), sementara jika Mubtada'-nya Ma'rifah maka susunannya bebas didahulukan atau diakhirkan—lalu ditutup dengan latihan identifikasi jenis Khabar.",
+    points: [
+      "Tiga macam Khabar dalam kitab Mukhtarot: Khabar Isim Zhahir (خَبَرُ اسْمٍ ظَاهِرٍ), Khabar Jumlah (خَبَرُ الجُمْلَةِ), dan Khabar Syibhul Jumlah (خَبَرُ شِبْهِ الجُمْلَةِ)",
+      "Khabar Isim Zhahir: Khabar berupa satu kata tunggal dari 9 kategori Isim Mu'rab pada halaman 58 (seperti قَائِمٌ، نَاجِحٌ، حَرَامٌ)",
+      "Khabar Jumlah Ismiyah: Khabar yang tersusun dari Mubtada' dan Khabar lagi (contoh: التِّلْمِيذُ أُمُّهُ مَرِيضَةٌ dan التِّلْمِيذَانِ أُمَّاهُمَا مَرِيضَتَانِ)",
+      "Khabar Jumlah Fi'liyah: Khabar yang tersusun dari Fi'il dan Fa'il, baik Fa'il-nya Dhamir Mustatir (رَبُّكَ يَخْلُقُ مَا يَشَاءُ) maupun Dhamir Bariz (الطَّالِبَاتُ يَكْتُبْنَ الدَّرْسَ)",
+      "Khabar Syibhul Jumlah: Susunan dua kata yang menyerupai jumlah, terdiri dari Zharaf + Majrur (الحَدِيقَةُ أَمَامَ المَنْزِلِ) atau Jar + Majrur (الحَمْدُ لِلّٰهِ)",
+      "Kaidah Khabar Muqaddam & Mubtada' Muakhkhar (syarat ke-4 Mubtada' Nakirah): jika Khabar berupa Syibhul Jumlah dan Mubtada' Nakirah, Khabar wajib diawalkan (فِي البَيْتِ رَجُلٌ dan مَعَهُ كِتَابٌ)",
+      "Jika Mubtada' berupa Isim Ma'rifah dengan Khabar Syibhul Jumlah, Khabar boleh diawalkan atau diakhirkan secara bebas (الرَّجُلُ فِي البَيْتِ atau فِي البَيْتِ الرَّجُلُ)",
+      "Latihan identifikasi jenis Khabar: أَنْتَ مِنَ الصِّينِ (Syibhul Jumlah: Jar + Majrur) dan أَخِي اِسْمُهُ أُسَامَةُ (Jumlah Ismiyah)"
+    ],
+    rules: [
+      "Kaidah Pembagian Khabar: Khabar terbagi menjadi tiga jenis utama, yaitu Isim Zhahir (satu kata), Jumlah (Ismiyah atau Fi'liyah), dan Syibhul Jumlah (Zharaf + Majrur atau Jar + Majrur).",
+      "Kaidah Khabar Isim Zhahir: Berupa satu kata dari 9 golongan Isim Mu'rab (Isim Mufrad, Maqshur, Manqush, Mutsanna, Jamak Mudzakkar Salim, Jamak Mu'annats Salim, Jamak Taksir, Asma'ul Khamsah, dan Mamnu' minash Sharf).",
+      "Kaidah Khabar Jumlah: Khabar Jumlah Ismiyah terdiri dari Mubtada' + Khabar, sedangkan Khabar Jumlah Fi'liyah terdiri dari Fi'il + Fa'il (baik Dhamir Mustatir maupun Dhamir Bariz).",
+      "Kaidah Khabar Syibhul Jumlah: Tersusun dari dua kata berupa Zharaf + Majrur atau Huruf Jar + Isim Majrur yang menempati posisi Khabar.",
+      "Kaidah Wajib Khabar Muqaddam: Apabila Khabar berupa Syibhul Jumlah dan Mubtada'-nya Nakirah, maka Khabar wajib dikedepankan dan Mubtada' diakhirkan (seperti فِي البَيْتِ رَجُلٌ, bukan رَجُلٌ فِي البَيْتِ).",
+      "Kaidah Boleh Mengedepankan Khabar: Apabila Mubtada'-nya Ma'rifah dan Khabarnya Syibhul Jumlah, maka Khabar boleh diletakkan di depan maupun di belakang Mubtada'."
+    ],
+    examples: [
+      {
+        ar: 'قَائِمٌ — نَاجِحٌ — حَرَامٌ',
+        tr: 'Berdiri — Sukses — Haram',
+        breakdown:
+          "Contoh Khabar Isim Zhahir: berupa satu kata tunggal dari 9 kategori Isim Mu'rab."
+      },
+      {
+        ar: 'التِّلْمِيذُ أُمُّهُ مَرِيضَةٌ',
+        tr: 'Murid itu ibunya sakit',
+        breakdown:
+          "Khabar Jumlah Ismiyah: التِّلْمِيذُ sebagai Mubtada' pertama, sedangkan أُمُّهُ (Mubtada') + مَرِيضَةٌ (Khabar) menjadi Khabar Jumlah Ismiyah."
+      },
+      {
+        ar: 'التِّلْمِيذَانِ أُمَّاهُمَا مَرِيضَتَانِ',
+        tr: 'Dua murid itu kedua ibu mereka sakit',
+        breakdown:
+          "Khabar Jumlah Ismiyah dalam bentuk Mutsanna: التِّلْمِيذَانِ sebagai Mubtada', dan أُمَّاهُمَا مَرِيضَتَانِ sebagai Khabar Jumlah Ismiyah."
+      },
+      {
+        ar: 'رَبُّكَ يَخْلُقُ مَا يَشَاءُ',
+        tr: 'Tuhanmu menciptakan apa yang Dia kehendaki',
+        breakdown:
+          "Khabar Jumlah Fi'liyah: رَبُّكَ sebagai Mubtada', dan يَخْلُقُ (Fi'il + Fa'il Dhamir Mustatir هُوَ) sebagai Khabar."
+      },
+      {
+        ar: 'الطَّالِبَاتُ يَكْتُبْنَ الدَّرْسَ',
+        tr: 'Para siswi itu sedang menulis pelajaran',
+        breakdown:
+          "Khabar Jumlah Fi'liyah dengan Fa'il Dhamir Bariz: الطَّالِبَاتُ (Mubtada'), يَكْتُبْنَ (Fi'il يَكْتُبْ + Fa'il نَ)."
+      },
+      {
+        ar: 'الحَدِيقَةُ أَمَامَ المَنْزِلِ',
+        tr: 'Taman itu di depan rumah',
+        breakdown:
+          "Khabar Syibhul Jumlah (Zharaf + Majrur): الحَدِيقَةُ (Mubtada'), أَمَامَ (Zharaf) + المَنْزِلِ (Majrur/Mudhaf Ilaih)."
+      },
+      {
+        ar: 'الحَمْدُ لِلّٰهِ',
+        tr: 'Segala puji bagi Allah',
+        breakdown:
+          "Khabar Syibhul Jumlah (Jar + Majrur): الحَمْدُ (Mubtada'), لِلّٰهِ terdiri dari dua kata yaitu Huruf Jar لِـ + Lafzhul Jalalah اللهِ."
+      },
+      {
+        ar: 'فِي البَيْتِ رَجُلٌ — مَعَهُ كِتَابٌ',
+        tr: 'Di dalam rumah itu ada seorang laki-laki — Bersamanya ada sebuah buku',
+        breakdown:
+          "Khabar Muqaddam wajib: فِي البَيْتِ (Jar-Majrur) dan مَعَهُ (Zharaf-Majrur) wajib didahulukan karena Mubtada'-nya Nakirah (رَجُلٌ dan كِتَابٌ)."
+      },
+      {
+        ar: 'الرَّجُلُ فِي البَيْتِ / فِي البَيْتِ الرَّجُلُ',
+        tr: 'Laki-laki itu di dalam rumah',
+        breakdown:
+          "Karena Mubtada' الرَّجُلُ sudah Ma'rifah, Khabar Syibhul Jumlah فِي البَيْتِ boleh diakhirkan maupun diawalkan."
+      },
+      {
+        ar: 'أَنْتَ مِنَ الصِّينِ — أَخِي اِسْمُهُ أُسَامَةُ',
+        tr: 'Kamu dari Cina — Saudaraku namanya Usamah',
+        breakdown:
+          "Latihan identifikasi: مِنَ الصِّينِ adalah Khabar Syibhul Jumlah (Jar + Majrur), sedangkan اِسْمُهُ أُسَامَةُ adalah Khabar Jumlah Ismiyah."
+      }
+    ],
+    quizzes: [
+      {
+        id: 1,
+        question: 'Apa jenis Khabar pada kalimat "الحَمْدُ لِلّٰهِ"?',
+        arabicPrompt: 'الحَمْدُ لِلّٰهِ',
+        options: [
+          'Khabar Syibhul Jumlah (Jar dan Majrur)',
+          'Khabar Isim Zhahir',
+          'Khabar Jumlah Ismiyah',
+          "Khabar Jumlah Fi'liyah"
+        ],
+        correctIndex: 0,
+        explanation:
+          'لِلّٰهِ terdiri dari dua kata: Huruf Jar لِـ dan Isim Majrur اللهِ, sehingga termasuk Khabar Syibhul Jumlah.'
+      },
+      {
+        id: 2,
+        question: 'Mengapa kalimat "فِي البَيْتِ رَجُلٌ" wajib mendahulukan Khabar daripada Mubtada\'-nya?',
+        arabicPrompt: 'فِي البَيْتِ رَجُلٌ',
+        options: [
+          "Karena Khabarnya berupa Syibhul Jumlah dan Mubtada'-nya (رَجُلٌ) berupa Isim Nakirah",
+          "Karena Mubtada'-nya berupa Isim Ma'rifah",
+          "Karena Khabarnya berupa Jumlah Fi'liyah",
+          "Karena رَجُلٌ termasuk Al-Mamnu' minash Sharf"
+        ],
+        correctIndex: 0,
+        explanation:
+          "Jika Khabar berupa Syibhul Jumlah dan Mubtada' berupa Isim Nakirah, Khabar wajib diawalkan (Khabar Muqaddam) dan Mubtada' diakhirkan (Mubtada' Muakhkhar)."
+      },
+      {
+        id: 3,
+        question: 'Pada kalimat "أَخِي اِسْمُهُ أُسَامَةُ", termasuk jenis apakah Khabar "اِسْمُهُ أُسَامَةُ"?',
+        arabicPrompt: 'أَخِي اِسْمُهُ أُسَامَةُ',
+        options: [
+          'Khabar Jumlah Ismiyah',
+          "Khabar Jumlah Fi'liyah",
+          'Khabar Syibhul Jumlah',
+          'Khabar Isim Zhahir'
+        ],
+        correctIndex: 0,
+        explanation:
+          "اِسْمُهُ أُسَامَةُ tersusun dari Mubtada' (اِسْمُهُ) dan Khabar (أُسَامَةُ), sehingga merupakan Khabar Jumlah Ismiyah."
+      }
+    ],
+    vocabularies: [
+      { ar: 'أَنْوَاعُ الخَبَرِ', id: 'Macam-macam Khabar', type: 'Idhafah' },
+      { ar: 'خَبَرُ اسْمٍ ظَاهِرٍ', id: 'Khabar berupa satu kata (Isim Zhahir)', type: 'Isim' },
+      { ar: 'شِبْهُ الجُمْلَةِ', id: 'Serupa kalimat (Jar-Majrur / Zharaf-Majrur)', type: 'Idhafah' },
+      { ar: 'خَبَرٌ مُقَدَّمٌ', id: 'Khabar yang didahulukan', type: 'Isim' },
+      { ar: 'مُبْتَدَأٌ مُؤَخَّرٌ', id: "Mubtada' yang diakhirkan", type: 'Isim' },
+      { ar: 'التِّلْمِيذُ', id: 'Murid / siswa', type: 'Isim' },
+      { ar: 'مَرِيضَةٌ', id: 'Sakit (mu\'annats)', type: 'Isim Sifat' },
+      { ar: 'يَخْلُقُ', id: 'Menciptakan', type: "Fi'il Mudhari'" },
+      { ar: 'يَكْتُبْنَ', id: 'Mereka (pr) menulis', type: "Fi'il Mudhari'" },
+      { ar: 'الحَدِيقَةُ', id: 'Taman / kebun', type: 'Isim' },
+      { ar: 'أَمَامَ المَنْزِلِ', id: 'Di depan rumah', type: 'Zharaf' },
+      { ar: 'رَجُلٌ', id: 'Seorang laki-laki', type: 'Isim' },
+      { ar: 'مَعَهُ', id: 'Bersamanya', type: 'Zharaf' },
+      { ar: 'الصِّينُ', id: 'Cina / Tiongkok', type: 'Isim' }
+    ]
+  },
+  8: {
+    pekanNumber: 8,
+    moduleIndex: 7,
+    title: 'Pekan 8: MATERI 8: Isim Kaana',
+    arabicTitle: 'اسْمُ كَانَ وَأَخَوَاتِهَا',
+    kitabReference:
+      "Mukhtarot Qawa'id al-Lughah al-'Arabiyyah — Bab 2 Pasal 3: Isim Kaana dan Saudara-Saudaranya (hlm. 66)",
+    youtubeVideoId: 'pneZakCnFMU',
+    youtubeTitle: 'ISIM KAANA',
+    youtubeChannel: 'Tadribul Lughah',
+    targetOutcome:
+      "Memahami amalan Kaana dan 5 kelompok saudara-saudaranya (me-rafa'-kan Isim dan me-nashab-kan Khabar), kesesuaian bilangan/jenis, serta ragam bentuk Khabar Kaana.",
+    summary:
+      "Video pembahasan kitab Mukhtarot halaman 66 ini menguraikan golongan Isim Marfu' berikutnya, yaitu Isim Kaana dan saudara-saudaranya (rumus ا ك untuk Isim Kaana dan خ ك untuk Khabar Kaana). Materi menjelaskan bahwa Isim Kaana pada asalnya adalah Mubtada' dan Khabar Kaana asalnya adalah Khabar Mubtada', yang ketika dimasuki كَانَ atau saudaranya mengalami amalan me-rafa'-kan Isim dan me-nashab-kan Khabar dengan tetap menjaga kesesuaian bilangan dan jenis. Video ini juga merinci lima kelompok saudara-saudara كَانَ berdasarkan maknanya—waktu (أَصْبَحَ، أَضْحَى، ظَلَّ، أَمْسَى، بَاتَ), penafian (لَيْسَ), perubahan (صَارَ), keberlanjutan (مَا زَالَ، مَا بَرِحَ، مَا انْفَكَّ، مَا فَتِئَ), dan durasi (مَا دَامَ)—serta menegaskan bahwa macam-macam Khabar Kaana sama dengan 3 macam Khabar Mubtada' (hlm. 64), hanya saja berposisi Manshub.",
+    points: [
+      "Definisi & rumus kitab Mukhtarot hlm. 66: Isim Kaana (ا ك) adalah Mubtada' yang dimasuki كَانَ/saudaranya, dan Khabar Kaana (خ ك) adalah Khabar yang dimasuki كَانَ/saudaranya",
+      "Amalan كَانَ dan saudara-saudaranya: me-rafa'-kan Isimnya (Isim Kaana Marfu') dan me-nashab-kan Khabarnya (Khabar Kaana Manshub)",
+      "Perubahan I'rab Khabar ketika dimasuki كَانَ pada Isim Mufrad, Mutsanna (نَاجِحَانِ → نَاجِحَيْنِ), Jamak Mudzakkar Salim (حَاضِرُونَ → حَاضِرِينَ), Jamak Mu'annats Salim (مُتَعَلِّمَاتٌ → مُتَعَلِّمَاتٍ), dan Dhamir (أَنَا طَالِبٌ → كُنْتُ طَالِبًا)",
+      "Kesesuaian bilangan dan jenis: sebagaimana Mubtada' dan Khabar, Isim Kaana dan Khabar Kaana tetap wajib selaras dalam bilangan dan jenisnya",
+      "Kelompok 1 saudara كَانَ (menunjukkan waktu): أَصْبَحَ (pagi), أَضْحَى (dhuha), ظَلَّ (siang), أَمْسَى (sore), dan بَاتَ (malam)",
+      "Kelompok 2 & 3 saudara كَانَ: لَيْسَ (menafikan/meniadakan) dan صَارَ (menunjukkan perubahan/menjadi)",
+      "Kelompok 4 & 5 saudara كَانَ: مَا زَالَ، مَا بَرِحَ، مَا انْفَكَّ، مَا فَتِئَ (senantiasa, termasuk Fi'il Mudhari'-nya) serta مَا دَامَ (selama)",
+      "Macam-macam Khabar Kaana sama persis dengan 3 macam Khabar Mubtada' (Isim Zhahir, Jumlah Ismiyah/Fi'liyah, dan Syibhul Jumlah), hanya saja posisinya Manshub"
+    ],
+    rules: [
+      "Kaidah Amalan Kaana: كَانَ dan seluruh saudara-saudaranya masuk pada Jumlah Ismiyah, lalu me-rafa'-kan Mubtada' sebagai Isim Kaana dan me-nashab-kan Khabar sebagai Khabar Kaana.",
+      "Kaidah Kesesuaian: Isim Kaana dan Khabar Kaana wajib selaras dalam bilangan (Mufrad, Mutsanna, Jamak) dan jenis (Mudzakkar, Mu'annats), termasuk penyesuaian Ta' Ta'nits pada fi'il-nya (seperti أَضْحَتِ الطَّالِبَاتُ).",
+      "Kaidah Tanda Nashab Khabar Kaana: Tanda nashab menyesuaikan jenis Isim—Fathah untuk Isim Mufrad, Ya' untuk Mutsanna dan Jamak Mudzakkar Salim, serta Kasrah untuk Jamak Mu'annats Salim.",
+      "Kaidah 5 Kelompok Saudara Kaana: (1) Waktu: أَصْبَحَ، أَضْحَى، ظَلَّ، أَمْسَى، بَاتَ; (2) Nafi: لَيْسَ; (3) Perubahan: صَارَ; (4) Senantiasa: مَا زَالَ، مَا بَرِحَ، مَا انْفَكَّ، مَا فَتِئَ; (5) Durasi: مَا دَامَ.",
+      "Kaidah Jenis Khabar Kaana: Khabar Kaana dapat berbentuk Isim Zhahir, Jumlah (Ismiyah/Fi'liyah), atau Syibhul Jumlah sebagaimana Khabar Mubtada', namun berstatus Manshub."
+    ],
+    examples: [
+      {
+        ar: 'كَانَ مُحَمَّدٌ رَسُولَ اللهِ',
+        tr: 'Muhammad adalah utusan Allah',
+        breakdown:
+          "Asalnya مُحَمَّدٌ رَسُولُ اللهِ; setelah dimasuki كَانَ, مُحَمَّدٌ menjadi Isim Kaana (Marfu') dan رَسُولَ menjadi Khabar Kaana (Manshub dengan Fathah)."
+      },
+      {
+        ar: 'كَانَ الطَّالِبَانِ نَاجِحَيْنِ',
+        tr: 'Dua pelajar itu sukses',
+        breakdown:
+          "Asalnya الطَّالِبَانِ نَاجِحَانِ; Khabar Kaana نَاجِحَيْنِ Manshub dengan tanda Ya' karena Isim Mutsanna."
+      },
+      {
+        ar: 'كَانَ المُدَرِّسُونَ حَاضِرِينَ',
+        tr: 'Para guru itu hadir',
+        breakdown:
+          "Asalnya المُدَرِّسُونَ حَاضِرُونَ; Khabar Kaana حَاضِرِينَ Manshub dengan tanda Ya' karena Jamak Mudzakkar Salim."
+      },
+      {
+        ar: 'كُنْتُ طَالِبًا',
+        tr: 'Aku dahulu adalah seorang pelajar',
+        breakdown:
+          "Asalnya أَنَا طَالِبٌ; dhamir تُ menjadi Isim Kaana, sedangkan طَالِبًا menjadi Khabar Kaana Manshub."
+      },
+      {
+        ar: 'فَأَصْبَحَ فُؤَادُ أُمِّ مُوسَى فَارِغًا — أَضْحَتِ الطَّالِبَاتُ مُتَعَلِّمَاتٍ',
+        tr: 'Hati ibu Musa menjadi kosong di waktu pagi — Para siswi itu menjadi para pelajar/pengajar',
+        breakdown:
+          "Saudara كَانَ penunjuk waktu: فَارِغًا Manshub (Fathah), dan مُتَعَلِّمَاتٍ Manshub dengan Kasrah karena Jamak Mu'annats Salim."
+      },
+      {
+        ar: 'ظَلَّ وَجْهُ الكَافِرِ مُسْوَدًّا — أَمْسَى الغَنِيُّ فَقِيرًا — بَاتَ النَّجْمُ لَامِعًا',
+        tr: 'Wajah orang kafir itu hitam pekat — Orang kaya itu menjadi fakir di waktu sore — Bintang itu berkelip di waktu malam',
+        breakdown:
+          "Tiga saudara كَانَ penunjuk waktu (ظَلَّ، أَمْسَى، بَاتَ): semuanya me-rafa'-kan Isimnya dan me-nashab-kan Khabarnya (مُسْوَدًّا، فَقِيرًا، لَامِعًا)."
+      },
+      {
+        ar: 'لَيْسَ الظَّالِمُ مَحْبُوبًا — لَيْسَ النَّجَاحُ سَهْلًا',
+        tr: 'Orang zalim tidak disukai — Kesuksesan itu tidak mudah',
+        breakdown:
+          "لَيْسَ bermakna menafikan; الظَّالِمُ dan النَّجَاحُ sebagai Isim Laisa (Marfu'), sedangkan مَحْبُوبًا dan سَهْلًا sebagai Khabar Laisa (Manshub)."
+      },
+      {
+        ar: 'صَارَ الخَشَبُ رَمَادًا',
+        tr: 'Kayu itu menjadi abu',
+        breakdown:
+          "صَارَ menunjukkan perubahan; الخَشَبُ sebagai Isim Shara (Marfu') dan رَمَادًا sebagai Khabar Shara (Manshub)."
+      },
+      {
+        ar: 'لَا يَزَالُ اللهُ مُتَّصِفًا بِالعِلْمِ — لَنْ نَبْرَحَ عَلَيْهِ عَاكِفِينَ',
+        tr: 'Allah senantiasa bersifat dengan ilmu — Kami akan tetap menyembahnya',
+        breakdown:
+          "Kelompok 'senantiasa' dalam bentuk Fi'il Mudhari': مُتَّصِفًا (Khabar لَا يَزَالُ Manshub) dan عَاكِفِينَ (Khabar لَنْ نَبْرَحَ Manshub dengan Ya', Isimnya dhamir mustatir نَحْنُ)."
+      },
+      {
+        ar: 'لَا يَنْفَكُّ الكَافِرُونَ مَاكِرِينَ عَلَى الإِسْلَامِ — المُسْلِمُ يُصَلِّي مَا دَامَ حَيًّا',
+        tr: 'Orang-orang kafir senantiasa berbuat makar terhadap Islam — Seorang muslim shalat selama ia hidup',
+        breakdown:
+          "لَا يَنْفَكُّ (Isim: الكَافِرُونَ, Khabar: مَاكِرِينَ) dan مَا دَامَ bermakna 'selama' (Isim: dhamir mustatir هُوَ, Khabar: حَيًّا Manshub)."
+      }
+    ],
+    quizzes: [
+      {
+        id: 1,
+        question: 'Apa amalan dari كَانَ dan saudara-saudaranya ketika masuk pada Jumlah Ismiyah?',
+        options: [
+          "Me-rafa'-kan Isimnya dan me-nashab-kan Khabarnya",
+          "Me-nashab-kan Isimnya dan me-rafa'-kan Khabarnya",
+          "Me-rafa'-kan Isim dan Khabarnya keduanya",
+          "Me-majrur-kan Isimnya dan me-nashab-kan Khabarnya"
+        ],
+        correctIndex: 0,
+        explanation:
+          "كَانَ dan saudara-saudaranya berfungsi me-rafa'-kan Mubtada' (menjadi Isim Kaana) dan me-nashab-kan Khabar (menjadi Khabar Kaana)."
+      },
+      {
+        id: 2,
+        question: 'Bagaimana perubahan kalimat "المُدَرِّسُونَ حَاضِرُونَ" ketika dimasuki كَانَ?',
+        arabicPrompt: 'المُدَرِّسُونَ حَاضِرُونَ',
+        options: [
+          'كَانَ المُدَرِّسُونَ حَاضِرِينَ',
+          'كَانَ المُدَرِّسِينَ حَاضِرُونَ',
+          'كَانَ المُدَرِّسُونَ حَاضِرُونَ',
+          'كَانَ المُدَرِّسِينَ حَاضِرِينَ'
+        ],
+        correctIndex: 0,
+        explanation:
+          "المُدَرِّسُونَ tetap Marfu' (dengan Wawu) sebagai Isim Kaana, sedangkan حَاضِرُونَ berubah menjadi حَاضِرِينَ (Manshub dengan Ya') sebagai Khabar Kaana."
+      },
+      {
+        id: 3,
+        question: 'Pada kalimat "أَضْحَتِ الطَّالِبَاتُ مُتَعَلِّمَاتٍ", mengapa مُتَعَلِّمَاتٍ berharakat kasrah?',
+        arabicPrompt: 'أَضْحَتِ الطَّالِبَاتُ مُتَعَلِّمَاتٍ',
+        options: [
+          "Karena menjadi Khabar Adhha yang Manshub, dan tanda nashab Jamak Mu'annats Salim adalah kasrah",
+          'Karena didahului Huruf Jar',
+          'Karena menjadi Mudhaf Ilaih',
+          "Karena termasuk Al-Mamnu' minash Sharf"
+        ],
+        correctIndex: 0,
+        explanation:
+          "مُتَعَلِّمَاتٍ adalah Khabar Adhha (saudara كَانَ) yang berstatus Manshub, dan tanda nashab bagi Jamak Mu'annats Salim adalah kasrah."
+      }
+    ],
+    vocabularies: [
+      { ar: 'كَانَ وَأَخَوَاتُهَا', id: 'Kaana dan saudara-saudaranya', type: "Fi'il Naqish" },
+      { ar: 'أَصْبَحَ', id: 'Menjadi di waktu pagi', type: "Fi'il Madhi" },
+      { ar: 'أَضْحَى', id: 'Menjadi di waktu dhuha', type: "Fi'il Madhi" },
+      { ar: 'ظَلَّ', id: 'Menjadi di waktu siang', type: "Fi'il Madhi" },
+      { ar: 'أَمْسَى', id: 'Menjadi di waktu sore', type: "Fi'il Madhi" },
+      { ar: 'بَاتَ', id: 'Menjadi di waktu malam', type: "Fi'il Madhi" },
+      { ar: 'لَيْسَ', id: 'Bukan / tidak (nafi)', type: "Fi'il Naqish" },
+      { ar: 'صَارَ', id: 'Menjadi (perubahan)', type: "Fi'il Madhi" },
+      { ar: 'مَا زَالَ / لَا يَزَالُ', id: 'Senantiasa / terus-menerus', type: "Fi'il Naqish" },
+      { ar: 'مَا دَامَ', id: 'Selama', type: "Fi'il Naqish" },
+      { ar: 'فَارِغًا', id: 'Kosong / sunyi', type: 'Isim Sifat' },
+      { ar: 'مُسْوَدًّا', id: 'Hitam pekat / muram', type: 'Isim Sifat' },
+      { ar: 'لَامِعًا', id: 'Berkelip / bersinar', type: 'Isim Sifat' },
+      { ar: 'النَّجَاحُ', id: 'Kesuksesan', type: 'Isim' },
+      { ar: 'الخَشَبُ', id: 'Kayu', type: 'Isim' },
+      { ar: 'رَمَادًا', id: 'Abu', type: 'Isim' },
+      { ar: 'مَاكِرِينَ', id: 'Orang-orang yang berbuat makar', type: 'Isim' }
+    ]
+  },
+  9: {
+    pekanNumber: 9,
+    moduleIndex: 8,
+    title: 'Pekan 9: MATERI 9: Khabar Inna',
+    arabicTitle: 'خَبَرُ إِنَّ وَأَخَوَاتِهَا',
+    kitabReference:
+      "Mukhtarot Qawa'id al-Lughah al-'Arabiyyah — Bab 2 Pasal 3: Khabar Inna dan Saudara-Saudaranya (hlm. 69)",
+    youtubeVideoId: 'ebhpEZ2jJZE',
+    youtubeTitle: 'KHABAR INNA',
+    youtubeChannel: 'Tadribul Lughah',
+    targetOutcome:
+      "Memahami amalan Inna dan 6 saudara-saudaranya (me-nashab-kan Isim dan me-rafa'-kan Khabar), makna masing-masing huruf, efek Ma Zaa'idah (إِنَّمَا), serta kaidah pembacaan hamzah إِنَّ vs أَنَّ.",
+    summary:
+      "Video pembahasan kitab Mukhtarot halaman 69 ini menjelaskan golongan keempat Isim Marfu', yaitu Khabar Inna dan saudara-saudaranya (rumus خ إ untuk Khabar Inna dan ا إ untuk Isim Inna). Materi menegaskan bahwa amalan إِنَّ adalah kebalikan dari كَانَ—yaitu me-nashab-kan Isimnya dan me-rafa'-kan Khabarnya—dengan tetap menjaga kesesuaian bilangan dan jenis. Video membedah tujuh huruf yang beramal demikian beserta maknanya (إِنَّ، أَنَّ، كَأَنَّ، لٰكِنَّ، لَعَلَّ، لَيْتَ، dan لَا النَّافِيَةُ لِلْجِنْسِ), persamaan bentuk Khabar Inna dengan 3 macam Khabar Mubtada' (termasuk Khabar Muqaddam seperti إِنَّ مَعَ العُسْرِ يُسْرًا), batalnya amalan jika bersambung dengan مَا Zaa'idah (إِنَّمَا), serta empat posisi wajib membaca hamzah dengan kasrah (إِنَّ) dibanding fathah (أَنَّ).",
+    points: [
+      "Definisi & rumus kitab Mukhtarot hlm. 69: Khabar Inna (خ إ) adalah Khabar Mubtada' yang dimasuki إِنَّ/saudaranya (Marfu'), sedangkan Isim Inna (ا إ) adalah Mubtada'-nya (Manshub)",
+      "Amalan إِنَّ dan saudara-saudaranya (kebalikan dari كَانَ): me-nashab-kan Isimnya dan me-rafa'-kan Khabarnya, dengan tetap menjaga kesesuaian bilangan dan jenis",
+      "Penerapan pada berbagai jenis Isim: Mufrad (إِنَّ مُحَمَّدًا رَسُولُ اللهِ), Mutsanna (إِنَّ الطَّالِبَيْنِ نَاجِحَانِ), Jamak Mudzakkar Salim (إِنَّ المُدَرِّسِينَ حَاضِرُونَ), Dhamir (إِنَّنِي طَالِبٌ، إِنَّكُمْ مُسْلِمُونَ), dan Isim Isyarah Mutsanna (إِنَّ هٰذَيْنِ كِتَابَا مُحَمَّدٍ)",
+      "Tujuh huruf penashab Isim dan perafa' Khabar beserta maknanya: إِنَّ (ta'kid/sesungguhnya), أَنَّ (ta'kid di tengah kalam), كَأَنَّ (seakan-akan), لٰكِنَّ (akan tetapi), لَعَلَّ (mudah-mudahan), لَيْتَ (aduhai seandainya), dan لَا النَّافِيَةُ لِلْجِنْسِ (meniadakan seluruh jenis)",
+      "Bentuk Khabar Inna sama persis dengan 3 macam Khabar Mubtada', termasuk Khabar Muqaddam Syibhul Jumlah dengan Isim Inna diakhirkan (إِنَّ مَعَ العُسْرِ يُسْرًا dan إِنَّ فِي غُرْفَةِ الضُّيُوفِ تِلْفَازًا كَبِيرًا)",
+      "Hukum مَا Zaa'idah (tambahan): jika إِنَّ bersambung dengan مَا menjadi إِنَّمَا, maka amalannya batal dan kalimat kembali menjadi Mubtada'–Khabar yang sama-sama Marfu' (إِنَّمَا زَيْدٌ جَالِسٌ)",
+      "Kaidah membaca hamzah kasrah (إِنَّ) vs fathah (أَنَّ): dibaca إِنَّ di awal kalimat, setelah huruf sumpah (وَاللهِ), setelah fi'il قَالَ, dan setelah حَيْثُ; selain itu di tengah kalimat dibaca أَنَّ",
+      "Latihan Tadribat Mukhtarot: identifikasi Khabar Inna pada إِنَّ اللهَ غَفُورٌ dan Khabar Muqaddam + Isim Inna Muakhkhar pada إِنَّ فِي غُرْفَةِ الضُّيُوفِ تِلْفَازًا كَبِيرًا"
+    ],
+    rules: [
+      "Kaidah Amalan Inna: إِنَّ dan saudara-saudaranya me-nashab-kan Isimnya (Isim Inna) dan me-rafa'-kan Khabarnya (Khabar Inna)—berkebalikan dengan amalan كَانَ.",
+      "Kaidah 7 Huruf Inna & Saudaranya: إِنَّ dan أَنَّ (penegasan/ta'kid), كَأَنَّ (penyerupaan), لٰكِنَّ (perlawanan/istidrak), لَعَلَّ (harapan), لَيْتَ (angan-angan), dan لَا النَّافِيَةُ لِلْجِنْسِ (meniadakan seluruh jenis).",
+      "Kaidah Khabar Inna Muqaddam: Khabar Inna bisa berupa Syibhul Jumlah yang didahulukan di depan Isim Inna yang Nakirah, sementara Isim Inna tetap Manshub di belakang (seperti إِنَّ مَعَ العُسْرِ يُسْرًا).",
+      "Kaidah Batalnya Amalan (مَا Zaa'idah): Apabila إِنَّ dan saudaranya bersambung dengan مَا tambahan (إِنَّمَا), amalannya gugur dan susunannya kembali menjadi Mubtada' (Marfu') dan Khabar (Marfu').",
+      "Kaidah Hamzah إِنَّ vs أَنَّ: Hamzah wajib dibaca kasrah (إِنَّ) jika terletak di awal kalimat, setelah huruf Qasam (sumpah), setelah fi'il قَالَ, atau setelah حَيْثُ; di posisi tengah lainnya dibaca fathah (أَنَّ)."
+    ],
+    examples: [
+      {
+        ar: 'إِنَّ مُحَمَّدًا رَسُولُ اللهِ — إِنَّ الحَمْدَ لِلّٰهِ',
+        tr: 'Sesungguhnya Muhammad adalah utusan Allah — Sesungguhnya segala puji bagi Allah',
+        breakdown:
+          "مُحَمَّدًا dan الحَمْدَ menjadi Isim Inna (Manshub dengan Fathah), sedangkan رَسُولُ (Marfu', tanpa tanwin karena Mudhaf) dan لِلّٰهِ menjadi Khabar Inna."
+      },
+      {
+        ar: 'إِنَّ الطَّالِبَيْنِ نَاجِحَانِ — إِنَّ المُدَرِّسِينَ حَاضِرُونَ',
+        tr: 'Sesungguhnya dua pelajar itu sukses — Sesungguhnya para guru itu hadir',
+        breakdown:
+          "الطَّالِبَيْنِ (Mutsanna) dan المُدَرِّسِينَ (Jamak Mudzakkar Salim) Manshub dengan Ya' sebagai Isim Inna; نَاجِحَانِ (Alif) dan حَاضِرُونَ (Wawu) tetap Marfu' sebagai Khabar Inna."
+      },
+      {
+        ar: 'إِنَّنِي طَالِبٌ — إِنَّكُمْ مُسْلِمُونَ — إِنَّ هٰذَيْنِ كِتَابَا مُحَمَّدٍ',
+        tr: 'Sesungguhnya aku seorang pelajar — Sesungguhnya kalian muslim — Sesungguhnya dua ini adalah kitab Muhammad',
+        breakdown:
+          "Isim Inna berupa Dhamir (ي dan كُمْ, fi mahalli nashbin) dan Isim Isyarah Mutsanna yang Mu'rab (هٰذَانِ → هٰذَيْنِ); كِتَابَا Marfu' dengan Alif (nun dihapus karena Mudhaf)."
+      },
+      {
+        ar: 'قَدْ تَعْلَمُونَ أَنِّي رَسُولُ اللهِ — وَاعْلَمُوا أَنَّ اللهَ شَدِيدُ العِقَابِ',
+        tr: 'Sungguh kalian mengetahui bahwa aku utusan Allah — Dan ketahuilah bahwa Allah amat keras siksaan-Nya',
+        breakdown:
+          "أَنَّ bermakna ta'kid seperti إِنَّ namun harus didahului kalam sebelumnya; Isimnya ي dan اللهَ, Khabarnya رَسُولُ dan شَدِيدُ."
+      },
+      {
+        ar: 'كَأَنَّ عَلِيًّا أَسَدٌ — كَأَنَّ زَيْدًا شَمْسٌ',
+        tr: 'Seakan-akan Ali itu singa — Seakan-akan Zaid itu matahari',
+        breakdown:
+          "كَأَنَّ bermakna 'seakan-akan'; عَلِيًّا dan زَيْدًا Manshub sebagai Isim Ka'anna, sedangkan أَسَدٌ dan شَمْسٌ Marfu' sebagai Khabarnya."
+      },
+      {
+        ar: 'مُحَمَّدٌ غَنِيٌّ لٰكِنَّ أَخَاهُ فَقِيرٌ — الكِتَابُ صَغِيرٌ لٰكِنَّهُ مُفِيدٌ',
+        tr: 'Muhammad kaya, akan tetapi saudaranya fakir — Buku itu kecil, akan tetapi bermanfaat',
+        breakdown:
+          "لٰكِنَّ untuk perlawanan ('tetapi'); أَخَاهُ Manshub dengan Alif (Asma'ul Khamsah), dan هُ (dhamir nashab dari هُوَ) sebagai Isim Lakinna."
+      },
+      {
+        ar: 'لَعَلَّ الكِتَابَ رَخِيصٌ — لَيْتَ وَقْتَ الشَّبَابِ عَائِدٌ',
+        tr: 'Mudah-mudahan buku itu murah — Aduhai seandainya waktu muda itu kembali',
+        breakdown:
+          "لَعَلَّ untuk harapan (الكِتَابَ Isim, رَخِيصٌ Khabar) dan لَيْتَ untuk angan-angan mustahil (وَقْتَ Isim, عَائِدٌ Khabar)."
+      },
+      {
+        ar: 'لَا فَاعِلَ خَيْرٍ مَكْرُوهٌ',
+        tr: 'Tidak ada seorang pun pelaku kebaikan yang dibenci',
+        breakdown:
+          "لَا النَّافِيَةُ لِلْجِنْسِ meniadakan seluruh jenis; فَاعِلَ sebagai Isim La (Manshub + Mudhaf kepada خَيْرٍ) dan مَكْرُوهٌ sebagai Khabar La (Marfu')."
+      },
+      {
+        ar: 'إِنَّ مَعَ العُسْرِ يُسْرًا — إِنَّ فِي غُرْفَةِ الضُّيُوفِ تِلْفَازًا كَبِيرًا',
+        tr: 'Sesungguhnya bersama kesulitan ada kemudahan — Sesungguhnya di ruang tamu ada televisi yang besar',
+        breakdown:
+          "Khabar Muqaddam Syibhul Jumlah (مَعَ العُسْرِ dan فِي غُرْفَةِ الضُّيُوفِ) dengan Isim Inna Muakhkhar yang tetap Manshub (يُسْرًا dan تِلْفَازًا)."
+      },
+      {
+        ar: 'إِنَّ زَيْدًا جَالِسٌ → إِنَّمَا زَيْدٌ جَالِسٌ',
+        tr: 'Sesungguhnya Zaid sedang duduk → Hanyalah Zaid sedang duduk',
+        breakdown:
+          "Masuknya مَا Zaa'idah membatalkan amalan إِنَّ sehingga زَيْدٌ kembali menjadi Mubtada' Marfu' dan جَالِسٌ menjadi Khabar Marfu'."
+      }
+    ],
+    quizzes: [
+      {
+        id: 1,
+        question: 'Apa perbedaan amalan antara كَانَ dan إِنَّ ketika masuk pada Jumlah Ismiyah?',
+        options: [
+          "كَانَ me-rafa'-kan Isim & me-nashab-kan Khabar, sedangkan إِنَّ me-nashab-kan Isim & me-rafa'-kan Khabar",
+          "Keduanya sama-sama me-nashab-kan Isim dan Khabar",
+          "إِنَّ me-rafa'-kan Isim & me-nashab-kan Khabar, sedangkan كَانَ sebaliknya",
+          "Keduanya hanya masuk pada Jumlah Fi'liyah"
+        ],
+        correctIndex: 0,
+        explanation:
+          "Amalan إِنَّ dan saudaranya adalah kebalikan persis dari كَانَ: Isim Inna menjadi Manshub, sedangkan Khabar Inna tetap Marfu'."
+      },
+      {
+        id: 2,
+        question: 'Apa yang terjadi pada kalimat "إِنَّ زَيْدًا جَالِسٌ" jika إِنَّ bersambung dengan مَا Zaa\'idah (إِنَّمَا)?',
+        arabicPrompt: 'إِنَّمَا زَيْدٌ جَالِسٌ',
+        options: [
+          "Amalan إِنَّ batal, sehingga زَيْدٌ kembali Marfu' sebagai Mubtada' dan جَالِسٌ Marfu' sebagai Khabar",
+          'زَيْدًا tetap Manshub dan جَالِسًا ikut Manshub',
+          'Hanya Khabarnya yang berubah menjadi Majrur',
+          'Kalimat berubah menjadi Jumlah Fi\'liyah'
+        ],
+        correctIndex: 0,
+        explanation:
+          "Bersambungnya مَا Zaa'idah pada إِنَّ (إِنَّمَا) membatalkan amalannya sehingga susunannya kembali menjadi Mubtada' dan Khabar yang sama-sama Marfu'."
+      },
+      {
+        id: 3,
+        question: 'Manakah posisi yang mewajibkan hamzah dibaca kasrah (إِنَّ), bukan fathah (أَنَّ)?',
+        options: [
+          'Di awal kalimat, setelah huruf sumpah (Qasam), setelah fi\'il قَالَ, dan setelah حَيْثُ',
+          'Hanya jika berada di akhir kalimat',
+          'Setiap kali didahului Fi\'il Mudhari\' apa pun',
+          'Hanya jika Isimnya berupa Jamak Mudzakkar Salim'
+        ],
+        correctIndex: 0,
+        explanation:
+          "Hamzah dibaca kasrah (إِنَّ) pada awal kalimat, setelah huruf Qasam (وَاللهِ), setelah fi'il قَالَ, dan setelah حَيْثُ; selain itu di tengah kalimat dibaca أَنَّ."
+      }
+    ],
+    vocabularies: [
+      { ar: 'إِنَّ / أَنَّ', id: 'Sesungguhnya / bahwa (penegasan)', type: 'Huruf' },
+      { ar: 'كَأَنَّ', id: 'Seakan-akan / seolah-olah', type: 'Huruf' },
+      { ar: 'لٰكِنَّ', id: 'Akan tetapi', type: 'Huruf' },
+      { ar: 'لَعَلَّ', id: 'Mudah-mudahan / semoga', type: 'Huruf' },
+      { ar: 'لَيْتَ', id: 'Aduhai seandainya', type: 'Huruf' },
+      { ar: 'لَا النَّافِيَةُ لِلْجِنْسِ', id: 'La penafi seluruh jenis', type: 'Huruf' },
+      { ar: 'إِنَّمَا', id: 'Sesungguhnya hanyalah (إِنَّ + مَا Zaa\'idah)', type: 'Huruf' },
+      { ar: 'أَسَدٌ', id: 'Singa', type: 'Isim' },
+      { ar: 'شَمْسٌ', id: 'Matahari', type: 'Isim' },
+      { ar: 'رَخِيصٌ', id: 'Murah', type: 'Isim Sifat' },
+      { ar: 'الجَوُّ مُعْتَدِلٌ', id: 'Cuaca cerah / sejuk', type: 'Jumlah' },
+      { ar: 'الشَّبَابُ', id: 'Masa muda', type: 'Isim' },
+      { ar: 'مَكْرُوهٌ', id: 'Dibenci', type: 'Isim Maf\'ul' },
+      { ar: 'العُسْرُ / اليُسْرُ', id: 'Kesulitan / Kemudahan', type: 'Isim' },
+      { ar: 'غُرْفَةُ الضُّيُوفِ', id: 'Ruang tamu', type: 'Idhafah' },
+      { ar: 'تِلْفَازٌ', id: 'Televisi', type: 'Isim' }
+    ]
   }
 };
 
