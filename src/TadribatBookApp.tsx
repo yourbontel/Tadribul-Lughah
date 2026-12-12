@@ -1824,30 +1824,32 @@ export const TadribatBookApp: React.FC = () => {
         </div>
       </div>
 
-      {/* Floating Daftar Isi Button — Desktop (left edge tab when TOC is hidden) */}
+      {/* Floating Daftar Isi Button — Desktop (bottom-left of main content area, architectural style) */}
       {tocHiddenDesktop && (
-        <button
-          type="button"
-          onClick={toggleTocDesktop}
-          title="Tampilkan Daftar Isi Kitab"
-          aria-label="Tampilkan Daftar Isi Kitab"
-          className="hidden lg:inline-flex items-center gap-2 fixed left-0 top-1/2 -translate-y-1/2 z-40 pl-3 pr-4 py-3 rounded-r-full bg-[var(--color-obsidian)] text-white text-xs font-bold border border-l-0 border-[var(--color-accent)]/60 shadow-[4px_8px_24px_rgba(15,23,42,0.28)] hover:bg-[var(--color-accent)] hover:border-[var(--color-accent)] hover:pl-4 transition-all cursor-pointer print:hidden"
-        >
-          <PanelLeftOpen className="w-4 h-4" />
-          <span>Daftar Isi</span>
-        </button>
+        <div className="hidden lg:flex justify-start sticky bottom-5 z-40 px-4 sm:px-6 mt-3 pointer-events-none print:hidden">
+          <button
+            type="button"
+            onClick={toggleTocDesktop}
+            title="Tampilkan Daftar Isi Kitab"
+            aria-label="Tampilkan Daftar Isi Kitab"
+            className="pointer-events-auto inline-flex items-center gap-2 px-3 py-2 text-[11px] font-bold uppercase tracking-[0.08em] bg-[var(--color-card)] text-[var(--color-primary)] border border-[var(--color-accent)]/55 border-l-[3px] border-l-[var(--color-accent)] shadow-[0_6px_18px_rgba(15,23,42,0.14)] hover:bg-[var(--color-accent)] hover:text-white hover:border-[var(--color-accent)] transition-colors cursor-pointer"
+          >
+            <PanelLeftOpen className="w-3.5 h-3.5 shrink-0" />
+            <span>Daftar Isi</span>
+          </button>
+        </div>
       )}
 
-      {/* Floating Daftar Isi Button — Mobile (left side) */}
+      {/* Floating Daftar Isi Button — Mobile (left side, architectural style) */}
       {!tocOpenMobile && (
         <button
           type="button"
           onClick={() => setTocOpenMobile(true)}
           title="Buka Daftar Isi Kitab"
           aria-label="Buka Daftar Isi Kitab"
-          className="lg:hidden inline-flex items-center gap-2 fixed bottom-20 left-4 z-40 px-4 py-2.5 rounded-full bg-[var(--color-obsidian)] text-white text-xs font-bold border border-[var(--color-accent)]/60 shadow-[0_10px_28px_rgba(15,23,42,0.28)] hover:bg-[var(--color-accent)] transition-all cursor-pointer print:hidden"
+          className="lg:hidden inline-flex items-center gap-2 fixed bottom-20 left-4 z-40 px-3 py-2 text-[11px] font-bold uppercase tracking-[0.08em] bg-[var(--color-card)] text-[var(--color-primary)] border border-[var(--color-accent)]/55 border-l-[3px] border-l-[var(--color-accent)] shadow-[0_6px_18px_rgba(15,23,42,0.16)] hover:bg-[var(--color-accent)] hover:text-white hover:border-[var(--color-accent)] transition-colors cursor-pointer print:hidden"
         >
-          <PanelLeftOpen className="w-4 h-4" />
+          <PanelLeftOpen className="w-3.5 h-3.5 shrink-0" />
           <span>Daftar Isi</span>
         </button>
       )}
