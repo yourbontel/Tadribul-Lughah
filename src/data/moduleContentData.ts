@@ -107,6 +107,14 @@ export interface WeeklyAudioItem {
   notes?: string;
 }
 
+export interface WeeklyVideoItem {
+  id: string;
+  youtubeVideoId: string;
+  title: string;
+  channel?: string;
+  notes?: string;
+}
+
 export interface WeeklyPekanData {
   pekanNumber: number; // 1 to 12
   moduleIndex: number; // 0, 1, 2, 3
@@ -127,6 +135,7 @@ export interface WeeklyPekanData {
   youtubeVideoId?: string;
   youtubeTitle?: string;
   youtubeChannel?: string;
+  videoItems?: WeeklyVideoItem[];
   audioDriveUrl?: string;
   audioTitle?: string;
   audioItems?: WeeklyAudioItem[];
@@ -3122,6 +3131,175 @@ export const LEVEL_2_PEKAN_MAP: Record<number, WeeklyPekanData> = {
       { ar: 'غُرْفَةُ الضُّيُوفِ', id: 'Ruang tamu', type: 'Idhafah' },
       { ar: 'تِلْفَازٌ', id: 'Televisi', type: 'Isim' }
     ]
+  },
+  10: {
+    pekanNumber: 10,
+    moduleIndex: 9,
+    title: "Pekan 10: MATERI 10: Fa'il",
+    arabicTitle: 'الفَاعِل',
+    kitabReference:
+      "Mukhtarot Qawa'id al-Lughah al-'Arabiyyah — Bab 2 Pasal 3: Al-Fa'il (hlm. 72)",
+    youtubeVideoId: 'YU0jde_cu4Q',
+    youtubeTitle: 'Fail bagian pertama',
+    youtubeChannel: 'Tadribul Lughah',
+    videoItems: [
+      {
+        id: 'l2-p10-v1',
+        youtubeVideoId: 'YU0jde_cu4Q',
+        title: "Bagian 1: Pengertian, Syarat & 3 Bentuk Fa'il",
+        channel: 'Tadribul Lughah'
+      },
+      {
+        id: 'l2-p10-v2',
+        youtubeVideoId: 'A1NcgkkGuwk',
+        title: "Bagian 2: Fi'il Tetap Mufrad & Hukum Ta' Ta'nits",
+        channel: 'Tadribul Lughah'
+      }
+    ],
+    targetOutcome:
+      "Memahami 3 syarat dan 3 bentuk Fa'il (Isim Mu'rab, Mabni, Mashdar Muawwal), kaidah Fi'il tetap Mufrad saat Fa'il Mutsanna/Jamak, serta hukum wajib dan bolehnya Ta' Ta'nits pada Fi'il.",
+    summary:
+      "Dua video pembahasan kitab Mukhtarot halaman 72 ini menguraikan golongan kelima dari Isim Marfu', yaitu Al-Fa'il (pelaku/subjek perbuatan). Bagian pertama membedah tiga syarat mutlak Fa'il—Isim Marfu', jatuh setelah Fi'il Mabni Ma'lum, dan menjadi pelaku—serta praktik I'rabnya pada berbagai tanda rafa' dan tiga bentuk Fa'il (Isim Mu'rab, Isim Mabni, dan Mashdar Muawwal). Bagian kedua melengkapi kaidah penyusunan Jumlah Fi'liyah: Fi'il wajib tetap Mufrad meski Fa'il-nya Mutsanna atau Jamak, dua kondisi wajib memberi Ta' Ta'nits pada Fi'il (Fa'il Mu'annats Haqiqi tanpa pemisah dan Dhamir Mustatir takdir هِيَ), tiga kondisi boleh memilih pakai atau tanpa Ta' Ta'nits (ada pemisah, Mu'annats Majazi, dan Jamak Taksir), serta prinsip bahwa setiap Fi'il Ma'lum pasti memiliki Fa'il yang terletak setelahnya.",
+    points: [
+      "Definisi & 3 syarat mutlak Fa'il (hlm. 72): (1) Isim Marfu', (2) jatuh setelah Fi'il Mabni Ma'lum (aktif), dan (3) merupakan pelaku/subjek dari perbuatan tersebut",
+      "Posisi Fa'il selalu setelah Fi'il: jika Isim diletakkan sebelum Fi'il (seperti زَيْدٌ قَامَ atau الشَّمْسُ طَلَعَتْ), maka Isim di depan itu adalah Mubtada', bukan Fa'il",
+      "Praktik I'rab Fa'il dengan tanda rafa'nya: Dhammah (Mufrad, Jamak Mu'annats Salim, Jamak Taksir), Alif (Mutsanna), dan Wawu (Jamak Mudzakkar Salim & Asma'ul Khamsah)",
+      "Tiga bentuk Fa'il: (1) Isim Mu'rab (9 kategori Isim Mu'rab), (2) Isim Mabni (Isim Isyarah, Dhamir, Isim Maushul — fi mahalli raf'in), dan (3) Mashdar Muawwal (أَنْ + Fi'il Mudhari' atau أَنَّ + Isim & Khabarnya)",
+      "Kaidah Fi'il tetap Mufrad: apabila Fa'il berupa Isim Zhahir Mutsanna atau Jamak, Fi'il tetap Mufrad tanpa tambahan Alif atau Wawu (قَامَ الرَّجُلَانِ dan قَامَ الرِّجَالُ, bukan قَامُوا الرِّجَالُ)",
+      "Dua kondisi WAJIB memberi Ta' Ta'nits (تْ / تَـ) pada Fi'il: (1) Fa'il Mu'annats Haqiqi bersambung langsung (حَضَرَتْ زَيْنَبُ، تَحْضُرُ زَيْنَبُ), dan (2) Fa'il Dhamir Mustatir takdir هِيَ (الشَّمْسُ طَلَعَتْ، الشَّمْسُ تَطْلُعُ)",
+      "Tiga kondisi BOLEH (tidak wajib) memberi Ta' Ta'nits pada Fi'il: (1) Mu'annats Haqiqi yang dipisah kata lain, (2) Fa'il Mu'annats Majazi, dan (3) Fa'il berupa Jamak Taksir",
+      "Prinsip emas Jumlah Fi'liyah: di mana pun ada Fi'il Mabni Ma'lum, pasti ada Fa'il setelahnya (baik tampak sebagai Isim Zhahir/Dhamir Bariz maupun tersembunyi sebagai Dhamir Mustatir)"
+    ],
+    rules: [
+      "Kaidah 3 Syarat Fa'il: Fa'il adalah Isim Marfu' yang jatuh setelah Fi'il Mabni Ma'lum dan berperan sebagai pelaku perbuatan.",
+      "Kaidah 3 Bentuk Fa'il: Fa'il dapat berupa (1) Isim Mu'rab (9 kategori Isim Mu'rab), (2) Isim Mabni (fi mahalli raf'in), atau (3) Mashdar Muawwal (أَنْ + Fi'il Mudhari' / أَنَّ + Isim-Khabarnya).",
+      "Kaidah Fi'il Tetap Mufrad: Jika Fa'il berupa Isim Zhahir Mutsanna atau Jamak, Fi'il tetap berbentuk Mufrad tanpa imbuhan Alif Tatsniyah atau Wawu Jama'ah.",
+      "Kaidah Wajib Ta' Ta'nits: Fi'il wajib diberi Ta' Ta'nits apabila (1) Fa'il-nya Mu'annats Haqiqi tanpa pemisah, atau (2) Fa'il-nya Dhamir Mustatir yang kembali kepada Mu'annats (takdir هِيَ).",
+      "Kaidah Boleh Ta' Ta'nits: Fi'il boleh diberi atau tanpa Ta' Ta'nits apabila (1) ada pemisah antara Fi'il dan Fa'il Mu'annats Haqiqi, (2) Fa'il-nya Mu'annats Majazi, atau (3) Fa'il-nya Jamak Taksir.",
+      "Kaidah Keberadaan Fa'il: Setiap Fi'il Mabni Ma'lum wajib memiliki Fa'il setelahnya; jika tidak tampak Isim Zhahir, maka Fa'il-nya adalah Dhamir Mustatir."
+    ],
+    examples: [
+      {
+        ar: 'قَامَ زَيْدٌ — جَاءَتِ المُؤْمِنَاتُ — قَالَتِ الأَعْرَابُ آمَنَّا',
+        tr: 'Zaid telah berdiri — Para mukminah telah datang — Orang-orang Arab badui berkata: Kami beriman',
+        breakdown:
+          "Fa'il Isim Mu'rab Marfu' dengan Dhammah: زَيْدٌ (Mufrad), المُؤْمِنَاتُ (Jamak Mu'annats Salim), dan الأَعْرَابُ (Jamak Taksir)."
+      },
+      {
+        ar: 'ذَهَبَ الطَّالِبَانِ إِلَى المَدْرَسَةِ — صَامَ المُسْلِمُونَ شَهْرَ رَمَضَانَ — قَدِمَ أَبُو بَكْرٍ مِنْ مَكَّةَ',
+        tr: 'Dua siswa pergi ke sekolah — Kaum muslimin berpuasa di bulan Ramadhan — Abu Bakar datang dari Makkah',
+        breakdown:
+          "Fa'il Isim Mu'rab dengan tanda rafa' huruf: الطَّالِبَانِ (Alif, Mutsanna), المُسْلِمُونَ (Wawu, Jamak Mudzakkar Salim), dan أَبُو (Wawu, Asma'ul Khamsah)."
+      },
+      {
+        ar: 'نَجَحَ هٰذَا الطَّالِبُ — جَلَسْتُ — قَامَ الَّذِي...',
+        tr: 'Siswa ini telah lulus — Aku telah duduk — Telah berdiri orang yang...',
+        breakdown:
+          "Fa'il berupa Isim Mabni (fi mahalli raf'in): هٰذَا (Isim Isyarah), تُ (Dhamir), dan الَّذِي (Isim Maushul)."
+      },
+      {
+        ar: 'يَنْبَغِي أَنَّكَ فَائِزٌ — يَنْبَغِي أَنْ تَفُوزَ (تَأْوِيلُهُ: يَنْبَغِي فَوْزُكَ)',
+        tr: 'Selayaknya engkau menang (takwil: selayaknya kemenanganmu)',
+        breakdown:
+          "Fa'il berupa Mashdar Muawwal setelah Fi'il Ma'lum يَنْبَغِي, baik dari أَنَّ + Isim-Khabar maupun أَنْ + Fi'il Mudhari' (begitu pula أَنَّكَ نَاجِحٌ / أَنْ تَنْجَحَ = نَجَاحُكَ)."
+      },
+      {
+        ar: 'قَامَ الرَّجُلَانِ — قَامَ الرِّجَالُ',
+        tr: 'Dua laki-laki itu telah berdiri — Para laki-laki itu telah berdiri',
+        breakdown:
+          "Fi'il قَامَ tetap Mufrad meski Fa'il-nya Mutsanna (الرَّجُلَانِ) atau Jamak (الرِّجَالُ); bentuk قَامُوا الرِّجَالُ keliru karena memunculkan dua Fa'il."
+      },
+      {
+        ar: 'حَضَرَتْ زَيْنَبُ — تَحْضُرُ زَيْنَبُ',
+        tr: 'Zainab telah hadir — Zainab sedang hadir',
+        breakdown:
+          "Wajib Ta' Ta'nits (kondisi 1): Fa'il زَيْنَبُ adalah Mu'annats Haqiqi yang langsung bersambung dengan Fi'il (salah jika حَضَرَ زَيْنَبُ)."
+      },
+      {
+        ar: 'الشَّمْسُ طَلَعَتْ — الشَّمْسُ تَطْلُعُ',
+        tr: 'Matahari itu telah terbit — Matahari itu sedang terbit',
+        breakdown:
+          "Wajib Ta' Ta'nits (kondisi 2): الشَّمْسُ adalah Mubtada', sedangkan Fa'il-nya adalah Dhamir Mustatir takdir هِيَ (salah jika الشَّمْسُ طَلَعَ)."
+      },
+      {
+        ar: 'سَافَرَ / سَافَرَتِ اليَوْمَ فَاطِمَةُ — يَذْهَبُ / تَذْهَبُ الآنَ زَيْنَبُ إِلَى السُّوقِ',
+        tr: 'Hari ini Fatimah bepergian — Sekarang Zainab pergi ke pasar',
+        breakdown:
+          "Boleh Ta' Ta'nits (kondisi 1): meski Fa'il-nya Mu'annats Haqiqi, ada pemisah (اليَوْمَ / الآنَ) antara Fi'il dan Fa'il."
+      },
+      {
+        ar: 'طَلَعَ / طَلَعَتِ الشَّمْسُ — سَمِعَ / سَمِعَتْ أُذُنَايَ',
+        tr: 'Matahari telah terbit — Kedua telingaku telah mendengar',
+        breakdown:
+          "Boleh Ta' Ta'nits (kondisi 2): Fa'il berupa Mu'annats Majazi (الشَّمْسُ dan أُذُنَايَ), sehingga boleh memakai Ta' Ta'nits maupun tidak."
+      },
+      {
+        ar: 'قَالَ / قَالَتِ الأَعْرَابُ — قَالَ / قَالَتْ نِسْوَةٌ',
+        tr: 'Orang-orang Arab badui berkata — Para wanita berkata',
+        breakdown:
+          "Boleh Ta' Ta'nits (kondisi 3): Fa'il berupa Jamak Taksir (الأَعْرَابُ dan نِسْوَةٌ), sehingga boleh pakai Ta' Ta'nits atau tanpa Ta' Ta'nits."
+      }
+    ],
+    quizzes: [
+      {
+        id: 1,
+        question: 'Manakah susunan Jumlah Fi\'liyah berikut yang BENAR ketika Fa\'il-nya berupa Isim Zhahir Jamak?',
+        options: [
+          'قَامَ الرِّجَالُ',
+          'قَامُوا الرِّجَالُ',
+          'قَامَا الرِّجَالُ',
+          'الرِّجَالُ قَامَ (dengan الرِّجَالُ disebut Fa\'il)'
+        ],
+        correctIndex: 0,
+        explanation:
+          "Jika Fa'il berupa Isim Zhahir Mutsanna atau Jamak, Fi'il wajib tetap Mufrad (قَامَ الرِّجَالُ) tanpa tambahan Wawu Jama'ah."
+      },
+      {
+        id: 2,
+        question: 'Mengapa kalimat "الشَّمْسُ طَلَعَتْ" WAJIB menggunakan Ta\' Ta\'nits, berbeda dengan "طَلَعَ الشَّمْسُ" yang BOLEH tanpa Ta\' Ta\'nits?',
+        arabicPrompt: 'الشَّمْسُ طَلَعَتْ  vs  طَلَعَ الشَّمْسُ',
+        options: [
+          "Karena pada الشَّمْسُ طَلَعَتْ Fa'il-nya adalah Dhamir Mustatir takdir هِيَ (wajib Ta' Ta'nits), sedangkan pada طَلَعَ الشَّمْسُ Fa'il-nya Isim Zhahir Mu'annats Majazi (boleh)",
+          'Karena الشَّمْسُ termasuk Mu\'annats Haqiqi',
+          'Karena طَلَعَ adalah Fi\'il Majhul',
+          'Karena الشَّمْسُ adalah Jamak Taksir'
+        ],
+        correctIndex: 0,
+        explanation:
+          "Fa'il berupa Dhamir Mustatir yang kembali kepada Mu'annats (takdir هِيَ) mewajibkan Ta' Ta'nits pada Fi'il, sedangkan Fa'il Zhahir Mu'annats Majazi hukumnya boleh."
+      },
+      {
+        id: 3,
+        question: 'Pada kalimat "يَنْبَغِي أَنْ تَفُوزَ", manakah yang menjadi Fa\'il bagi Fi\'il يَنْبَغِي?',
+        arabicPrompt: 'يَنْبَغِي أَنْ تَفُوزَ',
+        options: [
+          'Mashdar Muawwal "أَنْ تَفُوزَ" (ditakwil menjadi فَوْزُكَ)',
+          'Huruf أَنْ saja',
+          'Dhamir Mustatir takdir هُوَ',
+          'Tidak memiliki Fa\'il'
+        ],
+        correctIndex: 0,
+        explanation:
+          "أَنْ + Fi'il Mudhari' membentuk Mashdar Muawwal yang dapat menempati posisi Fa'il (ditakwil menjadi فَوْزُكَ)."
+      }
+    ],
+    vocabularies: [
+      { ar: 'الفَاعِلُ', id: 'Pelaku / subjek setelah Fi\'il Ma\'lum', type: 'Isim' },
+      { ar: 'فِعْلٌ مَبْنِيٌّ لِلْمَعْلُومِ', id: 'Kata kerja aktif (diketahui pelakunya)', type: "Fi'il" },
+      { ar: 'تَاءُ التَّأْنِيثِ', id: "Huruf Ta' penanda Mu'annats pada Fi'il", type: 'Huruf' },
+      { ar: 'مُؤَنَّثٌ حَقِيقِيٌّ', id: "Mu'annats biologis (manusia/hewan betina)", type: 'Isim' },
+      { ar: 'مُؤَنَّثٌ مَجَازِيٌّ', id: "Mu'annats kiasan (benda/anggota tubuh)", type: 'Isim' },
+      { ar: 'ضَمِيرٌ مُسْتَتِرٌ', id: 'Kata ganti tersembunyi (tidak tampak)', type: 'Isim' },
+      { ar: 'قَامَ', id: 'Berdiri', type: "Fi'il Madhi" },
+      { ar: 'قَدِمَ', id: 'Datang / tiba', type: "Fi'il Madhi" },
+      { ar: 'يَنْبَغِي', id: 'Selayaknya / sepantasnya', type: "Fi'il Mudhari'" },
+      { ar: 'فَوْزٌ', id: 'Kemenangan / keberhasilan', type: 'Isim' },
+      { ar: 'الشَّمْسُ', id: 'Matahari', type: 'Isim' },
+      { ar: 'طَلَعَتْ', id: 'Telah terbit', type: "Fi'il Madhi" },
+      { ar: 'أُذُنَايَ', id: 'Kedua telingaku', type: 'Isim Mutsanna' },
+      { ar: 'الأَعْرَابُ', id: 'Orang-orang Arab badui', type: 'Jamak Taksir' },
+      { ar: 'نِسْوَةٌ', id: 'Para wanita', type: 'Jamak Taksir' }
+    ]
   }
 };
 
@@ -3225,7 +3403,52 @@ export const getGoogleDriveAudioInfo = getGoogleDriveMediaInfo;
 
 export function getPekanYouTubeId(pekan?: Partial<WeeklyPekanData> | null): string {
   if (!pekan) return '';
-  return extractOptionalYouTubeId(pekan.youtubeVideoId);
+  const direct = extractOptionalYouTubeId(pekan.youtubeVideoId);
+  if (direct) return direct;
+  if (Array.isArray(pekan.videoItems)) {
+    for (const item of pekan.videoItems) {
+      const id = extractOptionalYouTubeId(item?.youtubeVideoId);
+      if (id) return id;
+    }
+  }
+  return '';
+}
+
+export function getNormalizedPekanVideoItems(pekan?: Partial<WeeklyPekanData> | null): WeeklyVideoItem[] {
+  if (!pekan) return [];
+  const list: WeeklyVideoItem[] = Array.isArray(pekan.videoItems)
+    ? pekan.videoItems
+        .map((item, idx) => {
+          const parsedId = extractOptionalYouTubeId(item?.youtubeVideoId);
+          if (!parsedId) return null;
+          return {
+            id: (item?.id || '').trim() || `pekan-${pekan.pekanNumber || 1}-video-${idx + 1}`,
+            youtubeVideoId: parsedId,
+            title: (item?.title || '').trim() || `Video Materi Bagian ${idx + 1}`,
+            channel: (item?.channel || '').trim() || pekan.youtubeChannel || 'Tadribul Lughah',
+            notes: item?.notes
+          } as WeeklyVideoItem;
+        })
+        .filter((v): v is WeeklyVideoItem => v !== null)
+    : [];
+
+  if (list.length > 0) {
+    return list;
+  }
+
+  const singleId = extractOptionalYouTubeId(pekan.youtubeVideoId);
+  if (singleId) {
+    return [
+      {
+        id: `pekan-${pekan.pekanNumber || 1}-video-1`,
+        youtubeVideoId: singleId,
+        title: (pekan.youtubeTitle || pekan.videoTitle || '').trim() || `Simak Video Materi: ${pekan.title || `Pekan ${pekan.pekanNumber || 1}`}`,
+        channel: (pekan.youtubeChannel || pekan.videoInstructor || '').trim() || 'Tadribul Lughah Official'
+      }
+    ];
+  }
+
+  return [];
 }
 
 export function getPekanVideoSource(pekan?: Partial<WeeklyPekanData> | null): string {

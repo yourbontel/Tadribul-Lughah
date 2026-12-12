@@ -37,7 +37,8 @@ import {
   isPekanUnlocked,
   savePekanUnlockState,
   syncPekanUnlockFromServer,
-  getNormalizedPekanAudioItems
+  getNormalizedPekanAudioItems,
+  getNormalizedPekanVideoItems
 } from './data/moduleContentData';
 import { GoogleDriveAudioPlayer } from './components/GoogleDriveAudioPlayer';
 import {
@@ -455,7 +456,17 @@ export default function ModuleReaderApp() {
 
   const isCurrentPekanOpen = isPekanUnlocked(activeProgram.id, selectedPekan, activeScheduleId);
 
-  const effectiveYouTubeId = getPekanYouTubeId(pekanData);
+  const [activeVideoIndex, setActiveVideoIndex] = useState<number>(0);
+
+  useEffect(() => {
+    setActiveVideoIndex(0);
+  }, [activeProgram.id, selectedPekan]);
+
+  const videoItems = getNormalizedPekanVideoItems(pekanData);
+  const safeVideoIndex = videoItems.length > 0 ? Math.min(activeVideoIndex, videoItems.length - 1) : 0;
+  const activeVideo = videoItems[safeVideoIndex] || null;
+
+  const effectiveYouTubeId = activeVideo?.youtubeVideoId || getPekanYouTubeId(pekanData);
   const hasPlayableVideo = isValidYouTubeVideoInput(effectiveYouTubeId);
   const youtubeWatchUrl = effectiveYouTubeId
     ? `https://www.youtube.com/watch?v=${effectiveYouTubeId}`
@@ -464,9 +475,9 @@ export default function ModuleReaderApp() {
     ? `https://www.youtube.com/embed/${effectiveYouTubeId}?rel=0&modestbranding=1`
     : '';
   const displayVideoTitle =
-    pekanData.youtubeTitle || pekanData.videoTitle || `Simak Video Materi: ${pekanData.title}`;
+    activeVideo?.title || pekanData.youtubeTitle || pekanData.videoTitle || `Simak Video Materi: ${pekanData.title}`;
   const displayVideoChannel =
-    pekanData.youtubeChannel || pekanData.videoInstructor || 'Tadribul Lughah Official';
+    activeVideo?.channel || pekanData.youtubeChannel || pekanData.videoInstructor || 'Tadribul Lughah Official';
 
   const handleOpenQuickEdit = () => {
     if (!isSuperAdmin) {
@@ -1080,7 +1091,7 @@ export default function ModuleReaderApp() {
                       id: 'video' as const,
                       label: 'Video Materi',
                       icon: Video,
-                      badge: hasPlayableVideo ? 'HD' : undefined
+                      badge: videoItems.length > 1 ? `${videoItems.length} Video` : hasPlayableVideo ? 'HD' : undefined
                     },
                     ...(showAudioTab
                       ? [
@@ -1270,6 +1281,54 @@ export default function ModuleReaderApp() {
                 )}
               </div>
             </div>
+
+            {/* Multi-Video Switcher (shown when pekan has 2+ videos) */}
+            {videoItems.length > 1 && (
+              <div className="bg-[var(--color-canvas)] border border-[var(--color-rule)] p-3 sm:p-4 space-y-2.5">
+                <div className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-muted)]">
+                  <span>Pilih Bagian Video ({videoItems.length} Video)</span>
+                  <span className="tabular-nums text-[var(--color-accent)]">
+                    Video {safeVideoIndex + 1} / {videoItems.length}
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {videoItems.map((vid, idx) => {
+                    const isSelected = idx === safeVideoIndex;
+                    return (
+                      <button
+                        key={vid.id}
+                        type="button"
+                        onClick={() => setActiveVideoIndex(idx)}
+                        className={`text-left px-3.5 py-2.5 border transition-colors cursor-pointer flex items-start gap-2.5 ${
+                          isSelected
+                            ? 'bg-[var(--color-card)] border-[var(--color-accent)] ring-1 ring-[var(--color-accent)]/25'
+                            : 'bg-[var(--color-card)]/60 border-[var(--color-rule)] hover:border-[var(--color-strong)]'
+                        }`}
+                      >
+                        <span
+                          className={`mt-0.5 inline-flex items-center justify-center w-5 h-5 text-[11px] font-bold shrink-0 ${
+                            isSelected
+                              ? 'bg-[var(--color-accent)] text-white'
+                              : 'bg-[var(--color-elevated)] text-[var(--color-secondary)]'
+                          }`}
+                        >
+                          {idx + 1}
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span
+                            className={`block text-xs font-semibold leading-snug ${
+                              isSelected ? 'text-[var(--color-primary)]' : 'text-[var(--color-secondary)]'
+                            }`}
+                          >
+                            {vid.title}
+                          </span>
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
 
             {/* Embedded YouTube Player Container */}
             {hasPlayableVideo ? (
