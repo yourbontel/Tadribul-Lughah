@@ -16,7 +16,8 @@ import {
   PanelLeftOpen,
   Printer,
   RotateCcw,
-  Search
+  Search,
+  X
 } from 'lucide-react';
 import {
   TADRIBAT_BOOK_META,
@@ -913,16 +914,16 @@ export const TadribatBookApp: React.FC = () => {
           </div>
         </section>
 
-        {/* Mobile TOC Selector Button */}
+        {/* Mobile TOC Selector Button (also accessible via floating button) */}
         <div className="lg:hidden print:hidden">
           <button
             type="button"
-            onClick={() => setTocOpenMobile((v) => !v)}
+            onClick={() => setTocOpenMobile(true)}
             className="w-full flex items-center justify-between px-4 py-3 bg-[var(--color-card)] border border-[var(--color-rule)] text-xs font-bold text-[var(--color-primary)] cursor-pointer"
           >
-            <span className="inline-flex items-center gap-2">
-              <FileText className="w-4 h-4 text-[var(--color-accent)]" />
-              <span>
+            <span className="inline-flex items-center gap-2 min-w-0">
+              <FileText className="w-4 h-4 text-[var(--color-accent)] shrink-0" />
+              <span className="truncate">
                 Daftar Isi Kitab (
                 {activeSection
                   ? `${activeSection.bab} — ${activeSection.title}`
@@ -932,44 +933,11 @@ export const TadribatBookApp: React.FC = () => {
                 )
               </span>
             </span>
-            <span className="text-[var(--color-accent)]">
-              {tocOpenMobile ? 'Tutup' : 'Pilih Bab'}
+            <span className="text-[var(--color-accent)] shrink-0 ml-2">
+              Pilih Bab
             </span>
           </button>
-          {tocOpenMobile && (
-            <div className="mt-2 bg-[var(--color-card)] border border-[var(--color-rule)] max-h-[60vh] overflow-y-auto">
-              {renderTocList(() => setTocOpenMobile(false))}
-            </div>
-          )}
         </div>
-
-        {/* Desktop Restore TOC Bar (shown when Daftar Isi Kitab is hidden) */}
-        {tocHiddenDesktop && (
-          <div className="hidden lg:flex items-center justify-between gap-3 px-4 py-2.5 bg-[var(--color-card)] border border-[var(--color-rule)] print:hidden">
-            <div className="flex items-center gap-2.5 min-w-0 text-xs">
-              <FileText className="w-4 h-4 text-[var(--color-accent)] shrink-0" />
-              <span className="font-bold uppercase tracking-[0.12em] text-[var(--color-muted)] shrink-0">
-                Daftar Isi Kitab Disembunyikan
-              </span>
-              <span className="text-[var(--color-rule)]">|</span>
-              <span className="font-semibold text-[var(--color-primary)] truncate">
-                {activeSection
-                  ? `${activeSection.bab} — ${activeSection.title}`
-                  : activeView === 'intro'
-                  ? 'Kata Pengantar & Informasi Kitab'
-                  : 'Penutup Kitab'}
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={toggleTocDesktop}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold border border-[var(--color-accent)]/50 bg-[var(--color-accent-soft)] text-[var(--color-accent)] hover:bg-[var(--color-accent)] hover:text-white transition-colors cursor-pointer shrink-0"
-            >
-              <PanelLeftOpen className="w-3.5 h-3.5" />
-              <span>Tampilkan Daftar Isi</span>
-            </button>
-          </div>
-        )}
 
         {/* === MAIN 2-COLUMN WORKSPACE === */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
@@ -1855,6 +1823,70 @@ export const TadribatBookApp: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Floating Daftar Isi Button — Desktop (shown when TOC is hidden) */}
+      {tocHiddenDesktop && (
+        <button
+          type="button"
+          onClick={toggleTocDesktop}
+          title="Tampilkan Daftar Isi Kitab"
+          aria-label="Tampilkan Daftar Isi Kitab"
+          className="hidden lg:inline-flex items-center gap-2 fixed bottom-6 right-6 z-40 px-4 py-3 rounded-full bg-[var(--color-obsidian)] text-white text-xs font-bold border border-[var(--color-accent)]/60 shadow-[0_10px_28px_rgba(15,23,42,0.28)] hover:bg-[var(--color-accent)] hover:border-[var(--color-accent)] transition-all cursor-pointer print:hidden"
+        >
+          <PanelLeftOpen className="w-4 h-4" />
+          <span>Daftar Isi</span>
+        </button>
+      )}
+
+      {/* Floating Daftar Isi Button — Mobile */}
+      {!tocOpenMobile && (
+        <button
+          type="button"
+          onClick={() => setTocOpenMobile(true)}
+          title="Buka Daftar Isi Kitab"
+          aria-label="Buka Daftar Isi Kitab"
+          className="lg:hidden inline-flex items-center gap-2 fixed bottom-20 right-4 z-40 px-4 py-2.5 rounded-full bg-[var(--color-obsidian)] text-white text-xs font-bold border border-[var(--color-accent)]/60 shadow-[0_10px_28px_rgba(15,23,42,0.28)] hover:bg-[var(--color-accent)] transition-all cursor-pointer print:hidden"
+        >
+          <PanelLeftOpen className="w-4 h-4" />
+          <span>Daftar Isi</span>
+        </button>
+      )}
+
+      {/* Mobile Floating Slide-Over Drawer for Daftar Isi */}
+      {tocOpenMobile && (
+        <div
+          className="lg:hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-[1px] print:hidden"
+          onClick={() => setTocOpenMobile(false)}
+        >
+          <div
+            className="w-full sm:max-w-md max-h-[82vh] bg-[var(--color-card)] border-t sm:border border-[var(--color-rule)] shadow-2xl flex flex-col overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-4 py-3.5 bg-[var(--color-elevated)] border-b border-[var(--color-rule)] flex items-center justify-between gap-2 shrink-0">
+              <div className="flex items-center gap-2 min-w-0">
+                <FileText className="w-4 h-4 text-[var(--color-accent)] shrink-0" />
+                <span className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-primary)] truncate">
+                  Daftar Isi Kitab
+                </span>
+                <span className="text-[11px] font-bold text-[var(--color-accent)] tabular-nums shrink-0">
+                  {activeBook.sections.length} Fasal
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setTocOpenMobile(false)}
+                aria-label="Tutup Daftar Isi Kitab"
+                className="p-1.5 border border-[var(--color-rule)] bg-[var(--color-card)] text-[var(--color-secondary)] hover:text-[var(--color-primary)] cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="overflow-y-auto flex-1">
+              {renderTocList(() => setTocOpenMobile(false))}
+            </div>
+          </div>
+        </div>
+      )}
     </StudentAppShell>
   );
 };
