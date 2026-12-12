@@ -96,6 +96,8 @@ import {
   getPekanYouTubeId,
   isValidYouTubeVideoInput,
   getNormalizedPekanAudioItems,
+  getNormalizedPekanVideoItems,
+  WeeklyVideoItem,
   isPekanUnlocked,
   savePekanUnlockState,
   setPekanUnlockBatch,
@@ -1118,6 +1120,37 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
     try {
       const rawYt = (editingMateri.youtubeVideoId || '').trim();
       const cleanedYtId = extractOptionalYouTubeId(rawYt) || rawYt;
+      const cleanedYtTitle = (editingMateri.youtubeTitle || editingMateri.videoTitle || '').trim();
+      const cleanedYtChannel = (editingMateri.youtubeChannel || editingMateri.videoInstructor || '').trim();
+      const extraVideoItems: WeeklyVideoItem[] = (editingMateri.videoItems || [])
+        .slice(1)
+        .map((item, idx) => {
+          const rawId = (item.youtubeVideoId || '').trim();
+          const parsedId = extractOptionalYouTubeId(rawId) || rawId;
+          return {
+            id: (item.id || '').trim() || `video-${Date.now()}-${idx + 2}`,
+            youtubeVideoId: parsedId,
+            title: (item.title || '').trim() || `Bagian ${idx + 2}`,
+            channel: (item.channel || '').trim() || cleanedYtChannel || 'Tadribul Lughah'
+          };
+        })
+        .filter((item) => item.youtubeVideoId.length > 0);
+      const cleanedVideoItems: WeeklyVideoItem[] =
+        extraVideoItems.length > 0
+          ? [
+              ...(cleanedYtId
+                ? [
+                    {
+                      id: editingMateri.videoItems?.[0]?.id || `video-pekan-${selectedMateriPekan}-1`,
+                      youtubeVideoId: cleanedYtId,
+                      title: cleanedYtTitle || editingMateri.videoItems?.[0]?.title || `Bagian 1`,
+                      channel: cleanedYtChannel || editingMateri.videoItems?.[0]?.channel || 'Tadribul Lughah'
+                    }
+                  ]
+                : []),
+              ...extraVideoItems
+            ]
+          : [];
       const cleanedAudioItems = (editingMateri.audioItems || [])
         .map((item, idx) => ({
           ...item,
@@ -1132,8 +1165,9 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
       const cleanedData: WeeklyPekanData = {
         ...editingMateri,
         youtubeVideoId: cleanedYtId,
-        youtubeTitle: (editingMateri.youtubeTitle || editingMateri.videoTitle || '').trim(),
-        youtubeChannel: (editingMateri.youtubeChannel || editingMateri.videoInstructor || '').trim(),
+        youtubeTitle: cleanedYtTitle,
+        youtubeChannel: cleanedYtChannel,
+        videoItems: cleanedVideoItems,
         videoDriveUrl: '',
         videoTitle: '',
         videoInstructor: '',
@@ -7519,8 +7553,12 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                         <Video className="w-4 h-4 shrink-0" />
                         <span className="truncate">1. Video YouTube</span>
                       </span>
-                      <span className="text-[11px] font-mono px-1.5 py-0.5 rounded-none bg-[var(--color-card)] text-[var(--color-primary)] border border-[var(--color-rule)] shrink-0">
-                        {isValidYouTubeVideoInput(editingMateri.youtubeVideoId) ? 'Terhubung' : 'Kosong'}
+                      <span className="text-[11px] font-mono px-1.5 py-0.5 rounded-none bg-[var(--color-card)] text-[var(--color-primary)] border border-[var(--color-rule)] shrink-0 tabular-nums">
+                        {(() => {
+                          const vids = getNormalizedPekanVideoItems(editingMateri);
+                          if (vids.length > 1) return `${vids.length} Video`;
+                          return vids.length === 1 ? 'Terhubung' : 'Kosong';
+                        })()}
                       </span>
                     </button>
 
@@ -7741,6 +7779,198 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                             </div>
                           </div>
                         </div>
+
+                        {/* Multi-Video Tambahan (Bagian 2, 3, dst.) */}
+                        {(() => {
+                          const extraVideos: WeeklyVideoItem[] =
+                            Array.isArray(editingMateri.videoItems) && editingMateri.videoItems.length > 1
+                              ? editingMateri.videoItems.slice(1)
+                              : [];
+
+                          const buildFullVideoItems = (nextExtras: WeeklyVideoItem[]): WeeklyVideoItem[] => {
+                            if (nextExtras.length === 0) return [];
+                            const primaryItem: WeeklyVideoItem = {
+                              id: editingMateri.videoItems?.[0]?.id || `video-pekan-${selectedMateriPekan}-1`,
+                              youtubeVideoId: editingMateri.youtubeVideoId || '',
+                              title: editingMateri.youtubeTitle || editingMateri.videoTitle || 'Bagian 1',
+                              channel: editingMateri.youtubeChannel || editingMateri.videoInstructor || 'Tadribul Lughah'
+                            };
+                            return [primaryItem, ...nextExtras];
+                          };
+
+                          const handleAddExtraVideo = () => {
+                            const nextNum = extraVideos.length + 2;
+                            const nextExtras: WeeklyVideoItem[] = [
+                              ...extraVideos,
+                              {
+                                id: `video-pekan-${selectedMateriPekan}-${Date.now()}`,
+                                youtubeVideoId: '',
+                                title: `Bagian ${nextNum}`,
+                                channel: editingMateri.youtubeChannel || 'Tadribul Lughah'
+                              }
+                            ];
+                            setEditingMateri({
+                              ...editingMateri,
+                              videoItems: buildFullVideoItems(nextExtras)
+                            });
+                          };
+
+                          const handleUpdateExtraVideo = (
+                            extraIdx: number,
+                            field: keyof WeeklyVideoItem,
+                            value: string
+                          ) => {
+                            const nextExtras = extraVideos.map((v, i) =>
+                              i === extraIdx ? { ...v, [field]: value } : v
+                            );
+                            setEditingMateri({
+                              ...editingMateri,
+                              videoItems: buildFullVideoItems(nextExtras)
+                            });
+                          };
+
+                          const handleRemoveExtraVideo = (extraIdx: number) => {
+                            const nextExtras = extraVideos.filter((_, i) => i !== extraIdx);
+                            setEditingMateri({
+                              ...editingMateri,
+                              videoItems: buildFullVideoItems(nextExtras)
+                            });
+                          };
+
+                          return (
+                            <div className="pt-6 border-t border-emerald-100 space-y-4">
+                              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <div>
+                                  <h4 className="text-sm font-bold text-slate-900">
+                                    Video Tambahan (Multi-Video — Bagian 2, 3, dst.)
+                                  </h4>
+                                  <p className="text-xs text-slate-500">
+                                    Tambahkan video lanjutan jika pekan ini memiliki lebih dari 1 video YouTube. Santri dapat berpindah antar bagian langsung di Tab Video.
+                                  </p>
+                                </div>
+                                <button
+                                  type="button"
+                                  onClick={handleAddExtraVideo}
+                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-none transition-colors cursor-pointer shrink-0"
+                                >
+                                  <Plus className="w-3.5 h-3.5" />
+                                  <span>Tambah Video Bagian {extraVideos.length + 2}</span>
+                                </button>
+                              </div>
+
+                              {extraVideos.length > 0 && (
+                                <div className="space-y-4">
+                                  {extraVideos.map((vid, idx) => {
+                                    const extraYtId = extractOptionalYouTubeId(vid.youtubeVideoId);
+                                    const extraWatchUrl = extraYtId
+                                      ? `https://www.youtube.com/watch?v=${extraYtId}`
+                                      : '';
+                                    return (
+                                      <div
+                                        key={vid.id}
+                                        className="border border-slate-200 bg-slate-50/70 p-4 space-y-4"
+                                      >
+                                        <div className="flex items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
+                                          <span className="text-xs font-bold text-emerald-900">
+                                            Video Bagian {idx + 2}
+                                          </span>
+                                          <div className="flex items-center gap-2">
+                                            {extraYtId && (
+                                              <a
+                                                href={extraWatchUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-800 hover:underline"
+                                              >
+                                                <ExternalLink className="w-3 h-3" />
+                                                <span>Buka YouTube ↗</span>
+                                              </a>
+                                            )}
+                                            <button
+                                              type="button"
+                                              onClick={() => handleRemoveExtraVideo(idx)}
+                                              className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 cursor-pointer"
+                                            >
+                                              <Trash2 className="w-3 h-3" />
+                                              <span>Hapus</span>
+                                            </button>
+                                          </div>
+                                        </div>
+
+                                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                                          <div className="lg:col-span-6 space-y-3">
+                                            <div>
+                                              <label className="block text-xs font-semibold text-slate-800 mb-1">
+                                                Tautan / Video ID YouTube Bagian {idx + 2}
+                                              </label>
+                                              <input
+                                                type="text"
+                                                value={vid.youtubeVideoId || ''}
+                                                onChange={(e) =>
+                                                  handleUpdateExtraVideo(idx, 'youtubeVideoId', e.target.value)
+                                                }
+                                                placeholder="Contoh: https://youtu.be/A1NcgkkGuwk atau A1NcgkkGuwk"
+                                                className="w-full px-3 py-2 text-xs font-mono bg-white border border-[var(--color-strong)] rounded-none focus:outline-none focus:border-emerald-700"
+                                              />
+                                            </div>
+                                            <div>
+                                              <label className="block text-xs font-semibold text-slate-800 mb-1">
+                                                Judul Video Bagian {idx + 2}
+                                              </label>
+                                              <input
+                                                type="text"
+                                                value={vid.title || ''}
+                                                onChange={(e) =>
+                                                  handleUpdateExtraVideo(idx, 'title', e.target.value)
+                                                }
+                                                placeholder={`Bagian ${idx + 2}: Judul materi lanjutan`}
+                                                className="w-full px-3 py-2 text-xs bg-white border border-[var(--color-strong)] rounded-none focus:outline-none focus:border-emerald-700"
+                                              />
+                                            </div>
+                                            <div>
+                                              <label className="block text-xs font-semibold text-slate-800 mb-1">
+                                                Nama Channel / Pemateri
+                                              </label>
+                                              <input
+                                                type="text"
+                                                value={vid.channel || ''}
+                                                onChange={(e) =>
+                                                  handleUpdateExtraVideo(idx, 'channel', e.target.value)
+                                                }
+                                                placeholder="Tadribul Lughah"
+                                                className="w-full px-3 py-2 text-xs bg-white border border-[var(--color-strong)] rounded-none focus:outline-none focus:border-emerald-700"
+                                              />
+                                            </div>
+                                          </div>
+
+                                          <div className="lg:col-span-6">
+                                            <div className="aspect-video w-full overflow-hidden bg-black border border-slate-800 flex items-center justify-center">
+                                              {extraYtId ? (
+                                                <iframe
+                                                  key={extraYtId}
+                                                  className="w-full h-full border-0"
+                                                  src={`https://www.youtube.com/embed/${extraYtId}?rel=0`}
+                                                  title={vid.title || `Pratinjau Video Bagian ${idx + 2}`}
+                                                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                                  allowFullScreen
+                                                />
+                                              ) : (
+                                                <div className="text-center p-4 text-slate-400 text-xs">
+                                                  <Video className="w-8 h-8 mx-auto mb-1.5 text-emerald-400 opacity-60" />
+                                                  <p>Masukkan link/ID YouTube untuk pratinjau Video Bagian {idx + 2}.</p>
+                                                </div>
+                                              )}
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    );
+                                  })}
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })()}
                       </div>
                       );
                     })()}
