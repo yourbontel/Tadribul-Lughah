@@ -6,6 +6,7 @@ import {
   Clock,
   Info,
   List,
+  Lock,
   Grid3X3,
   Printer,
   Sparkles
@@ -15,7 +16,6 @@ import {
   AcademicCalendarEvent,
   CALENDAR_CATEGORY_META,
   CalendarEventCategory,
-  CalendarLevelScope,
   INDONESIAN_DAY_NAMES_SHORT,
   INDONESIAN_MONTH_NAMES,
   LEVEL_SCOPE_SHORT,
@@ -25,6 +25,8 @@ import {
   formatIsoToIndonesianShort,
   isDateWithinEvent,
   loadCustomCalendarEvents,
+  matchesStudentCohort,
+  normalizeAngkatanLabel,
   parseIndonesianDateToIso,
   syncAcademicCalendarFromCpanel
 } from '../data/academicCalendarData';
@@ -32,21 +34,31 @@ import {
 interface AcademicCalendarViewProps {
   programs: ProgramTrack[];
   schedules: ClassSchedule[];
-  /** Level program yang sedang diikuti peserta (untuk penandaan "Kelas Anda") */
-  enrolledProgramId?: string;
+  /** Level program aktif yang sedang diikuti peserta (misal: tl-level-1) */
+  enrolledProgramId: string;
+  /** Angkatan aktif peserta pada level tersebut (misal: Angkatan 2) */
+  enrolledAngkatan: string;
+  /** ID jadwal kelas spesifik milik peserta bila tersedia */
+  enrolledScheduleId?: string;
 }
 
 export const AcademicCalendarView: React.FC<AcademicCalendarViewProps> = ({
   programs,
   schedules,
-  enrolledProgramId
+  enrolledProgramId,
+  enrolledAngkatan,
+  enrolledScheduleId
 }) => {
   const [customEvents, setCustomEvents] = useState<AcademicCalendarEvent[]>(() =>
     loadCustomCalendarEvents()
   );
-  const [levelFilter, setLevelFilter] = useState<CalendarLevelScope>('all');
   const [categoryFilter, setCategoryFilter] = useState<CalendarEventCategory | 'all'>('all');
   const [viewMode, setViewMode] = useState<'month' | 'list'>('month');
+
+  const normalizedAngkatan = useMemo(
+    () => normalizeAngkatanLabel(enrolledAngkatan),
+    [enrolledAngkatan]
+  );
 
   // Sinkronisasi dari cPanel saat mount
   useEffect(() => {
@@ -59,21 +71,61 @@ export const AcademicCalendarView: React.FC<AcademicCalendarViewProps> = ({
     };
   }, []);
 
-  // Gabungkan event otomatis (angkatan & mulai kelas website) + agenda custom dari SuperAdmin
+  // Detail kelas & jadwal khusus milik peserta (Level + Angkatan ini saja)
+  const cohortInfo = useMemo(() => {
+    const prog = programs.find((p) => p.id === enrolledProgramId) || programs[0];
+    const sch =
+      schedules.find(
+        (s) =>
+          s.id === enrolledScheduleId &&
+          s.programId === enrolledProgramId &&
+          normalizeAngkatanLabel(s.angkatan) === normalizedAngkatan
+      ) ||
+      schedules.find(
+        (s) =>
+          s.programId === enrolledProgramId &&
+          normalizeAngkatanLabel(s.angkatan) === normalizedAngkatan
+      ) ||
+      schedules.find((s) => s.id === enrolledScheduleId) ||
+      schedules.find((s) => s.programId === enrolledProgramId);
+
+    const startDate = sch?.startDate || prog?.startDate || 'Menunggu Jadwal';
+    const isoStart = parseIndonesianDateToIso(startDate);
+    return {
+      programId: prog?.id || enrolledProgramId,
+      levelNumber: prog?.levelNumber || 1,
+      categoryLabel: prog?.categoryLabel || 'Level 1 · Nahwu Dasar',
+      angkatan: normalizedAngkatan,
+      startDate,
+      isoStart,
+      days: sch?.days || prog?.scheduleDays || 'Sesuai jadwal kelas',
+      timeWIB: sch?.timeWIB || prog?.scheduleTime || '20.00 – 22.00 WIB',
+      durationWeeks: prog?.durationWeeks || 24
+    };
+  }, [programs, schedules, enrolledProgramId, enrolledScheduleId, normalizedAngkatan]);
+
+  // Event otomatis khusus untuk (Level, Angkatan) peserta ini saja
   const autoEvents = useMemo(
-    () => buildAutoAngkatanEvents(programs, schedules),
-    [programs, schedules]
+    () =>
+      buildAutoAngkatanEvents(programs, schedules).filter((ev) =>
+        matchesStudentCohort(ev, enrolledProgramId, normalizedAngkatan)
+      ),
+    [programs, schedules, enrolledProgramId, normalizedAngkatan]
   );
 
-  const allEvents = useMemo(() => {
-    const merged = [...autoEvents, ...customEvents];
-    return merged.sort((a, b) => a.startDate.localeCompare(b.startDate));
-  }, [autoEvents, customEvents]);
+  // Gabungkan hanya event milik cohort (Level + Angkatan) peserta ini
+  const cohortEvents = useMemo(() => {
+    const customForCohort = customEvents.filter((ev) =>
+      matchesStudentCohort(ev, enrolledProgramId, normalizedAngkatan)
+    );
+    return [...autoEvents, ...customForCohort].sort((a, b) =>
+      a.startDate.localeCompare(b.startDate)
+    );
+  }, [autoEvents, customEvents, enrolledProgramId, normalizedAngkatan]);
 
-  // Default bulan awal: bulan tanggal mulai kelas terdekat (atau bulan ini)
+  // Default bulan awal: tanggal mulai kelas cohort ini (atau agenda pertama / hari ini)
   const initialDate = useMemo(() => {
-    const enrolledAuto = autoEvents.find((e) => e.levelScope === enrolledProgramId);
-    const targetIso = enrolledAuto?.startDate || autoEvents[0]?.startDate;
+    const targetIso = cohortInfo.isoStart || cohortEvents[0]?.startDate;
     if (targetIso) {
       const m = targetIso.match(/^(\d{4})-(\d{2})-(\d{2})$/);
       if (m) {
@@ -90,26 +142,30 @@ export const AcademicCalendarView: React.FC<AcademicCalendarViewProps> = ({
       month: now.getMonth(),
       iso: formatIsoDate(now.getFullYear(), now.getMonth() + 1, now.getDate())
     };
-  }, [autoEvents, enrolledProgramId]);
+  }, [cohortInfo.isoStart, cohortEvents]);
 
   const [viewYear, setViewYear] = useState<number>(initialDate.year);
   const [viewMonth, setViewMonth] = useState<number>(initialDate.month);
   const [selectedIso, setSelectedIso] = useState<string>(initialDate.iso);
 
-  // Filter event sesuai level & kategori
-  const filteredEvents = useMemo(() => {
-    return allEvents.filter((ev) => {
-      const matchLevel =
-        levelFilter === 'all' || ev.levelScope === 'all' || ev.levelScope === levelFilter;
-      const matchCategory = categoryFilter === 'all' || ev.category === categoryFilter;
-      return matchLevel && matchCategory;
-    });
-  }, [allEvents, levelFilter, categoryFilter]);
+  // Reset fokus bulan saat peserta berpindah kelas terdaftar di header portal
+  useEffect(() => {
+    setViewYear(initialDate.year);
+    setViewMonth(initialDate.month);
+    setSelectedIso(initialDate.iso);
+    setCategoryFilter('all');
+  }, [enrolledProgramId, normalizedAngkatan, initialDate.year, initialDate.month, initialDate.iso]);
 
-  // Grid kalender bulanan (Minggu s/d Sabtu)
+  // Filter kategori dalam cohort peserta
+  const filteredEvents = useMemo(() => {
+    if (categoryFilter === 'all') return cohortEvents;
+    return cohortEvents.filter((ev) => ev.category === categoryFilter);
+  }, [cohortEvents, categoryFilter]);
+
+  // Grid kalender bulanan (Ahad s/d Sabtu)
   const calendarCells = useMemo(() => {
     const firstDayOfMonth = new Date(viewYear, viewMonth, 1);
-    const startWeekday = firstDayOfMonth.getDay(); // 0 = Ahad
+    const startWeekday = firstDayOfMonth.getDay();
     const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
     const totalSlots = Math.ceil((startWeekday + daysInMonth) / 7) * 7;
 
@@ -148,29 +204,6 @@ export const AcademicCalendarView: React.FC<AcademicCalendarViewProps> = ({
     return formatIsoDate(now.getFullYear(), now.getMonth() + 1, now.getDate());
   }, []);
 
-  // Ringkasan Angkatan Level 1–4 sinkron dari website
-  const activeBatchSummary = useMemo(() => {
-    return programs.map((prog) => {
-      const matching = schedules.filter((s) => s.programId === prog.id);
-      const sch = matching.find((s) => s.registrationOpen !== false) || matching[0];
-      const angkatan = sch?.angkatan || prog.angkatan || 'Angkatan 1';
-      const startDate = sch?.startDate || prog.startDate || 'Menunggu Jadwal';
-      const isoStart = parseIndonesianDateToIso(startDate);
-      return {
-        id: prog.id,
-        levelNumber: prog.levelNumber,
-        categoryLabel: prog.categoryLabel,
-        angkatan,
-        startDate,
-        isoStart,
-        days: sch?.days || prog.scheduleDays,
-        timeWIB: sch?.timeWIB || prog.scheduleTime,
-        durationWeeks: prog.durationWeeks,
-        isEnrolled: prog.id === enrolledProgramId
-      };
-    });
-  }, [programs, schedules, enrolledProgramId]);
-
   const handlePrevMonth = () => {
     if (viewMonth === 0) {
       setViewYear((y) => y - 1);
@@ -199,91 +232,98 @@ export const AcademicCalendarView: React.FC<AcademicCalendarViewProps> = ({
 
   return (
     <div className="space-y-5">
-      {/* 1. Obsidian Academic Hero Banner (Sesuai Desain FigCraft Sharjah Atelier) */}
+      {/* 1. Obsidian Academic Hero Banner — Khusus Level & Angkatan Peserta */}
       <section className="atelier-obsidian border-t-[3px] border-t-[#DFBE7D] p-5 sm:p-7">
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-center">
           <div className="xl:col-span-5 space-y-2">
             <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#DFBE7D]">
               <CalendarIcon className="w-3.5 h-3.5" />
-              <span>Kalender Akademik Tadribul Lughah · Level 1–4</span>
+              <span>
+                Kalender Akademik · Level {cohortInfo.levelNumber} · {cohortInfo.angkatan}
+              </span>
             </div>
             <h2 className="font-display text-2xl sm:text-[26px] font-bold text-white leading-tight">
-              Kalender Pendidikan Peserta
+              Kalender Pendidikan {cohortInfo.angkatan}
             </h2>
             <p className="font-arabic text-base text-[#A7B7CC]" dir="rtl">
-              التَّقْوِيمُ الأَكَادِيمِيُّ لِلمُسْتَوَيَاتِ الأَرْبَعَةِ
+              التَّقْوِيمُ الأَكَادِيمِيُّ لِلدُّفْعَةِ وَالمُسْتَوَى
             </p>
             <p className="text-xs text-[#A7B7CC] leading-relaxed pt-1">
-              Data angkatan dan tanggal perdana kelas otomatis mengikuti jadwal resmi website.
-              Agenda ujian, libur akademik, dan wisuda diperbarui langsung oleh pengelola.
+              Menampilkan jadwal KBM, ujian, libur akademik, dan agenda resmi khusus untuk kelas{' '}
+              <strong className="text-white">
+                Level {cohortInfo.levelNumber} ({cohortInfo.angkatan})
+              </strong>
+              .
             </p>
           </div>
 
-          {/* 4 Mini Angkatan KPI Cards (Sinkron Website) */}
+          {/* 4 KPI Cards Khusus Cohort Peserta */}
           <div className="xl:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            {activeBatchSummary.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => {
-                  if (item.isoStart) handleJumpToIso(item.isoStart);
-                }}
-                className={`text-left p-3 border transition-colors cursor-pointer ${
-                  item.isEnrolled
-                    ? 'bg-[#263E5C] border-[#DFBE7D]'
-                    : 'bg-[#17263B] border-[#3B4D66] hover:border-[#DFBE7D]/70'
-                }`}
-              >
-                <div className="flex items-center justify-between gap-1">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#DFBE7D]">
-                    Level {item.levelNumber}
-                  </span>
-                  {item.isEnrolled && (
-                    <span className="text-[9px] font-bold uppercase px-1.5 py-0.5 bg-[#DFBE7D] text-[#152233]">
-                      Aktif
-                    </span>
-                  )}
-                </div>
-                <p className="text-xs font-bold text-white mt-1.5 truncate">{item.angkatan}</p>
-                <p className="text-[11px] font-semibold text-[#EBF0F7] mt-1 truncate">
-                  {item.startDate}
-                </p>
-                <p className="text-[10px] text-[#A7B7CC] mt-0.5 truncate">{item.days}</p>
-              </button>
-            ))}
+            <div className="p-3 bg-[#263E5C] border border-[#DFBE7D]">
+              <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#DFBE7D]">
+                Kelas Aktif
+              </span>
+              <p className="text-xs font-bold text-white mt-1.5 truncate">
+                Level {cohortInfo.levelNumber}
+              </p>
+              <p className="text-[11px] font-semibold text-[#EBF0F7] mt-1 truncate">
+                {cohortInfo.angkatan}
+              </p>
+              <p className="text-[10px] text-[#A7B7CC] mt-0.5 truncate">
+                {cohortInfo.categoryLabel}
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                if (cohortInfo.isoStart) handleJumpToIso(cohortInfo.isoStart);
+              }}
+              className="text-left p-3 bg-[#17263B] border border-[#3B4D66] hover:border-[#DFBE7D]/70 transition-colors cursor-pointer"
+            >
+              <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#DFBE7D]">
+                Tanggal Mulai
+              </span>
+              <p className="text-xs font-bold text-white mt-1.5 truncate">
+                {cohortInfo.startDate}
+              </p>
+              <p className="text-[10px] text-[#A7B7CC] mt-1">Klik untuk buka bulan</p>
+            </button>
+
+            <div className="p-3 bg-[#17263B] border border-[#3B4D66]">
+              <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#DFBE7D]">
+                Jadwal KBM
+              </span>
+              <p className="text-xs font-bold text-white mt-1.5 truncate">{cohortInfo.days}</p>
+              <p className="text-[10px] text-[#A7B7CC] mt-1 truncate">{cohortInfo.timeWIB}</p>
+            </div>
+
+            <div className="p-3 bg-[#17263B] border border-[#3B4D66]">
+              <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#DFBE7D]">
+                Agenda Tercatat
+              </span>
+              <p className="text-xs font-bold text-white mt-1.5 tabular-nums">
+                {cohortEvents.length} Agenda
+              </p>
+              <p className="text-[10px] text-[#A7B7CC] mt-1">
+                Durasi {cohortInfo.durationWeeks} pekan
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Filter Level, Legend Kategori & View Switch */}
+      {/* 2. Cohort Lock Indicator + Legend Kategori & View Switch */}
       <div className="bg-[var(--color-card)] border border-[var(--color-rule)] p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        {/* Level Filter Buttons */}
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-          {(
-            [
-              { id: 'all', label: 'Semua Level' },
-              { id: 'tl-level-1', label: 'Level 1' },
-              { id: 'tl-level-2', label: 'Level 2' },
-              { id: 'tl-level-3', label: 'Level 3' },
-              { id: 'tl-level-4', label: 'Level 4' }
-            ] as Array<{ id: CalendarLevelScope; label: string }>
-          ).map((tab) => {
-            const active = levelFilter === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setLevelFilter(tab.id)}
-                className={`px-3 py-1.5 text-xs font-bold whitespace-nowrap border transition-colors cursor-pointer ${
-                  active
-                    ? 'bg-[var(--color-obsidian)] text-[var(--color-on-obsidian)] border-[var(--color-obsidian)]'
-                    : 'bg-[var(--color-canvas)] text-[var(--color-secondary)] border-[var(--color-rule)] hover:border-[var(--color-strong)] hover:text-[var(--color-primary)]'
-                }`}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
+        {/* Locked Cohort Badge */}
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[var(--color-obsidian)] text-[var(--color-on-obsidian)] border border-[var(--color-obsidian)] self-start">
+          <Lock className="w-3.5 h-3.5 text-[#DFBE7D] shrink-0" />
+          <span className="text-xs font-bold whitespace-nowrap">
+            Level {cohortInfo.levelNumber} · {cohortInfo.angkatan}
+          </span>
+          <span className="hidden sm:inline text-[10px] uppercase tracking-[0.1em] text-[#DFBE7D] border-l border-white/20 pl-2">
+            Khusus Angkatan Anda
+          </span>
         </div>
 
         {/* Category Filter + View Mode + Print */}
@@ -375,7 +415,8 @@ export const AcademicCalendarView: React.FC<AcademicCalendarViewProps> = ({
                     {INDONESIAN_MONTH_NAMES[viewMonth]} {viewYear}
                   </h3>
                   <p className="text-[11px] text-[var(--color-muted)]">
-                    Klik tanggal untuk melihat detail agenda akademik
+                    Klik tanggal untuk melihat detail agenda Level {cohortInfo.levelNumber} ·{' '}
+                    {cohortInfo.angkatan}
                   </p>
                 </div>
                 <div className="flex items-center gap-1.5">
@@ -492,7 +533,8 @@ export const AcademicCalendarView: React.FC<AcademicCalendarViewProps> = ({
             <div>
               <div className="px-5 py-3.5 bg-[var(--color-canvas)] border-b border-[var(--color-rule)] flex items-center justify-between">
                 <h3 className="font-display text-base font-bold text-[var(--color-primary)]">
-                  Daftar Seluruh Agenda ({filteredEvents.length})
+                  Daftar Agenda Level {cohortInfo.levelNumber} · {cohortInfo.angkatan} (
+                  {filteredEvents.length})
                 </h3>
                 <span className="text-[11px] font-semibold text-[var(--color-muted)]">
                   Urut Kronologis
@@ -502,11 +544,11 @@ export const AcademicCalendarView: React.FC<AcademicCalendarViewProps> = ({
                 <div className="p-10 text-center space-y-2">
                   <Info className="w-6 h-6 mx-auto text-[var(--color-muted)]" />
                   <p className="text-sm font-semibold text-[var(--color-primary)]">
-                    Belum ada agenda pada filter ini
+                    Belum ada agenda pada kategori ini
                   </p>
                   <p className="text-xs text-[var(--color-muted)]">
-                    Agenda ujian, libur, atau kegiatan tambahan dapat ditambahkan melalui panel
-                    SuperAdmin.
+                    Agenda ujian, libur, dan kegiatan untuk Level {cohortInfo.levelNumber} ·{' '}
+                    {cohortInfo.angkatan} akan tampil otomatis setelah ditambahkan pengelola.
                   </p>
                 </div>
               ) : (
@@ -526,7 +568,7 @@ export const AcademicCalendarView: React.FC<AcademicCalendarViewProps> = ({
                               {meta.label}
                             </span>
                             <span className="text-[10px] font-bold uppercase tracking-[0.08em] px-2 py-0.5 bg-[var(--color-elevated)] text-[var(--color-secondary)]">
-                              {LEVEL_SCOPE_SHORT[ev.levelScope]}
+                              {LEVEL_SCOPE_SHORT[ev.levelScope]} · {cohortInfo.angkatan}
                             </span>
                             {ev.isAutoSynced && (
                               <span className="text-[10px] font-semibold text-[var(--color-accent)] inline-flex items-center gap-1">
@@ -577,7 +619,7 @@ export const AcademicCalendarView: React.FC<AcademicCalendarViewProps> = ({
           )}
         </div>
 
-        {/* Right Column (4 cols): Selected Date Detail + Active Angkatan Summary */}
+        {/* Right Column (4 cols): Selected Date Detail + Info Kelas Anda */}
         <div className="lg:col-span-4 space-y-5">
           {/* Panel 1: Detail Tanggal Terpilih & Agenda Terdekat */}
           <div className="bg-[var(--color-card)] border border-[var(--color-rule)]">
@@ -593,8 +635,8 @@ export const AcademicCalendarView: React.FC<AcademicCalendarViewProps> = ({
             <div className="p-4 space-y-3">
               {selectedDateEvents.length === 0 ? (
                 <div className="p-4 bg-[var(--color-canvas)] border border-[var(--color-rule)] text-xs text-[var(--color-muted)] leading-relaxed">
-                  Tidak ada agenda khusus tercatat pada tanggal ini. Pilih tanggal yang bertanda
-                  warna atau lihat daftar agenda terdekat di bawah.
+                  Tidak ada agenda khusus tercatat pada tanggal ini untuk Level{' '}
+                  {cohortInfo.levelNumber} · {cohortInfo.angkatan}.
                 </div>
               ) : (
                 selectedDateEvents.map((ev) => {
@@ -611,7 +653,7 @@ export const AcademicCalendarView: React.FC<AcademicCalendarViewProps> = ({
                           {meta.shortLabel}
                         </span>
                         <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 bg-[var(--color-card)] border border-[var(--color-rule)] text-[var(--color-secondary)]">
-                          {LEVEL_SCOPE_SHORT[ev.levelScope]}
+                          Level {cohortInfo.levelNumber} · {cohortInfo.angkatan}
                         </span>
                       </div>
                       <h5 className="text-xs font-bold text-[var(--color-primary)]">{ev.title}</h5>
@@ -633,7 +675,7 @@ export const AcademicCalendarView: React.FC<AcademicCalendarViewProps> = ({
               {/* Upcoming List */}
               <div className="pt-3 border-t border-[var(--color-rule)]">
                 <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-muted)] mb-2.5">
-                  Agenda Terdekat Berikutnya
+                  Agenda Terdekat ({cohortInfo.angkatan})
                 </p>
                 {upcomingEvents.length === 0 ? (
                   <p className="text-xs text-[var(--color-muted)]">
@@ -660,7 +702,7 @@ export const AcademicCalendarView: React.FC<AcademicCalendarViewProps> = ({
                                 {formatIsoToIndonesianShort(ev.startDate)}
                               </span>
                               <span className="text-[10px] font-semibold text-[var(--color-muted)]">
-                                {LEVEL_SCOPE_SHORT[ev.levelScope]}
+                                {meta.shortLabel}
                               </span>
                             </div>
                             <p className="text-xs font-semibold text-[var(--color-primary)] truncate mt-0.5">
@@ -676,46 +718,54 @@ export const AcademicCalendarView: React.FC<AcademicCalendarViewProps> = ({
             </div>
           </div>
 
-          {/* Panel 2: Angkatan Aktif (Sinkron Website) */}
+          {/* Panel 2: Ringkasan Kelas & Angkatan Peserta */}
           <div className="bg-[var(--color-card)] border border-[var(--color-rule)]">
             <div className="px-4 py-3 atelier-obsidian">
               <h4 className="font-display text-xs font-bold uppercase tracking-[0.12em] text-white">
-                Angkatan Aktif (Sinkron Website)
+                Informasi Kelas Anda
               </h4>
             </div>
-            <div className="divide-y divide-[var(--color-elevated)]">
-              {activeBatchSummary.map((item) => (
-                <div key={item.id} className="px-4 py-3 flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      <p className="text-xs font-bold text-[var(--color-primary)] truncate">
-                        {item.categoryLabel}
-                      </p>
-                      {item.isEnrolled && (
-                        <span className="text-[9px] font-bold uppercase px-1.5 py-0.5 bg-[var(--color-accent-soft)] text-[var(--color-accent)]">
-                          Kelas Anda
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-[11px] text-[var(--color-secondary)] mt-0.5">
-                      {item.angkatan} · {item.days} ({item.timeWIB})
-                    </p>
-                    <p className="text-[11px] text-[var(--color-muted)] mt-0.5">
-                      Mulai: <strong className="text-[var(--color-primary)]">{item.startDate}</strong> ·{' '}
-                      {item.durationWeeks} pekan
-                    </p>
-                  </div>
-                  {item.isoStart && (
-                    <button
-                      type="button"
-                      onClick={() => handleJumpToIso(item.isoStart!)}
-                      className="shrink-0 text-[11px] font-bold text-[var(--color-accent)] hover:underline cursor-pointer"
-                    >
-                      Buka
-                    </button>
-                  )}
+            <div className="p-4 space-y-3">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="text-xs font-bold text-[var(--color-primary)]">
+                    {cohortInfo.categoryLabel}
+                  </p>
+                  <p className="text-[11px] font-semibold text-[var(--color-accent)] mt-0.5">
+                    {cohortInfo.angkatan}
+                  </p>
                 </div>
-              ))}
+                {cohortInfo.isoStart && (
+                  <button
+                    type="button"
+                    onClick={() => handleJumpToIso(cohortInfo.isoStart!)}
+                    className="shrink-0 text-[11px] font-bold text-[var(--color-accent)] hover:underline cursor-pointer"
+                  >
+                    Buka Mulai
+                  </button>
+                )}
+              </div>
+
+              <div className="divide-y divide-[var(--color-elevated)] border-t border-[var(--color-elevated)] text-xs">
+                <div className="py-2 flex items-center justify-between gap-2">
+                  <span className="text-[var(--color-muted)]">Mulai Belajar</span>
+                  <span className="font-bold text-[var(--color-primary)]">
+                    {cohortInfo.startDate}
+                  </span>
+                </div>
+                <div className="py-2 flex items-center justify-between gap-2">
+                  <span className="text-[var(--color-muted)]">Hari &amp; Jam</span>
+                  <span className="font-semibold text-[var(--color-primary)] text-right">
+                    {cohortInfo.days} · {cohortInfo.timeWIB}
+                  </span>
+                </div>
+                <div className="py-2 flex items-center justify-between gap-2">
+                  <span className="text-[var(--color-muted)]">Durasi Program</span>
+                  <span className="font-semibold text-[var(--color-primary)]">
+                    {cohortInfo.durationWeeks} Pekan
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
         </div>

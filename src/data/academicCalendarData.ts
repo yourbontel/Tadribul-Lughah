@@ -2,7 +2,9 @@ import { ClassSchedule, ProgramTrack } from './arabicAcademyData';
 
 export type CalendarEventCategory = 'kbm' | 'ujian' | 'libur' | 'wisuda' | 'pengumuman';
 
-export type CalendarLevelScope = 'all' | 'tl-level-1' | 'tl-level-2' | 'tl-level-3' | 'tl-level-4';
+export type CalendarLevelId = 'tl-level-1' | 'tl-level-2' | 'tl-level-3' | 'tl-level-4';
+
+export type CalendarLevelScope = CalendarLevelId | 'all';
 
 export interface AcademicCalendarEvent {
   id: string;
@@ -13,6 +15,8 @@ export interface AcademicCalendarEvent {
   /** Opsional untuk rentang tanggal (misal pekan ujian / libur), format YYYY-MM-DD */
   endDate?: string;
   levelScope: CalendarLevelScope;
+  /** Cakupan angkatan spesifik (misal: "Angkatan 1", "Angkatan 2") */
+  angkatanScope?: string;
   description?: string;
   /** Penanda event otomatis hasil sinkronisasi angkatan & jadwal mulai dari website */
   isAutoSynced?: boolean;
@@ -107,6 +111,13 @@ export const CALENDAR_CATEGORY_META: Record<
   }
 };
 
+export const LEVEL_IDS: CalendarLevelId[] = [
+  'tl-level-1',
+  'tl-level-2',
+  'tl-level-3',
+  'tl-level-4'
+];
+
 export const LEVEL_SCOPE_LABELS: Record<CalendarLevelScope, string> = {
   all: 'Semua Level (1–4)',
   'tl-level-1': 'Level 1 · Nahwu Dasar',
@@ -129,6 +140,88 @@ function pad2(n: number): string {
 
 export function formatIsoDate(year: number, month1Based: number, day: number): string {
   return `${year}-${pad2(month1Based)}-${pad2(day)}`;
+}
+
+/**
+ * Normalisasi label angkatan agar pencocokan selalu konsisten
+ * (misal "angkatan  2" atau "2" -> "Angkatan 2").
+ */
+export function normalizeAngkatanLabel(raw?: string): string {
+  if (!raw || typeof raw !== 'string') return 'Angkatan 1';
+  const cleaned = raw.trim().replace(/\s+/g, ' ');
+  if (!cleaned) return 'Angkatan 1';
+
+  const numMatch = cleaned.match(/(?:angkatan\s*)?(\d+)/i);
+  if (numMatch) {
+    return `Angkatan ${parseInt(numMatch[1], 10)}`;
+  }
+  return cleaned;
+}
+
+function extractAngkatanNumber(label: string): number {
+  const m = label.match(/(\d+)/);
+  return m ? parseInt(m[1], 10) : Number.MAX_SAFE_INTEGER;
+}
+
+export function sortAngkatanLabels(labels: string[]): string[] {
+  return [...labels].sort((a, b) => {
+    const na = extractAngkatanNumber(a);
+    const nb = extractAngkatanNumber(b);
+    if (na !== nb) return na - nb;
+    return a.localeCompare(b);
+  });
+}
+
+/**
+ * Mengambil daftar unik Angkatan yang ada di data website (schedules & programs),
+ * opsional difilter untuk level tertentu, plus angkatan dari event custom yang sudah ada.
+ */
+export function getAvailableAngkatanOptions(
+  programs: ProgramTrack[],
+  schedules: ClassSchedule[],
+  levelId?: string,
+  extraEvents: AcademicCalendarEvent[] = []
+): string[] {
+  const set = new Set<string>();
+
+  schedules.forEach((s) => {
+    if (levelId && levelId !== 'all' && s.programId !== levelId) return;
+    if (s.angkatan) set.add(normalizeAngkatanLabel(s.angkatan));
+  });
+
+  programs.forEach((p) => {
+    if (levelId && levelId !== 'all' && p.id !== levelId) return;
+    if (p.angkatan) set.add(normalizeAngkatanLabel(p.angkatan));
+  });
+
+  extraEvents.forEach((ev) => {
+    if (levelId && levelId !== 'all' && ev.levelScope !== levelId) return;
+    const raw = ev.angkatanScope || ev.angkatanLabel;
+    if (raw) set.add(normalizeAngkatanLabel(raw));
+  });
+
+  if (set.size === 0) {
+    set.add('Angkatan 1');
+  }
+
+  return sortAngkatanLabels(Array.from(set));
+}
+
+/**
+ * Mencocokkan event secara ketat dengan Level & Angkatan peserta yang sedang aktif.
+ * Contoh: Fulan di Level 1 · Angkatan 2 hanya melihat event Level 1 · Angkatan 2.
+ */
+export function matchesStudentCohort(
+  ev: AcademicCalendarEvent,
+  programId: string,
+  angkatan: string
+): boolean {
+  if (!programId) return false;
+  if (ev.levelScope !== programId) return false;
+
+  const eventAngkatan = normalizeAngkatanLabel(ev.angkatanScope || ev.angkatanLabel);
+  const studentAngkatan = normalizeAngkatanLabel(angkatan);
+  return eventAngkatan === studentAngkatan;
 }
 
 /**
@@ -183,49 +276,72 @@ export function isDateWithinEvent(isoDate: string, ev: AcademicCalendarEvent): b
 }
 
 /**
- * Membangun event otomatis untuk tanggal mulai kelas Level 1–4 berdasarkan data
- * angkatan & jadwal aktif yang tersimpan di website.
+ * Membangun event otomatis untuk tanggal mulai kelas per pasangan (Level, Angkatan)
+ * berdasarkan seluruh data jadwal & program aktif yang tersimpan di website.
  */
 export function buildAutoAngkatanEvents(
   programs: ProgramTrack[],
   schedules: ClassSchedule[]
 ): AcademicCalendarEvent[] {
   const result: AcademicCalendarEvent[] = [];
+  const seenKeys = new Set<string>();
 
   programs.forEach((prog) => {
-    const scope = prog.id as CalendarLevelScope;
-    if (
-      scope !== 'tl-level-1' &&
-      scope !== 'tl-level-2' &&
-      scope !== 'tl-level-3' &&
-      scope !== 'tl-level-4'
-    ) {
-      return;
-    }
+    const scope = prog.id as CalendarLevelId;
+    if (!LEVEL_IDS.includes(scope)) return;
 
     const matchingSchedules = schedules.filter((s) => s.programId === prog.id);
-    const primarySchedule =
-      matchingSchedules.find((s) => s.registrationOpen !== false) || matchingSchedules[0];
 
-    const angkatan = primarySchedule?.angkatan || prog.angkatan || 'Angkatan 1';
-    const rawStart = primarySchedule?.startDate || prog.startDate;
-    const isoStart = parseIndonesianDateToIso(rawStart);
-    if (!isoStart) return;
+    // Emit event untuk setiap pasangan unik (Level, Angkatan) dari jadwal kelas
+    matchingSchedules.forEach((sch) => {
+      const angkatan = normalizeAngkatanLabel(sch.angkatan || prog.angkatan || 'Angkatan 1');
+      const dedupeKey = `${prog.id}::${angkatan}`;
+      if (seenKeys.has(dedupeKey)) return;
 
-    const days = primarySchedule?.days || prog.scheduleDays;
-    const timeWIB = primarySchedule?.timeWIB || prog.scheduleTime;
+      const isoStart = parseIndonesianDateToIso(sch.startDate || prog.startDate);
+      if (!isoStart) return;
 
-    result.push({
-      id: `auto-start-${prog.id}`,
-      title: `Pembukaan Kelas Level ${prog.levelNumber} (${angkatan})`,
-      category: 'kbm',
-      startDate: isoStart,
-      levelScope: scope,
-      angkatanLabel: angkatan,
-      scheduleMeta: `${days} · ${timeWIB}`,
-      description: `Pertemuan perdana ${prog.categoryLabel} (${angkatan}) — ${prog.durationWeeks} pekan materi. Sinkron otomatis dari jadwal resmi website.`,
-      isAutoSynced: true
+      seenKeys.add(dedupeKey);
+      const days = sch.days || prog.scheduleDays;
+      const timeWIB = sch.timeWIB || prog.scheduleTime;
+      const slug = angkatan.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+      result.push({
+        id: `auto-start-${prog.id}-${slug}`,
+        title: `Pembukaan Kelas Level ${prog.levelNumber} (${angkatan})`,
+        category: 'kbm',
+        startDate: isoStart,
+        levelScope: scope,
+        angkatanScope: angkatan,
+        angkatanLabel: angkatan,
+        scheduleMeta: `${days} · ${timeWIB}`,
+        description: `Pertemuan perdana ${prog.categoryLabel} (${angkatan}) — ${prog.durationWeeks} pekan materi. Sinkron otomatis dari jadwal resmi website.`,
+        isAutoSynced: true
+      });
     });
+
+    // Fallback dari data program bila angkatan pada program belum tercakup jadwal
+    const progAngkatan = normalizeAngkatanLabel(prog.angkatan || 'Angkatan 1');
+    const progKey = `${prog.id}::${progAngkatan}`;
+    if (!seenKeys.has(progKey)) {
+      const isoStart = parseIndonesianDateToIso(prog.startDate);
+      if (isoStart) {
+        seenKeys.add(progKey);
+        const slug = progAngkatan.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        result.push({
+          id: `auto-start-${prog.id}-${slug}`,
+          title: `Pembukaan Kelas Level ${prog.levelNumber} (${progAngkatan})`,
+          category: 'kbm',
+          startDate: isoStart,
+          levelScope: scope,
+          angkatanScope: progAngkatan,
+          angkatanLabel: progAngkatan,
+          scheduleMeta: `${prog.scheduleDays} · ${prog.scheduleTime}`,
+          description: `Pertemuan perdana ${prog.categoryLabel} (${progAngkatan}) — ${prog.durationWeeks} pekan materi. Sinkron otomatis dari jadwal resmi website.`,
+          isAutoSynced: true
+        });
+      }
+    }
   });
 
   return result;

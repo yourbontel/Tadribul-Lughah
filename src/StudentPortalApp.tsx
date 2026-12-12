@@ -1176,7 +1176,9 @@ export default function StudentPortalApp() {
     CLASS_SCHEDULES[0];
 
   const matchBatch = currentRegistration.selectedProgramName?.match(/(Angkatan\s*\d+)/i);
-  const activeBatchLabel = matchBatch ? matchBatch[1] : (enrolledProgram.angkatan || 'Angkatan 1');
+  const activeBatchLabel = matchBatch
+    ? matchBatch[1]
+    : (enrolledSchedule?.angkatan || enrolledProgram.angkatan || 'Angkatan 1');
   const isBatchGraduated =
     currentRegistration.status?.toLowerCase().includes('lulus') ||
     (currentRegistration.installmentPaidCount !== undefined &&
@@ -2084,6 +2086,8 @@ export default function StudentPortalApp() {
               programs={programs}
               schedules={schedules}
               enrolledProgramId={enrolledProgram.id}
+              enrolledAngkatan={activeBatchLabel}
+              enrolledScheduleId={enrolledSchedule?.id}
             />
           )}
 
