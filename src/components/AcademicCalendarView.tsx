@@ -258,20 +258,20 @@ export const AcademicCalendarView: React.FC<AcademicCalendarViewProps> = ({
           </div>
 
           {/* 4 KPI Cards Khusus Cohort Peserta */}
-          <div className="xl:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div className="p-3 bg-[#263E5C] border border-[#DFBE7D]">
-              <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#DFBE7D]">
+          <div className="xl:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-3 items-stretch">
+            <div className="flex flex-col justify-between items-start text-left p-3.5 min-h-[104px] bg-[#263E5C] border border-[#DFBE7D]">
+              <span className="block text-[10px] font-bold uppercase tracking-[0.1em] text-[#DFBE7D] whitespace-nowrap">
                 Kelas Aktif
               </span>
-              <p className="text-xs font-bold text-white mt-1.5 truncate">
-                Level {cohortInfo.levelNumber}
-              </p>
-              <p className="text-[11px] font-semibold text-[#EBF0F7] mt-1 truncate">
-                {cohortInfo.angkatan}
-              </p>
-              <p className="text-[10px] text-[#A7B7CC] mt-0.5 truncate">
-                {cohortInfo.categoryLabel}
-              </p>
+              <div className="w-full mt-2">
+                <p className="text-[13px] font-bold text-white leading-snug truncate">
+                  Level {cohortInfo.levelNumber} · {cohortInfo.angkatan}
+                </p>
+                <p className="text-[11px] text-[#A7B7CC] leading-snug mt-1 truncate">
+                  {cohortInfo.categoryLabel.replace(/^Level\s*\d+\s*[·-]\s*/i, '') ||
+                    cohortInfo.categoryLabel}
+                </p>
+              </div>
             </div>
 
             <button
@@ -279,35 +279,47 @@ export const AcademicCalendarView: React.FC<AcademicCalendarViewProps> = ({
               onClick={() => {
                 if (cohortInfo.isoStart) handleJumpToIso(cohortInfo.isoStart);
               }}
-              className="text-left p-3 bg-[#17263B] border border-[#3B4D66] hover:border-[#DFBE7D]/70 transition-colors cursor-pointer"
+              className="flex flex-col justify-between items-start text-left p-3.5 min-h-[104px] w-full bg-[#17263B] border border-[#3B4D66] hover:border-[#DFBE7D]/70 transition-colors cursor-pointer"
             >
-              <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#DFBE7D]">
+              <span className="block text-[10px] font-bold uppercase tracking-[0.1em] text-[#DFBE7D] whitespace-nowrap">
                 Tanggal Mulai
               </span>
-              <p className="text-xs font-bold text-white mt-1.5 truncate">
-                {cohortInfo.startDate}
-              </p>
-              <p className="text-[10px] text-[#A7B7CC] mt-1">Klik untuk buka bulan</p>
+              <div className="w-full mt-2">
+                <p className="text-[13px] font-bold text-white leading-snug truncate">
+                  {cohortInfo.startDate}
+                </p>
+                <p className="text-[11px] text-[#A7B7CC] leading-snug mt-1 truncate">
+                  Klik untuk buka bulan
+                </p>
+              </div>
             </button>
 
-            <div className="p-3 bg-[#17263B] border border-[#3B4D66]">
-              <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#DFBE7D]">
+            <div className="flex flex-col justify-between items-start text-left p-3.5 min-h-[104px] bg-[#17263B] border border-[#3B4D66]">
+              <span className="block text-[10px] font-bold uppercase tracking-[0.1em] text-[#DFBE7D] whitespace-nowrap">
                 Jadwal KBM
               </span>
-              <p className="text-xs font-bold text-white mt-1.5 truncate">{cohortInfo.days}</p>
-              <p className="text-[10px] text-[#A7B7CC] mt-1 truncate">{cohortInfo.timeWIB}</p>
+              <div className="w-full mt-2">
+                <p className="text-[13px] font-bold text-white leading-snug truncate">
+                  {cohortInfo.days}
+                </p>
+                <p className="text-[11px] text-[#A7B7CC] leading-snug mt-1 truncate">
+                  {cohortInfo.timeWIB}
+                </p>
+              </div>
             </div>
 
-            <div className="p-3 bg-[#17263B] border border-[#3B4D66]">
-              <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#DFBE7D]">
-                Agenda Tercatat
+            <div className="flex flex-col justify-between items-start text-left p-3.5 min-h-[104px] bg-[#17263B] border border-[#3B4D66]">
+              <span className="block text-[10px] font-bold uppercase tracking-[0.1em] text-[#DFBE7D] whitespace-nowrap">
+                Total Agenda
               </span>
-              <p className="text-xs font-bold text-white mt-1.5 tabular-nums">
-                {cohortEvents.length} Agenda
-              </p>
-              <p className="text-[10px] text-[#A7B7CC] mt-1">
-                Durasi {cohortInfo.durationWeeks} pekan
-              </p>
+              <div className="w-full mt-2">
+                <p className="text-[13px] font-bold text-white leading-snug tabular-nums truncate">
+                  {cohortEvents.length} Agenda
+                </p>
+                <p className="text-[11px] text-[#A7B7CC] leading-snug mt-1 truncate">
+                  Durasi {cohortInfo.durationWeeks} pekan
+                </p>
+              </div>
             </div>
           </div>
         </div>
