@@ -12,6 +12,8 @@ import {
   Filter,
   Loader2,
   Lock,
+  PanelLeftClose,
+  PanelLeftOpen,
   Printer,
   RotateCcw,
   Search
@@ -19,8 +21,6 @@ import {
 import {
   TADRIBAT_BOOK_META,
   TADRIBAT_BOOK_SECTIONS,
-  TADRIBAT_KATA_PENGANTAR,
-  TADRIBAT_PENUTUP,
   TADRIBAT_TOTAL_EXERCISES,
   TadribatBookSection
 } from './data/tadribatBookLevel1';
@@ -38,6 +38,7 @@ type AnswersMap = Record<string, Record<string, string>>; // sectionId -> `${row
 
 const STORAGE_ANSWERS_KEY = 'tl_tadribat_lv1_answers_v1';
 const STORAGE_VIEW_KEY = 'tl_tadribat_lv1_view_v1';
+const STORAGE_TOC_HIDDEN_KEY = 'tl_tadribat_lv1_toc_hidden_v1';
 const TADRIBAT_API_URL = './api.php?entity=tadribat_progress';
 
 function resolveOwnerKey(): string {
@@ -208,9 +209,28 @@ export const TadribatBookApp: React.FC = () => {
   const [rowFilter, setRowFilter] = useState<RowFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [tocOpenMobile, setTocOpenMobile] = useState(false);
+  const [tocHiddenDesktop, setTocHiddenDesktop] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(STORAGE_TOC_HIDDEN_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
   const [syncStatus, setSyncStatus] = useState<
     'idle' | 'loading' | 'saving' | 'saved' | 'error'
   >('idle');
+
+  const toggleTocDesktop = useCallback(() => {
+    setTocHiddenDesktop((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem(STORAGE_TOC_HIDDEN_KEY, next ? '1' : '0');
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  }, []);
 
   const saveTimerRef = useRef<number | null>(null);
   const answersRef = useRef<AnswersMap>(answers);
@@ -817,23 +837,69 @@ export const TadribatBookApp: React.FC = () => {
           )}
         </div>
 
+        {/* Desktop Restore TOC Bar (shown when Daftar Isi Kitab is hidden) */}
+        {tocHiddenDesktop && (
+          <div className="hidden lg:flex items-center justify-between gap-3 px-4 py-2.5 bg-[var(--color-card)] border border-[var(--color-rule)] print:hidden">
+            <div className="flex items-center gap-2.5 min-w-0 text-xs">
+              <FileText className="w-4 h-4 text-[var(--color-accent)] shrink-0" />
+              <span className="font-bold uppercase tracking-[0.12em] text-[var(--color-muted)] shrink-0">
+                Daftar Isi Kitab Disembunyikan
+              </span>
+              <span className="text-[var(--color-rule)]">|</span>
+              <span className="font-semibold text-[var(--color-primary)] truncate">
+                {activeSection
+                  ? `${activeSection.bab} — ${activeSection.title}`
+                  : activeView === 'intro'
+                  ? 'Kata Pengantar & Informasi Kitab'
+                  : 'Penutup Kitab'}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={toggleTocDesktop}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold border border-[var(--color-accent)]/50 bg-[var(--color-accent-soft)] text-[var(--color-accent)] hover:bg-[var(--color-accent)] hover:text-white transition-colors cursor-pointer shrink-0"
+            >
+              <PanelLeftOpen className="w-3.5 h-3.5" />
+              <span>Tampilkan Daftar Isi</span>
+            </button>
+          </div>
+        )}
+
         {/* === MAIN 2-COLUMN WORKSPACE === */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           {/* Left Column: Sticky Daftar Isi Kitab */}
-          <aside className="hidden lg:block lg:col-span-3 sticky top-[88px] bg-[var(--color-card)] border border-[var(--color-rule)] max-h-[calc(100vh-110px)] overflow-y-auto print:hidden">
-            <div className="px-4 py-3.5 bg-[var(--color-elevated)] border-b border-[var(--color-rule)] flex items-center justify-between sticky top-0 z-10">
-              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-primary)]">
-                Daftar Isi Kitab
-              </span>
-              <span className="text-[11px] font-bold text-[var(--color-accent)] tabular-nums">
-                {TADRIBAT_BOOK_SECTIONS.length} Fasal
-              </span>
-            </div>
-            {renderTocList()}
-          </aside>
+          {!tocHiddenDesktop && (
+            <aside className="hidden lg:block lg:col-span-3 sticky top-[88px] bg-[var(--color-card)] border border-[var(--color-rule)] max-h-[calc(100vh-110px)] overflow-y-auto print:hidden">
+              <div className="px-4 py-3.5 bg-[var(--color-elevated)] border-b border-[var(--color-rule)] flex items-center justify-between gap-2 sticky top-0 z-10">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-primary)] truncate">
+                    Daftar Isi Kitab
+                  </span>
+                  <span className="text-[11px] font-bold text-[var(--color-accent)] tabular-nums shrink-0">
+                    {TADRIBAT_BOOK_SECTIONS.length} Fasal
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={toggleTocDesktop}
+                  title="Sembunyikan Daftar Isi Kitab"
+                  aria-label="Sembunyikan Daftar Isi Kitab"
+                  className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-semibold border border-[var(--color-rule)] bg-[var(--color-card)] text-[var(--color-secondary)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors cursor-pointer shrink-0"
+                >
+                  <PanelLeftClose className="w-3.5 h-3.5" />
+                  <span>Hide</span>
+                </button>
+              </div>
+              {renderTocList()}
+            </aside>
+          )}
 
           {/* Right Column: Active Book View / Interactive Worksheet */}
-          <div className="lg:col-span-9 bg-[var(--color-card)] border border-[var(--color-rule)] min-w-0">
+          <div
+            className={`${
+              tocHiddenDesktop ? 'lg:col-span-12' : 'lg:col-span-9'
+            } bg-[var(--color-card)] border border-[var(--color-rule)] min-w-0`}
+          >
             {/* === VIEW 1: KATA PENGANTAR & INFO KITAB === */}
             {activeView === 'intro' && (
               <div className="p-6 sm:p-8 space-y-6">
@@ -881,10 +947,180 @@ export const TadribatBookApp: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Kata Pengantar Body */}
-                <article className="space-y-4 text-sm text-[var(--color-secondary)] leading-relaxed whitespace-pre-line">
-                  {TADRIBAT_KATA_PENGANTAR}
-                </article>
+                {/* Doa Pembuka Arab */}
+                <div className="bg-[var(--color-accent-soft)] border border-[var(--color-accent)]/35 border-t-[3px] border-t-[var(--color-accent)] px-6 py-5 text-center space-y-1.5">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--color-accent)]">
+                    Muqaddimah
+                  </p>
+                  <p
+                    dir="rtl"
+                    className="font-arabic text-2xl sm:text-[26px] leading-[2] text-[var(--color-primary)] font-bold"
+                  >
+                    الْحَمْدُ لِلَّهِ وَكَفَى، وَصَلَّى اللهُ عَلَى نَبِيِّنَا الْمُصْطَفَى. وَبَعْدُ؛
+                  </p>
+                </div>
+
+                {/* 3 Kitab Rujukan (3 in 1) */}
+                <div className="space-y-3">
+                  <p className="text-sm text-[var(--color-secondary)] leading-[1.85]">
+                    Sebagaimana judul sampulnya, buku{' '}
+                    <strong className="text-[var(--color-primary)]">
+                      Tadribat Mukhtarat Durus al-Lughah
+                    </strong>{' '}
+                    merupakan kompilasi dari tiga kitab pembelajaran bahasa Arab (3 in 1) yang
+                    dirancang sebagai bahan penyerta bagi para pembelajar:
+                  </p>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div className="bg-[var(--color-elevated)] border border-[var(--color-rule)] border-t-[3px] border-t-[var(--color-obsidian)] p-4 space-y-1.5">
+                      <span className="inline-block text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]">
+                        Rujukan 01 · Model Latihan
+                      </span>
+                      <h4 className="font-display text-sm font-bold text-[var(--color-primary)] leading-snug">
+                        Tadribat Muntaha
+                      </h4>
+                      <p className="text-xs text-[var(--color-secondary)]">
+                        Karya Mokhamad Rohma Rozikin, M.Pd.
+                      </p>
+                    </div>
+                    <div className="bg-[var(--color-elevated)] border border-[var(--color-rule)] border-t-[3px] border-t-[var(--color-accent)] p-4 space-y-1.5">
+                      <span className="inline-block text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]">
+                        Rujukan 02 · Acuan Kaidah
+                      </span>
+                      <h4 className="font-display text-sm font-bold text-[var(--color-primary)] leading-snug">
+                        Mukhtarot Qowaid al-Lughat al-Arabiyyah
+                      </h4>
+                      <p className="text-xs text-[var(--color-secondary)]">
+                        Karya Al-Ustadz Aunur Rafiq, Lc.
+                      </p>
+                    </div>
+                    <div className="bg-[var(--color-elevated)] border border-[var(--color-rule)] border-t-[3px] border-t-[var(--color-success)] p-4 space-y-1.5">
+                      <span className="inline-block text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]">
+                        Rujukan 03 · Bahan Bacaan
+                      </span>
+                      <h4 className="font-display text-sm font-bold text-[var(--color-primary)] leading-snug">
+                        Durus al-Lughat al-Arabiyyah Li Ghairi Natiqina Biha
+                      </h4>
+                      <p className="text-xs text-[var(--color-secondary)]">
+                        Karya Dr. V. Abdur Rahim
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 2 Hal Pokok Isi Kitab */}
+                <div className="space-y-3">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-muted)]">
+                    Dua Hal Pokok Isi Buku
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="bg-[var(--color-card)] border border-[var(--color-rule)] border-l-[3px] border-l-[var(--color-accent)] p-4 space-y-1">
+                      <h4 className="text-xs font-bold uppercase tracking-[0.08em] text-[var(--color-primary)]">
+                        1. Lembar Latihan Kaidah
+                      </h4>
+                      <p className="text-xs text-[var(--color-secondary)] leading-relaxed">
+                        Latihan pemantapan kaidah bahasa Arab yang mengacu pada tema-tema kitab{' '}
+                        <em>Mukhtarat</em> dengan menyadur pola latihan <em>Tadribat Muntaha</em>.
+                      </p>
+                    </div>
+                    <div className="bg-[var(--color-card)] border border-[var(--color-rule)] border-l-[3px] border-l-[var(--color-obsidian)] p-4 space-y-1">
+                      <h4 className="text-xs font-bold uppercase tracking-[0.08em] text-[var(--color-primary)]">
+                        2. Lembar Muthola&apos;ah (Grammatical Analysis)
+                      </h4>
+                      <p className="text-xs text-[var(--color-secondary)] leading-relaxed">
+                        Teks bacaan berbahasa Arab (banyak diambil dari <em>Durus al-Lughah</em>)
+                        untuk mempertajam dan mengokohkan penerapan kaidah.{' '}
+                        <span className="text-[var(--color-muted)]">
+                          (Di portal ini disajikan terpisah pada halaman Muthola&apos;ah.)
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Narasi Latar Belakang */}
+                <div className="space-y-4 text-sm text-[var(--color-secondary)] leading-[1.85]">
+                  <p>
+                    Dengan memadukan tiga kitab dalam satu buku ini, seluruh materinya dapat
+                    digunakan untuk belajar bahasa Arab secara mandiri—meskipun tentu saja belajar
+                    bersama seorang guru atau ustadz pembimbing akan jauh lebih baik dan sempurna.
+                  </p>
+                  <p>
+                    Awalnya buku ini disusun sebagai LKS (Lembar Kerja Santri) sederhana di ma&apos;had
+                    tempat penyusun berkhidmat, yaitu{' '}
+                    <strong className="text-[var(--color-primary)]">
+                      Ma&apos;had Tahfizh Al-Qur&apos;an Al-Imam Asy-Syathiby
+                    </strong>
+                    , sebagai buku pendamping memahami kitab <em>Mukhtarat</em>. Melihat tingginya
+                    antusiasme masyarakat dan kebutuhan terhadap lembar latihan serta teks bacaan
+                    ringan untuk praktik baca kitab dan penerapan kaidah, buku ini kemudian
+                    dihadirkan agar manfaatnya dapat dinikmati bersama para penuntut ilmu,
+                    pembelajar, maupun pengajar bahasa Arab, insyaAllah.
+                  </p>
+                </div>
+
+                {/* Rencana Seri 3 Season */}
+                <div className="bg-[var(--color-elevated)] border border-[var(--color-rule)] p-4 sm:p-5 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-primary)]">
+                      Rencana Penerbitan Berseri (3 Season)
+                    </p>
+                    <span className="text-[11px] text-[var(--color-muted)] italic">
+                      Semoga Allah mudahkan, insyaAllah
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                    <div className="bg-[var(--color-accent-soft)] border border-[var(--color-accent)]/40 p-3">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--color-accent)]">
+                        Season 1 · Kitab Ini
+                      </p>
+                      <p className="font-semibold text-[var(--color-primary)] mt-0.5">
+                        Latihan Muqaddimah Ilmu Sharaf
+                      </p>
+                    </div>
+                    <div className="bg-[var(--color-card)] border border-[var(--color-rule)] p-3">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--color-muted)]">
+                        Season 2
+                      </p>
+                      <p className="font-semibold text-[var(--color-primary)] mt-0.5">
+                        Lembar Latihan Ilmu Nahwu
+                      </p>
+                    </div>
+                    <div className="bg-[var(--color-card)] border border-[var(--color-rule)] p-3">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--color-muted)]">
+                        Season 3
+                      </p>
+                      <p className="font-semibold text-[var(--color-primary)] mt-0.5">
+                        Latihan Rincian Ilmu Sharaf
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Penutup Pengantar & Tanda Tangan */}
+                <div className="space-y-4 text-sm text-[var(--color-secondary)] leading-[1.85]">
+                  <p>
+                    Semoga hadirnya buku ini memberikan manfaat bagi Islam dan kaum muslimin, serta
+                    bagi pembaca dan penyusunnya. Kami sangat senang menerima segala masukan; saran
+                    dan pertanyaan dapat dikirimkan melalui email{' '}
+                    <a
+                      href="mailto:aboe.nizar@gmail.com"
+                      className="font-semibold text-[var(--color-accent)] underline underline-offset-2 hover:opacity-80"
+                    >
+                      aboe.nizar@gmail.com
+                    </a>
+                    .
+                  </p>
+                  <div className="flex justify-end pt-2">
+                    <div className="text-right bg-[var(--color-elevated)] border border-[var(--color-rule)] border-r-[3px] border-r-[var(--color-accent)] px-5 py-3">
+                      <p className="text-xs text-[var(--color-muted)]">
+                        Cileungsi, 5 Ramadhan 1441 H
+                      </p>
+                      <p className="font-display text-sm font-bold text-[var(--color-primary)] mt-1">
+                        Abu Izza Irham Maulana
+                      </p>
+                    </div>
+                  </div>
+                </div>
 
                 <div className="pt-4 border-t border-[var(--color-rule)] flex justify-end">
                   <button
@@ -910,9 +1146,65 @@ export const TadribatBookApp: React.FC = () => {
                     Penutup Kitab
                   </h3>
                 </div>
-                <article className="space-y-4 text-sm text-[var(--color-secondary)] leading-relaxed whitespace-pre-line">
-                  {TADRIBAT_PENUTUP}
-                </article>
+                {/* Pembuka Puji Syukur */}
+                <div className="bg-[var(--color-elevated)] border border-[var(--color-rule)] border-l-[4px] border-l-[var(--color-accent)] px-5 py-4">
+                  <p className="font-display text-sm sm:text-base font-semibold text-[var(--color-primary)] leading-relaxed italic">
+                    &ldquo;Segala puji hanya milik Allah, yang dengan nikmat-Nya segala amal
+                    kebaikan dapat terlaksana dengan sempurna.&rdquo;
+                  </p>
+                </div>
+
+                {/* Isi Penutup */}
+                <div className="space-y-4 text-sm text-[var(--color-secondary)] leading-[1.85]">
+                  <p>
+                    Di akhir buku ini, kami tak henti-hentinya memanjatkan puji syukur kepada Allah
+                    atas segala karunia yang diberikan, baik berupa hidayah, taufiq, kemudahan,
+                    maupun segala penjagaan yang Allah anugerahkan. Kami memohon kepada-Nya semoga
+                    menjadikan amalan ini ikhlas semata-mata mengharapkan ridha-Nya.
+                  </p>
+                  <p>
+                    Sebagaimana disampaikan sebelumnya, buku ini direncanakan terbit berseri dalam 3
+                    season—semoga Allah mudahkan, insyaAllah. Buku ini adalah{' '}
+                    <strong className="text-[var(--color-primary)]">Season Pertama</strong> yang
+                    membahas latihan-latihan pengantar memahami istilah dalam bahasa Arab;{' '}
+                    <strong className="text-[var(--color-primary)]">Season Kedua</strong>{' '}
+                    insyaAllah menampilkan lembar latihan ilmu nahwu; dan{' '}
+                    <strong className="text-[var(--color-primary)]">Season Ketiga</strong>{' '}
+                    insyaAllah membahas latihan rincian ilmu sharaf. Semoga para pembaca berkenan
+                    menantikan terbitan selanjutnya dan mendoakan kebaikan bagi penyusunnya.
+                  </p>
+                  <p>
+                    Tak lupa kami menghaturkan banyak terima kasih kepada seluruh pihak yang telah
+                    memberikan bantuan atas terbitnya buku ini. Kami memohon kepada Allah semoga Dia
+                    membalas mereka dengan sebaik-baik balasan dan memasukkan jerih payah mereka ke
+                    dalam timbangan amal kebaikan pada hari tidak ada naungan selain naungan-Nya.
+                    Aamiin.
+                  </p>
+                </div>
+
+                {/* Kutipan Hikmah */}
+                <blockquote className="bg-[var(--color-canvas)] border border-[var(--color-rule)] px-5 py-4 text-center text-xs sm:text-sm text-[var(--color-primary)] italic">
+                  &ldquo;Siapa yang tak pandai berterima kasih pada sesama, sejatinya ia pun tak
+                  pandai berterima kasih pada Penciptanya.&rdquo;
+                </blockquote>
+
+                {/* Kartu Doa Kaffaratul Majelis */}
+                <div className="bg-[var(--color-obsidian)] text-white border-t-[3px] border-t-[#DFBE7D] px-6 py-6 text-center space-y-2.5">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#DFBE7D]">
+                    Doa Penutup Majelis
+                  </p>
+                  <p
+                    dir="rtl"
+                    className="font-arabic text-2xl sm:text-[26px] leading-[2.1] text-white font-bold"
+                  >
+                    سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ
+                  </p>
+                  <p className="text-xs text-[#C6D3E3] leading-relaxed max-w-2xl mx-auto pt-1">
+                    Semoga Allah melimpahkan shalawat dan salam kepada Nabi kita Muhammad
+                    shallallahu &lsquo;alaihi wa sallam, keluarganya, para sahabatnya, serta
+                    pengikutnya yang setia hingga akhir zaman.
+                  </p>
+                </div>
                 <div className="pt-4 border-t border-[var(--color-rule)] flex flex-wrap items-center justify-between gap-3">
                   <button
                     type="button"
