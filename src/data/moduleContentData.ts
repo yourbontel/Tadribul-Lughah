@@ -3300,6 +3300,717 @@ export const LEVEL_2_PEKAN_MAP: Record<number, WeeklyPekanData> = {
       { ar: 'الأَعْرَابُ', id: 'Orang-orang Arab badui', type: 'Jamak Taksir' },
       { ar: 'نِسْوَةٌ', id: 'Para wanita', type: 'Jamak Taksir' }
     ]
+  },
+  11: {
+    pekanNumber: 11,
+    moduleIndex: 10,
+    title: "Pekan 11: MATERI 11: Naibul Fa'il",
+    arabicTitle: 'نَائِبُ الفَاعِل',
+    kitabReference:
+      "Mukhtarot Qawa'id al-Lughah al-'Arabiyyah — Bab 2 Pasal 4: Naibul Fa'il (hlm. 75–76)",
+    youtubeVideoId: 'NB1sS6M3hYM',
+    youtubeTitle: 'NAIBUL FAIL bagian 1',
+    youtubeChannel: 'Tadribul Lughah',
+    videoItems: [
+      {
+        id: 'l2-p11-v1',
+        youtubeVideoId: 'NB1sS6M3hYM',
+        title: "Bagian 1: Pengertian, Pembentukan & 4 Bentuk Naibul Fa'il",
+        channel: 'Tadribul Lughah'
+      },
+      {
+        id: 'l2-p11-v2',
+        youtubeVideoId: 'QUaIcO1lyLs',
+        title: "Bagian 2: Fi'il Tetap Mufrad & Hukum Ta' Ta'nits pada Fi'il Majhul",
+        channel: 'Tadribul Lughah'
+      }
+    ],
+    targetOutcome:
+      "Memahami definisi, cara pembentukan, dan 4 bentuk Naibul Fa'il (Isim Mu'rab, Mabni, Mashdar Muawwal, dan Mashdar Sharih), serta kaidah Fi'il Majhul tetap Mufrad dan hukum Ta' Ta'nits.",
+    summary:
+      "Dua video pembahasan kitab Mukhtarot halaman 75–76 ini menguraikan golongan keenam dari Isim Marfu', yaitu Naibul Fa'il (pengganti pelaku, dengan rumus kitab ن ف). Bagian pertama menjelaskan hakikat Naibul Fa'il sebagai Isim Marfu' yang jatuh setelah Fi'il Mabni Majhul (pasif) untuk menempati posisi Fa'il yang dibuang, cara mengubah kalimat aktif menjadi pasif (termasuk Fi'il yang memiliki lebih dari satu Maf'ul Bih), serta empat bentuk Naibul Fa'il: Isim Mu'rab, Isim Mabni, Mashdar Muawwal, dan Mashdar Sharih (Maf'ul Muthlaq). Bagian kedua menegaskan bahwa ketentuan Naibul Fa'il sejajar dengan Fa'il: Fi'il Majhul wajib tetap Mufrad ketika Naibul Fa'il-nya Zhahir Mutsanna atau Jamak, terdapat 2 kondisi wajib Ta' Ta'nits dan 3 kondisi boleh Ta' Ta'nits, serta setiap Fi'il Majhul pasti memiliki Naibul Fa'il setelahnya.",
+    points: [
+      "Definisi & rumus Naibul Fa'il (hlm. 75, rumus ن ف): Isim Marfu' yang jatuh setelah Fi'il Mabni Majhul (pasif) dan menempati posisi Fa'il yang dibuang karena sudah diketahui atau tidak diketahui",
+      "Proses pembentukan kalimat pasif: Fa'il dibuang, Fi'il diubah menjadi Mabni Majhul, dan Maf'ul Bih (yang semula Manshub) dirafa' menjadi Naibul Fa'il (misal قَضَى اللهُ الأَمْرَ menjadi قُضِيَ الأَمْرُ)",
+      "Fi'il dengan lebih dari satu Maf'ul Bih: hanya Maf'ul Bih pertama yang dirafa' menjadi Naibul Fa'il, sedangkan Maf'ul Bih kedua tetap Manshub (أُعْطِيَ النَّاجِحُ جَائِزَةً)",
+      "Empat bentuk Naibul Fa'il: (1) Isim Mu'rab (9 kategori Isim Mu'rab), (2) Isim Mabni (Dhamir & Isim Maushul, fi mahalli raf'in), (3) Mashdar Muawwal (أَنَّ/أَنْ), dan (4) Mashdar Sharih / Maf'ul Muthlaq (نَفْخَةٌ وَاحِدَةٌ)",
+      "Kaidah Fi'il Majhul tetap Mufrad (hlm. 76): jika Naibul Fa'il berupa Isim Zhahir Mutsanna atau Jamak, Fi'il tetap Mufrad (ضُرِبَ الوَلَدَانِ dan ضُرِبَ الأَوْلَادُ, bukan ضُرِبُوا الأَوْلَادُ)",
+      "Dua kondisi WAJIB Ta' Ta'nits pada Fi'il Majhul: (1) Naibul Fa'il Mu'annats Haqiqi langsung tanpa pemisah (نُصِرَتْ زَيْنَبُ، تُنْصَرُ زَيْنَبُ), dan (2) Naibul Fa'il Dhamir Mustatir takdir هِيَ (الحَقِيبَةُ سُرِقَتْ)",
+      "Tiga kondisi BOLEH (tidak wajib) Ta' Ta'nits pada Fi'il Majhul: (1) Mu'annats Haqiqi yang dipisah kata lain, (2) Mu'annats Majazi (قُطِفَ / قُطِفَتِ الوَرْدَةُ), dan (3) Jamak Taksir (بُنِيَ / بُنِيَتِ المَصَانِعُ)",
+      "Prinsip dasar Jumlah Fi'liyah Pasif: setiap Fi'il Mabni Majhul wajib memiliki Naibul Fa'il setelahnya (baik Isim Zhahir, Dhamir Bariz, maupun Dhamir Mustatir)"
+    ],
+    rules: [
+      "Kaidah Naibul Fa'il: Isim Marfu' yang jatuh setelah Fi'il Mabni Majhul dan menempati kedudukan Fa'il yang dibuang.",
+      "Kaidah Dua Maf'ul Bih: Apabila Fi'il memiliki dua Maf'ul Bih lalu dimajhulkan, Maf'ul Bih pertama menjadi Naibul Fa'il (Marfu') dan Maf'ul Bih kedua tetap menjadi Maf'ul Bih (Manshub).",
+      "Kaidah 4 Bentuk Naibul Fa'il: Naibul Fa'il dapat berupa (1) Isim Mu'rab, (2) Isim Mabni (fi mahalli raf'in), (3) Mashdar Muawwal, atau (4) Mashdar Sharih (Maf'ul Muthlaq).",
+      "Kaidah Fi'il Majhul Tetap Mufrad: Jika Naibul Fa'il berupa Isim Zhahir Mutsanna atau Jamak, Fi'il tetap berbentuk Mufrad; tanda Jamak hanya dipakai bila Isim didahulukan sebagai Mubtada' (الأَوْلَادُ ضُرِبُوا).",
+      "Kaidah Wajib Ta' Ta'nits pada Fi'il Majhul: Wajib memakai Ta' Ta'nits jika Naibul Fa'il berupa Mu'annats Haqiqi tanpa pemisah atau Dhamir Mustatir takdir هِيَ.",
+      "Kaidah Boleh Ta' Ta'nits pada Fi'il Majhul: Boleh memakai atau tanpa Ta' Ta'nits jika Naibul Fa'il Mu'annats Haqiqi yang dipisah, Mu'annats Majazi, atau Jamak Taksir."
+    ],
+    examples: [
+      {
+        ar: 'قُضِيَ الأَمْرُ — قُتِلَ أَصْحَابُ الأُخْدُودِ — صِيدَ الغَزَالُ',
+        tr: 'Urusan itu telah diputuskan — Binasalah orang-orang yang membuat parit — Rusa itu telah diburu',
+        breakdown:
+          "Naibul Fa'il Isim Mu'rab Marfu' dengan Dhammah setelah Fi'il Madhi Majhul (asal aktif: قَضَى اللهُ الأَمْرَ، قَتَلَ اللهُ أَصْحَابَ الأُخْدُودِ، صَادَ الصَّائِدُ الغَزَالَ)."
+      },
+      {
+        ar: 'تُقْرَأُ سُورَةُ البَقَرَةِ فِي البَيْتِ — تُكْتَبُ الرِّسَالَةُ — تُقَامُ دَوْرَةُ اللُّغَةِ العَرَبِيَّةِ',
+        tr: 'Surat Al-Baqarah dibaca di rumah — Surat itu ditulis — Kursus bahasa Arab diselenggarakan',
+        breakdown:
+          "Fi'il Mudhari' Majhul memakai huruf Mudhara'ah تُـ karena Naibul Fa'il-nya Mu'annats (سُورَةُ، الرِّسَالَةُ، دَوْرَةُ)."
+      },
+      {
+        ar: 'أُعْطِيَ النَّاجِحُ جَائِزَةً',
+        tr: 'Orang yang lulus itu diberi hadiah',
+        breakdown:
+          "Asalnya أَعْطَى الأُسْتَاذُ النَّاجِحَ جَائِزَةً; Maf'ul Bih pertama (النَّاجِحُ) dirafa' sebagai Naibul Fa'il, sedangkan Maf'ul Bih kedua (جَائِزَةً) tetap Manshub."
+      },
+      {
+        ar: 'ضُرِبْتُمْ — ضُرِبْتُ — يُقَاتَلُ الَّذِينَ كَفَرُوا',
+        tr: 'Kalian telah dipukul — Aku telah dipukul — Orang-orang kafir itu diperangi',
+        breakdown:
+          "Naibul Fa'il berupa Isim Mabni (fi mahalli raf'in): Dhamir تُمْ dan تُ (asal ضَرَبَكُمُ / ضَرَبَنِي الرَّجُلُ) serta Isim Maushul الَّذِينَ."
+      },
+      {
+        ar: 'يُعْرَفُ أَنَّكَ نَاجِحٌ / يُعْرَفُ أَنْ تَنْجَحَ — عُلِمَ أَنَّ مُحَمَّدًا صَابِرٌ',
+        tr: 'Diketahui bahwa engkau lulus (takwil: نَجَاحُكَ) — Diketahui bahwa Muhammad sabar (takwil: صَبْرُ مُحَمَّدٍ)',
+        breakdown:
+          "Naibul Fa'il berupa Mashdar Muawwal dari أَنَّ + Isim-Khabarnya atau أَنْ + Fi'il Mudhari'."
+      },
+      {
+        ar: 'فَإِذَا نُفِخَ فِي الصُّورِ نَفْخَةٌ وَاحِدَةٌ',
+        tr: 'Maka apabila sangkakala ditiup dengan sekali tiupan',
+        breakdown:
+          "Naibul Fa'il berupa Mashdar Sharih / Maf'ul Muthlaq (نَفْخَةٌ, asalnya Manshub نَفْخَةً setelah نَفَخَ إِسْرَافِيلُ)."
+      },
+      {
+        ar: 'ضُرِبَ الوَلَدَانِ — ضُرِبَ الأَوْلَادُ (الأَوْلَادُ ضُرِبُوا)',
+        tr: 'Dua anak itu dipukul — Anak-anak itu dipukul',
+        breakdown:
+          "Fi'il Majhul tetap Mufrad bila Naibul Fa'il-nya Isim Zhahir Mutsanna/Jamak (salah: ضُرِبُوا الأَوْلَادُ); tanda Jamak dipakai jika didahulukan sebagai Mubtada' (الأَوْلَادُ ضُرِبُوا)."
+      },
+      {
+        ar: 'نُصِرَتْ زَيْنَبُ / تُنْصَرُ زَيْنَبُ — الحَقِيبَةُ سُرِقَتْ / تُسْرَقُ',
+        tr: 'Zainab ditolong — Tas itu dicuri',
+        breakdown:
+          "Dua kondisi WAJIB Ta' Ta'nits pada Fi'il Majhul: Mu'annats Haqiqi tanpa pemisah (زَيْنَبُ) dan Naibul Fa'il Dhamir Mustatir takdir هِيَ (kembali ke الحَقِيبَةُ)."
+      },
+      {
+        ar: 'نُصِرَ / نُصِرَتْ أَمْسِ المَرِيضَةُ — قُطِفَ / قُطِفَتِ الوَرْدَةُ — بُنِيَ / بُنِيَتِ المَصَانِعُ',
+        tr: 'Kemarin pasien wanita itu ditolong — Mawar itu dipetik — Pabrik-pabrik itu dibangun',
+        breakdown:
+          "Tiga kondisi BOLEH Ta' Ta'nits: Mu'annats Haqiqi ada pemisah (أَمْسِ), Mu'annats Majazi (الوَرْدَةُ), dan Jamak Taksir (المَصَانِعُ; begitu pula يُكْرَمُ / تُكْرَمُ الضُّيُوفُ)."
+      }
+    ],
+    quizzes: [
+      {
+        id: 1,
+        question: 'Jika kalimat aktif "أَعْطَى الأُسْتَاذُ النَّاجِحَ جَائِزَةً" diubah menjadi kalimat pasif (Majhul), manakah bentuk yang BENAR?',
+        arabicPrompt: 'أَعْطَى الأُسْتَاذُ النَّاجِحَ جَائِزَةً',
+        options: [
+          'أُعْطِيَ النَّاجِحُ جَائِزَةً',
+          'أُعْطِيَ النَّاجِحُ جَائِزَةٌ',
+          'أُعْطِيَ النَّاجِحَ جَائِزَةٌ',
+          'أُعْطِيَ الأُسْتَاذُ النَّاجِحُ جَائِزَةً'
+        ],
+        correctIndex: 0,
+        explanation:
+          "Fa'il (الأُسْتَاذُ) dibuang, Maf'ul Bih pertama (النَّاجِحُ) dirafa' sebagai Naibul Fa'il, dan Maf'ul Bih kedua (جَائِزَةً) tetap Manshub."
+      },
+      {
+        id: 2,
+        question: 'Manakah kalimat berikut yang termasuk contoh Naibul Fa\'il berupa Mashdar Sharih (Maf\'ul Muthlaq)?',
+        options: [
+          'فَإِذَا نُفِخَ فِي الصُّورِ نَفْخَةٌ وَاحِدَةٌ',
+          'يُعْرَفُ أَنَّكَ نَاجِحٌ',
+          'يُقَاتَلُ الَّذِينَ كَفَرُوا',
+          'صِيدَ الغَزَالُ'
+        ],
+        correctIndex: 0,
+        explanation:
+          "نَفْخَةٌ adalah Mashdar Sharih (asalnya Maf'ul Muthlaq نَفْخَةً) yang dirafa' menempati posisi Naibul Fa'il."
+      },
+      {
+        id: 3,
+        question: 'Pada kondisi manakah Fi\'il Majhul HANYA BOLEH (tidak wajib) diberi Ta\' Ta\'nits?',
+        options: [
+          'بُنِيَ / بُنِيَتِ المَصَانِعُ (Naibul Fa\'il berupa Jamak Taksir)',
+          'نُصِرَتْ زَيْنَبُ (Mu\'annats Haqiqi langsung setelah Fi\'il)',
+          'الحَقِيبَةُ سُرِقَتْ (Dhamir Mustatir takdir هِيَ)',
+          'تُنْصَرُ زَيْنَبُ (Mu\'annats Haqiqi langsung setelah Fi\'il)'
+        ],
+        correctIndex: 0,
+        explanation:
+          "Jamak Taksir (المَصَانِعُ), Mu'annats Majazi, dan Mu'annats Haqiqi yang dipisah kata lain termasuk tiga kondisi yang membolehkan pakai atau tanpa Ta' Ta'nits."
+      }
+    ],
+    vocabularies: [
+      { ar: 'نَائِبُ الفَاعِلِ', id: "Pengganti pelaku setelah Fi'il Majhul", type: 'Isim' },
+      { ar: 'فِعْلٌ مَبْنِيٌّ لِلْمَجْهُولِ', id: 'Kata kerja pasif', type: "Fi'il" },
+      { ar: 'قُضِيَ', id: 'Telah diputuskan', type: "Fi'il Madhi Majhul" },
+      { ar: 'الأُخْدُودُ', id: 'Parit', type: 'Isim' },
+      { ar: 'الغَزَالُ', id: 'Rusa / kijang', type: 'Isim' },
+      { ar: 'دَوْرَةٌ', id: 'Kursus / daurah', type: 'Isim' },
+      { ar: 'جَائِزَةٌ', id: 'Hadiah', type: 'Isim' },
+      { ar: 'الصُّورُ', id: 'Sangkakala', type: 'Isim' },
+      { ar: 'نَفْخَةٌ', id: 'Satu tiupan', type: 'Mashdar' },
+      { ar: 'الحَقِيبَةُ', id: 'Tas', type: 'Isim' },
+      { ar: 'سُرِقَتْ', id: 'Telah dicuri', type: "Fi'il Madhi Majhul" },
+      { ar: 'الوَرْدَةُ', id: 'Bunga mawar', type: 'Isim' },
+      { ar: 'المَصَانِعُ', id: 'Pabrik-pabrik', type: 'Jamak Taksir' },
+      { ar: 'الضُّيُوفُ', id: 'Para tamu', type: 'Jamak Taksir' }
+    ]
+  },
+  12: {
+    pekanNumber: 12,
+    moduleIndex: 11,
+    title: "Pekan 12: MATERI 12: Pengikut Isim yang Marfu' Bagian Na'at",
+    arabicTitle: 'التَّوَابِعُ المَرْفُوعَةُ (النَّعْت)',
+    kitabReference:
+      "Mukhtarot Qawa'id al-Lughah al-'Arabiyyah — Bab 2 Pasal 5: At-Tawabi' (An-Na'at, hlm. 78)",
+    youtubeVideoId: '4OwoJNEEVq0',
+    youtubeTitle: 'naat manut bagian 1',
+    youtubeChannel: 'Tadribul Lughah',
+    videoItems: [
+      {
+        id: 'l2-p12-v1',
+        youtubeVideoId: '4OwoJNEEVq0',
+        title: "Bagian 1: Pengertian, Na'at Haqiqi & 3 Bentuknya",
+        channel: 'Tadribul Lughah'
+      },
+      {
+        id: 'l2-p12-v2',
+        youtubeVideoId: 'oJ2vTriQm_0',
+        title: "Bagian 2: Na'at Sababi, Rumus NIAT & Faidah Latihan",
+        channel: 'Tadribul Lughah'
+      }
+    ],
+    targetOutcome:
+      "Memahami kedudukan Na'at sebagai Tawabi' pertama, membedakan Na'at Haqiqi (rumus NIAT dan 3 bentuknya) dengan Na'at Sababi beserta kaidah kesesuaian dan rabith-nya.",
+    summary:
+      "Dua video pembahasan kitab Mukhtarot halaman 78 ini mengawali bab At-Tawabi' lil-Ism al-Marfu' (4 pengikut I'rab: Na'at, 'Athaf, Taukid, Badal) dengan fokus pada Na'at (rumus kitab ن). Bagian pertama menjelaskan pengertian Na'at sebagai pengikut I'rab yang memberi sifat pada Isim sebelumnya (Man'ut), syarat kesesuaian Na'at Haqiqi dalam 4 hal—yang diringkas dengan akronim NIAT (Nau', I'rab, 'Adad, Ta'yin)—serta tiga bentuk Na'at Haqiqi (Isim Zhahir/Mufrad, Syibhul Jumlah, dan Jumlah setelah Isim Nakirah). Bagian kedua membedah Na'at Sababi yang mensifati Isim Marfu' setelahnya yang berhubungan dengan Man'ut lewat Dhamir pengikat (rabith), disertai kaidah khususnya (selalu Mufrad, ikut Man'ut pada I'rab & Ta'yin, dan ikut Isim Marfu' setelahnya pada Nau'/jenis) serta berbagai faidah latihan seperti Jamak Taksir ghairu 'aqil, Na'at berbilang, dan Na'at dari Isim Jamid/Mashdar/Nisbah.",
+    points: [
+      "Kedudukan Na'at (hlm. 78, rumus ن): pengikut I'rab (Tawabi') pertama yang berfungsi memberi sifat kepada Isim sebelumnya (Man'ut); jika Man'ut Marfu', Na'at ikut Marfu'",
+      "Pembagian Na'at ada dua: Na'at Haqiqi (mensifati Man'ut itu sendiri) dan Na'at Sababi (mensifati Isim Marfu' setelahnya yang masih terkait dengan Man'ut)",
+      "Rumus kesesuaian Na'at Haqiqi — NIAT: wajib cocok dengan Man'ut dalam 4 aspek, yaitu Nau' (jenis Mudzakkar/Mu'annats), I'rab (Rafa'/Nashab/Jar), 'Adad (Mufrad/Mutsanna/Jamak), dan Ta'yin (Ma'rifah/Nakirah)",
+      "Tiga bentuk Na'at Haqiqi: (1) Isim Zhahir/Mufrad (عَمَلٌ نَافِعٌ), (2) Syibhul Jumlah setelah Isim Nakirah (رَجُلٌ مِنْ بَنِي إِسْرَائِيلَ / تَحْتَ الشَّجَرَةِ), dan (3) Jumlah Fi'liyah atau Ismiyah setelah Isim Nakirah (عَمَلٌ يُفِيدُ / يَوْمٌ بَرْدُهُ شَدِيدٌ)",
+      "Pembeda penting Na'at vs Hal: Jumlah atau Syibhul Jumlah setelah Isim Nakirah berstatus Na'at, sedangkan setelah Isim Ma'rifah (seperti جَاءَ عَلِيٌّ يَحْمِلُ كِتَابًا) berstatus Hal, bukan Na'at",
+      "Empat kaidah Na'at Sababi: (1) selalu Mufrad (دَائِمًا مُفْرَدٌ), (2) mengikuti Man'ut dalam I'rab & Ta'yin, (3) mengikuti Isim Marfu' setelahnya dalam Nau'/jenis, dan (4) Isim Marfu' setelahnya wajib memiliki Dhamir pengikat (rabith) yang kembali kepada Man'ut",
+      "Faidah khusus Jamak Taksir ghairu 'aqil: diperlakukan sebagai Mufrad Mu'annats sehingga Na'at-nya Mufrad Mu'annats (الأَقْلَامُ المَكْسُورَةُ عَلَى المَكْتَبِ)",
+      "Faidah variasi Na'at: Na'at boleh berbilang untuk satu Man'ut, serta dapat berasal dari Isim Mashdar/Jamid bermakna sifat (ثِقَةٌ، عَدْلٌ), Isim Isyarah (هٰذَا), maupun Isim Nisbah (عَرَبِيًّا، مِصْرِيًّا)"
+    ],
+    rules: [
+      "Kaidah Na'at Haqiqi (NIAT): Na'at Haqiqi wajib sesuai dengan Man'ut dalam 4 hal sekaligus — Nau' (jenis), I'rab, 'Adad (bilangan), dan Ta'yin (Ma'rifah/Nakirah).",
+      "Kaidah Na'at Jumlah & Syibhul Jumlah: Jumlah (Fi'liyah/Ismiyah) dan Syibhul Jumlah hanya menjadi Na'at apabila Man'ut-nya berupa Isim Nakirah; bila setelah Ma'rifah, statusnya adalah Hal.",
+      "Kaidah Na'at Sababi: Na'at Sababi selalu berbentuk Mufrad, mengikuti Man'ut dalam I'rab dan Ta'yin, mengikuti Isim Marfu' setelahnya dalam Nau' (Mudzakkar/Mu'annats), dan Isim Marfu' tersebut wajib membawa Dhamir yang kembali kepada Man'ut.",
+      "Kaidah Jamak Taksir Ghairu 'Aqil: Jamak Taksir untuk benda tidak berakal dihukumi Mufrad Mu'annats sehingga disifati dengan Na'at Mufrad Mu'annats."
+    ],
+    examples: [
+      {
+        ar: 'جَاءَ الرَّجُلُ الفَاضِلُ — عَلَى المَكْتَبِ كِتَابٌ جَيِّدٌ',
+        tr: 'Laki-laki yang utama itu telah datang — Di atas meja ada buku yang bagus',
+        breakdown:
+          "Na'at Haqiqi bentuk Isim Mufrad: الفَاضِلُ (Ma'rifah, Marfu') mensifati الرَّجُلُ, dan جَيِّدٌ (Nakirah, Marfu') mensifati كِتَابٌ."
+      },
+      {
+        ar: 'رَجُلٌ فَاضِلٌ — رَجُلَانِ فَاضِلَانِ — رِجَالٌ فُضَلَاءُ — نِسَاءٌ فَاضِلَاتٌ',
+        tr: 'Seorang laki-laki utama — Dua laki-laki utama — Para laki-laki utama — Para wanita utama',
+        breakdown:
+          "Penerapan lengkap kesesuaian NIAT pada Na'at Haqiqi dalam Mufrad, Mutsanna, dan Jamak (salah: نِسَاءٌ فَاضِلٌ karena tidak sesuai jenis dan bilangan)."
+      },
+      {
+        ar: 'جَاءَ رَجُلٌ مِنْ بَنِي إِسْرَائِيلَ — رَجُلٌ تَحْتَ الشَّجَرَةِ',
+        tr: 'Datang seorang laki-laki dari Bani Israil — Seorang laki-laki di bawah pohon',
+        breakdown:
+          "Na'at Haqiqi bentuk Syibhul Jumlah (Jar-Majrur dan Zharaf) yang jatuh setelah Isim Nakirah (رَجُلٌ)."
+      },
+      {
+        ar: 'هٰذَا عَمَلٌ يُفِيدُ — يَوْمٌ بَرْدُهُ شَدِيدٌ',
+        tr: 'Ini adalah amal yang bermanfaat — Suatu hari yang dinginnya sangat menyengat',
+        breakdown:
+          "Na'at Haqiqi bentuk Jumlah Fi'liyah (يُفِيدُ) dan Jumlah Ismiyah (بَرْدُهُ شَدِيدٌ) setelah Man'ut Nakirah (عَمَلٌ dan يَوْمٌ)."
+      },
+      {
+        ar: 'جَاءَ الرَّجُلُ الفَاضِلُ أَخُوهُ — جَاءَ الرَّجُلُ الفَاضِلَةُ أُمُّهُ',
+        tr: 'Telah datang laki-laki yang saudaranya utama — Telah datang laki-laki yang ibunya utama',
+        breakdown:
+          "Na'at Sababi: الفَاضِلُ (Mudzakkar mengikuti أَخُوهُ) dan الفَاضِلَةُ (Mu'annats mengikuti أُمُّهُ); keduanya tetap Marfu' dan Ma'rifah mengikuti الرَّجُلُ."
+      },
+      {
+        ar: 'جَاءَتِ النِّسَاءُ الفَاضِلُ أَبُوهُنَّ — جَاءَ الطُّلَّابُ الكَرِيمَةُ أُمَّهَاتُهُمْ',
+        tr: 'Telah datang para wanita yang ayah mereka utama — Telah datang para siswa yang ibu-ibu mereka mulia',
+        breakdown:
+          "Na'at Sababi selalu Mufrad (الفَاضِلُ / الكَرِيمَةُ, bukan فَاضِلَاتٌ) meski Man'ut-nya Jamak; jenisnya ikut Isim Marfu' setelahnya dan Dhamir هُنَّ / هُمْ kembali ke Man'ut."
+      },
+      {
+        ar: 'الأَقْلَامُ المَكْسُورَةُ عَلَى المَكْتَبِ — هٰذَا رَجُلٌ عَدْلٌ / ثِقَةٌ',
+        tr: 'Pena-pena yang patah itu di atas meja — Ini laki-laki yang adil / terpercaya',
+        breakdown:
+          "Faidah latihan: الأَقْلَامُ (Jamak Taksir ghairu 'aqil) memakai Na'at Mufrad Mu'annats (المَكْسُورَةُ), serta Mashdar (عَدْلٌ / ثِقَةٌ) dapat menjadi Na'at."
+      }
+    ],
+    quizzes: [
+      {
+        id: 1,
+        question: 'Apa kepanjangan rumus NIAT sebagai 4 aspek kesesuaian antara Na\'at Haqiqi dan Man\'ut-nya?',
+        options: [
+          "Nau' (jenis), I'rab, 'Adad (bilangan), dan Ta'yin (Ma'rifah/Nakirah)",
+          "Nakirah, Idhafah, 'Amil, dan Tamyiz",
+          "Nisbah, Isyarah, 'Athaf, dan Taukid",
+          "Naibul Fa'il, I'rab, 'Adad, dan Ta'nits"
+        ],
+        correctIndex: 0,
+        explanation:
+          "Na'at Haqiqi wajib mencocoki Man'ut pada 4 hal yang disingkat NIAT: Nau' (jenis), I'rab, 'Adad (bilangan), dan Ta'yin (Ma'rifah/Nakirah)."
+      },
+      {
+        id: 2,
+        question: 'Manakah susunan Na\'at Sababi berikut yang BENAR secara kaidah?',
+        options: [
+          'جَاءَتِ النِّسَاءُ الفَاضِلُ أَبُوهُنَّ',
+          'جَاءَتِ النِّسَاءُ الفَاضِلَاتُ أَبُوهُنَّ',
+          'جَاءَ الرِّجَالُ الفَاضِلُ أُمُّهُ',
+          'جَاءَ الرَّجُلُ الفَاضِلُ أُمُّهُ'
+        ],
+        correctIndex: 0,
+        explanation:
+          "Na'at Sababi wajib selalu Mufrad (الفَاضِلُ), jenisnya mengikuti Isim Marfu' setelahnya (أَبُو = Mudzakkar), dan Dhamir هُنَّ kembali ke Man'ut (النِّسَاءُ)."
+      },
+      {
+        id: 3,
+        question: 'Mengapa klausa "يَحْمِلُ كِتَابًا" pada kalimat "جَاءَ عَلِيٌّ يَحْمِلُ كِتَابًا" BUKAN Na\'at melainkan Hal?',
+        arabicPrompt: 'جَاءَ عَلِيٌّ يَحْمِلُ كِتَابًا',
+        options: [
+          "Karena Isim sebelumnya (عَلِيٌّ) adalah Isim Ma'rifah, sedangkan Jumlah menjadi Na'at hanya setelah Isim Nakirah",
+          "Karena يَحْمِلُ adalah Fi'il Mudhari'",
+          "Karena كِتَابًا berstatus Manshub",
+          "Karena Jumlah Fi'liyah tidak pernah bisa menjadi Na'at"
+        ],
+        correctIndex: 0,
+        explanation:
+          "Jumlah atau Syibhul Jumlah setelah Isim Nakirah berkedudukan sebagai Na'at, sedangkan setelah Isim Ma'rifah berkedudukan sebagai Hal."
+      }
+    ],
+    vocabularies: [
+      { ar: 'النَّعْتُ / المَنْعُوتُ', id: 'Kata sifat / kata yang disifati', type: 'Isim' },
+      { ar: 'النَّعْتُ الحَقِيقِيُّ', id: "Na'at yang mensifati Man'ut secara langsung", type: 'Isim' },
+      { ar: 'النَّعْتُ السَّبَبِيُّ', id: "Na'at yang mensifati Isim setelahnya yang terkait Man'ut", type: 'Isim' },
+      { ar: 'الفَاضِلُ', id: 'Yang utama / mulia', type: 'Isim' },
+      { ar: 'فُضَلَاءُ', id: 'Orang-orang yang utama', type: 'Jamak Taksir' },
+      { ar: 'عَمَلٌ نَافِعٌ', id: 'Amal yang bermanfaat', type: 'Idhafah / Sifat' },
+      { ar: 'بَرْدٌ شَدِيدٌ', id: 'Dingin yang sangat menyengat', type: 'Isim' },
+      { ar: 'المَكْسُورَةُ', id: 'Yang patah / pecah', type: "Isim Maf'ul" },
+      { ar: 'ثِقَةٌ', id: 'Terpercaya', type: 'Mashdar' },
+      { ar: 'عَدْلٌ', id: 'Adil', type: 'Mashdar' },
+      { ar: 'طَبِيبَةٌ شَهِيرَةٌ', id: 'Dokter wanita yang terkenal', type: 'Isim' },
+      { ar: 'الكَرِيمُ', id: 'Yang mulia / dermawan', type: 'Isim' }
+    ]
+  },
+  13: {
+    pekanNumber: 13,
+    moduleIndex: 12,
+    title: "Pekan 13: MATERI 13: Pengikut Isim yang Marfu' Bagian Athaf",
+    arabicTitle: 'التَّوَابِعُ المَرْفُوعَةُ (العَطْف)',
+    kitabReference:
+      "Mukhtarot Qawa'id al-Lughah al-'Arabiyyah — Bab 2 Pasal 5: At-Tawabi' (Al-'Athaf)",
+    youtubeVideoId: '3sRl1PFzwWM',
+    youtubeTitle: 'Athaf lv 2',
+    youtubeChannel: 'Tadribul Lughah',
+    targetOutcome:
+      "Memahami definisi 'Athaf (Ma'thuf dan Ma'thuf 'Alaih), membedakan makna serta syarat penggunaan 9 huruf 'Athaf (وَ، فَ، ثُمَّ، أَوْ، أَمْ، لَا، لٰكِنْ، بَلْ، حَتَّى), dan mengenali 'Athaf antar-jumlah.",
+    summary:
+      "Video pembahasan kitab Mukhtarot ini menguraikan Tawabi' yang kedua, yaitu Al-'Athaf — pengikut I'rab (Ma'thuf) yang dihubungkan dengan kata sebelumnya (Ma'thuf 'Alaih) melalui salah satu huruf 'Athaf. Penjelasan difokuskan pada 9 huruf 'Athaf beserta nuansa makna dan syaratnya masing-masing: وَ (sekadar menggabungkan tanpa urutan), فَ (berurutan langsung/singkat), ثُمَّ (berurutan dengan selang waktu lama), أَوْ (pilihan atau keraguan), أَمْ (menuntut penentuan dengan istifham أَ), لَا (menafikan hukum dari Ma'thuf), لٰكِنْ (istidrak/tetapi dengan 3 syarat ketat agar tidak tertukar dengan لٰكِنَّ), بَلْ ('bahkan' setelah kalimat positif atau 'tetapi' setelah kalimat negatif), dan حَتَّى (ghayah/hingga, dibedakan dari حَتَّى huruf Jar). Di akhir materi juga diperlihatkan bahwa 'Athaf mengikuti status I'rabnya (bukan selalu sama tandanya) serta dapat menghubungkan Jumlah dengan Jumlah.",
+    points: [
+      "Definisi 'Athaf: pengikut I'rab (Ma'thuf) yang diantarai oleh salah satu huruf 'Athaf antara dirinya dan kata yang diikuti (Ma'thuf 'Alaih); yang diikuti adalah status I'rabnya (bukan harus sama alamat/tandanya, misal أَبُو بَكْرٍ فَعُمَرُ)",
+      "Tiga huruf gabungan & urutan: وَ (مُطْلَقُ الجَمْعِ — sekadar menggabungkan tanpa urutan), فَ (التَّرْتِيبُ وَالتَّعْقِيبُ — berurutan langsung/singkat), dan ثُمَّ (التَّرْتِيبُ وَالتَّرَاخِي — berurutan dengan selang waktu lama)",
+      "Perbedaan أَوْ dan أَمْ: أَوْ untuk pilihan (التَّخْيِير) atau keraguan (الشَّكّ) dan boleh didahului هَلْ/أَ, sedangkan أَمْ untuk menuntut penentuan (طَلَبُ التَّعْيِين) dan hanya dipakai bersama hamzah istifham (أَ), bukan هَلْ",
+      "Huruf لَا ('Athaf): menafikan hukum yang ditetapkan pada Ma'thuf 'Alaih agar tidak berlaku pada Ma'thuf (نَضِجَ البِطِّيخُ لَا العِنَبُ)",
+      "Tiga syarat لٰكِنْ (sukun, tanpa tasydid) menjadi huruf 'Athaf (الِاسْتِدْرَاك): (1) didahului Nafi/Nahi, (2) Ma'thuf-nya satu kata (mufrad), bukan Jumlah, dan (3) tidak didahului huruf وَ (jika وَلٰكِنْ maka bukan 'Athaf)",
+      "Perbedaan makna بَلْ: diterjemahkan 'bahkan' (klimaks) jika jatuh setelah kalimat positif (البُرْتُقَالُ حُلْوٌ بَلْ لَذِيذٌ), dan diterjemahkan 'tetapi' jika jatuh setelah kalimat negatif/Nafi (مَا جَاءَ عَلِيٌّ بَلِ ابْنُهُ)",
+      "Perbedaan حَتَّى 'Athaf vs حَتَّى huruf Jar: حَتَّى 'Athaf (لِلْغَايَة) bermakna setara وَ sehingga kata setelahnya ikut tercakup hukum (فَرَّ العَدُوُّ حَتَّى القَائِدُ), sedangkan حَتَّى huruf Jar memajrurkan kata setelahnya dan bermakna batas awal (حَتَّى مَطْلَعِ الفَجْرِ)",
+      "'Athaf juga bisa menghubungkan Jumlah dengan Jumlah, seperti وَصَلَتِ الحَافِلَةُ إِلَى المَحَطَّةِ فَخَرَجَ الرُّكَّابُ"
+    ],
+    rules: [
+      "Kaidah 'Athaf: Ma'thuf wajib mengikuti status I'rab Ma'thuf 'Alaih (Rafa'/Nashab/Jar), meskipun tanda I'rabnya bisa berbeda sesuai jenis Isimnya.",
+      "Kaidah 9 Huruf 'Athaf: وَ (gabungan mutlak), فَ (urutan langsung), ثُمَّ (urutan berselang lama), أَوْ (pilihan/ragu), أَمْ (penentuan bersama أَ), لَا (penafian), لٰكِنْ (istidrak), بَلْ (bahkan/tetapi), dan حَتَّى (puncak/hingga).",
+      "Kaidah 3 Syarat لٰكِنْ 'Athaf: Harus dibaca sukun (لٰكِنْ), didahului Nafi/Nahi, diikuti kata tunggal (bukan Jumlah), dan tidak diawali huruf وَ.",
+      "Kaidah Makna بَلْ: Setelah kalimat positif bermakna 'bahkan' (peningkatan/peralihan), sedangkan setelah kalimat negatif (Nafi/Nahi) bermakna 'tetapi'.",
+      "Kaidah Pembeda حَتَّى: Sebagai huruf 'Athaf, kata setelahnya ikut I'rab Ma'thuf 'Alaih dan tercakup hukum; sebagai huruf Jar, kata setelahnya Majrur."
+    ],
+    examples: [
+      {
+        ar: 'جَاءَ مُحَمَّدٌ وَحَسَنٌ وَسَعِيدٌ — وَإِذْ يَرْفَعُ إِبْرَاهِيمُ القَوَاعِدَ مِنَ البَيْتِ وَإِسْمَاعِيلُ',
+        tr: 'Telah datang Muhammad, Hasan, dan Said — Dan ingatlah ketika Ibrahim meninggikan pondasi Baitullah bersama Ismail',
+        breakdown:
+          "Huruf وَ (مُطْلَقُ الجَمْعِ): حَسَنٌ، سَعِيدٌ، إِسْمَاعِيلُ semuanya Ma'thuf Marfu' mengikuti Fa'il sebelumnya tanpa menunjukkan urutan kedatangan."
+      },
+      {
+        ar: 'دَخَلَ المُتَّهَمُ فَالمُحَامِي — تَوَلَّى الخِلَافَةَ أَبُو بَكْرٍ فَعُمَرُ',
+        tr: 'Terdakwa itu masuk lalu pengacaranya — Abu Bakar memegang kekhilafahan lalu Umar',
+        breakdown:
+          "Huruf فَ (urutan langsung): المُحَامِي Marfu' dengan Dhammah Muqaddarah; عُمَرُ Marfu' dengan Dhammah meski Ma'thuf 'Alaih-nya (أَبُو) Marfu' dengan Wawu."
+      },
+      {
+        ar: 'مَاتَ الرَّشِيدُ ثُمَّ المَأْمُونُ — مَاتَ عَلِيٌّ ثُمَّ ابْنُهُ',
+        tr: 'Ar-Rasyid wafat kemudian Al-Ma\'mun — Ali wafat kemudian anaknya',
+        breakdown:
+          "Huruf ثُمَّ (التَّرْتِيبُ وَالتَّرَاخِي): menunjukkan urutan peristiwa dengan selang waktu yang cukup lama."
+      },
+      {
+        ar: 'نَقَلَ الخَبَرَ مُحَمَّدٌ أَوْ عَلِيٌّ — أَكَتَبَ هٰذَا المَقَالَ عُمَرُ أَمْ مَحْمُودٌ؟',
+        tr: 'Berita itu dinukil oleh Muhammad atau Ali — Apakah yang menulis makalah ini Umar ataukah Mahmud?',
+        breakdown:
+          "أَوْ menunjukkan keraguan (الشَّكّ) atau pilihan (seperti اِشْرَبِ القَهْوَةَ أَوِ الشَّايَ), sedangkan أَمْ menuntut penentuan (التَّعْيِين) dan wajib memakai istifham أَ."
+      },
+      {
+        ar: 'نَضِجَ البِطِّيخُ لَا العِنَبُ',
+        tr: 'Semangka itu sudah matang, bukan anggur',
+        breakdown:
+          "Huruf لَا menafikan hukum matang dari Ma'thuf (العِنَبُ), sementara العِنَبُ tetap Marfu' mengikuti البِطِّيخُ."
+      },
+      {
+        ar: 'مَا نَجَحَ عَلِيٌّ لٰكِنْ أَخُوهُ — مَا أَكَلْتُ لَحْمَيْنِ لٰكِنْ سَمَكَيْنِ',
+        tr: 'Ali tidak lulus, akan tetapi saudaranya — Aku tidak makan dua daging, tetapi dua ikan',
+        breakdown:
+          "Huruf لٰكِنْ (الِاسْتِدْرَاك) memenuhi 3 syarat: didahului Nafi (مَا), diikuti satu kata, dan tanpa وَ; أَخُوهُ Marfu' dengan Wawu dan سَمَكَيْنِ Manshub dengan Ya'."
+      },
+      {
+        ar: 'البُرْتُقَالُ حُلْوٌ بَلْ لَذِيذٌ — مَا جَاءَ عَلِيٌّ بَلِ ابْنُهُ',
+        tr: 'Jeruk itu manis bahkan lezat — Ali tidak datang tetapi anaknya',
+        breakdown:
+          "بَلْ setelah kalimat positif bermakna 'bahkan' (begitu pula ظَهَرَ عَلَى الأَمْوَاجِ زَوْرَقٌ بَلْ بَاخِرَةٌ), sedangkan setelah Nafi bermakna 'tetapi'."
+      },
+      {
+        ar: 'فَرَّ العَدُوُّ حَتَّى القَائِدُ — أَكَلْتُ السَّمَكَةَ حَتَّى رَأْسَهَا / حَتَّى رَأْسِهَا',
+        tr: 'Musuh berlari bahkan hingga pemimpinnya — Aku makan ikan hingga kepalanya (ikut dimakan / tidak ikut dimakan)',
+        breakdown:
+          "حَتَّى sebagai huruf 'Athaf (رَأْسَهَا Manshub, القَائِدُ Marfu') memasukkan Ma'thuf ke dalam hukum; sebagai huruf Jar (رَأْسِهَا Majrur) kepala tidak ikut dimakan."
+      },
+      {
+        ar: 'وَصَلَتِ الحَافِلَةُ إِلَى المَحَطَّةِ فَخَرَجَ الرُّكَّابُ',
+        tr: 'Bus itu sampai di terminal lalu para penumpang pun keluar',
+        breakdown:
+          "Contoh 'Athaf Jumlah dengan Jumlah: Jumlah Fi'liyah خَرَجَ الرُّكَّابُ di-'athaf-kan kepada وَصَلَتِ الحَافِلَةُ dengan huruf فَ."
+      }
+    ],
+    quizzes: [
+      {
+        id: 1,
+        question: 'Apa perbedaan utama antara huruf \'Athaf فَ dan ثُمَّ?',
+        options: [
+          'فَ menunjukkan urutan langsung (waktu singkat), sedangkan ثُمَّ menunjukkan urutan dengan selang waktu yang lama',
+          'فَ tidak menunjukkan urutan, sedangkan ثُمَّ menunjukkan urutan',
+          'فَ hanya untuk kalimat negatif, sedangkan ثُمَّ untuk kalimat positif',
+          'فَ memajrurkan kata setelahnya, sedangkan ثُمَّ merafa\'kan'
+        ],
+        correctIndex: 0,
+        explanation:
+          "Keduanya bermakna urutan (التَّرْتِيب), namun فَ disertai langsung/waktu singkat (التَّعْقِيب) sedangkan ثُمَّ disertai selang waktu (التَّرَاخِي)."
+      },
+      {
+        id: 2,
+        question: 'Manakah kalimat berikut yang memenuhi syarat penggunaan لٰكِنْ sebagai huruf \'Athaf?',
+        options: [
+          'مَا نَجَحَ عَلِيٌّ لٰكِنْ أَخُوهُ',
+          'نَجَحَ عَلِيٌّ لٰكِنْ أَخُوهُ',
+          'مَا نَجَحَ عَلِيٌّ وَلٰكِنْ أَخُوهُ نَجَحَ',
+          'مَا نَجَحَ عَلِيٌّ لٰكِنَّ أَخَاهُ نَاجِحٌ'
+        ],
+        correctIndex: 0,
+        explanation:
+          "لٰكِنْ menjadi huruf 'Athaf bila dibaca sukun, didahului Nafi/Nahi (مَا), diikuti satu kata tunggal (أَخُوهُ), dan tidak didahului huruf وَ."
+      },
+      {
+        id: 3,
+        question: 'Bagaimana perbedaan makna antara "أَكَلْتُ السَّمَكَةَ حَتَّى رَأْسَهَا" dan "حَتَّى رَأْسِهَا"?',
+        arabicPrompt: 'حَتَّى رَأْسَهَا  vs  حَتَّى رَأْسِهَا',
+        options: [
+          "رَأْسَهَا (حَتَّى 'Athaf) berarti kepalanya ikut dimakan; رَأْسِهَا (حَتَّى huruf Jar) berarti makan sampai ujung kepala tanpa memakan kepalanya",
+          'Keduanya memiliki makna yang persis sama',
+          'رَأْسِهَا berarti kepalanya saja yang dimakan',
+          'رَأْسَهَا adalah bentuk yang salah secara Nahwu'
+        ],
+        correctIndex: 0,
+        explanation:
+          "Pada حَتَّى 'Athaf (رَأْسَهَا Manshub mengikuti السَّمَكَةَ), kepalanya ikut dimakan; pada حَتَّى huruf Jar (رَأْسِهَا Majrur), makan berhenti di batas permulaan kepala."
+      }
+    ],
+    vocabularies: [
+      { ar: 'العَطْفُ / المَعْطُوفُ', id: "Kata sambung / kata yang di-'athaf-kan", type: 'Isim' },
+      { ar: 'حُرُوفُ العَطْفِ', id: "Huruf-huruf penyambung ('Athaf)", type: 'Huruf' },
+      { ar: 'المُتَّهَمُ', id: 'Terdakwa', type: "Isim Maf'ul" },
+      { ar: 'المُحَامِي', id: 'Pengacara', type: 'Isim Manqush' },
+      { ar: 'المَقَالُ', id: 'Makalah / artikel', type: 'Isim' },
+      { ar: 'البِطِّيخُ', id: 'Semangka', type: 'Isim' },
+      { ar: 'العِنَبُ', id: 'Anggur', type: 'Isim' },
+      { ar: 'البُرْتُقَالُ', id: 'Jeruk', type: 'Isim' },
+      { ar: 'زَوْرَقٌ', id: 'Sampan / perahu kecil', type: 'Isim' },
+      { ar: 'بَاخِرَةٌ', id: 'Kapal besar / kapal api', type: 'Isim' },
+      { ar: 'القَائِدُ', id: 'Pemimpin / komandan', type: 'Isim' },
+      { ar: 'الحَافِلَةُ', id: 'Bus', type: 'Isim' },
+      { ar: 'المَحَطَّةُ', id: 'Terminal / stasiun', type: 'Isim' },
+      { ar: 'الرُّكَّابُ', id: 'Para penumpang', type: 'Jamak Taksir' }
+    ]
+  },
+  14: {
+    pekanNumber: 14,
+    moduleIndex: 13,
+    title: "Pekan 14: MATERI 14: Pengikut Isim yang Marfu' Bagian Taukid",
+    arabicTitle: 'التَّوَابِعُ المَرْفُوعَةُ (التَّوْكِيد)',
+    kitabReference:
+      "Mukhtarot Qawa'id al-Lughah al-'Arabiyyah — Bab 2 Pasal 5: At-Tawabi' (At-Taukid)",
+    youtubeVideoId: '21TUCxCouPk',
+    youtubeTitle: 'TAUKID',
+    youtubeChannel: 'Tadribul Lughah',
+    targetOutcome:
+      "Memahami fungsi Taukid untuk menghilangkan keraguan/tawahhum, membedakan Taukid Lafzhi dan Taukid Ma'nawi, serta menguasai lafaz-lafaz Taukid Ma'nawi beserta syarat Dhamir pengikatnya.",
+    summary:
+      "Video pembahasan kitab Mukhtarot ini menguraikan Tawabi' yang ketiga, yaitu At-Taukid (disebut juga At-Ta'kid) — pengikut I'rab yang berfungsi menguatkan Isim sebelumnya (Muakkad) guna menghilangkan keraguan atau kemungkinan penafsiran lain (tawahhum). Taukid terbagi dua: pertama, Taukid Lafzhi dengan mengulang lafaz Muakkad (Isim, Fi'il, Huruf, maupun Jumlah) atau menggunakan sinonimnya seperti جَاءَ أَتَى عَلِيٌّ; kedua, Taukid Ma'nawi dengan menggunakan lafaz-lafaz khusus yang wajib bersambung dengan Dhamir pengikat sesuai Muakkad-nya, yaitu نَفْسٌ dan عَيْنٌ untuk Mufrad, كِلَا (Mudzakkar) / كِلْتَا (Mu'annats) atau أَنْفُسٌ / أَعْيُنٌ untuk Mutsanna, serta أَنْفُسٌ / أَعْيُنٌ / كُلٌّ / جَمِيعٌ / عَامَّةٌ (dan penguat tambahan أَجْمَعُونَ) untuk Jamak. Turut dijelaskan syarat pengidhafahan كِلَا/كِلْتَا kepada Dhamir, contoh kesalahan umum, dan kaidah ke-ma'rifah-an Muakkad.",
+    points: [
+      "Definisi & fungsi Taukid: pengikut I'rab (mengikuti Rafa'/Nashab/Jar dari Muakkad) untuk menguatkan makna dan menolak keraguan atau salah persepsi (التَّوَهُّم)",
+      "Pembagian Taukid ada dua: Taukid Lafzhi (penguatan lewat pengulangan lafaz/sinonim) dan Taukid Ma'nawi (penguatan lewat lafaz-lafaz khusus)",
+      "Taukid Lafzhi: mengulang kata yang sama (بَكَى طِفْلٌ طِفْلٌ، جَاءَ الوَزِيرُ الوَزِيرُ), mengulang dengan sinonim (جَاءَ أَتَى عَلِيٌّ), mengulang Jumlah (قَامَ المُدَرِّسُ قَامَ المُدَرِّسُ), atau mengulang huruf jawab (لَا لَا / نَعَمْ نَعَمْ); huruf Jar harus diulang bersama Majrur-nya (فِي البَيْتِ فِي البَيْتِ)",
+      "Lafaz Taukid Ma'nawi sesuai bilangan Muakkad: Mufrad memakai نَفْسٌ dan عَيْنٌ; Mutsanna memakai كِلَا (Mudzakkar), كِلْتَا (Mu'annats), atau wazan أَفْعُلٌ (أَنْفُسُهُمَا / أَعْيُنُهُمَا); Jamak memakai أَنْفُسٌ، أَعْيُنٌ، كُلٌّ، جَمِيعٌ، عَامَّةٌ",
+      "Syarat mutlak Taukid Ma'nawi: wajib bersambung dengan Dhamir (rabith) yang sesuai jenis dan bilangan Muakkad-nya (contoh salah: هِنْدٌ نَفْسُهُ seharusnya نَفْسُهَا; مُحَمَّدَانِ نَفْسُهُمَا seharusnya أَنْفُسُهُمَا)",
+      "Kaidah khusus كِلَا dan كِلْتَا: hanya berstatus Taukid jika diidhafahkan kepada Dhamir (الرَّجُلَانِ كِلَاهُمَا — I'rab mulhaq bil-mutsanna); jika diidhafahkan kepada Isim Zhahir (كِلَا الطَّالِبَيْنِ جَدِيدَانِ), maka bukan Taukid melainkan Mubtada'",
+      "Penguat berlapis (Taqwiyah at-Taukid): lafaz أَجْمَعُونَ sering ditambahkan setelah كُلُّهُمْ untuk penguatan berlipat (جَاءَ الرِّجَالُ كُلُّهُمْ أَجْمَعُونَ) dan bisa pula berdiri tanpa كُلٌّ tanpa membutuhkan Dhamir",
+      "Kaidah Muakkad: pada asalnya Muakkad harus berupa Isim Ma'rifah; sebagian ulama membolehkan Nakirah jika terbatas/terukur (مُحَدَّد), seperti صُمْتُ شَهْرًا كُلَّهُ"
+    ],
+    rules: [
+      "Kaidah Taukid: Taukid selalu mengikuti I'rab Muakkad (Marfu', Manshub, atau Majrur) dan berfungsi menghilangkan kemungkinan salah tafsir (tawahhum).",
+      "Kaidah Taukid Lafzhi: Dilakukan dengan mengulang lafaz Muakkad (kata, huruf jawab, atau Jumlah) maupun mendatangkan sinonimnya; huruf selain huruf jawab diulang bersama kata yang bersambung dengannya.",
+      "Kaidah Taukid Ma'nawi: Menggunakan نَفْسٌ/عَيْنٌ (Mufrad), كِلَا/كِلْتَا atau أَنْفُسٌ/أَعْيُنٌ (Mutsanna), serta أَنْفُسٌ/أَعْيُنٌ/كُلٌّ/جَمِيعٌ/عَامَّةٌ (Jamak), dan WAJIB bersambung dengan Dhamir yang cocok dengan Muakkad.",
+      "Kaidah كِلَا dan كِلْتَا: Menjadi Taukid hanya bila bersambung dengan Dhamir (كِلَاهُمَا / كِلْتَاهُمَا), bukan bila bersambung dengan Isim Zhahir.",
+      "Kaidah Ke-Ma'rifah-an Muakkad: Muakkad pada asalnya berupa Isim Ma'rifah (tidak Nakirah, kecuali Nakirah yang terbatas/terukur menurut sebagian ulama)."
+    ],
+    examples: [
+      {
+        ar: 'بَكَى طِفْلٌ طِفْلٌ — جَاءَ الوَزِيرُ الوَزِيرُ',
+        tr: 'Seorang anak kecil benar-benar menangis — Menteri itu sungguh telah datang',
+        breakdown:
+          "Taukid Lafzhi dengan pengulangan lafaz Isim; kata kedua (طِفْلٌ / الوَزِيرُ) Marfu' sebagai Taukid mengikuti Fa'il sebelumnya."
+      },
+      {
+        ar: 'جَاءَ أَتَى عَلِيٌّ — قَامَ المُدَرِّسُ قَامَ المُدَرِّسُ',
+        tr: 'Ali sungguh-sungguh telah datang — Guru itu benar-benar telah berdiri',
+        breakdown:
+          "Taukid Lafzhi menggunakan sinonim (أَتَى menguatkan جَاءَ) dan pengulangan Jumlah Fi'liyah secara utuh."
+      },
+      {
+        ar: 'أَلْقَى الشَّاعِرُ نَفْسُهُ قَصِيدَتَهُ — حَضَرَتْ فَاطِمَةُ عَيْنُهَا',
+        tr: 'Penyair itu sendiri menyampaikan qasidahnya — Fatimah sendiri telah hadir',
+        breakdown:
+          "Taukid Ma'nawi untuk Mufrad dengan نَفْسُهُ (Dhamir هُ kembali ke الشَّاعِرُ) dan عَيْنُهَا (Dhamir هَا kembali ke فَاطِمَةُ)."
+      },
+      {
+        ar: 'جَاءَ الأُسْتَاذَانِ كِلَاهُمَا / أَنْفُسُهُمَا — جَاءَ الرَّجُلَانِ كِلَاهُمَا',
+        tr: 'Kedua ustadz itu keduanya telah datang — Kedua laki-laki itu keduanya telah datang',
+        breakdown:
+          "Taukid Ma'nawi untuk Mutsanna memakai كِلَاهُمَا (Marfu' dengan Alif karena mulhaq bil-mutsanna) atau wazan أَفْعُلٌ (أَنْفُسُهُمَا / أَعْيُنُهُمَا)."
+      },
+      {
+        ar: 'حَضَرَتِ النِّسَاءُ كُلُّهُنَّ / جَمِيعُهُنَّ — الأُمَّةُ المُسْلِمَةُ جَمِيعُهَا قَلْبٌ وَاحِدٌ',
+        tr: 'Para wanita itu seluruhnya telah hadir — Umat Islam seluruhnya satu hati',
+        breakdown:
+          "Taukid Ma'nawi bermakna menyeluruh dengan كُلٌّ dan جَمِيعٌ disertai Dhamir yang sesuai dengan Muakkad (هُنَّ dan هَا)."
+      },
+      {
+        ar: 'جَاءَ الرِّجَالُ كُلُّهُمْ أَجْمَعُونَ — الطُّلَّابُ حَضَرُوا كُلُّهُمْ أَجْمَعُونَ',
+        tr: 'Para laki-laki itu datang seluruhnya tanpa terkecuali — Para siswa hadir seluruhnya',
+        breakdown:
+          "Penguatan berlipat (Taqwiyah at-Taukid): أَجْمَعُونَ memperkuat كُلُّهُمْ (Marfu' dengan Wawu, tanpa memerlukan Dhamir)."
+      },
+      {
+        ar: 'قَرَأَ الطِّفْلُ الكِتَابَ كُلَّهُ — سَلَّمْتُ عَلَى الطُّلَّابِ فِي المَدْرَسَةِ كُلِّهِمْ',
+        tr: 'Anak itu membaca seluruh buku itu — Aku menyalami seluruh santri di sekolah',
+        breakdown:
+          "Penerapan Taukid pada I'rab Manshub (كُلَّهُ mengikuti الكِتَابَ) dan Majrur (كُلِّهِمْ mengikuti الطُّلَّابِ)."
+      }
+    ],
+    quizzes: [
+      {
+        id: 1,
+        question: 'Manakah kalimat berikut yang BENAR untuk mentaukidkan Muakkad Mutsanna dengan lafaz نَفْسٌ?',
+        options: [
+          'المُحَمَّدَانِ أَنْفُسُهُمَا قَادِمَانِ',
+          'المُحَمَّدَانِ نَفْسُهُمَا قَادِمَانِ',
+          'المُحَمَّدَانِ نَفْسُهُ قَادِمَانِ',
+          'المُحَمَّدَانِ أَنْفُسُهُمْ قَادِمَانِ'
+        ],
+        correctIndex: 0,
+        explanation:
+          "Untuk Muakkad Mutsanna, lafaz نَفْسٌ/عَيْنٌ wajib dijamakkan ke wazan أَفْعُلٌ (أَنْفُسٌ/أَعْيُنٌ) lalu disambung Dhamir Mutsanna هُمَا."
+      },
+      {
+        id: 2,
+        question: 'Pada kalimat "كِلَا الطَّالِبَيْنِ جَدِيدَانِ", apakah kedudukan kata كِلَا?',
+        arabicPrompt: 'كِلَا الطَّالِبَيْنِ جَدِيدَانِ',
+        options: [
+          "Mubtada' (bukan Taukid), karena diidhafahkan kepada Isim Zhahir bukan Dhamir",
+          "Taukid Ma'nawi",
+          'Taukid Lafzhi',
+          "Fa'il Marfu'"
+        ],
+        correctIndex: 0,
+        explanation:
+          "كِلَا dan كِلْتَا hanya menjadi Taukid apabila diidhafahkan kepada Dhamir (seperti الطَّالِبَانِ كِلَاهُمَا)."
+      },
+      {
+        id: 3,
+        question: 'Bagaimana cara yang TEPAT membuat Taukid Lafzhi pada huruf Jar dalam kalimat "مُحَمَّدٌ فِي البَيْتِ"?',
+        arabicPrompt: 'مُحَمَّدٌ فِي البَيْتِ',
+        options: [
+          'مُحَمَّدٌ فِي البَيْتِ فِي البَيْتِ',
+          'مُحَمَّدٌ فِي فِي البَيْتِ',
+          'مُحَمَّدٌ فِي البَيْتِ البَيْتِ',
+          'مُحَمَّدٌ البَيْتِ فِي فِي'
+        ],
+        correctIndex: 0,
+        explanation:
+          "Huruf selain huruf jawab (seperti huruf Jar فِي) harus diulang bersama kata yang bersambung dengannya (فِي البَيْتِ فِي البَيْتِ)."
+      }
+    ],
+    vocabularies: [
+      { ar: 'التَّوْكِيدُ / المُؤَكَّدُ', id: 'Penguat / kata yang dikuatkan', type: 'Isim' },
+      { ar: 'التَّوْكِيدُ اللَّفْظِيُّ', id: 'Penguatan dengan mengulang lafaz/sinonim', type: 'Isim' },
+      { ar: 'التَّوْكِيدُ المَعْنَوِيُّ', id: 'Penguatan dengan lafaz khusus ber-dhamir', type: 'Isim' },
+      { ar: 'الشَّاعِرُ', id: 'Penyair', type: 'Isim' },
+      { ar: 'أَلْقَى', id: 'Menyampaikan / melantunkan', type: "Fi'il Madhi" },
+      { ar: 'قَصِيدَةٌ', id: 'Qasidah / syair', type: 'Isim' },
+      { ar: 'الوَزِيرُ', id: 'Menteri', type: 'Isim' },
+      { ar: 'نَفْسُهُ / عَيْنُهُ', id: 'Dirinya sendiri', type: 'Taukid' },
+      { ar: 'كِلَاهُمَا / كِلْتَاهُمَا', id: 'Keduanya (Mudzakkar / Mu\'annats)', type: 'Taukid' },
+      { ar: 'كُلُّهُمْ / جَمِيعُهُمْ', id: 'Seluruhnya / semuanya', type: 'Taukid' },
+      { ar: 'أَجْمَعُونَ', id: 'Seluruhnya tanpa terkecuali', type: 'Taukid' },
+      { ar: 'التَّوَهُّمُ', id: 'Salah sangka / penafsiran keliru', type: 'Mashdar' }
+    ]
+  },
+  15: {
+    pekanNumber: 15,
+    moduleIndex: 14,
+    title: "Pekan 15: MATERI 15: Pengikut Isim yang Marfu' Bagian Badal",
+    arabicTitle: 'التَّوَابِعُ المَرْفُوعَةُ (البَدَل)',
+    kitabReference:
+      "Mukhtarot Qawa'id al-Lughah al-'Arabiyyah — Bab 2 Pasal 5: At-Tawabi' (Al-Badal)",
+    youtubeVideoId: 'Nadrn63La5c',
+    youtubeTitle: 'BADAL lv 2',
+    youtubeChannel: 'Tadribul Lughah',
+    targetOutcome:
+      "Memahami definisi Badal dan Mubdal Minhu, sifat kelonggaran Ta'yin pada Badal dibanding Na'at, serta membedakan 3 jenis Badal (Muthabiq/Kull min Kull, Ba'dh min Kull, dan Isytimal) beserta syarat Dhamir rabith-nya.",
+    summary:
+      "Video penutup bab At-Tawabi' dari kitab Mukhtarot ini membahas pengikut I'rab keempat, yaitu Al-Badal — kata pengganti/penjelas yang mengikuti I'rab Isim sebelumnya (Mubdal Minhu) dan justru menjadi sasaran maksud utama pembicara, meski kalimat tetap dapat dipahami tanpa kehadirannya. Berbeda dengan Na'at yang ketat pada kesesuaian Ma'rifah-Nakirah, Badal lebih longgar dari sisi Ta'yin asalkan I'rabnya sama (boleh Ma'rifah-Ma'rifah, Nakirah-Nakirah, Nakirah-Ma'rifah, maupun Ma'rifah-Nakirah yang disifati). Materi membedah tiga macam Badal secara runtut: (1) Badal Muthabiq / Kull min Kull (pengganti keseluruhan yang identik dengan Mubdal Minhu), (2) Badal Ba'dh min Kull (pengganti sebagian fisik dari Mubdal Minhu), dan (3) Badal Isytimal (pengganti kandungan/sifat maknawi yang terkait dengan Mubdal Minhu), dengan penekanan bahwa jenis kedua dan ketiga wajib bersambung dengan Dhamir pengikat (rabith) yang sesuai dengan Mubdal Minhu.",
+    points: [
+      "Definisi Badal: pengikut I'rab (mengikuti Rafa'/Nashab/Jar dari Mubdal Minhu) yang berperan sebagai pengganti atau penjelas dari kata sebelumnya dan menjadi maksud utama pembicaraan",
+      "Uji cepat Badal: apabila Badal dihilangkan, struktur kalimat sebenarnya masih utuh dan dapat dipahami (misal الأُسْتَاذُ [مُحَمَّدٌ] فِي المَدْرَسَةِ atau الحَمْدُ لِلّٰهِ [رَبِّ العَالَمِينَ])",
+      "Kelonggaran Ta'yin (Ma'rifah/Nakirah) pada Badal: tidak harus sama seperti Na'at — boleh Ma'rifah diikuti Ma'rifah (أَخِي هَارُونُ), Nakirah diikuti Nakirah (طَالِبَانِ طَالِبٌ ذَكِيٌّ وَطَالِبٌ غَبِيٌّ), Nakirah diikuti Ma'rifah (رَجُلٌ هَارُونُ), maupun Ma'rifah diikuti Nakirah yang disifati (هَارُونُ رَجُلٌ كَرِيمٌ)",
+      "Jenis 1 — Badal Muthabiq (بَدَلُ كُلٍّ مِنْ كُلٍّ): Badal menggantikan keseluruhan dan identik dengan Mubdal Minhu-nya (الأُسْتَاذُ مُحَمَّدٌ، الخَلِيفَةُ هَارُونُ الرَّشِيدُ، المُحَاضِرُ أَحْمَدُ، أُمُّ المُؤْمِنِينَ عَائِشَةُ)",
+      "Jenis 2 — Badal Ba'dh min Kull (بَدَلُ بَعْضٍ مِنْ كُلٍّ): Badal merupakan bagian fisik/sebagian dari Mubdal Minhu-nya (جَاءَ التَّلَامِيذُ ثُلُثُهَا، كُتِبَ الدَّرْسُ نِصْفُهُ، طُبِعَ الكِتَابُ جُزْؤُهُ الأَوَّلُ)",
+      "Jenis 3 — Badal Isytimal (بَدَلُ الِاشْتِمَال): Badal bukan bagian fisik, melainkan kandungan/atribut/sifat yang tercakup dalam Mubdal Minhu (جَاءَ عَلِيٌّ رِسَالَتُهُ، سَرَّنِي الشَّارِعُ نَظَافَتُهُ)",
+      "Syarat wajib Rabith (Dhamir pengikat): Badal Ba'dh min Kull dan Badal Isytimal WAJIB bersambung dengan Dhamir yang kembali dan sesuai dengan Mubdal Minhu-nya (seperti هَا pada ثُلُثُهَا dan هُ pada نِصْفُهُ / نَظَافَتُهُ)"
+    ],
+    rules: [
+      "Kaidah Badal: Badal wajib mengikuti status I'rab Mubdal Minhu (Marfu', Manshub, atau Majrur), dan menjadi maksud utama dari pembicaraan.",
+      "Kaidah Kelonggaran Ta'yin: Berbeda dengan Na'at, Badal dan Mubdal Minhu tidak wajib sama dalam hal Ma'rifah dan Nakirah asalkan I'rabnya sama.",
+      "Kaidah 3 Jenis Badal: (1) Badal Muthabiq / Kull min Kull (identik keseluruhan), (2) Badal Ba'dh min Kull (bagian fisik/sebagian), dan (3) Badal Isytimal (kandungan/sifat maknawi).",
+      "Kaidah Dhamir Rabith: Badal Ba'dh min Kull dan Badal Isytimal wajib bersambung dengan Dhamir yang sesuai dengan Mubdal Minhu-nya."
+    ],
+    examples: [
+      {
+        ar: 'الأُسْتَاذُ مُحَمَّدٌ فِي المَدْرَسَةِ — جَاءَ المُحَاضِرُ أَحْمَدُ',
+        tr: 'Ustadz Muhammad berada di sekolah — Pembicara itu, Ahmad, telah datang',
+        breakdown:
+          "Badal Muthabiq (Kull min Kull): مُحَمَّدٌ Marfu' mengikuti Mubtada' (الأُسْتَاذُ), dan أَحْمَدُ Marfu' mengikuti Fa'il (المُحَاضِرُ)."
+      },
+      {
+        ar: 'كَرَّمَ الخَلِيفَةُ هَارُونُ الرَّشِيدُ العُلَمَاءَ',
+        tr: 'Khalifah Harun Ar-Rasyid memuliakan para ulama',
+        breakdown:
+          "Badal Muthabiq: هَارُونُ Marfu' sebagai Badal dari الخَلِيفَةُ (Fa'il) karena keduanya merujuk pada sosok yang sama."
+      },
+      {
+        ar: 'الحَمْدُ لِلّٰهِ رَبِّ العَالَمِينَ — عَنْ أُمِّ المُؤْمِنِينَ عَائِشَةَ رَضِيَ اللهُ عَنْهَا',
+        tr: 'Segala puji bagi Allah Rabb semesta alam — Dari Ummul Mukminin Aisyah radhiyallahu \'anha',
+        breakdown:
+          "Contoh Badal Muthabiq pada I'rab Majrur: رَبِّ Majrur mengikuti لِلّٰهِ, dan عَائِشَةَ Majrur dengan Fathah (Mamnu' minash-Sharf) mengikuti أُمِّ."
+      },
+      {
+        ar: 'ذَهَبَ أَخِي هَارُونُ — ذَهَبَ هَارُونُ رَجُلٌ كَرِيمٌ',
+        tr: 'Saudaraku Harun telah pergi — Harun, seorang laki-laki mulia, telah pergi',
+        breakdown:
+          "Kelonggaran Ta'yin Badal: Ma'rifah-Ma'rifah (أَخِي هَارُونُ) maupun Ma'rifah diikuti Nakirah yang disifati (هَارُونُ رَجُلٌ كَرِيمٌ) sama-sama sah."
+      },
+      {
+        ar: 'جَاءَ التَّلَامِيذُ ثُلُثُهَا — كُتِبَ الدَّرْسُ نِصْفُهُ — طُبِعَ الكِتَابُ جُزْؤُهُ الأَوَّلُ',
+        tr: 'Para murid datang sepertiganya — Pelajaran itu ditulis setengahnya — Buku itu dicetak jilid pertamanya',
+        breakdown:
+          "Badal Ba'dh min Kull: ثُلُثُ، نِصْفُ، جُزْءُ adalah sebagian dari Mubdal Minhu dan wajib membawa Dhamir pengikat (هَا / هُ)."
+      },
+      {
+        ar: 'جَاءَ عَلِيٌّ رِسَالَتُهُ — سَرَّنِي الشَّارِعُ نَظَافَتُهُ',
+        tr: 'Ali datang (yakni) suratnya — Jalan itu menggembirakanku (yakni) kebersihannya',
+        breakdown:
+          "Badal Isytimal: رِسَالَتُهُ dan نَظَافَتُهُ bukan bagian fisik melainkan kandungan/sifat dari Mubdal Minhu, Marfu' dan bersambung dengan Dhamir هُ."
+      }
+    ],
+    quizzes: [
+      {
+        id: 1,
+        question: 'Termasuk jenis Badal apakah kata "نَظَافَتُهُ" pada kalimat "سَرَّنِي الشَّارِعُ نَظَافَتُهُ"?',
+        arabicPrompt: 'سَرَّنِي الشَّارِعُ نَظَافَتُهُ',
+        options: [
+          'Badal Isytimal (kandungan/sifat yang bukan bagian fisik jalan)',
+          'Badal Muthabiq (Kull min Kull)',
+          "Badal Ba'dh min Kull (bagian fisik)",
+          "Taukid Ma'nawi"
+        ],
+        correctIndex: 0,
+        explanation:
+          "Kebersihan (نَظَافَة) bukan bagian fisik dari jalan melainkan sifat/kandungan yang melekat padanya, sehingga disebut Badal Isytimal."
+      },
+      {
+        id: 2,
+        question: 'Jenis Badal manakah yang WAJIB bersambung dengan Dhamir pengikat (rabith) yang kembali kepada Mubdal Minhu?',
+        options: [
+          "Badal Ba'dh min Kull dan Badal Isytimal",
+          'Hanya Badal Muthabiq (Kull min Kull)',
+          'Semua jenis Badal tanpa terkecuali',
+          'Tidak ada jenis Badal yang memerlukan Dhamir'
+        ],
+        correctIndex: 0,
+        explanation:
+          "Badal Ba'dh min Kull (seperti نِصْفُهُ، ثُلُثُهَا) dan Badal Isytimal (seperti نَظَافَتُهُ، رِسَالَتُهُ) wajib memiliki Dhamir pengikat yang sesuai dengan Mubdal Minhu."
+      },
+      {
+        id: 3,
+        question: 'Bagaimana aturan Ta\'yin (Ma\'rifah/Nakirah) pada Badal dibandingkan dengan Na\'at Haqiqi?',
+        options: [
+          "Badal lebih longgar — tidak harus sama Ma'rifah/Nakirah-nya dengan Mubdal Minhu asalkan I'rabnya sama",
+          "Badal selalu wajib sama persis dalam Ma'rifah/Nakirah seperti Na'at",
+          'Badal hanya boleh berupa Isim Nakirah',
+          'Badal tidak mengikuti I\'rab Mubdal Minhu'
+        ],
+        correctIndex: 0,
+        explanation:
+          "Berbeda dengan Na'at Haqiqi yang wajib sama dalam 4 hal (NIAT), Badal boleh berbeda Ta'yin dengan Mubdal Minhu asalkan status I'rabnya sama."
+      }
+    ],
+    vocabularies: [
+      { ar: 'البَدَلُ / المُبْدَلُ مِنْهُ', id: 'Kata pengganti / kata yang digantikan', type: 'Isim' },
+      { ar: 'بَدَلُ كُلٍّ مِنْ كُلٍّ', id: 'Badal Muthabiq (pengganti keseluruhan)', type: 'Idhafah' },
+      { ar: 'بَدَلُ بَعْضٍ مِنْ كُلٍّ', id: 'Badal sebagian fisik', type: 'Idhafah' },
+      { ar: 'بَدَلُ الِاشْتِمَالِ', id: 'Badal kandungan / sifat maknawi', type: 'Idhafah' },
+      { ar: 'المُحَاضِرُ', id: 'Pembicara / pemateri', type: 'Isim' },
+      { ar: 'الخَلِيفَةُ', id: 'Khalifah', type: 'Isim' },
+      { ar: 'كَرَّمَ', id: 'Memuliakan', type: "Fi'il Madhi" },
+      { ar: 'التَّلَامِيذُ', id: 'Para murid', type: 'Jamak Taksir' },
+      { ar: 'ثُلُثٌ / نِصْفٌ', id: 'Sepertiga / setengah', type: 'Isim' },
+      { ar: 'جُزْءٌ', id: 'Bagian / jilid', type: 'Isim' },
+      { ar: 'طُبِعَ', id: 'Telah dicetak', type: "Fi'il Madhi Majhul" },
+      { ar: 'سَرَّنِي', id: 'Membuatku senang / gembira', type: "Fi'il Madhi" },
+      { ar: 'الشَّارِعُ', id: 'Jalan raya', type: 'Isim' },
+      { ar: 'نَظَافَةٌ', id: 'Kebersihan', type: 'Mashdar' }
+    ]
   }
 };
 
