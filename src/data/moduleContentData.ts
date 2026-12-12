@@ -2059,6 +2059,449 @@ export const LEVEL_2_PEKAN_MAP: Record<number, WeeklyPekanData> = {
       { ar: 'المَنْزِلُ', id: 'Rumah', type: 'Isim' },
       { ar: 'المَكْتَبُ', id: 'Meja', type: 'Isim' }
     ]
+  },
+  3: {
+    pekanNumber: 3,
+    moduleIndex: 2,
+    title: "Pekan 3: MATERI 3: I'rab",
+    arabicTitle: 'الإِعْرَاب',
+    kitabReference: "Mukhtarot Qawa'id al-Lughah al-'Arabiyyah — Bab 1: Al-I'rab (hlm. 56)",
+    youtubeVideoId: 'FT8Jk5HxjJY',
+    youtubeTitle: 'VIDEO KE 3 I RAB',
+    youtubeChannel: 'Tadribul Lughah',
+    targetOutcome:
+      "Memahami pengertian I'rab dan 'Amil, pembagian 3 I'rab pada Isim dan 3 I'rab pada Fi'il beserta tanda asalnya, serta mampu menentukan kelas kata dan status I'rab suatu kata dalam kalimat.",
+    summary:
+      "Video Bab 1 (Al-I'rab) dari kitab Mukhtarot halaman 56 ini menjelaskan hakikat I'rab sebagai perubahan harakat akhir kata akibat pengaruh atau kemasukan 'Amil (faktor penyebab perubahan yang dapat berupa Isim, Fi'il, maupun Huruf). Pembahasan menegaskan bahwa I'rab hanya terjadi pada Isim dan Fi'il (tidak ada pada Huruf), memetakan tiga jenis I'rab pada Isim (Rafa'/Marfu', Nashab/Manshub, Jar/Majrur) serta tiga jenis I'rab pada Fi'il (Rafa'/Marfu', Nashab/Manshub, Jazm/Majzum) beserta tanda asalnya, lalu ditutup dengan contoh latihan analisis kelas kata dan status I'rab dari buku Tadribat halaman 13.",
+    points: [
+      "Pengertian I'rab (الإِعْرَابُ): perubahan harakat akhir kata karena pengaruh atau kemasukan 'Amil (seperti مُحَمَّدٌ – مُحَمَّدًا – مُحَمَّدٍ)",
+      "Pengertian 'Amil (العَامِلُ): faktor penyebab berubahnya harakat akhir kata setelahnya, yang dapat berupa Isim, Fi'il (جَاءَ، رَأَيْتُ), maupun Huruf (Huruf Jar بِـ)",
+      "Ruang lingkup I'rab: hanya terjadi pada Isim dan Fi'il saja, tidak ada I'rab pada Huruf",
+      "Tiga jenis I'rab pada Isim beserta tanda asalnya: Rafa'/Marfu' (dhammah), Nashab/Manshub (fathah), dan Jar/Majrur (kasrah)",
+      "Tiga jenis I'rab pada Fi'il beserta tanda asalnya: Rafa'/Marfu' (dhammah), Nashab/Manshub (fathah), dan Jazm/Majzum (sukun)",
+      "Kekhususan I'rab: Jar khusus untuk Isim (tidak ada di Fi'il), sedangkan Jazm khusus untuk Fi'il (tidak ada di Isim)",
+      "Latihan analisis dua langkah (buku Tadribat hlm. 13): terjemahkan kalimat, identifikasi kelas kata (Isim atau Fi'il), lalu tentukan status I'rab-nya"
+    ],
+    rules: [
+      "Definisi I'rab & 'Amil: I'rab adalah perubahan harakat akhir suatu kata akibat pengaruh 'Amil (Isim, Fi'il, atau Huruf) yang mendahuluinya.",
+      "Ruang Lingkup I'rab: I'rab hanya berlaku pada Isim dan Fi'il; Huruf tidak mengalami I'rab.",
+      "Pembagian I'rab Isim (3 Jenis): Rafa'/Marfu' (tanda asal dhammah), Nashab/Manshub (tanda asal fathah), dan Jar/Majrur (tanda asal kasrah).",
+      "Pembagian I'rab Fi'il (3 Jenis): Rafa'/Marfu' (tanda asal dhammah), Nashab/Manshub (tanda asal fathah), dan Jazm/Majzum (tanda asal sukun).",
+      "Kekhususan Jar & Jazm: I'rab Jar khusus untuk Isim (tidak ada pada Fi'il), sedangkan I'rab Jazm khusus untuk Fi'il (tidak ada pada Isim)."
+    ],
+    examples: [
+      {
+        ar: 'جَاءَ مُحَمَّدٌ',
+        tr: 'Muhammad telah datang.',
+        breakdown: "I'rab Isim Rafa' (Marfu') — مُحَمَّدٌ berharakat dhammatain karena pengaruh 'Amil Fi'il جَاءَ."
+      },
+      {
+        ar: 'رَأَيْتُ مُحَمَّدًا',
+        tr: 'Aku melihat Muhammad.',
+        breakdown: "I'rab Isim Nashab (Manshub) — مُحَمَّدًا berharakat fathatain karena pengaruh 'Amil Fi'il رَأَيْتُ."
+      },
+      {
+        ar: 'بِمُحَمَّدٍ',
+        tr: 'Dengan Muhammad',
+        breakdown: "I'rab Isim Jar (Majrur) — مُحَمَّدٍ berharakat kasratain karena pengaruh 'Amil Huruf Jar بِـ."
+      },
+      {
+        ar: 'اللَّهُ — إِنَّ اللَّهَ — بِسْمِ اللَّهِ',
+        tr: 'Allah — Sesungguhnya Allah — Dengan nama Allah',
+        breakdown: "Perbandingan tiga I'rab pada lafzhul jalalah: اللَّهُ (Marfu'), إِنَّ اللَّهَ (Manshub), dan بِسْمِ اللَّهِ (Majrur/Jar)."
+      },
+      {
+        ar: 'يَجْلِسُ',
+        tr: 'Ia sedang duduk.',
+        breakdown: "I'rab Fi'il Rafa' (Marfu') — tanda asalnya dhammah pada akhir Fi'il Mudhari'."
+      },
+      {
+        ar: 'لَنْ يَجْلِسَ',
+        tr: 'Ia tidak akan duduk.',
+        breakdown: "I'rab Fi'il Nashab (Manshub) — tanda asalnya fathah karena pengaruh 'Amil لَنْ."
+      },
+      {
+        ar: 'لَمْ يَجْلِسْ',
+        tr: 'Ia tidak / belum duduk.',
+        breakdown: "I'rab Fi'il Jazm (Majzum) — tanda asalnya sukun karena pengaruh 'Amil لَمْ."
+      },
+      {
+        ar: 'كَتَبَ المُدَرِّسُ الدَّرْسَ',
+        tr: 'Pak guru telah menuliskan pelajaran.',
+        breakdown: "Contoh Latihan 1: kata الدَّرْسَ berkelas kata Isim (berciri ال) dengan status I'rab Manshub (fathah)."
+      },
+      {
+        ar: 'يَكْتُبُ المُدَرِّسُ الدَّرْسَ',
+        tr: 'Pak guru sedang menuliskan pelajaran.',
+        breakdown: "Contoh Latihan 2: kata يَكْتُبُ berkelas kata Fi'il dengan status I'rab Marfu' (dhammah)."
+      }
+    ],
+    quizzes: [
+      {
+        id: 1,
+        question: "Jenis I'rab manakah yang khusus hanya ada pada Isim dan tidak terdapat pada Fi'il?",
+        options: [
+          'Jar (Majrur)',
+          "Rafa' (Marfu')",
+          'Nashab (Manshub)',
+          'Jazm (Majzum)'
+        ],
+        correctIndex: 0,
+        explanation:
+          "I'rab Jar hanya terjadi pada Isim, sedangkan I'rab Jazm hanya terjadi pada Fi'il. Adapun Rafa' dan Nashab terdapat pada keduanya."
+      },
+      {
+        id: 2,
+        question: "Pada kalimat \"لَمْ يَجْلِسْ\", apa status I'rab Fi'il يَجْلِسْ dan tanda asalnya?",
+        arabicPrompt: 'لَمْ يَجْلِسْ',
+        options: [
+          'Jazm (Majzum) dengan tanda asal sukun',
+          "Rafa' (Marfu') dengan tanda asal dhammah",
+          'Nashab (Manshub) dengan tanda asal fathah',
+          'Jar (Majrur) dengan tanda asal kasrah'
+        ],
+        correctIndex: 0,
+        explanation:
+          "Karena kemasukan 'Amil لَمْ, Fi'il Mudhari' يَجْلِسْ ber-i'rab Jazm (Majzum) dengan tanda asal sukun."
+      },
+      {
+        id: 3,
+        question: "Pada kalimat \"كَتَبَ المُدَرِّسُ الدَّرْسَ\", apa kelas kata dan I'rab dari kata الدَّرْسَ?",
+        arabicPrompt: 'كَتَبَ المُدَرِّسُ الدَّرْسَ',
+        options: [
+          'Isim — Manshub',
+          "Fi'il — Marfu'",
+          'Isim — Majrur',
+          "Fi'il — Majzum"
+        ],
+        correctIndex: 0,
+        explanation:
+          "الدَّرْسَ adalah Isim (memiliki ciri alif lam ال) dan ber-i'rab Manshub dengan tanda fathah."
+      }
+    ],
+    vocabularies: [
+      { ar: 'الإِعْرَابُ', id: 'Perubahan harakat akhir kata', type: 'Isim' },
+      { ar: 'العَامِلُ', id: 'Faktor penyebab perubahan harakat akhir', type: 'Isim' },
+      { ar: 'الرَّفْعُ / مَرْفُوعٌ', id: "I'rab Rafa' (tanda asal dhammah)", type: 'Isim' },
+      { ar: 'النَّصْبُ / مَنْصُوبٌ', id: "I'rab Nashab (tanda asal fathah)", type: 'Isim' },
+      { ar: 'الجَرُّ / مَجْرُورٌ', id: "I'rab Jar khusus Isim (tanda asal kasrah)", type: 'Isim' },
+      { ar: 'الجَزْمُ / مَجْزُومٌ', id: "I'rab Jazm khusus Fi'il (tanda asal sukun)", type: 'Isim' },
+      { ar: 'جَاءَ', id: 'Telah datang', type: "Fi'il" },
+      { ar: 'رَأَيْتُ', id: 'Aku telah melihat', type: "Fi'il" },
+      { ar: 'يَجْلِسُ', id: 'Sedang duduk', type: "Fi'il" },
+      { ar: 'لَنْ', id: "Tidak akan ('Amil Nashab)", type: 'Huruf' },
+      { ar: 'لَمْ', id: "Tidak / belum ('Amil Jazm)", type: 'Huruf' },
+      { ar: 'بِـ', id: "Dengan ('Amil Huruf Jar)", type: 'Huruf' },
+      { ar: 'كَتَبَ', id: 'Telah menulis', type: "Fi'il" },
+      { ar: 'يَكْتُبُ', id: 'Sedang menulis', type: "Fi'il" },
+      { ar: 'المُدَرِّسُ', id: 'Pak guru / pengajar', type: 'Isim' },
+      { ar: 'الدَّرْسُ', id: 'Pelajaran', type: 'Isim' }
+    ]
+  },
+  4: {
+    pekanNumber: 4,
+    moduleIndex: 3,
+    title: "Pekan 4: MATERI 4: I'rab dalam Isim",
+    arabicTitle: 'الإِعْرَابُ فِي الاسْم',
+    kitabReference: "Mukhtarot Qawa'id al-Lughah al-'Arabiyyah — Bab 2 Pasal 1: Alamat I'rab Isim (hlm. 58–59)",
+    youtubeVideoId: 'PVO4WBic5NI',
+    youtubeTitle: 'Video ke 4 Alamat Irab Isim',
+    youtubeChannel: 'Tadribul Lughah',
+    targetOutcome:
+      "Menguasai tanda-tanda I'rab (Rafa', Nashab, dan Jar) pada 9 kategori Isim serta mampu menjelaskan tanda I'rab beserta alasannya sesuai jenis Isim.",
+    summary:
+      "Video Bab 2 Pasal 1 (Al-I'rab fil Ismi — 'Alamat I'rabil Ism) dari kitab Mukhtarot halaman 58–59 ini menguraikan tanda-tanda I'rab (Rafa', Nashab, dan Jar) pada 9 kategori Isim ('sembilan bahan pokok'): Isim Mufrad, Mutsanna, Jamak Mudzakkar Salim, Jamak Mu'annats Salim, Jamak Taksir, Al-Asma'ul Khamsah, Isim Maqshur, Isim Manqush, dan Al-Ismul Ladzi La Yansharif (Isim yang tidak boleh ditanwin). Pembahasan menyoroti perubahan tanda I'rab baik dengan harakat (zhahir maupun muqaddarah) maupun dengan huruf (Alif, Wawu, Ya'), menekankan keunikan tanda Nashab Jamak Mu'annats Salim (kasrah), Nashab Isim Manqush (fathah zhahir), dan Jar Isim Ghairu Munsharif (fathah), serta ditutup dengan contoh analisis tanda I'rab dan alasannya dari buku Tadribat.",
+    points: [
+      "Perbedaan istilah I'rab (Rafa'/Nashab/Jar) dengan 'Alamatul I'rab (tanda-tanda I'rab yang berbeda sesuai kategori Isim)",
+      "Pengenalan 9 kategori Isim ('sembilan bahan pokok'): Mufrad, Mutsanna, Jamak Mudzakkar Salim, Jamak Mu'annats Salim, Jamak Taksir, Al-Asma'ul Khamsah, Maqshur, Manqush, dan Al-Ismul Ladzi La Yansharif",
+      "Tanda I'rab dengan harakat sempurna (dhammah–fathah–kasrah): Isim Mufrad (وَلَدٌ) dan Jamak Taksir (أَوْلَادٌ)",
+      "Tanda I'rab dengan huruf: Mutsanna (Alif saat rafa', Ya' saat nashab/jar), Jamak Mudzakkar Salim (Wawu saat rafa', Ya' saat nashab/jar), dan Al-Asma'ul Khamsah (Wawu–Alif–Ya': أَبُوكَ – أَبَاكَ – أَبِيكَ)",
+      "Tanda I'rab unik yang perlu ditandai: Jamak Mu'annats Salim (nashab dengan kasrah: مُسْلِمَاتٍ / السَّمَاوَاتِ) dan Al-Ismul Ladzi La Yansharif (jar dengan fathah: عَنْ عَائِشَةَ)",
+      "Tanda I'rab Muqaddarah (diperkirakan/tidak tampak): Isim Maqshur (مُوسَى: semua muqaddarah) dan Isim Manqush (القَاضِي: rafa' & jar muqaddarah, namun nashab tampak dengan fathah: القَاضِيَ)",
+      "Latihan analisis 3 unsur (buku Tadribat): tentukan status I'rab (marfu'/manshub/majrur), tanda I'rab-nya, dan alasan berdasarkan kategori Isim-nya"
+    ],
+    rules: [
+      "Isim Mufrad & Jamak Taksir: Tanda Rafa' dengan dhammah, Nashab dengan fathah, dan Jar dengan kasrah (وَلَدٌ – وَلَدًا – وَلَدٍ; أَوْلَادٌ – أَوْلَادًا – أَوْلَادٍ).",
+      "Isim Mutsanna: Tanda Rafa' dengan Alif (وَلَدَانِ), sedangkan Nashab dan Jar dengan Ya' (وَلَدَيْنِ).",
+      "Jamak Mudzakkar Salim: Tanda Rafa' dengan Wawu (مُسْلِمُونَ), sedangkan Nashab dan Jar dengan Ya' (مُسْلِمِينَ).",
+      "Jamak Mu'annats Salim: Tanda Rafa' dengan dhammah (مُسْلِمَاتٌ), sedangkan Nashab dan Jar keduanya dengan kasrah (مُسْلِمَاتٍ).",
+      "Al-Asma'ul Khamsah (أَبُو، أَخُو، حَمُو، فُو، ذُو): Tanda Rafa' dengan Wawu (أَبُوكَ), Nashab dengan Alif (أَبَاكَ), dan Jar dengan Ya' (أَبِيكَ).",
+      "Isim Maqshur (berakhiran alif lazimah seperti مُوسَى): Tanda Rafa' dhammah muqaddarah, Nashab fathah muqaddarah, dan Jar kasrah muqaddarah.",
+      "Isim Manqush (berakhiran ya' lazimah seperti القَاضِي): Tanda Rafa' dhammah muqaddarah dan Jar kasrah muqaddarah, tetapi Nashab tampak dengan fathah zhahirah (القَاضِيَ).",
+      "Al-Ismul Ladzi La Yansharif (tidak boleh ditanwin seperti عَائِشَةُ): Tanda Rafa' dhammah, Nashab fathah, dan Jar dengan fathah (عَنْ عَائِشَةَ)."
+    ],
+    examples: [
+      {
+        ar: 'وَلَدٌ — وَلَدًا — وَلَدٍ',
+        tr: "Seorang anak laki-laki (Rafa' – Nashab – Jar)",
+        breakdown: "Isim Mufrad — tanda I'rab berturut-turut: dhammah (marfu'), fathah (manshub), kasrah (majrur)."
+      },
+      {
+        ar: 'وَلَدَانِ — وَلَدَيْنِ — وَلَدَيْنِ',
+        tr: "Dua anak laki-laki (Rafa' – Nashab – Jar)",
+        breakdown: "Isim Mutsanna — tanda Rafa' dengan Alif, sedangkan tanda Nashab dan Jar dengan Ya'."
+      },
+      {
+        ar: 'مُسْلِمُونَ — مُسْلِمِينَ — مُسْلِمِينَ',
+        tr: "Kaum muslimin laki-laki (Rafa' – Nashab – Jar)",
+        breakdown: "Jamak Mudzakkar Salim — tanda Rafa' dengan Wawu, sedangkan tanda Nashab dan Jar dengan Ya'."
+      },
+      {
+        ar: 'مُسْلِمَاتٌ — مُسْلِمَاتٍ — مُسْلِمَاتٍ',
+        tr: "Kaum muslimat perempuan (Rafa' – Nashab – Jar)",
+        breakdown: "Jamak Mu'annats Salim — tanda Rafa' dengan dhammah, sedangkan Nashab (unik) dan Jar dengan kasrah."
+      },
+      {
+        ar: 'أَوْلَادٌ — أَوْلَادًا — أَوْلَادٍ',
+        tr: "Anak-anak laki-laki (Rafa' – Nashab – Jar)",
+        breakdown: "Jamak Taksir — tanda I'rab sama seperti Isim Mufrad: dhammah, fathah, dan kasrah."
+      },
+      {
+        ar: 'أَبُوكَ — أَبَاكَ — أَبِيكَ',
+        tr: "Ayahmu (Rafa' – Nashab – Jar)",
+        breakdown: "Al-Asma'ul Khamsah — perubahan huruf dari Wawu (marfu'), Alif (manshub), menjadi Ya' (majrur)."
+      },
+      {
+        ar: 'مُوسَى — مُوسَى — مُوسَى',
+        tr: "Nabi Musa (Rafa' – Nashab – Jar)",
+        breakdown: "Isim Maqshur — ketiga tanda I'rabnya muqaddarah (dhammah, fathah, dan kasrah muqaddarah) karena berakhir dengan Alif."
+      },
+      {
+        ar: 'القَاضِي — القَاضِيَ — القَاضِي',
+        tr: "Hakim itu (Rafa' – Nashab – Jar)",
+        breakdown: "Isim Manqush — Rafa' dhammah muqaddarah, Jar kasrah muqaddarah, tetapi Nashab tampak dengan fathah (القَاضِيَ)."
+      },
+      {
+        ar: 'عَائِشَةُ — عَائِشَةَ — عَنْ عَائِشَةَ',
+        tr: "Aisyah / Dari Aisyah (Rafa' – Nashab – Jar)",
+        breakdown: "Al-Ismul Ladzi La Yansharif — tanpa tanwin; Rafa' dengan dhammah, Nashab dengan fathah, dan Jar dengan fathah (عَنْ عَائِشَةَ)."
+      },
+      {
+        ar: 'جَاءَ المُدَرِّسُ',
+        tr: 'Pak guru telah datang.',
+        breakdown: "Contoh Latihan 1: المُدَرِّسُ ber-i'rab Marfu', tanda dhammah, karena Isim Mufrad."
+      },
+      {
+        ar: 'سَأَلْتُ المُدَرِّسَ',
+        tr: 'Aku bertanya kepada pak guru.',
+        breakdown: "Contoh Latihan 2: المُدَرِّسَ ber-i'rab Manshub (objek), tanda fathah, karena Isim Mufrad."
+      },
+      {
+        ar: 'خَلَقَ اللَّهُ السَّمَاوَاتِ',
+        tr: 'Allah telah menciptakan langit-langit.',
+        breakdown: "Contoh Latihan 3: السَّمَاوَاتِ ber-i'rab Manshub (objek), tanda kasrah, karena Jamak Mu'annats Salim."
+      }
+    ],
+    quizzes: [
+      {
+        id: 1,
+        question: "Pada kalimat \"خَلَقَ اللَّهُ السَّمَاوَاتِ\", mengapa kata السَّمَاوَاتِ berharakat kasrah padahal berposisi objek (Manshub)?",
+        arabicPrompt: 'خَلَقَ اللَّهُ السَّمَاوَاتِ',
+        options: [
+          "Karena السَّمَاوَاتِ adalah Jamak Mu'annats Salim yang tanda Nashab-nya kasrah",
+          'Karena didahului Huruf Jar',
+          'Karena termasuk Isim Mufrad',
+          'Karena termasuk Al-Asma\'ul Khamsah'
+        ],
+        correctIndex: 0,
+        explanation:
+          "Jamak Mu'annats Salim memiliki keunikan tanda Nashab berupa kasrah (bukan fathah), seperti مُسْلِمَاتٍ dan السَّمَاوَاتِ."
+      },
+      {
+        id: 2,
+        question: "Apa tanda I'rab Rafa', Nashab, dan Jar pada Al-Asma'ul Khamsah (أَبُوكَ – أَبَاكَ – أَبِيكَ) secara berurutan?",
+        arabicPrompt: 'أَبُوكَ — أَبَاكَ — أَبِيكَ',
+        options: [
+          "Wawu — Alif — Ya'",
+          "Alif — Ya' — Ya'",
+          'Dhammah — Fathah — Kasrah',
+          'Dhammah — Kasrah — Kasrah'
+        ],
+        correctIndex: 0,
+        explanation:
+          "Al-Asma'ul Khamsah ber-i'rab dengan huruf: Rafa' dengan Wawu (أَبُوكَ), Nashab dengan Alif (أَبَاكَ), dan Jar dengan Ya' (أَبِيكَ)."
+      },
+      {
+        id: 3,
+        question: "Pada Isim Manqush seperti \"القَاضِي\", manakah tanda I'rab yang tampak jelas (tidak muqaddarah)?",
+        arabicPrompt: 'القَاضِيَ',
+        options: [
+          'Nashab dengan fathah zhahirah (القَاضِيَ)',
+          "Rafa' dengan dhammah zhahirah",
+          'Jar dengan kasrah zhahirah',
+          'Semua tandanya tampak jelas'
+        ],
+        correctIndex: 0,
+        explanation:
+          "Pada Isim Manqush, Rafa' (dhammah) dan Jar (kasrah) bersifat muqaddarah, sedangkan Nashab tampak jelas dengan fathah (القَاضِيَ)."
+      }
+    ],
+    vocabularies: [
+      { ar: 'عَلَامَاتُ الإِعْرَابِ', id: "Tanda-tanda I'rab", type: 'Isim' },
+      { ar: 'مُقَدَّرَةٌ', id: 'Diperkirakan / tidak tampak secara lisan', type: 'Isim Sifat' },
+      { ar: 'الأَسْمَاءُ الخَمْسَةُ', id: 'Isim yang lima (أَبُو، أَخُو، حَمُو، فُو، ذُو)', type: 'Isim' },
+      { ar: 'الاِسْمُ المَقْصُورُ', id: 'Isim berakhiran alif lazimah', type: 'Isim' },
+      { ar: 'الاِسْمُ المَنْقُوصُ', id: "Isim berakhiran ya' lazimah", type: 'Isim' },
+      { ar: 'وَلَدٌ / أَوْلَادٌ', id: 'Anak laki-laki / anak-anak', type: 'Isim' },
+      { ar: 'مُسْلِمُونَ', id: 'Kaum muslimin (laki-laki)', type: 'Isim' },
+      { ar: 'مُسْلِمَاتٌ', id: 'Kaum muslimat (perempuan)', type: 'Isim' },
+      { ar: 'أَبُوكَ', id: 'Ayahmu', type: 'Isim' },
+      { ar: 'أَخُوكَ', id: 'Saudaramu', type: 'Isim' },
+      { ar: 'القَاضِي', id: 'Hakim', type: 'Isim' },
+      { ar: 'الهَادِي', id: 'Pemberi petunjuk', type: 'Isim' },
+      { ar: 'الدُّنْيَا', id: 'Dunia (contoh Isim Maqshur)', type: 'Isim' },
+      { ar: 'سَأَلْتُ', id: 'Aku telah bertanya', type: "Fi'il" },
+      { ar: 'خَلَقَ', id: 'Telah menciptakan', type: "Fi'il" },
+      { ar: 'السَّمَاوَاتُ', id: 'Langit-langit', type: 'Isim' }
+    ]
+  },
+  5: {
+    pekanNumber: 5,
+    moduleIndex: 4,
+    title: 'Pekan 5: MATERI 5: Isim yang Tidak Boleh Ditanwin',
+    arabicTitle: 'المَمْنُوعُ مِنَ الصَّرْف',
+    kitabReference: "Mukhtarot Qawa'id al-Lughah al-'Arabiyyah — Bab 2 Pasal 2: Al-Mamnu' minash Sharf (hlm. 60)",
+    youtubeVideoId: 'ArP61HG6hrM',
+    youtubeTitle: 'video ke 6 Mamnu min sharf',
+    youtubeChannel: 'Tadribul Lughah',
+    targetOutcome:
+      "Mengenali 10 kriteria Isim Al-Mamnu' minash Sharf serta menerapkan dua ketentuan hukumnya: tidak menerima tanwin dan majrur dengan fathah.",
+    summary:
+      "Video Pasal Kedua dari kitab Mukhtarot halaman 60 karya Al-Ustadz Aunur Rofiq bin Ghufron hafizhahullah ini membedah secara khusus kategori kesembilan dari Isim Mu'rab, yaitu Al-Mamnu' minash Sharf (Isim yang tidak boleh ditanwin). Materi menjelaskan dua ciri utama keunikannya—tidak boleh menerima tanwin dan tanda Jar-nya menggunakan fathah (bukan kasrah)—serta merinci 10 kriteria/macam Isim Mamnu' minash Sharf sebagaimana disusun dalam kitab Mukhtarot, mulai dari nama wanita lebih dari 3 huruf, nama laki-laki berakhiran ta' marbuthah, nama non-Arab ('Ajami) termasuk faedah pengecualian nama para nabi, nama berakhiran alif-nun, wazan fi'il, wazan fu'al, sifat wazan fa'lan dan af'al, hitungan 1–10 wazan maf'al/fu'al, hingga shighah muntahal jumu'.",
+    points: [
+      "Dua keunikan utama Isim Al-Mamnu' minash Sharf (المَمْنُوعُ مِنَ الصَّرْفِ): tidak boleh ditanwin dan ketika majrur tandanya fathah (bukan kasrah)",
+      "Kriteria 1 & 2: Nama wanita lebih dari tiga huruf (فَاطِمَةُ، خَدِيجَةُ، زَيْنَبُ) dan nama laki-laki berakhiran ta' marbuthah (مُعَاوِيَةُ، حَمْزَةُ، أُسَامَةُ، طَلْحَةُ)",
+      "Kriteria 3: Nama non-Arab / 'Ajami (إِبْرَاهِيمُ، يَعْقُوبُ، إِدْرِيسُ، إِسْمَاعِيلُ) beserta faedah nama para Nabi (semuanya Mamnu' minash Sharf kecuali nama tertentu seperti مُحَمَّدٌ، شُعَيْبٌ، نُوحٌ، هُودٌ، صَالِحٌ)",
+      "Kriteria 4, 5 & 6: Nama berakhiran Alif-Nun (مَرْوَانُ، عُثْمَانُ، سُلَيْمَانُ، عَفَّانُ), nama mengikuti wazan Fi'il (أَحْمَدُ، يَزِيدُ، يَثْرِبُ), dan nama mengikuti wazan فُعَلُ / 'adl (عُمَرُ، زُحَلُ، مُضَرُ)",
+      "Kriteria 7 & 8: Kata sifat berakhiran Alif-Nun / wazan فَعْلَانُ (عَطْشَانُ، سَكْرَانُ، غَضْبَانُ، جَوْعَانُ) dan kata sifat wazan أَفْعَلُ (أَخْضَرُ، أَحْمَرُ، أَكْبَرُ، أَسْبَقُ، أَفْضَلُ)",
+      "Kriteria 9 & 10: Hitungan 1–10 berwazan مَفْعَلُ / فُعَالُ (مَوْحَدُ، مَثْنَى، أُحَادُ، ثُنَاءُ، ثُلَاثُ، رُبَاعُ) serta Shighah Muntahal Jumu' (jamak ber-Alif di tengah diikuti 2–3 huruf seperti مَدَارِسُ)",
+      "Penerapan tanda Jar fathah ketika didahului Huruf Jar (مِنْ زَيْنَبَ، عَنْ حَمْزَةَ، عَنْ عُمَرَ، كَإِبْرَاهِيمَ، لِعَطْشَانَ)"
+    ],
+    rules: [
+      "Hukum Pokok Al-Mamnu' minash Sharf: Tidak boleh diberi tanwin (dhammatain/fathatain/kasratain), dan ketika berstatus majrur tandanya adalah fathah sebagai pengganti kasrah.",
+      "Golongan Nama (Kriteria 1–6): Nama wanita lebih dari 3 huruf, nama laki-laki ber-ta' marbuthah, nama non-Arab ('Ajami), nama berakhiran Alif-Nun, nama berwazan Fi'il, dan nama berwazan فُعَلُ.",
+      "Golongan Sifat & Bilangan (Kriteria 7–9): Kata sifat berwazan فَعْلَانُ (berakhiran Alif-Nun), kata sifat berwazan أَفْعَلُ, serta bilangan 1–10 berwazan مَفْعَلُ dan فُعَالُ.",
+      "Shighah Muntahal Jumu' (Kriteria 10): Bentuk jamak yang di tengahnya terdapat Alif dan diikuti oleh dua atau tiga huruf (seperti مَدَارِسُ dan pola مَفَاعِيلُ / أَفَاعِيلُ).",
+      "Faedah Nama Para Nabi: Seluruh nama Nabi termasuk Mamnu' minash Sharf (إِبْرَاهِيمُ، إِسْمَاعِيلُ، آدَمُ، إِدْرِيسُ، مُوسَى، عِيسَى), kecuali beberapa nama tertentu yang bertanwin (seperti مُحَمَّدٌ، شُعَيْبٌ، نُوحٌ، هُودٌ، صَالِحٌ)."
+    ],
+    examples: [
+      {
+        ar: 'مِنْ زَيْنَبَ — عَنْ زَيْنَبَ',
+        tr: 'Dari Zainab',
+        breakdown: "Kriteria 1 (nama wanita > 3 huruf): tanpa tanwin (زَيْنَبُ, bukan زَيْنَبٌ) dan majrur dengan fathah setelah Huruf Jar."
+      },
+      {
+        ar: 'فَاطِمَةُ — خَدِيجَةُ — زَيْنَبُ',
+        tr: 'Fatimah — Khadijah — Zainab',
+        breakdown: 'Kriteria 1: nama wanita lebih dari tiga huruf tidak boleh diberi tanwin.'
+      },
+      {
+        ar: 'عَنْ حَمْزَةَ — مِنْ مُعَاوِيَةَ',
+        tr: "Dari Hamzah — Dari Mu'awiyah",
+        breakdown: "Kriteria 2 (nama laki-laki berakhiran ta' marbuthah: مُعَاوِيَةُ، حَمْزَةُ، أُسَامَةُ، طَلْحَةُ), majrur dengan fathah."
+      },
+      {
+        ar: 'عَلَى إِدْرِيسَ — كَإِبْرَاهِيمَ',
+        tr: 'Atas Idris — Seperti Ibrahim',
+        breakdown: "Kriteria 3 (nama non-Arab / 'Ajami: إِبْرَاهِيمُ، يَعْقُوبُ، إِدْرِيسُ، إِسْمَاعِيلُ), majrur dengan fathah."
+      },
+      {
+        ar: 'عَنْ مَرْوَانَ',
+        tr: 'Dari Marwan',
+        breakdown: 'Kriteria 4 (nama berakhiran Alif dan Nun: مَرْوَانُ، عُثْمَانُ، سُلَيْمَانُ، عَفَّانُ), majrur dengan fathah.'
+      },
+      {
+        ar: 'عَنْ أَحْمَدَ',
+        tr: 'Dari Ahmad',
+        breakdown: "Kriteria 5 (nama mengikuti wazan Fi'il: أَحْمَدُ، يَزِيدُ، يَثْرِبُ), tanpa tanwin dan majrur dengan fathah."
+      },
+      {
+        ar: 'عَنْ عُمَرَ بْنِ الخَطَّابِ',
+        tr: 'Dari Umar bin Al-Khaththab',
+        breakdown: 'Kriteria 6 (nama mengikuti wazan فُعَلُ / \'adl: عُمَرُ، زُحَلُ، مُضَرُ), majrur dengan fathah.'
+      },
+      {
+        ar: 'لِعَطْشَانَ',
+        tr: 'Untuk orang yang haus',
+        breakdown: 'Kriteria 7 (sifat berakhiran Alif-Nun / wazan فَعْلَانُ: عَطْشَانُ، سَكْرَانُ، غَضْبَانُ، جَوْعَانُ), majrur dengan fathah.'
+      },
+      {
+        ar: 'أَخْضَرُ — أَحْمَرُ — أَكْبَرُ — أَفْضَلُ',
+        tr: 'Hijau — Merah — Lebih besar — Lebih utama',
+        breakdown: 'Kriteria 8 (sifat mengikuti wazan أَفْعَلُ): tidak boleh ditanwin (أَفْضَلُ, bukan أَفْضَلٌ).'
+      },
+      {
+        ar: 'مَثْنَى — أُحَادُ — ثُنَاءُ — ثُلَاثُ — رُبَاعُ',
+        tr: 'Dua-dua — Satu-satu — Dua-dua — Tiga-tiga — Empat-empat',
+        breakdown: 'Kriteria 9 (hitungan 1–10 berwazan مَفْعَلُ dan فُعَالُ): tidak boleh ditanwin.'
+      },
+      {
+        ar: 'مَدَارِسُ',
+        tr: 'Sekolah-sekolah',
+        breakdown: "Kriteria 10 (Shighah Muntahal Jumu'): bentuk jamak dengan Alif di tengah diikuti dua huruf (مَفَاعِلُ), tidak boleh ditanwin."
+      }
+    ],
+    quizzes: [
+      {
+        id: 1,
+        question: "Apa dua ciri hukum utama dari Isim Al-Mamnu' minash Sharf?",
+        options: [
+          'Tidak boleh ditanwin, dan ketika majrur tandanya adalah fathah',
+          'Wajib memakai alif lam, dan ketika marfu\' tandanya Alif',
+          'Tidak boleh di-nashab-kan, dan majrur dengan kasrah',
+          'Hanya terjadi pada Fi\'il Mudhari\' dan Fi\'il Amr'
+        ],
+        correctIndex: 0,
+        explanation:
+          "Isim Al-Mamnu' minash Sharf tidak boleh diberi tanwin dan apabila berstatus majrur maka tandanya fathah (seperti مِنْ زَيْنَبَ dan عَنْ عُمَرَ)."
+      },
+      {
+        id: 2,
+        question: "Mengapa nama \"أَحْمَدُ\" dan \"يَزِيدُ\" termasuk Al-Mamnu' minash Sharf?",
+        arabicPrompt: 'أَحْمَدُ — يَزِيدُ',
+        options: [
+          "Karena merupakan nama yang mengikuti wazan Fi'il",
+          "Karena berakhiran ta' marbuthah",
+          'Karena berakhiran Alif dan Nun',
+          "Karena termasuk Shighah Muntahal Jumu'"
+        ],
+        correctIndex: 0,
+        explanation:
+          "أَحْمَدُ (seperti Fi'il Mudhari' أَحْمَدُ) dan يَزِيدُ (seperti زَادَ يَزِيدُ) adalah nama yang mengikuti pola/wazan Fi'il."
+      },
+      {
+        id: 3,
+        question: "Manakah di antara nama-nama Nabi berikut yang BOLEH ditanwin (bukan Mamnu' minash Sharf)?",
+        options: [
+          'مُحَمَّدٌ dan نُوحٌ',
+          'إِبْرَاهِيمُ dan إِسْمَاعِيلُ',
+          'إِدْرِيسُ dan يَعْقُوبُ',
+          'مُوسَى dan عِيسَى'
+        ],
+        correctIndex: 0,
+        explanation:
+          "Seluruh nama Nabi termasuk Mamnu' minash Sharf kecuali beberapa nama seperti مُحَمَّدٌ، شُعَيْبٌ، نُوحٌ، هُودٌ، dan صَالِحٌ."
+      }
+    ],
+    vocabularies: [
+      { ar: 'المَمْنُوعُ مِنَ الصَّرْفِ', id: 'Isim yang tidak boleh ditanwin', type: 'Isim' },
+      { ar: 'عَجَمِيٌّ', id: "Nama non-Arab ('Ajam)", type: 'Isim Sifat' },
+      { ar: 'العَدْلُ', id: 'Pengubahan wazan (seperti wazan فُعَلُ)', type: 'Isim' },
+      { ar: 'صِيغَةُ مُنْتَهَى الجُمُوعِ', id: 'Bentuk jamak puncak (setelah Alif 2–3 huruf)', type: 'Isim' },
+      { ar: 'عَطْشَانُ', id: 'Haus', type: 'Isim Sifat' },
+      { ar: 'جَوْعَانُ', id: 'Lapar', type: 'Isim Sifat' },
+      { ar: 'غَضْبَانُ', id: 'Marah', type: 'Isim Sifat' },
+      { ar: 'سَكْرَانُ', id: 'Mabuk', type: 'Isim Sifat' },
+      { ar: 'أَخْضَرُ', id: 'Hijau', type: 'Isim Sifat' },
+      { ar: 'أَحْمَرُ', id: 'Merah', type: 'Isim Sifat' },
+      { ar: 'أَكْبَرُ', id: 'Lebih besar', type: 'Isim Sifat' },
+      { ar: 'أَسْبَقُ', id: 'Lebih dahulu', type: 'Isim Sifat' },
+      { ar: 'أَفْضَلُ', id: 'Lebih utama', type: 'Isim Sifat' },
+      { ar: 'مَثْنَى', id: 'Dua-dua', type: 'Isim' },
+      { ar: 'ثُلَاثُ', id: 'Tiga-tiga', type: 'Isim' },
+      { ar: 'رُبَاعُ', id: 'Empat-empat', type: 'Isim' },
+      { ar: 'مَدَارِسُ', id: 'Sekolah-sekolah', type: 'Isim' }
+    ]
   }
 };
 
