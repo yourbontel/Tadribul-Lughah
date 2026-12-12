@@ -141,7 +141,7 @@ export const MUTHOLAAH_LEVEL_2_ITEMS: MutholaahItem[] = [
     arabic:
       'السَّاعَةُ تُبَيِّنُ الوَقتَ لِدُخُولِ المَدرَسَةِ وَلِلطَّعَامِ وَلِلنَّومِ. نَدخُلُ المَدرَسَةَ فِي السَّاعَةِ السَّابِعَةِ، وَنَستَرِيحُ فِي مُنتَصَفِ السَّاعَةِ التَّاسِعَةِ، وَنَخرُجُ فِي مُنتَصَفِ السَّاعَةِ الوَاحِدَةِ، وَنَتَغَدَّى فِي مُنتَصَفِ السَّاعَةِ الثَّانِيَةِ ظُهرًا، وَنَتَعَشَّى فِي السَّاعَةِ السَّابِعَةِ مَسَاءً، وَنَنَامُ فِي السَّاعَةِ العَاشِرَةِ لَيلاً، وَنَصحُو فِي مُنتَصَفِ السَّاعَةِ الرَّابِعَةِ فَجرًا.',
     translation:
-      'Jam menunjukkan waktu untuk masuk sekolah, makan, dan tidur. Kami masuk sekolah pukul tujuh, beristirahat pukul setengah sepuluh, pulang pukul setengah dua belas/setengah dua, makan siang pukul setengah tiga siang, makan malam pukul tujuh malam, tidur pukul sepuluh malam, dan bangun tidur pukul setengah lima subuh.'
+      'Jam menunjukkan waktu untuk masuk sekolah, makan, dan tidur. Kami masuk sekolah pukul tujuh, beristirahat pukul setengah sepuluh (09.30), pulang pukul setengah dua siang (13.30), makan siang pukul setengah tiga siang (14.30), makan malam pukul tujuh malam, tidur pukul sepuluh malam, dan bangun tidur pukul setengah lima subuh (04.30).'
   },
   {
     id: 'lv2-s3-12',
@@ -149,7 +149,7 @@ export const MUTHOLAAH_LEVEL_2_ITEMS: MutholaahItem[] = [
     numberLabel: '12',
     instruction: DEFAULT_LV2_INSTRUCTION,
     arabic:
-      'هِشَامٌ يَشتَرِي مِسطَرَةً وَطَبَاشِيرَ وَعُلبَةَ أَلوَانٍ، عَلِيٌّ يَحمِلُ السُّكَّرَ وَالدَّجَاجَ وَالزَّيتَ، وَهِشَامٌ يَحمِلُ الحَلوَى وَالفَاكِهَةَ وَالشَّايَ، عَلِيٌّ يَحمِلُ أَشيَاءً كَثِيرَةً وَهِشَامٌ يَحمِلُ أَشيَاءً كَثِيرَةً.',
+      'هِشَامٌ يَشتَرِي مِسطَرَةً وَطَبَاشِيرَ وَعُلبَةَ أَلوَانٍ، عَلِيٌّ يَحمِلُ السُّكَّرَ وَالدَّجَاجَ وَالزَّيتَ، وَهِشَامٌ يَحمِلُ الحَلوَى وَالفَاكِهَةَ وَالشَّايَ، عَلِيٌّ يَحمِلُ أَشيَاءَ كَثِيرَةً وَهِشَامٌ يَحمِلُ أَشيَاءَ كَثِيرَةً.',
     translation:
       'Hisyam membeli penggaris, kapur tulis, dan sekotak cat warna. Ali membawa gula, ayam, dan minyak. Sedangkan Hisyam membawa manisan, buah-buahan, dan teh. Ali membawa banyak barang dan Hisyam juga membawa banyak barang.'
   },
@@ -199,7 +199,7 @@ export const MUTHOLAAH_LEVEL_2_ITEMS: MutholaahItem[] = [
     numberLabel: '17',
     instruction: DEFAULT_LV2_INSTRUCTION,
     arabic:
-      'يَرِنُّ الجَرَسُ فَيَقُومُ مَروَانُ يَفتَحُ البَابَ وَتَدخُلُ أَخَوَاتُهُ، هُنَّ ذَهَبنَ لِزِيَارَةِ المُدِيرَةِ. مَشَينَ لأَنَّ بَيتَ المُدِيرَةِ قَرِيبٌ مِن مَدرَسَتِهِنَّ. هُوَ بَينَ المَسجِدِ وَالمَدرَسَةِ. وَجَدنَاهَا. جَلَسنَ عِندَهَا ثُلُثَ سَاعَةٍ وَخَرَجنَ مِن بَيتِهَا فِي السَّاعَةِ الخَامِسَةِ.',
+      'يَرِنُّ الجَرَسُ فَيَقُومُ مَروَانُ يَفتَحُ البَابَ وَتَدخُلُ أَخَوَاتُهُ، هُنَّ ذَهَبنَ لِزِيَارَةِ المُدِيرَةِ. مَشَينَ لأَنَّ بَيتَ المُدِيرَةِ قَرِيبٌ مِن مَدرَسَتِهِنَّ. هُوَ بَينَ المَسجِدِ وَالمَدرَسَةِ. وَجَدنَهَا. جَلَسنَ عِندَهَا ثُلُثَ سَاعَةٍ وَخَرَجنَ مِن بَيتِهَا فِي السَّاعَةِ الخَامِسَةِ.',
     translation:
       'Bel berbunyi, maka Marwan bangkit membuka pintu dan saudari-saudarinya pun masuk. Mereka baru saja pergi mengunjungi ibu kepala sekolah. Mereka berjalan kaki karena rumah ibu kepala sekolah dekat dari sekolah mereka, letaknya di antara masjid dan sekolah. Mereka menemuinya, duduk di sana selama sepertiga jam (20 menit), lalu keluar dari rumahnya pada pukul lima.'
   },
@@ -281,7 +281,7 @@ export const MUTHOLAAH_LEVEL_2_ITEMS: MutholaahItem[] = [
     numberLabel: '25',
     instruction: DEFAULT_LV2_INSTRUCTION,
     arabic:
-      'تَحَدَّثَ مَروَانُ عَن نَفسِهِ: أَينَ الكِتَابُ ذُو الغِلاَفِ الأَحمَرِ الَّذِي كَانَ فِي غُرفَتِي؟ أَنَا أَخَذتُهُ البَارِحَةَ مِن مَكتَبَتِي وَقَرَأتُهُ نِصفَهُ. وَأَينَ المَجَلَّةُ ذَاتُ الغِلاَفِ الأَصفَرِ الَّتِي كَانَت تَحتَ ذَاكَ الكِتَابِ؟ هَل أَخَذَهَا السَّارِقُ؟',
+      'تَحَدَّثَ مَروَانُ عَن نَفسِهِ: أَينَ الكِتَابُ ذُو الغِلاَفِ الأَحمَرِ الَّذِي كَانَ فِي غُرفَتِي؟ أَنَا أَخَذتُهُ البَارِحَةَ مِن مَكتَبَتِي وَقَرَأتُ نِصفَهُ. وَأَينَ المَجَلَّةُ ذَاتُ الغِلاَفِ الأَصفَرِ الَّتِي كَانَت تَحتَ ذَاكَ الكِتَابِ؟ هَل أَخَذَهَا السَّارِقُ؟',
     translation:
       'Marwan berbicara tentang dirinya: "Di mana buku bersampul merah yang tadi ada di kamarku? Kemarin malam aku mengambilnya dari perpustakaanku dan sudah membaca separuhnya. Dan di mana majalah bersampul kuning yang berada di bawah buku itu? Apakah pencuri mengambilnya?"'
   },
@@ -321,9 +321,9 @@ export const MUTHOLAAH_LEVEL_2_ITEMS: MutholaahItem[] = [
     numberLabel: '29',
     instruction: DEFAULT_LV2_INSTRUCTION,
     arabic:
-      'مَا جَاءَتِ المُدِيرَةُ اليَومَ. أَنَا مَا رَأَيتُهَا اليَومَ، أَظُنُّ أَنَّهَا ذَهَبَت إِلَى مَكَّةَ. إِنَّكِ مُدِيرَةٌ مُجتَهِدَةٌ. أَنَا مَسرُورَةٌ بِهَا.',
+      'مَا جَاءَتِ المُدِيرَةُ اليَومَ. أَنَا مَا رَأَيتُهَا اليَومَ، أَظُنُّ أَنَّهَا ذَهَبَت إِلَى مَكَّةَ. إِنَّهَا مُدِيرَةٌ مُجتَهِدَةٌ. أَنَا مَسرُورَةٌ بِهَا.',
     translation:
-      'Ibu kepala sekolah tidak datang hari ini. Aku tidak melihatnya hari ini; aku kira beliau pergi ke Makkah. Sungguh engkau kepala sekolah yang tekun, aku senang dengannya.'
+      'Ibu kepala sekolah tidak datang hari ini. Aku tidak melihatnya hari ini; aku kira beliau pergi ke Makkah. Sungguh beliau kepala sekolah yang tekun, aku senang dengannya.'
   },
   {
     id: 'lv2-s3-30',
