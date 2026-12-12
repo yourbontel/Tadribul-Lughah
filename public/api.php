@@ -31,6 +31,8 @@ if ($entity === 'program_states' || $entity === 'programs') {
     $storageFile = __DIR__ . '/finance_expenses.json';
 } elseif ($entity === 'mutolaah_progress' || $entity === 'mutolaah') {
     $storageFile = __DIR__ . '/mutolaah_progress.json';
+} elseif ($entity === 'academic_calendar' || $entity === 'kalender_pendidikan' || $entity === 'kalender') {
+    $storageFile = __DIR__ . '/academic_calendar.json';
 } else {
     $storageFile = __DIR__ . '/custom_materi.json';
 }

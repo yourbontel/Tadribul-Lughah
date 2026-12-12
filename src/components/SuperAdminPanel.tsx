@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { ThemeToggle } from './ThemeToggle';
+import { SuperAdminCalendarEditor } from './SuperAdminCalendarEditor';
 import {
   ProgramTrack,
   ClassSchedule,
@@ -174,13 +175,14 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
   onToggleNavHidden
 }) => {
   const [activeTab, setActiveTab] = useState<
-    'schedules' | 'kurikulum' | 'registrations' | 'keuangan' | 'materi' | 'cpanel-sql'
+    'schedules' | 'kurikulum' | 'registrations' | 'keuangan' | 'materi' | 'kalender' | 'cpanel-sql'
   >(() => {
     if (pageMode === 'edit-jadwal') return 'schedules';
     try {
       const p = new URLSearchParams(window.location.search).get('tab');
       if (p === 'keuangan') return 'keuangan';
       if (p === 'materi') return 'materi';
+      if (p === 'kalender') return 'kalender';
       if (p === 'kurikulum' || p === 'programs') return 'kurikulum';
       if (p === 'schedules') return 'schedules';
       if (p === 'registrations') return 'registrations';
@@ -2835,7 +2837,8 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
     { id: 'registrations' as const, shortLabel: 'Pendaftar', label: '3. Data Pendaftar', icon: Users, count: registrations.length, extra: unselectedStudentAccounts.length },
     { id: 'keuangan' as const, shortLabel: 'Keuangan', label: '4. Laporan Keuangan', icon: Receipt, count: null as number | null, extra: 0 },
     { id: 'materi' as const, shortLabel: 'Materi & Kuis', label: '5. Video, Materi & Latihan', icon: Video, count: null as number | null, extra: 0 },
-    { id: 'cpanel-sql' as const, shortLabel: 'SQL & cPanel', label: '6. Database SQL & ZIP cPanel', icon: Database, count: null as number | null, extra: 0 }
+    { id: 'kalender' as const, shortLabel: 'Kalender', label: '6. Kalender Pendidikan', icon: Calendar, count: null as number | null, extra: 0 },
+    { id: 'cpanel-sql' as const, shortLabel: 'SQL & cPanel', label: '7. Database SQL & ZIP cPanel', icon: Database, count: null as number | null, extra: 0 }
   ];
 
   const handleSelectNavTab = (tabId: typeof activeTab) => {
@@ -7223,6 +7226,13 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                     </div>
                   </div>
                 </div>
+              )}
+              {activeTab === 'kalender' && isSuperAdmin && (
+                <SuperAdminCalendarEditor
+                  programs={programs}
+                  schedules={schedules}
+                  onNotify={(text) => setStatusMessage({ type: 'success', text })}
+                />
               )}
               {activeTab === 'materi' && isSuperAdmin && (
                 <div className="space-y-6">

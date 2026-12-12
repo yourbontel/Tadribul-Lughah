@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { BrandLogo } from './components/BrandLogo';
 import { ThemeToggle } from './components/ThemeToggle';
 import { StudentAppShell } from './components/StudentAppShell';
+import { AcademicCalendarView } from './components/AcademicCalendarView';
 import {
   PROGRAM_TRACKS,
   CLASS_SCHEDULES,
@@ -110,17 +111,18 @@ import {
   RotateCcw,
   Headphones,
   ClipboardCheck,
-  BookText
+  BookText,
+  CalendarDays
 } from 'lucide-react';
 
-type PortalTab = 'dashboard' | 'absensi' | 'modul' | 'pembayaran' | 'akun';
+type PortalTab = 'dashboard' | 'kalender' | 'absensi' | 'modul' | 'pembayaran' | 'akun';
 
 export default function StudentPortalApp() {
   const [activeTab, setActiveTab] = useState<PortalTab>(() => {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
       const tabParam = params.get('tab');
-      if (tabParam === 'absensi' || tabParam === 'modul' || tabParam === 'pembayaran' || tabParam === 'akun') {
+      if (tabParam === 'kalender' || tabParam === 'absensi' || tabParam === 'modul' || tabParam === 'pembayaran' || tabParam === 'akun') {
         return tabParam;
       }
     }
@@ -1926,6 +1928,7 @@ export default function StudentPortalApp() {
           </p>
           {[
             { id: 'dashboard' as PortalTab, label: 'Kelas Malam & Zoom', icon: Video, badge: null as string | null, accentBadge: false },
+            { id: 'kalender' as PortalTab, label: 'Kalender Pendidikan', icon: CalendarDays, badge: null as string | null, accentBadge: false },
             { id: 'absensi' as PortalTab, label: 'Absensi Online', icon: CalendarCheck, badge: `${attendedCount}/${totalMeetingsCount}`, accentBadge: false },
             { id: 'modul' as PortalTab, label: 'Progres Modul', icon: BookOpen, badge: `${completedModulesForProgram}/${totalModulesForProgram}`, accentBadge: false },
             { id: 'pembayaran' as PortalTab, label: 'Biaya & Cicilan', icon: CreditCard, badge: !isTuitionFullyPaid ? `${remainingInstallmentsCount}x` : null, accentBadge: true },
@@ -1981,6 +1984,7 @@ export default function StudentPortalApp() {
         <div className="max-w-[1200px] mx-auto flex items-center gap-6 min-w-max">
           {[
             { id: 'dashboard' as PortalTab, label: 'Kelas Malam & Zoom', meta: null as string | null },
+            { id: 'kalender' as PortalTab, label: 'Kalender Pendidikan', meta: null as string | null },
             { id: 'absensi' as PortalTab, label: 'Absensi', meta: `${attendedCount}/${totalMeetingsCount}` },
             { id: 'modul' as PortalTab, label: 'Modul', meta: `${completedModulesForProgram}/${totalModulesForProgram}` },
             { id: 'pembayaran' as PortalTab, label: 'Biaya & Cicilan', meta: !isTuitionFullyPaid ? `${remainingInstallmentsCount}x` : 'Lunas' },
@@ -2071,6 +2075,17 @@ export default function StudentPortalApp() {
       <div className="max-w-[1200px] w-full mx-auto px-4 lg:px-10 py-6 sm:py-8">
         <div className="min-w-0 w-full">
           <div className="space-y-8">
+
+          {/* =====================================================================
+              TAB KALENDER PENDIDIKAN PESERTA (LEVEL 1–4)
+             ===================================================================== */}
+          {activeTab === 'kalender' && (
+            <AcademicCalendarView
+              programs={programs}
+              schedules={schedules}
+              enrolledProgramId={enrolledProgram.id}
+            />
+          )}
 
           {/* =====================================================================
               TAB 1: DASHBOARD KELAS MALAM & RUANG ZOOM
