@@ -23,6 +23,7 @@ export default defineConfig(() => {
           latihan: path.resolve(__dirname, 'latihan.html'),
           ujian: path.resolve(__dirname, 'ujian.html'),
           mutolaah: path.resolve(__dirname, 'mutolaah.html'),
+          tadribat: path.resolve(__dirname, 'tadribat.html'),
         },
       },
     },

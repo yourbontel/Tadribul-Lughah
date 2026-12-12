@@ -2642,7 +2642,7 @@ export default function StudentPortalApp() {
                       </a>
                       <a
                         href={`./mutolaah.html?program=${encodeURIComponent(enrolledProgram.id)}`}
-                        className="pt-3 flex items-center justify-between gap-2 text-xs font-semibold text-[var(--color-primary)] hover:text-[var(--color-accent)] transition-colors"
+                        className="py-3 flex items-center justify-between gap-2 text-xs font-semibold text-[var(--color-primary)] hover:text-[var(--color-accent)] transition-colors"
                       >
                         <span className="inline-flex items-center gap-2.5">
                           <BookText className="w-4 h-4 text-[var(--color-accent)] shrink-0" />
@@ -2650,6 +2650,18 @@ export default function StudentPortalApp() {
                         </span>
                         <ArrowRight className="w-3.5 h-3.5 text-[var(--color-muted)] shrink-0" />
                       </a>
+                      {enrolledProgram.id === 'tl-level-1' && (
+                        <a
+                          href="./tadribat.html"
+                          className="pt-3 flex items-center justify-between gap-2 text-xs font-semibold text-[var(--color-primary)] hover:text-[var(--color-accent)] transition-colors"
+                        >
+                          <span className="inline-flex items-center gap-2.5">
+                            <BookOpen className="w-4 h-4 text-[var(--color-accent)] shrink-0" />
+                            <span>Buku Tadribat Mukhtarat (Level 1)</span>
+                          </span>
+                          <ArrowRight className="w-3.5 h-3.5 text-[var(--color-muted)] shrink-0" />
+                        </a>
+                      )}
                     </nav>
                   </section>
                 </div>

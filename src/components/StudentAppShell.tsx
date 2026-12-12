@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   ArrowUpRight,
+  BookMarked,
   BookOpen,
   BookText,
   ChevronsLeft,
@@ -15,7 +16,7 @@ import {
 import { BrandLogo } from './BrandLogo';
 import { ThemeToggle } from './ThemeToggle';
 
-export type StudentNavKey = 'portal' | 'materi' | 'ujian' | 'mutolaah';
+export type StudentNavKey = 'portal' | 'materi' | 'ujian' | 'mutolaah' | 'tadribat';
 
 interface StudentAppShellProps {
   activePage: StudentNavKey;
@@ -64,6 +65,13 @@ const PRIMARY_NAV: Array<{
     shortLabel: 'Mutholaah',
     href: './mutolaah.html',
     icon: BookText
+  },
+  {
+    key: 'tadribat',
+    label: 'Buku Tadribat Lv 1',
+    shortLabel: 'Tadribat',
+    href: './tadribat.html',
+    icon: BookMarked
   }
 ];
 
@@ -276,7 +284,7 @@ export const StudentAppShell: React.FC<StudentAppShellProps> = ({
       {/* Mobile Bottom 4-Tab Architectural Bar */}
       <nav
         aria-label="Navigasi Cepat Mobile"
-        className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[var(--color-card)] border-t border-[var(--color-strong)] shadow-[0_-4px_16px_rgba(15,23,42,0.08)] grid grid-cols-4"
+        className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[var(--color-card)] border-t border-[var(--color-strong)] shadow-[0_-4px_16px_rgba(15,23,42,0.08)] grid grid-cols-5"
         style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
       >
         {PRIMARY_NAV.map((item) => {
