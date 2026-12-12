@@ -10,7 +10,9 @@ import {
   HelpCircle,
   Languages,
   Loader2,
+  Lock,
   RotateCcw,
+  ShieldAlert,
   Shuffle,
   X
 } from 'lucide-react';
@@ -19,8 +21,56 @@ import {
   MUTHOLAAH_SEASONS,
   MutholaahItem
 } from './data/mutolaahLevel1';
-import { getActiveStudentSession } from './utils/studentAccountStore';
+import {
+  getActiveStudentSession,
+  getStudentAccounts,
+  getStudentRegistrations,
+  syncRegistrationsFromServer
+} from './utils/studentAccountStore';
 import { StudentAppShell } from './components/StudentAppShell';
+
+type MutholaahLevelId = 'tl-level-1' | 'tl-level-2' | 'tl-level-3' | 'tl-level-4';
+
+const VALID_MUTHOLAAH_LEVELS: MutholaahLevelId[] = [
+  'tl-level-1',
+  'tl-level-2',
+  'tl-level-3',
+  'tl-level-4'
+];
+
+const MUTHOLAAH_LEVEL_META: Record<
+  MutholaahLevelId,
+  { levelNumber: number; title: string; subtitle: string; hasContent: boolean }
+> = {
+  'tl-level-1': {
+    levelNumber: 1,
+    title: "Muthola'ah Level 1",
+    subtitle: 'Tadribat Mukhtarat Durus al-Lughah · Nahwu Dasar',
+    hasContent: true
+  },
+  'tl-level-2': {
+    levelNumber: 2,
+    title: "Muthola'ah Level 2",
+    subtitle: 'Latihan Bacaan Arab · Nahwu Menengah',
+    hasContent: false
+  },
+  'tl-level-3': {
+    levelNumber: 3,
+    title: "Muthola'ah Level 3",
+    subtitle: 'Latihan Bacaan Kitab · Nahwu Lanjutan',
+    hasContent: false
+  },
+  'tl-level-4': {
+    levelNumber: 4,
+    title: "Muthola'ah Level 4",
+    subtitle: 'Latihan Bacaan Teks · Ilmu Shorof',
+    hasContent: false
+  }
+};
+
+function isValidMutholaahLevel(id: string | null | undefined): id is MutholaahLevelId {
+  return Boolean(id && VALID_MUTHOLAAH_LEVELS.includes(id as MutholaahLevelId));
+}
 
 const STORAGE_COMPLETED_KEY = 'tl_mutolaah_lv1_completed_v1';
 const STORAGE_STATE_KEY = 'tl_mutolaah_lv1_state_v1';
@@ -105,6 +155,106 @@ function seededRandom(seedStr: string): () => number {
 }
 
 export function MutholaahApp() {
+  const [authChecking, setAuthChecking] = useState<boolean>(true);
+  const [isSuperAdminSession, setIsSuperAdminSession] = useState<boolean>(false);
+  const [enrolledLevels, setEnrolledLevels] = useState<MutholaahLevelId[]>([]);
+  const [selectedLevelId, setSelectedLevelId] = useState<MutholaahLevelId>(() => {
+    const params = new URLSearchParams(window.location.search);
+    const paramLevel = params.get('program');
+    return isValidMutholaahLevel(paramLevel) ? paramLevel : 'tl-level-1';
+  });
+  const [requestedExplicitLevel, setRequestedExplicitLevel] = useState<boolean>(() => {
+    const params = new URLSearchParams(window.location.search);
+    return isValidMutholaahLevel(params.get('program'));
+  });
+
+  useEffect(() => {
+    let isMounted = true;
+    const verifyAccess = async () => {
+      const rawStudent = sessionStorage.getItem('tl_student_verified_session_v1');
+      const superSession =
+        sessionStorage.getItem('tl_superadmin_verified_session_v1') ||
+        sessionStorage.getItem('tl_superadmin_authenticated_session_v1') ||
+        sessionStorage.getItem('tl_superadmin_session_mazhar');
+
+      if (!rawStudent && !superSession) {
+        window.location.replace('./login.html?role=pelajar');
+        return;
+      }
+
+      if (superSession && !rawStudent) {
+        if (isMounted) {
+          setIsSuperAdminSession(true);
+          setEnrolledLevels(VALID_MUTHOLAAH_LEVELS);
+          setAuthChecking(false);
+        }
+        return;
+      }
+
+      try {
+        const parsed = rawStudent ? JSON.parse(rawStudent) : null;
+        const currentEmail: string = parsed?.email || '';
+        const currentReg: string = parsed?.registrationNumber || '';
+        const userIdent = currentEmail || currentReg;
+
+        await syncRegistrationsFromServer().catch(() => {});
+
+        const accounts = getStudentAccounts();
+        const matchAccount = accounts.find(
+          (a) =>
+            (currentEmail && a.email.toLowerCase() === currentEmail.toLowerCase()) ||
+            (currentReg && a.registrationNumber.toUpperCase() === currentReg.toUpperCase())
+        );
+
+        const userRegs = userIdent ? getStudentRegistrations(userIdent, []) : [];
+        const fromRegs = userRegs
+          .map((r) => r.selectedProgramId)
+          .filter((id): id is MutholaahLevelId => isValidMutholaahLevel(id));
+        const fromAcc = (matchAccount?.enrolledProgramIds || []).filter(
+          (id): id is MutholaahLevelId => isValidMutholaahLevel(id)
+        );
+        const combined = Array.from(new Set<MutholaahLevelId>([...fromRegs, ...fromAcc]));
+        const allowedLevels: MutholaahLevelId[] =
+          combined.length > 0 ? combined : ['tl-level-1'];
+
+        if (isMounted) {
+          setIsSuperAdminSession(Boolean(superSession));
+          setEnrolledLevels(superSession ? VALID_MUTHOLAAH_LEVELS : allowedLevels);
+          // Jika URL tidak menyebut ?program= spesifik, langsung buka level milik peserta
+          if (!requestedExplicitLevel) {
+            setSelectedLevelId(allowedLevels[0]);
+          }
+          setAuthChecking(false);
+        }
+      } catch {
+        if (isMounted) {
+          window.location.replace('./login.html?role=pelajar');
+        }
+      }
+    };
+
+    verifyAccess();
+    return () => {
+      isMounted = false;
+    };
+  }, [requestedExplicitLevel]);
+
+  const isAuthorizedForSelectedLevel =
+    isSuperAdminSession || enrolledLevels.includes(selectedLevelId);
+  const activeLevelMeta = MUTHOLAAH_LEVEL_META[selectedLevelId];
+
+  const handleSelectAuthorizedLevel = (levelId: MutholaahLevelId) => {
+    setSelectedLevelId(levelId);
+    setRequestedExplicitLevel(true);
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set('program', levelId);
+      window.history.replaceState({}, '', url.toString());
+    } catch {
+      // ignore history errors
+    }
+  };
+
   const [activeSeason, setActiveSeason] = useState<1 | 2>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_STATE_KEY);
@@ -229,6 +379,7 @@ export function MutholaahApp() {
   );
 
   useEffect(() => {
+    if (authChecking || !isAuthorizedForSelectedLevel) return;
     let cancelled = false;
     async function loadFromDatabase() {
       setDbSyncStatus('loading');
@@ -258,7 +409,7 @@ export function MutholaahApp() {
     return () => {
       cancelled = true;
     };
-  }, [progressOwnerKey, syncCompletedToDatabase]);
+  }, [authChecking, isAuthorizedForSelectedLevel, progressOwnerKey, syncCompletedToDatabase]);
 
   useEffect(() => {
     try {
@@ -422,13 +573,195 @@ export function MutholaahApp() {
       ? 'Lokal'
       : 'DB';
 
+  // 1. Verifikasi sesi pelajar sebelum menampilkan konten apa pun
+  if (authChecking) {
+    return (
+      <div className="min-h-screen bg-[var(--color-canvas)] flex items-center justify-center p-6">
+        <div className="bg-[var(--color-card)] border border-[var(--color-rule)] p-6 sm:p-8 max-w-sm w-full text-center space-y-3">
+          <Loader2 className="w-6 h-6 animate-spin mx-auto text-[var(--color-accent)]" />
+          <p className="text-sm font-bold text-[var(--color-primary)]">
+            Memverifikasi Akses Pelajar...
+          </p>
+          <p className="text-xs text-[var(--color-muted)]">
+            Ruang Muthola&apos;ah hanya dapat diakses oleh peserta terdaftar sesuai level kelas.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  // 2. Blokir akses bila peserta membuka level Muthola'ah di luar kelas yang diikuti
+  if (!isAuthorizedForSelectedLevel) {
+    const fallbackLevel = enrolledLevels[0] || 'tl-level-1';
+    const fallbackMeta = MUTHOLAAH_LEVEL_META[fallbackLevel];
+    return (
+      <StudentAppShell
+        activePage="mutolaah"
+        pageTitle="Akses Muthola'ah Terbatas"
+        pageSubtitle="Halaman ini khusus untuk peserta terdaftar pada level terkait"
+      >
+        <div className="max-w-2xl mx-auto px-4 sm:px-8 py-12">
+          <div className="bg-[var(--color-card)] border border-[var(--color-rule)] border-t-[3px] border-t-[var(--color-danger)] p-6 sm:p-8 space-y-5">
+            <div className="flex items-start gap-4">
+              <div className="w-11 h-11 shrink-0 bg-[var(--color-danger-soft)] text-[var(--color-danger)] flex items-center justify-center border border-[var(--color-danger)]/20">
+                <Lock className="w-5 h-5" />
+              </div>
+              <div className="space-y-1.5">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-danger)]">
+                  Akses Level Dibatasi
+                </p>
+                <h2 className="font-display text-xl font-bold text-[var(--color-primary)]">
+                  {activeLevelMeta.title} Khusus Peserta Level {activeLevelMeta.levelNumber}
+                </h2>
+                <p className="text-xs sm:text-sm text-[var(--color-secondary)] leading-relaxed">
+                  Akun Anda saat ini terdaftar di{' '}
+                  <strong className="text-[var(--color-primary)]">
+                    {enrolledLevels
+                      .map((lv) => `Level ${MUTHOLAAH_LEVEL_META[lv].levelNumber}`)
+                      .join(', ')}
+                  </strong>
+                  . Setiap halaman Muthola&apos;ah hanya terbuka bagi peserta yang mengikuti level
+                  tersebut.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-[var(--color-rule)]">
+              <button
+                type="button"
+                onClick={() => handleSelectAuthorizedLevel(fallbackLevel)}
+                className="atelier-btn-obsidian h-10 px-5 inline-flex items-center gap-2 text-xs font-bold cursor-pointer"
+              >
+                <BookOpen className="w-4 h-4" />
+                <span>Buka {fallbackMeta.title}</span>
+              </button>
+              <a
+                href="./pelajar.html"
+                className="h-10 px-4 inline-flex items-center gap-2 text-xs font-semibold border border-[var(--color-rule)] bg-[var(--color-card)] text-[var(--color-primary)] hover:border-[var(--color-strong)]"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                <span>Kembali ke Portal Pelajar</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </StudentAppShell>
+    );
+  }
+
+  // 3. Tampilan khusus bagi peserta Level 2 / Level 3 / Level 4 (saat teks Muthola'ah level tersebut belum diisi)
+  if (!activeLevelMeta.hasContent) {
+    return (
+      <StudentAppShell
+        activePage="mutolaah"
+        pageTitle={activeLevelMeta.title}
+        pageSubtitle={activeLevelMeta.subtitle}
+      >
+        <div className="max-w-3xl mx-auto px-4 sm:px-8 py-10 space-y-5">
+          {enrolledLevels.length > 1 && (
+            <div className="bg-[var(--color-card)] border border-[var(--color-rule)] p-3 flex flex-wrap items-center gap-2">
+              <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-muted)] px-1">
+                Level Anda:
+              </span>
+              {enrolledLevels.map((lv) => {
+                const meta = MUTHOLAAH_LEVEL_META[lv];
+                const isCurrent = lv === selectedLevelId;
+                return (
+                  <button
+                    key={lv}
+                    type="button"
+                    onClick={() => handleSelectAuthorizedLevel(lv)}
+                    className={`h-8 px-3 text-xs font-bold border transition-colors cursor-pointer ${
+                      isCurrent
+                        ? 'bg-[var(--color-obsidian)] text-[var(--color-on-obsidian)] border-[var(--color-obsidian)]'
+                        : 'bg-[var(--color-canvas)] text-[var(--color-secondary)] border-[var(--color-rule)] hover:text-[var(--color-primary)]'
+                    }`}
+                  >
+                    Level {meta.levelNumber}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          <div className="bg-[var(--color-card)] border border-[var(--color-rule)] border-t-[3px] border-t-[var(--color-accent)] p-6 sm:p-8 space-y-4">
+            <div className="flex items-start gap-4">
+              <div className="w-11 h-11 shrink-0 bg-[var(--color-accent-soft)] text-[var(--color-accent)] flex items-center justify-center border border-[var(--color-accent)]/30">
+                <ShieldAlert className="w-5 h-5" />
+              </div>
+              <div className="space-y-1.5">
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]">
+                  Khusus Peserta Level {activeLevelMeta.levelNumber}
+                </p>
+                <h2 className="font-display text-xl font-bold text-[var(--color-primary)]">
+                  Materi {activeLevelMeta.title} Sedang Disiapkan
+                </h2>
+                <p className="text-xs sm:text-sm text-[var(--color-secondary)] leading-relaxed">
+                  Akses Anda untuk{' '}
+                  <strong className="text-[var(--color-primary)]">{activeLevelMeta.title}</strong>{' '}
+                  sudah terverifikasi. Kumpulan teks bacaan Muthola&apos;ah khusus Level{' '}
+                  {activeLevelMeta.levelNumber} sedang disusun oleh tim pengajar dan akan otomatis
+                  tampil di halaman ini setelah dipublikasikan.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-[var(--color-rule)]">
+              <a
+                href={`./materi.html?program=${encodeURIComponent(selectedLevelId)}`}
+                className="atelier-btn-obsidian h-10 px-5 inline-flex items-center gap-2 text-xs font-bold"
+              >
+                <BookOpen className="w-4 h-4" />
+                <span>Buka Modul Materi Level {activeLevelMeta.levelNumber}</span>
+              </a>
+              <a
+                href="./pelajar.html"
+                className="h-10 px-4 inline-flex items-center gap-2 text-xs font-semibold border border-[var(--color-rule)] bg-[var(--color-card)] text-[var(--color-primary)] hover:border-[var(--color-strong)]"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                <span>Kembali ke Portal Pelajar</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </StudentAppShell>
+    );
+  }
+
   return (
     <StudentAppShell
       activePage="mutolaah"
-      pageTitle="Muthola'ah Level 1"
+      pageTitle={activeLevelMeta.title}
       pageSubtitle={`Tadribat Mukhtarat Durus al-Lughah · ${seasonMeta.title} (${seasonMeta.pages})`}
       sidebarExtra={
         <div className="space-y-3">
+          {enrolledLevels.length > 1 && (
+            <div className="space-y-1.5 pb-2 border-b border-[var(--color-rule)]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-muted)]">
+                Level Muthola&apos;ah
+              </p>
+              <div className="grid grid-cols-2 gap-1.5">
+                {enrolledLevels.map((lv) => {
+                  const meta = MUTHOLAAH_LEVEL_META[lv];
+                  const isCurrent = lv === selectedLevelId;
+                  return (
+                    <button
+                      key={lv}
+                      type="button"
+                      onClick={() => handleSelectAuthorizedLevel(lv)}
+                      className={`h-8 px-2 text-xs font-bold border transition-colors cursor-pointer ${
+                        isCurrent
+                          ? 'bg-[var(--color-obsidian)] text-[var(--color-on-obsidian)] border-[var(--color-obsidian)]'
+                          : 'bg-[var(--color-canvas)] text-[var(--color-secondary)] border-[var(--color-rule)] hover:text-[var(--color-primary)]'
+                      }`}
+                    >
+                      Level {meta.levelNumber}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
           <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-muted)]">
             Ringkasan Muthola'ah
           </p>

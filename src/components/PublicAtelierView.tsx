@@ -191,16 +191,6 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
               </a>
             );
           })}
-
-          <div className="pt-4 mt-4 border-t border-[var(--color-rule)] space-y-4">
-            <a
-              href="./mutolaah.html"
-              className="group flex items-center justify-between text-[14px] font-medium text-[var(--color-secondary)] hover:text-[var(--color-accent)] transition-colors pl-5"
-            >
-              <span>Ruang Muthola&apos;ah</span>
-              <ArrowUpRight className="w-3.5 h-3.5 opacity-60 group-hover:opacity-100" />
-            </a>
-          </div>
         </nav>
 
         {/* Bottom Pinned Schedule Stamp + Portal Pelajar CTA */}
@@ -284,13 +274,6 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
               </button>
             );
           })}
-          <a
-            href="./mutolaah.html"
-            className="py-2.5 text-[11px] font-semibold whitespace-nowrap text-[var(--color-accent)] inline-flex items-center gap-0.5 shrink-0"
-          >
-            <span>Muthola&apos;ah</span>
-            <ArrowUpRight className="w-3 h-3" />
-          </a>
         </div>
       </header>
 
@@ -341,13 +324,6 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                     </button>
                   );
                 })}
-                <a
-                  href="./mutolaah.html"
-                  className="flex items-center justify-between pl-5 pt-3 border-t border-[var(--color-rule)] text-sm font-semibold text-[var(--color-accent)]"
-                >
-                  <span>Ruang Muthola&apos;ah</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
               </nav>
             </div>
             <div className="space-y-3 pt-6 border-t border-[var(--color-rule)]">
@@ -648,15 +624,8 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                   {/* Direct Architectural Links */}
                   <div className="flex flex-wrap items-center gap-3">
                     <a
-                      href="./mutolaah.html"
-                      className="atelier-btn-obsidian h-[44px] px-6 inline-flex items-center gap-2.5 text-[13px] font-semibold"
-                    >
-                      <span>Buka Ruang Muthola&apos;ah</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </a>
-                    <a
                       href={isSuperAdmin ? './superadmin.html' : './login.html'}
-                      className="atelier-btn-outline h-[44px] px-6 inline-flex items-center gap-2 text-[13px] font-semibold"
+                      className="atelier-btn-obsidian h-[44px] px-6 inline-flex items-center gap-2 text-[13px] font-semibold"
                     >
                       <span>
                         {isSuperAdmin
@@ -1505,14 +1474,6 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                   </li>
                 ))}
                 <li className="pt-1">
-                  <a
-                    href="./mutolaah.html"
-                    className="font-semibold text-[var(--color-accent)] hover:underline"
-                  >
-                    Ruang Muthola&apos;ah ↗
-                  </a>
-                </li>
-                <li>
                   <a
                     href="./login.html"
                     className="font-semibold text-[var(--color-primary)] hover:text-[var(--color-accent)]"

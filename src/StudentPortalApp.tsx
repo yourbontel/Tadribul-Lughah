@@ -2641,7 +2641,7 @@ export default function StudentPortalApp() {
                         <ArrowRight className="w-3.5 h-3.5 text-[var(--color-muted)] shrink-0" />
                       </a>
                       <a
-                        href="./mutolaah.html"
+                        href={`./mutolaah.html?program=${encodeURIComponent(enrolledProgram.id)}`}
                         className="pt-3 flex items-center justify-between gap-2 text-xs font-semibold text-[var(--color-primary)] hover:text-[var(--color-accent)] transition-colors"
                       >
                         <span className="inline-flex items-center gap-2.5">
