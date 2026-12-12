@@ -1824,28 +1824,28 @@ export const TadribatBookApp: React.FC = () => {
         </div>
       </div>
 
-      {/* Floating Daftar Isi Button — Desktop (shown when TOC is hidden) */}
+      {/* Floating Daftar Isi Button — Desktop (left edge tab when TOC is hidden) */}
       {tocHiddenDesktop && (
         <button
           type="button"
           onClick={toggleTocDesktop}
           title="Tampilkan Daftar Isi Kitab"
           aria-label="Tampilkan Daftar Isi Kitab"
-          className="hidden lg:inline-flex items-center gap-2 fixed bottom-6 right-6 z-40 px-4 py-3 rounded-full bg-[var(--color-obsidian)] text-white text-xs font-bold border border-[var(--color-accent)]/60 shadow-[0_10px_28px_rgba(15,23,42,0.28)] hover:bg-[var(--color-accent)] hover:border-[var(--color-accent)] transition-all cursor-pointer print:hidden"
+          className="hidden lg:inline-flex items-center gap-2 fixed left-0 top-1/2 -translate-y-1/2 z-40 pl-3 pr-4 py-3 rounded-r-full bg-[var(--color-obsidian)] text-white text-xs font-bold border border-l-0 border-[var(--color-accent)]/60 shadow-[4px_8px_24px_rgba(15,23,42,0.28)] hover:bg-[var(--color-accent)] hover:border-[var(--color-accent)] hover:pl-4 transition-all cursor-pointer print:hidden"
         >
           <PanelLeftOpen className="w-4 h-4" />
           <span>Daftar Isi</span>
         </button>
       )}
 
-      {/* Floating Daftar Isi Button — Mobile */}
+      {/* Floating Daftar Isi Button — Mobile (left side) */}
       {!tocOpenMobile && (
         <button
           type="button"
           onClick={() => setTocOpenMobile(true)}
           title="Buka Daftar Isi Kitab"
           aria-label="Buka Daftar Isi Kitab"
-          className="lg:hidden inline-flex items-center gap-2 fixed bottom-20 right-4 z-40 px-4 py-2.5 rounded-full bg-[var(--color-obsidian)] text-white text-xs font-bold border border-[var(--color-accent)]/60 shadow-[0_10px_28px_rgba(15,23,42,0.28)] hover:bg-[var(--color-accent)] transition-all cursor-pointer print:hidden"
+          className="lg:hidden inline-flex items-center gap-2 fixed bottom-20 left-4 z-40 px-4 py-2.5 rounded-full bg-[var(--color-obsidian)] text-white text-xs font-bold border border-[var(--color-accent)]/60 shadow-[0_10px_28px_rgba(15,23,42,0.28)] hover:bg-[var(--color-accent)] transition-all cursor-pointer print:hidden"
         >
           <PanelLeftOpen className="w-4 h-4" />
           <span>Daftar Isi</span>
