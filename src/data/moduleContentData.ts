@@ -1897,6 +1897,168 @@ export const LEVEL_2_PEKAN_MAP: Record<number, WeeklyPekanData> = {
       { ar: 'عَلَى', id: 'Di atas', type: 'Huruf' },
       { ar: 'مِنْ', id: 'Dari', type: 'Huruf' }
     ]
+  },
+  2: {
+    pekanNumber: 2,
+    moduleIndex: 1,
+    title: 'Pekan 2: MATERI 2: Identifikasi Tarkib',
+    arabicTitle: 'تَحْدِيدُ التَّرْكِيب',
+    kitabReference: "Mukhtarot Qawa'id al-Lughah al-'Arabiyyah — Bagian 2: Kaidah-Kaidah Nahwu (hlm. 55)",
+    youtubeVideoId: 'MOtY5QZOmFU',
+    youtubeTitle: 'Video ke 2 Identifikasi Tarkib',
+    youtubeChannel: 'Tadribul Lughah',
+    targetOutcome:
+      "Mampu mengidentifikasi dan membedakan Tarkib Idhafah (Mudhaf–Mudhaf Ilaih), Syibhul Jumlah (Zharaf/Jar–Majrur), serta Tarkib Na'at Man'ut beserta kaidah dan kesesuaiannya.",
+    summary:
+      "Video lanjutan dari halaman 55 kitab Mukhtarot Qawa'id al-Lughah al-'Arabiyyah ini membahas Identifikasi Tarkib (susunan kata), berawal dari penjelasan ungkapan penulis tentang Zharaf dan Mudhaf Ilaih pada bab Syibhul Jumlah. Pembahasan menguraikan konsep Tarkib Idhafah (Mudhaf dan Mudhaf Ilaih), syarat Mudhaf serta hukum Mudhaf Ilaih (baik dari Isim zhahir maupun Dhamir), perbedaan antara susunan Idhafah biasa dengan Idhafah yang tergolong Syibhul Jumlah (ketika Mudhaf-nya berupa Zharaf), dua penyebab Isim menjadi majrur, hingga cara membedakan susunan Idhafah dengan Tarkib Na'at Man'ut beserta empat kesesuaiannya sebelum memasuki latihan di buku Tadribat.",
+    points: [
+      "Pengertian Tarkib Idhafah: penggabungan dua Isim yang terdiri atas Mudhaf (Isim pertama) dan Mudhaf Ilaih (Isim kedua) yang di antaranya bermakna kepemilikan",
+      "Ketentuan Idhafah: Mudhaf harus nakirah (tanpa alif lam) dan tidak boleh bertanwin, sedangkan Mudhaf Ilaih wajib berstatus majrur",
+      "Pembedaan Idhafah biasa (seperti كِتَابُ خَالِدٍ) dengan Syibhul Jumlah (seperti فَوْقَ الشَّجَرَةِ dan قَبْلَ الظُّهْرِ) yang Mudhaf-nya berupa Zharaf (keterangan tempat/waktu)",
+      "Dua penyebab suatu Isim berstatus majrur: didahului Huruf Jar (فِي المَنْزِلِ) atau berkedudukan sebagai Mudhaf Ilaih (فَوْقَ الشَّجَرَةِ)",
+      "Idhafah dengan Mudhaf Ilaih berupa Dhamir (seperti طَالِبُكَ): Dhamir tetap mabni namun menempati posisi majrur",
+      "Pengertian Tarkib Na'at Man'ut dan cara membedakannya dengan Idhafah melalui kata kedua yang berupa kata sifat (bermakna \"yang ...\")",
+      "Empat kesesuaian dalam Tarkib Na'at Man'ut: sama dalam jenis (mudzakkar/mu'annats), ma'rifah/nakirah, i'rab (marfu'/manshub/majrur), dan bilangan (mufrad/mutsanna/jamak)"
+    ],
+    rules: [
+      "Tarkib Idhafah (الإِضَافَةُ): Penggabungan dua Isim di mana Isim pertama disebut Mudhaf (wajib tanpa ال dan tanpa tanwin) dan Isim kedua disebut Mudhaf Ilaih (wajib majrur).",
+      "Idhafah vs Syibhul Jumlah: Tidak setiap susunan Mudhaf–Mudhaf Ilaih adalah Syibhul Jumlah; ia disebut Syibhul Jumlah hanya jika Mudhaf-nya berupa Zharaf (keterangan tempat/waktu, yang pada asalnya manshub).",
+      "Dua Penyebab Isim Majrur: Suatu Isim menjadi majrur karena salah satu dari dua sebab, yaitu didahului Huruf Jar atau berkedudukan sebagai Mudhaf Ilaih.",
+      "Mudhaf Ilaih Berupa Dhamir: Jika Mudhaf Ilaih berupa Dhamir (kata ganti) seperti pada طَالِبُكَ, bentuknya tetap mabni (tidak diubah menjadi kasrah) tetapi menempati posisi majrur.",
+      "Tarkib Na'at Man'ut (النَّعْتُ وَالمَنْعُوتُ): Susunan dua Isim di mana kata kedua adalah kata sifat (dapat diawali kata \"yang ...\") yang wajib selaras dengan Man'ut-nya dalam 4 hal: jenis, ma'rifah/nakirah, i'rab, dan bilangan."
+    ],
+    examples: [
+      {
+        ar: 'كِتَابُ خَالِدٍ',
+        tr: 'Buku milik Khalid',
+        breakdown: "Tarkib Idhafah (bukan Syibhul Jumlah) — gabungan الكِتَابُ + خَالِدٌ; كِتَابُ Mudhaf (tanpa ال dan tanpa tanwin), خَالِدٍ Mudhaf Ilaih majrur dengan kasrah. Bukan Syibhul Jumlah karena كِتَابُ bukan Zharaf."
+      },
+      {
+        ar: 'فَوْقَ الشَّجَرَةِ',
+        tr: 'Di atas pohon',
+        breakdown: "Idhafah sekaligus Syibhul Jumlah — فَوْقَ adalah Mudhaf berupa Zharaf tempat (manshub, tanpa ال dan tanwin) + الشَّجَرَةِ Mudhaf Ilaih majrur dengan kasrah."
+      },
+      {
+        ar: 'قَبْلَ الظُّهْرِ',
+        tr: 'Sebelum waktu Zhuhur',
+        breakdown: "Idhafah sekaligus Syibhul Jumlah — قَبْلَ adalah Mudhaf berupa Zharaf waktu (manshub) + الظُّهْرِ Mudhaf Ilaih majrur dengan kasrah."
+      },
+      {
+        ar: 'فِي المَنْزِلِ',
+        tr: 'Di dalam rumah',
+        breakdown: "Syibhul Jumlah (Jar + Majrur) — المَنْزِلِ majrur karena didahului Huruf Jar فِي (berbeda penyebabnya dengan Mudhaf Ilaih)."
+      },
+      {
+        ar: 'عَلَى المَكْتَبِ',
+        tr: 'Di atas meja',
+        breakdown: "Syibhul Jumlah (Jar + Majrur) — المَكْتَبِ majrur karena didahului Huruf Jar عَلَى."
+      },
+      {
+        ar: 'طَالِبُكَ',
+        tr: 'Muridmu',
+        breakdown: "Tarkib Idhafah dengan Dhamir — gabungan طَالِبٌ + أَنْتَ; طَالِبُ Mudhaf (tanpa tanwin) + كَ Mudhaf Ilaih berupa Dhamir mabni yang menempati posisi majrur (tidak dibaca thalibuki)."
+      },
+      {
+        ar: 'رَجُلٌ طَوِيلٌ',
+        tr: 'Seorang lelaki yang tinggi',
+        breakdown: "Tarkib Na'at Man'ut — bukan Idhafah (bukan رَجُلُ طَوِيلٍ) karena طَوِيلٌ adalah kata sifat; keduanya sama-sama nakirah, mudzakkar, mufrad, dan marfu'."
+      },
+      {
+        ar: 'رَجُلٍ طَوِيلٍ',
+        tr: 'Seorang lelaki yang tinggi (majrur)',
+        breakdown: "Tarkib Na'at Man'ut — kesesuaian i'rab ketika Man'ut majrur dengan kasratain, maka Na'at juga majrur dengan kasratain."
+      },
+      {
+        ar: 'الرَّجُلُ الطَّوِيلُ',
+        tr: 'Lelaki yang tinggi itu',
+        breakdown: "Tarkib Na'at Man'ut — kesesuaian ma'rifah (keduanya memakai ال), mudzakkar, mufrad, dan marfu'."
+      },
+      {
+        ar: 'رَجُلٌ جَمِيلٌ',
+        tr: 'Seorang lelaki yang tampan',
+        breakdown: "Tarkib Na'at Man'ut — رَجُلٌ sebagai Man'ut + جَمِيلٌ sebagai Na'at (kata sifat)."
+      },
+      {
+        ar: 'امْرَأَةٌ طَوِيلَةٌ',
+        tr: 'Seorang perempuan yang tinggi',
+        breakdown: "Tarkib Na'at Man'ut — kesesuaian jenis (sama-sama mu'annats), nakirah, mufrad, dan marfu'."
+      },
+      {
+        ar: 'رَجُلَانِ طَوِيلَانِ',
+        tr: 'Dua orang lelaki yang tinggi',
+        breakdown: "Tarkib Na'at Man'ut — kesesuaian bilangan (sama-sama mutsanna), mudzakkar, nakirah, dan marfu'."
+      }
+    ],
+    quizzes: [
+      {
+        id: 1,
+        question: 'Mengapa susunan "كِتَابُ خَالِدٍ" termasuk Tarkib Idhafah tetapi BUKAN Syibhul Jumlah?',
+        arabicPrompt: 'كِتَابُ خَالِدٍ',
+        options: [
+          'Karena Mudhaf-nya (كِتَابُ) bukan berupa Zharaf (keterangan tempat/waktu)',
+          'Karena خَالِدٍ tidak majrur dengan kasrah',
+          'Karena كِتَابُ menggunakan alif lam',
+          'Karena susunan tersebut adalah Tarkib Na\'at Man\'ut'
+        ],
+        correctIndex: 0,
+        explanation:
+          'Susunan Mudhaf–Mudhaf Ilaih hanya disebut Syibhul Jumlah apabila Mudhaf-nya berupa Zharaf (keterangan tempat atau waktu) seperti فَوْقَ الشَّجَرَةِ dan قَبْلَ الظُّهْرِ.'
+      },
+      {
+        id: 2,
+        question: 'Manakah dua penyebab utama suatu Isim berstatus majrur sebagaimana dijelaskan dalam video?',
+        options: [
+          'Didahului Huruf Jar atau berkedudukan sebagai Mudhaf Ilaih',
+          'Berada di awal kalimat atau menjadi Mudhaf',
+          'Berupa Fi\'il Madhi atau Fi\'il Amr',
+          'Bertanwin atau memakai alif lam'
+        ],
+        correctIndex: 0,
+        explanation:
+          'Suatu Isim menjadi majrur karena salah satu dari dua sebab: didahului Huruf Jar (seperti فِي المَنْزِلِ) atau berkedudukan sebagai Mudhaf Ilaih (seperti فَوْقَ الشَّجَرَةِ).'
+      },
+      {
+        id: 3,
+        question: 'Susunan "رَجُلٌ طَوِيلٌ" (seorang lelaki yang tinggi) termasuk tarkib apa dan mengapa?',
+        arabicPrompt: 'رَجُلٌ طَوِيلٌ',
+        options: [
+          "Tarkib Na'at Man'ut, karena kata keduanya (طَوِيلٌ) berupa kata sifat dan selaras dengan Man'ut-nya",
+          'Tarkib Idhafah, karena tersusun dari dua Isim yang sama-sama bertanwin',
+          'Syibhul Jumlah, karena menunjukkan keterangan tempat',
+          'Jumlah Fi\'liyyah, karena diawali kata kerja'
+        ],
+        correctIndex: 0,
+        explanation:
+          "Kata kedua طَوِيلٌ adalah kata sifat (dapat diberi kata 'yang': yang tinggi), sehingga susunan ini merupakan Na'at Man'ut yang selaras dalam jenis, ma'rifah/nakirah, i'rab, dan bilangan."
+      }
+    ],
+    vocabularies: [
+      { ar: 'التَّرْكِيبُ', id: 'Susunan kata / tarkib', type: 'Isim' },
+      { ar: 'الإِضَافَةُ', id: 'Penyandaran / gabungan dua isim', type: 'Isim' },
+      { ar: 'المُضَافُ', id: 'Kata pertama yang disandarkan', type: 'Isim' },
+      { ar: 'المُضَافُ إِلَيْهِ', id: 'Kata kedua tempat menyandarkan (majrur)', type: 'Isim' },
+      { ar: 'النَّعْتُ', id: 'Kata sifat', type: 'Isim' },
+      { ar: 'المَنْعُوتُ', id: 'Kata yang disifati', type: 'Isim' },
+      { ar: 'مَعْرِفَةٌ', id: 'Isim tertentu / definitif', type: 'Isim' },
+      { ar: 'نَكِرَةٌ', id: 'Isim umum / tidak tertentu', type: 'Isim' },
+      { ar: 'مَجْرُورٌ', id: "Berstatus i'rab jar", type: 'Isim' },
+      { ar: 'مَبْنِيٌّ', id: 'Tetap harakat akhirnya', type: 'Isim' },
+      { ar: 'كِتَابٌ', id: 'Buku / kitab', type: 'Isim' },
+      { ar: 'خَالِدٌ', id: 'Khalid (nama orang)', type: 'Isim' },
+      { ar: 'طَالِبٌ', id: 'Murid / siswa', type: 'Isim' },
+      { ar: 'أَنْتَ / ـكَ', id: 'Kamu (laki-laki) / -mu', type: 'Dhamir' },
+      { ar: 'رَجُلٌ', id: 'Laki-laki (tunggal)', type: 'Isim' },
+      { ar: 'رَجُلَانِ', id: 'Dua orang laki-laki', type: 'Isim' },
+      { ar: 'امْرَأَةٌ', id: 'Perempuan', type: 'Isim' },
+      { ar: 'طَوِيلٌ / طَوِيلَةٌ', id: 'Tinggi / panjang', type: 'Isim Sifat' },
+      { ar: 'جَمِيلٌ', id: 'Tampan / indah', type: 'Isim Sifat' },
+      { ar: 'فَوْقَ', id: 'Di atas (keterangan tempat)', type: 'Zharaf' },
+      { ar: 'قَبْلَ', id: 'Sebelum (keterangan waktu)', type: 'Zharaf' },
+      { ar: 'الشَّجَرَةُ', id: 'Pohon', type: 'Isim' },
+      { ar: 'الظُّهْرُ', id: 'Waktu Zhuhur', type: 'Isim' },
+      { ar: 'المَنْزِلُ', id: 'Rumah', type: 'Isim' },
+      { ar: 'المَكْتَبُ', id: 'Meja', type: 'Isim' }
+    ]
   }
 };
 
