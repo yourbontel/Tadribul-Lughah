@@ -48,15 +48,37 @@ function resolveOwnerKey(): string {
   return 'global';
 }
 
+function isCellPrompt(
+  section: TadribatBookSection,
+  cells: string[] | undefined,
+  ci: number,
+  isExample: boolean
+): boolean {
+  if (section.promptCols.includes(ci)) return true;
+  // Di Bab 3 Fasal 6 (Fi'il Jamid & Mutashorrif), beberapa fi'il jamid tidak punya bentuk Madhi
+  // sehingga soal aslinya berada pada kolom Fi'il Mudhori (1) atau Fi'il Amr (0).
+  if (
+    !isExample &&
+    section.id === 'bab3-fasal6' &&
+    ci <= 2 &&
+    (cells?.[ci] ?? '').trim().length > 0
+  ) {
+    return true;
+  }
+  return false;
+}
+
 function isRowFilledByStudent(
   section: TadribatBookSection,
   rowNo: number,
   sectionAnswers: Record<string, string> | undefined
 ): boolean {
   if (!sectionAnswers) return false;
+  const rowCells = section.rows[rowNo - 1];
+  const isExample = section.exampleNos.includes(rowNo);
   const editableCols = section.columns
     .map((_, ci) => ci)
-    .filter((ci) => !section.promptCols.includes(ci));
+    .filter((ci) => !isCellPrompt(section, rowCells, ci, isExample));
   return editableCols.some((ci) => {
     const val = sectionAnswers[`${rowNo}:${ci}`];
     return typeof val === 'string' && val.trim().length > 0;
@@ -1098,7 +1120,12 @@ export const TadribatBookApp: React.FC = () => {
                                 {/* Dynamic Columns */}
                                 {activeSection.columns.map((_, ci) => {
                                   const rawVal = cells[ci] ?? '';
-                                  const isPrompt = activeSection.promptCols.includes(ci);
+                                  const isPrompt = isCellPrompt(
+                                    activeSection,
+                                    cells,
+                                    ci,
+                                    isExample
+                                  );
                                   const isArabic = activeSection.arabicCols.includes(ci);
                                   const selectOptions =
                                     activeSection.selectCols?.[String(ci)];
@@ -1120,7 +1147,7 @@ export const TadribatBookApp: React.FC = () => {
                                             : 'font-medium text-[var(--color-primary)]'
                                         }`}
                                       >
-                                        {rawVal || (isExample ? '—' : '')}
+                                        {rawVal || '—'}
                                       </td>
                                     );
                                   }
