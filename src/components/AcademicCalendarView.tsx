@@ -204,6 +204,20 @@ export const AcademicCalendarView: React.FC<AcademicCalendarViewProps> = ({
     return formatIsoDate(now.getFullYear(), now.getMonth() + 1, now.getDate());
   }, []);
 
+  const categoryCounts = useMemo(() => {
+    const counts: Record<CalendarEventCategory, number> = {
+      kbm: 0,
+      ujian: 0,
+      libur: 0,
+      wisuda: 0,
+      pengumuman: 0
+    };
+    cohortEvents.forEach((ev) => {
+      counts[ev.category] = (counts[ev.category] || 0) + 1;
+    });
+    return counts;
+  }, [cohortEvents]);
+
   const handlePrevMonth = () => {
     if (viewMonth === 0) {
       setViewYear((y) => y - 1);
@@ -235,9 +249,9 @@ export const AcademicCalendarView: React.FC<AcademicCalendarViewProps> = ({
       {/* 1. Obsidian Academic Hero Banner — Khusus Level & Angkatan Peserta */}
       <section className="atelier-obsidian border-t-[3px] border-t-[#DFBE7D] p-5 sm:p-7">
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-center">
-          <div className="xl:col-span-5 space-y-2">
+          <div className="xl:col-span-6 space-y-2">
             <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#DFBE7D]">
-              <CalendarIcon className="w-3.5 h-3.5" />
+              <CalendarIcon className="w-3.5 h-3.5 shrink-0" />
               <span>
                 Kalender Akademik · Level {cohortInfo.levelNumber} · {cohortInfo.angkatan}
               </span>
@@ -248,7 +262,7 @@ export const AcademicCalendarView: React.FC<AcademicCalendarViewProps> = ({
             <p className="font-arabic text-base text-[#A7B7CC]" dir="rtl">
               التَّقْوِيمُ الأَكَادِيمِيُّ لِلدُّفْعَةِ وَالمُسْتَوَى
             </p>
-            <p className="text-xs text-[#A7B7CC] leading-relaxed pt-1">
+            <p className="text-xs text-[#A7B7CC] leading-relaxed pt-1 max-w-xl">
               Menampilkan jadwal KBM, ujian, libur akademik, dan agenda resmi khusus untuk kelas{' '}
               <strong className="text-white">
                 Level {cohortInfo.levelNumber} ({cohortInfo.angkatan})
@@ -257,17 +271,17 @@ export const AcademicCalendarView: React.FC<AcademicCalendarViewProps> = ({
             </p>
           </div>
 
-          {/* 4 KPI Cards Khusus Cohort Peserta */}
-          <div className="xl:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-3 items-stretch">
-            <div className="flex flex-col justify-between items-start text-left p-3.5 min-h-[104px] bg-[#263E5C] border border-[#DFBE7D]">
-              <span className="block text-[10px] font-bold uppercase tracking-[0.1em] text-[#DFBE7D] whitespace-nowrap">
+          {/* 4 KPI Cards dalam Grid 2x2 agar teks tampil utuh tanpa terpotong */}
+          <div className="xl:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3 items-stretch">
+            <div className="flex flex-col justify-between items-start text-left p-4 bg-[#263E5C] border border-[#DFBE7D]">
+              <span className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[#DFBE7D]">
                 Kelas Aktif
               </span>
               <div className="w-full mt-2">
-                <p className="text-[13px] font-bold text-white leading-snug truncate">
+                <p className="text-sm font-bold text-white leading-snug">
                   Level {cohortInfo.levelNumber} · {cohortInfo.angkatan}
                 </p>
-                <p className="text-[11px] text-[#A7B7CC] leading-snug mt-1 truncate">
+                <p className="text-xs text-[#C7D4E5] leading-snug mt-0.5">
                   {cohortInfo.categoryLabel.replace(/^Level\s*\d+\s*[·-]\s*/i, '') ||
                     cohortInfo.categoryLabel}
                 </p>
@@ -279,44 +293,40 @@ export const AcademicCalendarView: React.FC<AcademicCalendarViewProps> = ({
               onClick={() => {
                 if (cohortInfo.isoStart) handleJumpToIso(cohortInfo.isoStart);
               }}
-              className="flex flex-col justify-between items-start text-left p-3.5 min-h-[104px] w-full bg-[#17263B] border border-[#3B4D66] hover:border-[#DFBE7D]/70 transition-colors cursor-pointer"
+              className="flex flex-col justify-between items-start text-left p-4 w-full bg-[#17263B] border border-[#3B4D66] hover:border-[#DFBE7D]/80 transition-colors cursor-pointer"
             >
-              <span className="block text-[10px] font-bold uppercase tracking-[0.1em] text-[#DFBE7D] whitespace-nowrap">
+              <span className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[#DFBE7D]">
                 Tanggal Mulai
               </span>
               <div className="w-full mt-2">
-                <p className="text-[13px] font-bold text-white leading-snug truncate">
+                <p className="text-sm font-bold text-white leading-snug">
                   {cohortInfo.startDate}
                 </p>
-                <p className="text-[11px] text-[#A7B7CC] leading-snug mt-1 truncate">
-                  Klik untuk buka bulan
+                <p className="text-xs text-[#A7B7CC] leading-snug mt-0.5">
+                  Klik untuk lompat ke bulan mulai
                 </p>
               </div>
             </button>
 
-            <div className="flex flex-col justify-between items-start text-left p-3.5 min-h-[104px] bg-[#17263B] border border-[#3B4D66]">
-              <span className="block text-[10px] font-bold uppercase tracking-[0.1em] text-[#DFBE7D] whitespace-nowrap">
+            <div className="flex flex-col justify-between items-start text-left p-4 bg-[#17263B] border border-[#3B4D66]">
+              <span className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[#DFBE7D]">
                 Jadwal KBM
               </span>
               <div className="w-full mt-2">
-                <p className="text-[13px] font-bold text-white leading-snug truncate">
-                  {cohortInfo.days}
-                </p>
-                <p className="text-[11px] text-[#A7B7CC] leading-snug mt-1 truncate">
-                  {cohortInfo.timeWIB}
-                </p>
+                <p className="text-sm font-bold text-white leading-snug">{cohortInfo.days}</p>
+                <p className="text-xs text-[#A7B7CC] leading-snug mt-0.5">{cohortInfo.timeWIB}</p>
               </div>
             </div>
 
-            <div className="flex flex-col justify-between items-start text-left p-3.5 min-h-[104px] bg-[#17263B] border border-[#3B4D66]">
-              <span className="block text-[10px] font-bold uppercase tracking-[0.1em] text-[#DFBE7D] whitespace-nowrap">
+            <div className="flex flex-col justify-between items-start text-left p-4 bg-[#17263B] border border-[#3B4D66]">
+              <span className="block text-[10px] font-bold uppercase tracking-[0.12em] text-[#DFBE7D]">
                 Total Agenda
               </span>
               <div className="w-full mt-2">
-                <p className="text-[13px] font-bold text-white leading-snug tabular-nums truncate">
+                <p className="text-sm font-bold text-white leading-snug tabular-nums">
                   {cohortEvents.length} Agenda
                 </p>
-                <p className="text-[11px] text-[#A7B7CC] leading-snug mt-1 truncate">
+                <p className="text-xs text-[#A7B7CC] leading-snug mt-0.5">
                   Durasi {cohortInfo.durationWeeks} pekan
                 </p>
               </div>
@@ -328,12 +338,12 @@ export const AcademicCalendarView: React.FC<AcademicCalendarViewProps> = ({
       {/* 2. Cohort Lock Indicator + Legend Kategori & View Switch */}
       <div className="bg-[var(--color-card)] border border-[var(--color-rule)] p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         {/* Locked Cohort Badge */}
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[var(--color-obsidian)] text-[var(--color-on-obsidian)] border border-[var(--color-obsidian)] self-start">
+        <div className="inline-flex items-center gap-2 h-8 px-3 bg-[var(--color-obsidian)] text-[var(--color-on-obsidian)] border border-[var(--color-obsidian)] self-start">
           <Lock className="w-3.5 h-3.5 text-[#DFBE7D] shrink-0" />
           <span className="text-xs font-bold whitespace-nowrap">
             Level {cohortInfo.levelNumber} · {cohortInfo.angkatan}
           </span>
-          <span className="hidden sm:inline text-[10px] uppercase tracking-[0.1em] text-[#DFBE7D] border-l border-white/20 pl-2">
+          <span className="hidden sm:inline text-[10px] uppercase tracking-[0.1em] text-[#DFBE7D] border-l border-white/20 pl-2 whitespace-nowrap">
             Khusus Angkatan Anda
           </span>
         </div>
@@ -344,43 +354,45 @@ export const AcademicCalendarView: React.FC<AcademicCalendarViewProps> = ({
             <button
               type="button"
               onClick={() => setCategoryFilter('all')}
-              className={`px-2 py-1 text-[11px] font-semibold border cursor-pointer transition-colors ${
+              className={`h-8 px-2.5 text-xs font-semibold border cursor-pointer transition-colors ${
                 categoryFilter === 'all'
                   ? 'bg-[var(--color-accent-soft)] text-[var(--color-accent)] border-[var(--color-accent)]'
                   : 'bg-[var(--color-card)] text-[var(--color-secondary)] border-[var(--color-rule)] hover:text-[var(--color-primary)]'
               }`}
             >
-              Semua Agenda
+              Semua
             </button>
-            {(['kbm', 'ujian', 'libur', 'wisuda'] as CalendarEventCategory[]).map((cat) => {
-              const meta = CALENDAR_CATEGORY_META[cat];
-              const active = categoryFilter === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setCategoryFilter(active ? 'all' : cat)}
-                  className={`inline-flex items-center gap-1.5 px-2 py-1 text-[11px] font-semibold border cursor-pointer transition-colors ${
-                    active
-                      ? 'bg-[var(--color-accent-soft)] text-[var(--color-primary)] border-[var(--color-accent)]'
-                      : 'bg-[var(--color-card)] text-[var(--color-secondary)] border-[var(--color-rule)] hover:text-[var(--color-primary)]'
-                  }`}
-                >
-                  <span
-                    className="w-2 h-2 inline-block shrink-0"
-                    style={{ backgroundColor: meta.dotColor }}
-                  />
-                  <span>{meta.shortLabel}</span>
-                </button>
-              );
-            })}
+            {(['kbm', 'ujian', 'libur', 'wisuda', 'pengumuman'] as CalendarEventCategory[]).map(
+              (cat) => {
+                const meta = CALENDAR_CATEGORY_META[cat];
+                const active = categoryFilter === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => setCategoryFilter(active ? 'all' : cat)}
+                    className={`h-8 inline-flex items-center gap-1.5 px-2.5 text-xs font-semibold border cursor-pointer transition-colors ${
+                      active
+                        ? 'bg-[var(--color-accent-soft)] text-[var(--color-primary)] border-[var(--color-accent)]'
+                        : 'bg-[var(--color-card)] text-[var(--color-secondary)] border-[var(--color-rule)] hover:text-[var(--color-primary)]'
+                    }`}
+                  >
+                    <span
+                      className="w-2 h-2 inline-block shrink-0"
+                      style={{ backgroundColor: meta.dotColor }}
+                    />
+                    <span>{meta.shortLabel}</span>
+                  </button>
+                );
+              }
+            )}
           </div>
 
-          <div className="flex items-center gap-1 border-l border-[var(--color-rule)] pl-2">
+          <div className="flex items-center gap-1 sm:border-l sm:border-[var(--color-rule)] sm:pl-2">
             <button
               type="button"
               onClick={() => setViewMode('month')}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold border cursor-pointer ${
+              className={`h-8 inline-flex items-center gap-1.5 px-2.5 text-xs font-bold border cursor-pointer ${
                 viewMode === 'month'
                   ? 'bg-[var(--color-accent-soft)] text-[var(--color-accent)] border-[var(--color-accent)]'
                   : 'bg-[var(--color-card)] text-[var(--color-secondary)] border-[var(--color-rule)]'
@@ -392,7 +404,7 @@ export const AcademicCalendarView: React.FC<AcademicCalendarViewProps> = ({
             <button
               type="button"
               onClick={() => setViewMode('list')}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold border cursor-pointer ${
+              className={`h-8 inline-flex items-center gap-1.5 px-2.5 text-xs font-bold border cursor-pointer ${
                 viewMode === 'list'
                   ? 'bg-[var(--color-accent-soft)] text-[var(--color-accent)] border-[var(--color-accent)]'
                   : 'bg-[var(--color-card)] text-[var(--color-secondary)] border-[var(--color-rule)]'
@@ -405,7 +417,7 @@ export const AcademicCalendarView: React.FC<AcademicCalendarViewProps> = ({
               type="button"
               onClick={() => window.print()}
               title="Cetak atau simpan PDF kalender"
-              className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold border border-[var(--color-rule)] bg-[var(--color-card)] text-[var(--color-secondary)] hover:text-[var(--color-primary)] hover:border-[var(--color-strong)] cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1 h-8 px-2.5 text-xs font-semibold border border-[var(--color-rule)] bg-[var(--color-card)] text-[var(--color-secondary)] hover:text-[var(--color-primary)] hover:border-[var(--color-strong)] cursor-pointer"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>Cetak</span>
@@ -431,11 +443,20 @@ export const AcademicCalendarView: React.FC<AcademicCalendarViewProps> = ({
                     {cohortInfo.angkatan}
                   </p>
                 </div>
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1.5 shrink-0">
+                  {cohortInfo.isoStart && (
+                    <button
+                      type="button"
+                      onClick={() => handleJumpToIso(cohortInfo.isoStart!)}
+                      className="hidden sm:inline-flex items-center h-8 px-2.5 text-xs font-semibold border border-[var(--color-rule)] bg-[var(--color-card)] text-[var(--color-accent)] hover:border-[var(--color-accent)] cursor-pointer"
+                    >
+                      Mulai Kelas
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => handleJumpToIso(todayIso)}
-                    className="px-2.5 py-1.5 text-xs font-semibold border border-[var(--color-rule)] bg-[var(--color-card)] text-[var(--color-primary)] hover:border-[var(--color-strong)] cursor-pointer"
+                    className="h-8 px-2.5 text-xs font-semibold border border-[var(--color-rule)] bg-[var(--color-card)] text-[var(--color-primary)] hover:border-[var(--color-strong)] cursor-pointer"
                   >
                     Hari Ini
                   </button>
@@ -472,8 +493,8 @@ export const AcademicCalendarView: React.FC<AcademicCalendarViewProps> = ({
                 ))}
               </div>
 
-              {/* Calendar Dates Grid */}
-              <div className="grid grid-cols-7">
+              {/* Calendar Dates Grid — gap-px agar garis 1px bersih tanpa border ganda */}
+              <div className="grid grid-cols-7 gap-px bg-[var(--color-elevated)]">
                 {calendarCells.map((cell, idx) => {
                   const isSelected = cell.iso === selectedIso;
                   const isToday = cell.iso === todayIso;
@@ -485,9 +506,9 @@ export const AcademicCalendarView: React.FC<AcademicCalendarViewProps> = ({
                       onClick={() => {
                         if (cell.iso) setSelectedIso(cell.iso);
                       }}
-                      className={`min-h-[82px] sm:min-h-[104px] p-1.5 sm:p-2 text-left align-top border-r border-b border-[var(--color-elevated)] flex flex-col justify-start gap-1 transition-colors ${
+                      className={`min-h-[68px] sm:min-h-[96px] p-1.5 sm:p-2 text-left align-top flex flex-col justify-start gap-1 transition-colors ${
                         !cell.iso
-                          ? 'bg-[var(--color-canvas)]/70 cursor-default'
+                          ? 'bg-[var(--color-canvas)] cursor-default'
                           : isSelected
                             ? 'bg-[var(--color-accent-soft)] ring-2 ring-inset ring-[var(--color-accent)] cursor-pointer'
                             : 'bg-[var(--color-card)] hover:bg-[var(--color-canvas)] cursor-pointer'
@@ -495,7 +516,7 @@ export const AcademicCalendarView: React.FC<AcademicCalendarViewProps> = ({
                     >
                       {cell.dayNumber !== null && (
                         <>
-                          <div className="flex items-center justify-between w-full">
+                          <div className="flex items-center justify-between w-full gap-1">
                             <span
                               className={`text-xs font-bold tabular-nums leading-none ${
                                 isSelected
@@ -508,31 +529,47 @@ export const AcademicCalendarView: React.FC<AcademicCalendarViewProps> = ({
                               {cell.dayNumber}
                             </span>
                             {isToday && (
-                              <span className="text-[9px] font-bold uppercase px-1 py-0.5 bg-[var(--color-obsidian)] text-[var(--color-on-obsidian)]">
+                              <span className="text-[9px] font-bold uppercase px-1 py-0.5 bg-[var(--color-obsidian)] text-[var(--color-on-obsidian)] leading-none">
                                 Kini
                               </span>
                             )}
                           </div>
 
-                          <div className="w-full space-y-1 mt-0.5">
-                            {cell.events.slice(0, 2).map((ev) => {
-                              const meta = CALENDAR_CATEGORY_META[ev.category];
-                              return (
-                                <div
-                                  key={`${cell.iso}-${ev.id}`}
-                                  className={`px-1.5 py-0.5 text-[10px] font-bold truncate ${meta.badgeBg} ${meta.badgeText}`}
-                                  title={ev.title}
-                                >
-                                  {ev.title}
-                                </div>
-                              );
-                            })}
-                            {cell.events.length > 2 && (
-                              <div className="text-[10px] font-bold text-[var(--color-muted)] px-1">
-                                +{cell.events.length - 2} lagi
+                          {/* Mobile: indikator dot warna bersih; Desktop/Tablet: pill judul */}
+                          {cell.events.length > 0 && (
+                            <>
+                              <div className="flex sm:hidden flex-wrap items-center gap-1 mt-1">
+                                {cell.events.slice(0, 4).map((ev) => (
+                                  <span
+                                    key={`${cell.iso}-${ev.id}-dot`}
+                                    className="w-2 h-2 inline-block"
+                                    style={{
+                                      backgroundColor: CALENDAR_CATEGORY_META[ev.category].dotColor
+                                    }}
+                                  />
+                                ))}
                               </div>
-                            )}
-                          </div>
+                              <div className="hidden sm:block w-full space-y-1 mt-0.5">
+                                {cell.events.slice(0, 2).map((ev) => {
+                                  const meta = CALENDAR_CATEGORY_META[ev.category];
+                                  return (
+                                    <div
+                                      key={`${cell.iso}-${ev.id}`}
+                                      className={`px-1.5 py-0.5 text-[10px] font-bold truncate ${meta.badgeBg} ${meta.badgeText}`}
+                                      title={ev.title}
+                                    >
+                                      {ev.title}
+                                    </div>
+                                  );
+                                })}
+                                {cell.events.length > 2 && (
+                                  <div className="text-[10px] font-bold text-[var(--color-muted)] px-1">
+                                    +{cell.events.length - 2} lagi
+                                  </div>
+                                )}
+                              </div>
+                            </>
+                          )}
                         </>
                       )}
                     </button>
@@ -717,7 +754,7 @@ export const AcademicCalendarView: React.FC<AcademicCalendarViewProps> = ({
                                 {meta.shortLabel}
                               </span>
                             </div>
-                            <p className="text-xs font-semibold text-[var(--color-primary)] truncate mt-0.5">
+                            <p className="text-xs font-semibold text-[var(--color-primary)] leading-snug line-clamp-2 mt-0.5">
                               {ev.title}
                             </p>
                           </div>
@@ -730,54 +767,55 @@ export const AcademicCalendarView: React.FC<AcademicCalendarViewProps> = ({
             </div>
           </div>
 
-          {/* Panel 2: Ringkasan Kelas & Angkatan Peserta */}
+          {/* Panel 2: Ringkasan Kategori & Legenda (Tanpa Mengulang Info Hero) */}
           <div className="bg-[var(--color-card)] border border-[var(--color-rule)]">
-            <div className="px-4 py-3 atelier-obsidian">
+            <div className="px-4 py-3 atelier-obsidian flex items-center justify-between gap-2">
               <h4 className="font-display text-xs font-bold uppercase tracking-[0.12em] text-white">
-                Informasi Kelas Anda
+                Ringkasan Kategori Agenda
               </h4>
+              <span className="text-[11px] font-bold text-[#DFBE7D] tabular-nums">
+                {cohortEvents.length} Total
+              </span>
             </div>
-            <div className="p-4 space-y-3">
-              <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <p className="text-xs font-bold text-[var(--color-primary)]">
-                    {cohortInfo.categoryLabel}
-                  </p>
-                  <p className="text-[11px] font-semibold text-[var(--color-accent)] mt-0.5">
-                    {cohortInfo.angkatan}
-                  </p>
-                </div>
-                {cohortInfo.isoStart && (
+            <div className="divide-y divide-[var(--color-elevated)]">
+              {(
+                ['kbm', 'ujian', 'libur', 'wisuda', 'pengumuman'] as CalendarEventCategory[]
+              ).map((cat) => {
+                const meta = CALENDAR_CATEGORY_META[cat];
+                const count = categoryCounts[cat];
+                const active = categoryFilter === cat;
+                return (
                   <button
+                    key={cat}
                     type="button"
-                    onClick={() => handleJumpToIso(cohortInfo.isoStart!)}
-                    className="shrink-0 text-[11px] font-bold text-[var(--color-accent)] hover:underline cursor-pointer"
+                    onClick={() => setCategoryFilter(active ? 'all' : cat)}
+                    className={`w-full px-4 py-2.5 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
+                      active
+                        ? 'bg-[var(--color-accent-soft)]'
+                        : 'hover:bg-[var(--color-canvas)]'
+                    }`}
                   >
-                    Buka Mulai
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span
+                        className="w-2.5 h-2.5 shrink-0 inline-block"
+                        style={{ backgroundColor: meta.dotColor }}
+                      />
+                      <span className="text-xs font-semibold text-[var(--color-primary)]">
+                        {meta.label}
+                      </span>
+                    </div>
+                    <span
+                      className={`text-xs font-bold tabular-nums px-2 py-0.5 ${
+                        count > 0
+                          ? `${meta.badgeBg} ${meta.badgeText}`
+                          : 'bg-[var(--color-elevated)] text-[var(--color-muted)]'
+                      }`}
+                    >
+                      {count}
+                    </span>
                   </button>
-                )}
-              </div>
-
-              <div className="divide-y divide-[var(--color-elevated)] border-t border-[var(--color-elevated)] text-xs">
-                <div className="py-2 flex items-center justify-between gap-2">
-                  <span className="text-[var(--color-muted)]">Mulai Belajar</span>
-                  <span className="font-bold text-[var(--color-primary)]">
-                    {cohortInfo.startDate}
-                  </span>
-                </div>
-                <div className="py-2 flex items-center justify-between gap-2">
-                  <span className="text-[var(--color-muted)]">Hari &amp; Jam</span>
-                  <span className="font-semibold text-[var(--color-primary)] text-right">
-                    {cohortInfo.days} · {cohortInfo.timeWIB}
-                  </span>
-                </div>
-                <div className="py-2 flex items-center justify-between gap-2">
-                  <span className="text-[var(--color-muted)]">Durasi Program</span>
-                  <span className="font-semibold text-[var(--color-primary)]">
-                    {cohortInfo.durationWeeks} Pekan
-                  </span>
-                </div>
-              </div>
+                );
+              })}
             </div>
           </div>
         </div>
