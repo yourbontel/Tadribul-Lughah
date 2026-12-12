@@ -1728,6 +1728,178 @@ export const LEVEL_1_PEKAN_MAP: Record<number, WeeklyPekanData> = {
   }
 };
 
+export const LEVEL_2_PEKAN_MAP: Record<number, WeeklyPekanData> = {
+  1: {
+    pekanNumber: 1,
+    moduleIndex: 0,
+    title: 'Pekan 1: MATERI 1: Muqaddimah (Jumlah dan Syibhul Jumlah)',
+    arabicTitle: 'مُقَدِّمَةٌ (الجُمْلَةُ وَشِبْهُ الجُمْلَة)',
+    kitabReference: "Mukhtarot Qawa'id al-Lughah al-'Arabiyyah — Bagian 2: Kaidah-Kaidah Nahwu (hlm. 55)",
+    youtubeVideoId: '-nK8Mp5lLKU',
+    youtubeTitle: 'VIDEO 1 Jumlah & Syibhul Jumlah',
+    youtubeChannel: 'Tadribul Lughah',
+    targetOutcome:
+      "Memahami fungsi kaidah Nahwu serta mampu membedakan secara tepat antara Jumlah Ismiyyah, Jumlah Fi'liyyah, dan Syibhul Jumlah.",
+    summary:
+      "Video pengantar Bagian Kedua (Kaidah-Kaidah Nahwu) dari kitab Mukhtarot halaman 55 karya Al-Ustadz Aunur Rofiq hafizhahullah ini membahas Muqaddimah tentang Jumlah dan Syibhul Jumlah sebelum memasuki rincian kaidah Nahwu. Materi diawali dengan fungsi kaidah Nahwu untuk mengetahui kedudukan kata, harakat akhir, dan i'rab serta perbedaannya dengan ilmu Shorof, dilanjutkan dengan definisi Kalam (Jumlah Mufidah), pembagian kalimat menjadi Jumlah Ismiyyah dan Jumlah Fi'liyyah, penjelasan Syibhul Jumlah (susunan zharaf + mudhaf ilaih dan jar + majrur yang mirip kalimat namun belum bermakna sempurna), serta contoh latihan identifikasi kategori susunan kata.",
+    points: [
+      "Fungsi kaidah Nahwu: mengetahui tugas/kedudukan kata dalam kalimat, harakat akhir, dan perubahan harakat akhir (i'rab)",
+      "Perbedaan fokus ilmu Nahwu (membahas kata setelah masuk dalam kalimat) dengan ilmu Shorof (membahas kata sebelum masuk dalam kalimat)",
+      "Pengertian Kalam / Jumlah Mufidah: susunan kata-kata (kalimah) yang bermakna sempurna sehingga pendengar paham ketika pembicara diam",
+      "Pembagian Jumlah menjadi dua: Jumlah Ismiyyah (diawali Isim / susunan Mubtada' dan Khabar) dan Jumlah Fi'liyyah (diawali Fi'il Madhi, Mudhari', atau Amr)",
+      "Konsep Syibhul Jumlah (mirip kalimat): tersusun dari Zharaf + Mudhaf Ilaih atau Jar + Majrur, bukan kalimat karena belum memberi makna sempurna",
+      "Latihan identifikasi kategori susunan kata (Jumlah Ismiyyah, Jumlah Fi'liyyah, atau Syibhul Jumlah) disertai latihan harakat, terjemah, dan kamus mufrodat"
+    ],
+    rules: [
+      "Fungsi Ilmu Nahwu & I'rab (الإِعْرَابُ): Ilmu Nahwu membahas kedudukan kata, harakat akhir, dan perubahan harakat akhir (seperti اللَّهُ – اللَّهَ – اللَّهِ) ketika kata sudah berada di dalam kalimat.",
+      "Kalam / Jumlah Mufidah (الكَلَامُ / الجُمْلَةُ المُفِيدَةُ): Susunan minimal dua kata yang memiliki makna sempurna (mufid), yakni ketika pembicara diam maka pendengar memahami maksudnya.",
+      "Jumlah Ismiyyah (الجُمْلَةُ الاسْمِيَّةُ): Kalimat sempurna yang tersusun dari Mubtada' dan Khabar, atau kalimat yang diawali oleh Isim.",
+      "Jumlah Fi'liyyah (الجُمْلَةُ الفِعْلِيَّةُ): Kalimat sempurna yang diawali oleh Fi'il, baik Fi'il Madhi, Fi'il Mudhari', maupun Fi'il Amr.",
+      "Syibhul Jumlah (شِبْهُ الجُمْلَةِ): Ungkapan yang mirip kalimat karena tersusun dari dua kata atau lebih—berupa Zharaf (keterangan tempat/waktu) + Mudhaf Ilaih atau Huruf Jar + Isim Majrur—tetapi bukan kalimat karena maknanya belum sempurna."
+    ],
+    examples: [
+      {
+        ar: 'نَحْنُ مُجَاهِدُونَ',
+        tr: 'Kami adalah orang-orang yang berjihad.',
+        breakdown: "Jumlah Ismiyyah — diawali Isim نَحْنُ (Mubtada') + مُجَاهِدُونَ (Khabar)."
+      },
+      {
+        ar: 'العِلْمُ نُورٌ',
+        tr: 'Ilmu itu cahaya.',
+        breakdown: "Jumlah Ismiyyah — diawali Isim العِلْمُ (Mubtada') + نُورٌ (Khabar)."
+      },
+      {
+        ar: 'مُحَمَّدٌ طَالِبٌ',
+        tr: 'Muhammad adalah seorang siswa.',
+        breakdown: "Jumlah Ismiyyah — diawali Isim مُحَمَّدٌ (Mubtada') + طَالِبٌ (Khabar)."
+      },
+      {
+        ar: 'يَكْتُبُ الطَّالِبُ الدَّرْسَ',
+        tr: 'Siswa itu sedang menulis pelajaran.',
+        breakdown: "Jumlah Fi'liyyah — diawali Fi'il Mudhari' يَكْتُبُ."
+      },
+      {
+        ar: 'حَضَرَ الرَّجُلُ',
+        tr: 'Laki-laki itu telah hadir.',
+        breakdown: "Jumlah Fi'liyyah — diawali Fi'il Madhi حَضَرَ."
+      },
+      {
+        ar: 'اُكْتُبِ الدَّرْسَ',
+        tr: 'Tulislah pelajaran!',
+        breakdown: "Jumlah Fi'liyyah — diawali Fi'il Amr اُكْتُبْ."
+      },
+      {
+        ar: 'فَوْقَ الشَّجَرَةِ',
+        tr: 'Di atas pohon',
+        breakdown: "Syibhul Jumlah — Zharaf tempat فَوْقَ + Mudhaf Ilaih الشَّجَرَةِ (belum kalimat sempurna)."
+      },
+      {
+        ar: 'قَبْلَ الظُّهْرِ',
+        tr: 'Sebelum waktu Zhuhur',
+        breakdown: "Syibhul Jumlah — Zharaf waktu قَبْلَ + Mudhaf Ilaih الظُّهْرِ."
+      },
+      {
+        ar: 'فِي المَنْزِلِ',
+        tr: 'Di dalam rumah',
+        breakdown: "Syibhul Jumlah — Huruf Jar فِي + Isim Majrur المَنْزِلِ."
+      },
+      {
+        ar: 'عَلَى المَكْتَبِ',
+        tr: 'Di atas meja',
+        breakdown: "Syibhul Jumlah — Huruf Jar عَلَى + Isim Majrur المَكْتَبِ."
+      },
+      {
+        ar: 'البِنْتُ صَغِيرَةٌ',
+        tr: 'Anak perempuan itu kecil.',
+        breakdown: "Contoh Latihan 1 (Jumlah Ismiyyah) — diawali Isim البِنْتُ."
+      },
+      {
+        ar: 'مِنَ القَرْيَةِ',
+        tr: 'Dari desa',
+        breakdown: "Contoh Latihan 2 (Syibhul Jumlah) — Huruf Jar مِنْ + Isim Majrur القَرْيَةِ."
+      },
+      {
+        ar: 'خَرَجَ المُدَرِّسُ مِنَ الفَصْلِ',
+        tr: 'Guru itu telah keluar dari kelas.',
+        breakdown: "Contoh Latihan 3 (Jumlah Fi'liyyah) — diawali Fi'il Madhi خَرَجَ."
+      }
+    ],
+    quizzes: [
+      {
+        id: 1,
+        question: 'Susunan "فَوْقَ الشَّجَرَةِ" (Di atas pohon) termasuk ke dalam kategori apa?',
+        arabicPrompt: 'فَوْقَ الشَّجَرَةِ',
+        options: [
+          'Syibhul Jumlah (Zharaf + Mudhaf Ilaih)',
+          'Jumlah Ismiyyah',
+          "Jumlah Fi'liyyah",
+          'Kalam Mufid sempurna'
+        ],
+        correctIndex: 0,
+        explanation:
+          'فَوْقَ adalah Zharaf (keterangan tempat) dan الشَّجَرَةِ adalah Mudhaf Ilaih. Karena belum memberikan makna sempurna saat pembicara diam, susunan ini disebut Syibhul Jumlah.'
+      },
+      {
+        id: 2,
+        question: 'Kalimat "خَرَجَ المُدَرِّسُ مِنَ الفَصْلِ" termasuk jenis jumlah apa?',
+        arabicPrompt: 'خَرَجَ المُدَرِّسُ مِنَ الفَصْلِ',
+        options: [
+          'Jumlah Ismiyyah',
+          "Jumlah Fi'liyyah",
+          'Syibhul Jumlah (Jar + Majrur)',
+          'Syibhul Jumlah (Zharaf + Mudhaf Ilaih)'
+        ],
+        correctIndex: 1,
+        explanation:
+          "Kalimat ini diawali oleh Fi'il Madhi خَرَجَ (telah keluar), sehingga termasuk Jumlah Fi'liyyah."
+      },
+      {
+        id: 3,
+        question: 'Apa perbedaan utama antara ilmu Nahwu dan ilmu Shorof sebagaimana dijelaskan dalam video?',
+        options: [
+          'Nahwu membahas kata setelah masuk dalam kalimat, sedangkan Shorof membahas kata sebelum masuk dalam kalimat',
+          'Nahwu hanya membahas huruf, sedangkan Shorof hanya membahas isim',
+          'Nahwu membahas arti kosakata di kamus, sedangkan Shorof membahas tanda baca',
+          'Tidak ada perbedaan antara keduanya'
+        ],
+        correctIndex: 0,
+        explanation:
+          "Ilmu Nahwu mempelajari kedudukan kata, harakat akhir, dan perubahan harakat akhir (i'rab) ketika kata sudah berada di dalam kalimat, sedangkan Shorof membahas bentuk kata sebelum masuk kalimat."
+      }
+    ],
+    vocabularies: [
+      { ar: 'الجُمْلَةُ', id: 'Kalimat', type: 'Isim' },
+      { ar: 'شِبْهُ الجُمْلَةِ', id: 'Mirip kalimat', type: 'Isim' },
+      { ar: 'الإِعْرَابُ', id: 'Perubahan harakat akhir kata', type: 'Isim' },
+      { ar: 'الظَّرْفُ', id: 'Kata keterangan tempat / waktu', type: 'Isim' },
+      { ar: 'العِلْمُ', id: 'Ilmu', type: 'Isim' },
+      { ar: 'نُورٌ', id: 'Cahaya', type: 'Isim' },
+      { ar: 'مُجَاهِدُونَ', id: 'Orang-orang yang berjihad', type: 'Isim' },
+      { ar: 'طَالِبٌ', id: 'Siswa / penuntut ilmu', type: 'Isim' },
+      { ar: 'الدَّرْسُ', id: 'Pelajaran', type: 'Isim' },
+      { ar: 'الرَّجُلُ', id: 'Laki-laki', type: 'Isim' },
+      { ar: 'الشَّجَرَةُ', id: 'Pohon', type: 'Isim' },
+      { ar: 'الظُّهْرُ', id: 'Waktu Zhuhur', type: 'Isim' },
+      { ar: 'المَنْزِلُ', id: 'Rumah', type: 'Isim' },
+      { ar: 'المَكْتَبُ', id: 'Meja', type: 'Isim' },
+      { ar: 'البِنْتُ', id: 'Anak perempuan', type: 'Isim' },
+      { ar: 'صَغِيرَةٌ', id: "Kecil (mu'annats)", type: 'Isim' },
+      { ar: 'القَرْيَةُ', id: 'Desa', type: 'Isim' },
+      { ar: 'المُدَرِّسُ', id: 'Guru / pengajar', type: 'Isim' },
+      { ar: 'الفَصْلُ', id: 'Kelas', type: 'Isim' },
+      { ar: 'يَكْتُبُ', id: 'Sedang menulis', type: "Fi'il" },
+      { ar: 'اُكْتُبْ', id: 'Tulislah!', type: "Fi'il" },
+      { ar: 'حَضَرَ', id: 'Telah hadir', type: "Fi'il" },
+      { ar: 'خَرَجَ', id: 'Telah keluar', type: "Fi'il" },
+      { ar: 'فَوْقَ', id: 'Di atas (keterangan tempat)', type: 'Zharaf' },
+      { ar: 'قَبْلَ', id: 'Sebelum (keterangan waktu)', type: 'Zharaf' },
+      { ar: 'فِي', id: 'Di dalam', type: 'Huruf' },
+      { ar: 'عَلَى', id: 'Di atas', type: 'Huruf' },
+      { ar: 'مِنْ', id: 'Dari', type: 'Huruf' }
+    ]
+  }
+};
+
 export const CUSTOM_MATERI_STORAGE_KEY = 'tadribul_lughah_custom_materi_v1';
 
 export function extractOptionalYouTubeId(input?: string): string {
@@ -2400,6 +2572,12 @@ export function getWeeklyPekanContent(
   }
 
   if (safeProgId === 'tl-level-2') {
+    if (LEVEL_2_PEKAN_MAP[safePekan]) {
+      return {
+        ...LEVEL_2_PEKAN_MAP[safePekan],
+        isUnlocked: unlocked
+      };
+    }
     const tableItem = LEVEL_2_MATERI_TABLE[safePekan - 1];
     if (tableItem) {
       return {
