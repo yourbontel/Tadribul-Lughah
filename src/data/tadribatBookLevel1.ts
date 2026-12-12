@@ -7,7 +7,7 @@ import rawBookData from './tadribatBookLevel1.json';
 export interface TadribatBookSection {
   id: string;
   bab: string;
-  group: 'bab1' | 'bab2' | 'bab3';
+  group: 'muqoddimah' | 'bab1' | 'bab2' | 'bab2-tawabi' | 'bab3';
   title: string;
   bookPages: string;
   intro: string;

@@ -25,6 +25,11 @@ import {
   TadribatBookSection
 } from './data/tadribatBookLevel1';
 import {
+  TADRIBAT_BOOK_LV2_META,
+  TADRIBAT_BOOK_LV2_SECTIONS,
+  TADRIBAT_LV2_TOTAL_EXERCISES
+} from './data/tadribatBookLevel2';
+import {
   getActiveStudentSession,
   getStudentAccounts,
   getStudentRegistrations,
@@ -32,14 +37,46 @@ import {
 } from './utils/studentAccountStore';
 import { StudentAppShell } from './components/StudentAppShell';
 
+type BookLevel = 'lv1' | 'lv2';
 type ViewKey = 'intro' | 'penutup' | string;
 type RowFilter = 'all' | 'pending' | 'filled' | 'example';
 type AnswersMap = Record<string, Record<string, string>>; // sectionId -> `${rowNo}:${colIdx}` -> value
 
 const STORAGE_ANSWERS_KEY = 'tl_tadribat_lv1_answers_v1';
-const STORAGE_VIEW_KEY = 'tl_tadribat_lv1_view_v1';
+const STORAGE_VIEW_KEY_PREFIX = 'tl_tadribat_view_v2';
 const STORAGE_TOC_HIDDEN_KEY = 'tl_tadribat_lv1_toc_hidden_v1';
 const TADRIBAT_API_URL = './api.php?entity=tadribat_progress';
+
+function getRequestedLevelFromUrl(): BookLevel | null {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const raw = (params.get('level') || params.get('program') || '').trim().toLowerCase();
+    if (raw === '2' || raw === 'lv2' || raw === 'tl-level-2') return 'lv2';
+    if (raw === '1' || raw === 'lv1' || raw === 'tl-level-1') return 'lv1';
+  } catch {
+    // ignore
+  }
+  return null;
+}
+
+function renderPromptText(text: string): React.ReactNode {
+  if (!text) return '—';
+  if (!text.includes('[[')) return text;
+  const parts = text.split(/(\[\[[^\]]+\]\])/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('[[') && part.endsWith(']]')) {
+      return (
+        <span
+          key={idx}
+          className="underline decoration-2 decoration-[var(--color-accent)] underline-offset-[7px] text-[var(--color-accent)]"
+        >
+          {part.slice(2, -2)}
+        </span>
+      );
+    }
+    return <React.Fragment key={idx}>{part}</React.Fragment>;
+  });
+}
 
 function resolveOwnerKey(): string {
   const session = getActiveStudentSession();
@@ -87,10 +124,13 @@ function isRowFilledByStudent(
 }
 
 export const TadribatBookApp: React.FC = () => {
-  // === STRICT LEVEL 1 ACCESS GUARD ===
+  // === STRICT LEVEL 1 & LEVEL 2 ACCESS GUARD ===
   const [authChecking, setAuthChecking] = useState(true);
   const [isSuperAdminSession, setIsSuperAdminSession] = useState(false);
-  const [hasLevel1Access, setHasLevel1Access] = useState(false);
+  const [accessibleLevels, setAccessibleLevels] = useState<BookLevel[]>([]);
+  const [activeLevel, setActiveLevel] = useState<BookLevel>(
+    () => getRequestedLevelFromUrl() || 'lv1'
+  );
   const [studentDisplayName, setStudentDisplayName] = useState('');
   const [studentRegNumber, setStudentRegNumber] = useState('');
   const [enrolledLevels, setEnrolledLevels] = useState<string[]>([]);
@@ -99,6 +139,7 @@ export const TadribatBookApp: React.FC = () => {
     let mounted = true;
     const verifyAccess = async () => {
       try {
+        const requestedLevel = getRequestedLevelFromUrl();
         const superAdminSession =
           sessionStorage.getItem('tl_superadmin_verified_session_v1') ||
           sessionStorage.getItem('tl_superadmin_authenticated_session_v1') ||
@@ -107,9 +148,10 @@ export const TadribatBookApp: React.FC = () => {
         if (superAdminSession) {
           if (mounted) {
             setIsSuperAdminSession(true);
-            setHasLevel1Access(true);
-            setStudentDisplayName('SuperAdmin (Pratinjau Level 1)');
-            setEnrolledLevels(['tl-level-1']);
+            setAccessibleLevels(['lv1', 'lv2']);
+            setActiveLevel(requestedLevel || 'lv1');
+            setStudentDisplayName('SuperAdmin (Pratinjau Kitab)');
+            setEnrolledLevels(['tl-level-1', 'tl-level-2']);
             setAuthChecking(false);
           }
           return;
@@ -151,6 +193,10 @@ export const TadribatBookApp: React.FC = () => {
         }
 
         const levelList = Array.from(levels);
+        const allowed: BookLevel[] = [];
+        if (levelList.includes('tl-level-1')) allowed.push('lv1');
+        if (levelList.includes('tl-level-2')) allowed.push('lv2');
+
         if (mounted) {
           setStudentDisplayName(
             studentSession.fullName ||
@@ -164,7 +210,12 @@ export const TadribatBookApp: React.FC = () => {
               ''
           );
           setEnrolledLevels(levelList);
-          setHasLevel1Access(levelList.includes('tl-level-1'));
+          setAccessibleLevels(allowed);
+          if (requestedLevel && allowed.includes(requestedLevel)) {
+            setActiveLevel(requestedLevel);
+          } else if (allowed.length > 0) {
+            setActiveLevel(allowed[0]);
+          }
           setAuthChecking(false);
         }
       } catch {
@@ -179,19 +230,122 @@ export const TadribatBookApp: React.FC = () => {
     };
   }, []);
 
+  const hasAnyBookAccess = accessibleLevels.length > 0 || isSuperAdminSession;
+
+  const activeBook = useMemo(() => {
+    if (activeLevel === 'lv2') {
+      return {
+        levelNum: 2 as const,
+        levelBadge: 'KHUSUS LV 2',
+        meta: TADRIBAT_BOOK_LV2_META,
+        sections: TADRIBAT_BOOK_LV2_SECTIONS,
+        totalExercises: TADRIBAT_LV2_TOTAL_EXERCISES,
+        defaultSectionId: 'lv2-muqoddimah',
+        lastSectionId: 'lv2-bab2-fasal3g-badal',
+        lastSectionLabel: 'Bab 2 · Fasal 3.G (Badal)',
+        penutupPage: 'Hal. 113',
+        introPagesLabel: 'HALAMAN 1 BUKU CETAK',
+        heroScopeLabel: '15 Lembar Latihan (Muqoddimah & Bab 1–2)',
+        tocGroups: [
+          {
+            key: 'muqoddimah',
+            label: 'Muqoddimah & Tarkib (2 Lembar)',
+            formatShort: (s: TadribatBookSection) => s.title
+          },
+          {
+            key: 'bab1',
+            label: "Bab 1 · I'rab (1 Lembar)",
+            formatShort: (s: TadribatBookSection) => `Bab 1: ${s.title}`
+          },
+          {
+            key: 'bab2',
+            label: "Bab 2 · Isim & Marfu'at (8 Lembar)",
+            formatShort: (s: TadribatBookSection) =>
+              s.bab.replace('BAB 2 · ', '') + ': ' + s.title
+          },
+          {
+            key: 'bab2-tawabi',
+            label: "Bab 2 · Tawabi' (4 Lembar)",
+            formatShort: (s: TadribatBookSection) =>
+              s.title.replace(/^Tawabi' · /i, '')
+          }
+        ]
+      };
+    }
+    return {
+      levelNum: 1 as const,
+      levelBadge: 'KHUSUS LV 1',
+      meta: TADRIBAT_BOOK_META,
+      sections: TADRIBAT_BOOK_SECTIONS,
+      totalExercises: TADRIBAT_TOTAL_EXERCISES,
+      defaultSectionId: 'bab1',
+      lastSectionId: 'bab3-fasal7',
+      lastSectionLabel: 'Bab 3 · Fasal 7',
+      penutupPage: 'Hal. 106',
+      introPagesLabel: 'HALAMAN 1–5 BUKU CETAK',
+      heroScopeLabel: '24 Lembar Latihan (Bab 1–3)',
+      tocGroups: [
+        {
+          key: 'bab1',
+          label: 'Bab 1 · Muqaddimah',
+          formatShort: (s: TadribatBookSection) => `Bab 1: ${s.title}`
+        },
+        {
+          key: 'bab2',
+          label: 'Bab 2 · Isim (11 Lembar)',
+          formatShort: (s: TadribatBookSection) =>
+            s.bab.replace('BAB 2 · ', '') +
+            ': ' +
+            s.title.replace(/^Isim Ditinjau dari /i, '')
+        },
+        {
+          key: 'bab3',
+          label: "Bab 3 · Fi'il (12 Lembar)",
+          formatShort: (s: TadribatBookSection) =>
+            s.bab.replace('BAB 3 · ', '') +
+            ': ' +
+            s.title.replace(/^Fi'il Ditinjau dari /i, '')
+        }
+      ]
+    };
+  }, [activeLevel]);
+
   // === BOOK NAVIGATION & INTERACTIVE STATE ===
   const ownerKey = useMemo(() => resolveOwnerKey(), [authChecking]);
   const storageKey = `${STORAGE_ANSWERS_KEY}:${ownerKey}`;
+  const viewStorageKey = `${STORAGE_VIEW_KEY_PREFIX}:${activeLevel}`;
 
   const [activeView, setActiveView] = useState<ViewKey>(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_VIEW_KEY);
+      const initLvl = getRequestedLevelFromUrl() || 'lv1';
+      const saved = localStorage.getItem(`${STORAGE_VIEW_KEY_PREFIX}:${initLvl}`);
       if (saved) return saved;
     } catch {
       // ignore
     }
-    return 'bab1';
+    return getRequestedLevelFromUrl() === 'lv2' ? 'lv2-muqoddimah' : 'bab1';
   });
+
+  // Ensure activeView belongs to activeLevel when level changes
+  useEffect(() => {
+    const validIds = new Set<string>([
+      'intro',
+      'penutup',
+      ...activeBook.sections.map((s) => s.id)
+    ]);
+    if (!validIds.has(activeView)) {
+      try {
+        const saved = localStorage.getItem(viewStorageKey);
+        if (saved && validIds.has(saved)) {
+          setActiveView(saved);
+          return;
+        }
+      } catch {
+        // ignore
+      }
+      setActiveView(activeBook.defaultSectionId);
+    }
+  }, [activeBook, activeView, viewStorageKey]);
 
   const [answers, setAnswers] = useState<AnswersMap>(() => {
     try {
@@ -238,17 +392,17 @@ export const TadribatBookApp: React.FC = () => {
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_VIEW_KEY, activeView);
+      localStorage.setItem(viewStorageKey, activeView);
     } catch {
       // ignore
     }
     setRowFilter('all');
     setSearchQuery('');
-  }, [activeView]);
+  }, [activeView, viewStorageKey]);
 
   // Load saved progress from cPanel API on mount
   useEffect(() => {
-    if (authChecking || !hasLevel1Access) return;
+    if (authChecking || !hasAnyBookAccess) return;
     let cancelled = false;
     const loadRemote = async () => {
       setSyncStatus('loading');
@@ -285,7 +439,7 @@ export const TadribatBookApp: React.FC = () => {
     return () => {
       cancelled = true;
     };
-  }, [authChecking, hasLevel1Access, ownerKey, storageKey]);
+  }, [authChecking, hasAnyBookAccess, ownerKey, storageKey]);
 
   const persistRemote = useCallback(
     async (nextAnswers: AnswersMap) => {
@@ -362,7 +516,7 @@ export const TadribatBookApp: React.FC = () => {
   // Progress calculations
   const sectionStats = useMemo(() => {
     const map: Record<string, { filled: number; total: number }> = {};
-    TADRIBAT_BOOK_SECTIONS.forEach((sec) => {
+    activeBook.sections.forEach((sec) => {
       const exSet = new Set(sec.exampleNos);
       const secAns = answers[sec.id];
       let total = 0;
@@ -376,7 +530,7 @@ export const TadribatBookApp: React.FC = () => {
       map[sec.id] = { filled, total };
     });
     return map;
-  }, [answers]);
+  }, [activeBook.sections, answers]);
 
   const totalFilled = useMemo(
     () =>
@@ -389,17 +543,17 @@ export const TadribatBookApp: React.FC = () => {
     [sectionStats]
   );
   const overallPercent =
-    TADRIBAT_TOTAL_EXERCISES > 0
-      ? Math.round((totalFilled / TADRIBAT_TOTAL_EXERCISES) * 100)
+    activeBook.totalExercises > 0
+      ? Math.round((totalFilled / activeBook.totalExercises) * 100)
       : 0;
 
   const activeSection = useMemo(
-    () => TADRIBAT_BOOK_SECTIONS.find((s) => s.id === activeView) || null,
-    [activeView]
+    () => activeBook.sections.find((s) => s.id === activeView) || null,
+    [activeBook.sections, activeView]
   );
   const activeSectionIndex = useMemo(
-    () => TADRIBAT_BOOK_SECTIONS.findIndex((s) => s.id === activeView),
-    [activeView]
+    () => activeBook.sections.findIndex((s) => s.id === activeView),
+    [activeBook.sections, activeView]
   );
 
   const filteredRows = useMemo(() => {
@@ -444,20 +598,20 @@ export const TadribatBookApp: React.FC = () => {
         <div className="flex flex-col items-center gap-3 text-center px-6">
           <Loader2 className="w-7 h-7 animate-spin text-[var(--color-accent)]" />
           <p className="text-sm font-semibold">
-            Memverifikasi akses peserta Level 1...
+            Memverifikasi akses kitab peserta...
           </p>
         </div>
       </div>
     );
   }
 
-  // === LEVEL 1 ACCESS DENIED SCREEN (FOR LEVEL 2 / 3 / 4 STUDENTS) ===
-  if (!hasLevel1Access && !isSuperAdminSession) {
+  // === ACCESS DENIED SCREEN (FOR LEVEL 3 / 4 STUDENTS) ===
+  if (!hasAnyBookAccess) {
     return (
       <StudentAppShell
         activePage="tadribat"
-        pageTitle="Buku Tadribat Mukhtarat — Level 1"
-        pageSubtitle="Akses Khusus Peserta Level 1"
+        pageTitle="Buku Tadribat Mukhtarat"
+        pageSubtitle="Akses Khusus Peserta Level 1 & Level 2"
         studentBadge={studentRegNumber || undefined}
         onLogout={handleLogout}
       >
@@ -465,17 +619,17 @@ export const TadribatBookApp: React.FC = () => {
           <div className="bg-[var(--color-card)] border border-[var(--color-rule)] border-t-[3px] border-t-[var(--color-danger)] p-7 sm:p-9 space-y-5">
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-[var(--color-danger-soft)] text-[var(--color-danger)] text-[11px] font-bold uppercase tracking-[0.12em]">
               <Lock className="w-3.5 h-3.5" />
-              <span>Akses Terbatas · Khusus Level 1</span>
+              <span>Akses Terbatas · Khusus Level 1 &amp; Level 2</span>
             </div>
             <div className="space-y-2">
               <h2 className="font-display text-xl sm:text-2xl font-bold text-[var(--color-primary)]">
-                Kitab Digital Ini Khusus Peserta Level 1
+                Kitab Digital Ini Khusus Peserta Level 1 &amp; Level 2
               </h2>
               <p className="text-sm text-[var(--color-secondary)] leading-relaxed">
                 Halo <strong>{studentDisplayName}</strong>, buku digital{' '}
-                <strong>{TADRIBAT_BOOK_META.title}</strong> hanya dapat dibuka
-                oleh peserta yang terdaftar pada program{' '}
-                <strong>Level 1 (Nahwu &amp; Shorof Dasar)</strong>.
+                <strong>Tadribat Mukhtarat Durus al-Lughah</strong> hanya dapat
+                dibuka oleh peserta yang terdaftar pada program{' '}
+                <strong>Level 1</strong> atau <strong>Level 2</strong>.
               </p>
               {enrolledLevels.length > 0 && (
                 <p className="text-xs text-[var(--color-muted)]">
@@ -510,10 +664,6 @@ export const TadribatBookApp: React.FC = () => {
     );
   }
 
-  const bab1Sections = TADRIBAT_BOOK_SECTIONS.filter((s) => s.group === 'bab1');
-  const bab2Sections = TADRIBAT_BOOK_SECTIONS.filter((s) => s.group === 'bab2');
-  const bab3Sections = TADRIBAT_BOOK_SECTIONS.filter((s) => s.group === 'bab3');
-
   const renderTocList = (onPick?: () => void) => (
     <div className="divide-y divide-[var(--color-rule)] text-xs">
       {/* Pendahuluan */}
@@ -538,128 +688,53 @@ export const TadribatBookApp: React.FC = () => {
         </button>
       </div>
 
-      {/* BAB 1 */}
-      <div className="p-3 space-y-1">
-        <p className="px-2 pb-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-muted)]">
-          Bab 1 · Muqaddimah
-        </p>
-        {bab1Sections.map((sec) => {
-          const st = sectionStats[sec.id] || { filled: 0, total: 0 };
-          const active = activeView === sec.id;
-          return (
-            <button
-              key={sec.id}
-              type="button"
-              onClick={() => {
-                setActiveView(sec.id);
-                onPick?.();
-              }}
-              className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 text-left transition-colors border-l-[3px] cursor-pointer ${
-                active
-                  ? 'bg-[var(--color-accent-soft)] text-[var(--color-accent)] font-bold border-[var(--color-accent)]'
-                  : 'border-transparent text-[var(--color-primary)] hover:bg-[var(--color-elevated)] font-medium'
-              }`}
-            >
-              <span className="truncate">Bab 1: {sec.title}</span>
-              <span
-                className={`text-[10px] font-bold tabular-nums shrink-0 ${
-                  st.filled > 0 && st.filled >= st.total
-                    ? 'text-[var(--color-success)]'
-                    : active
-                    ? 'text-[var(--color-accent)]'
-                    : 'text-[var(--color-muted)]'
-                }`}
-              >
-                {st.filled}/{st.total}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* BAB 2 */}
-      <div className="p-3 space-y-1">
-        <p className="px-2 pb-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-muted)]">
-          Bab 2 · Isim (11 Lembar)
-        </p>
-        {bab2Sections.map((sec) => {
-          const st = sectionStats[sec.id] || { filled: 0, total: 0 };
-          const active = activeView === sec.id;
-          const shortLabel = sec.bab.replace('BAB 2 · ', '') + ': ' + sec.title.replace(/^Isim Ditinjau dari /i, '');
-          return (
-            <button
-              key={sec.id}
-              type="button"
-              onClick={() => {
-                setActiveView(sec.id);
-                onPick?.();
-              }}
-              className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 text-left transition-colors border-l-[3px] cursor-pointer ${
-                active
-                  ? 'bg-[var(--color-accent-soft)] text-[var(--color-accent)] font-bold border-[var(--color-accent)]'
-                  : 'border-transparent text-[var(--color-primary)] hover:bg-[var(--color-elevated)] font-medium'
-              }`}
-            >
-              <span className="truncate" title={sec.title}>
-                {shortLabel}
-              </span>
-              <span
-                className={`text-[10px] font-bold tabular-nums shrink-0 ${
-                  st.filled > 0 && st.filled >= st.total
-                    ? 'text-[var(--color-success)]'
-                    : active
-                    ? 'text-[var(--color-accent)]'
-                    : 'text-[var(--color-muted)]'
-                }`}
-              >
-                {st.filled}/{st.total}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* BAB 3 */}
-      <div className="p-3 space-y-1">
-        <p className="px-2 pb-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-muted)]">
-          Bab 3 · Fi&apos;il (12 Lembar)
-        </p>
-        {bab3Sections.map((sec) => {
-          const st = sectionStats[sec.id] || { filled: 0, total: 0 };
-          const active = activeView === sec.id;
-          const shortLabel = sec.bab.replace('BAB 3 · ', '') + ': ' + sec.title.replace(/^Fi'il Ditinjau dari /i, '');
-          return (
-            <button
-              key={sec.id}
-              type="button"
-              onClick={() => {
-                setActiveView(sec.id);
-                onPick?.();
-              }}
-              className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 text-left transition-colors border-l-[3px] cursor-pointer ${
-                active
-                  ? 'bg-[var(--color-accent-soft)] text-[var(--color-accent)] font-bold border-[var(--color-accent)]'
-                  : 'border-transparent text-[var(--color-primary)] hover:bg-[var(--color-elevated)] font-medium'
-              }`}
-            >
-              <span className="truncate" title={sec.title}>
-                {shortLabel}
-              </span>
-              <span
-                className={`text-[10px] font-bold tabular-nums shrink-0 ${
-                  st.filled > 0 && st.filled >= st.total
-                    ? 'text-[var(--color-success)]'
-                    : active
-                    ? 'text-[var(--color-accent)]'
-                    : 'text-[var(--color-muted)]'
-                }`}
-              >
-                {st.filled}/{st.total}
-              </span>
-            </button>
-          );
-        })}
-      </div>
+      {/* Dynamic Bab / Fasal Groups per Level */}
+      {activeBook.tocGroups.map((grp) => {
+        const grpSections = activeBook.sections.filter((s) => s.group === grp.key);
+        if (grpSections.length === 0) return null;
+        return (
+          <div key={grp.key} className="p-3 space-y-1">
+            <p className="px-2 pb-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-muted)]">
+              {grp.label}
+            </p>
+            {grpSections.map((sec) => {
+              const st = sectionStats[sec.id] || { filled: 0, total: 0 };
+              const active = activeView === sec.id;
+              const shortLabel = grp.formatShort(sec);
+              return (
+                <button
+                  key={sec.id}
+                  type="button"
+                  onClick={() => {
+                    setActiveView(sec.id);
+                    onPick?.();
+                  }}
+                  className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 text-left transition-colors border-l-[3px] cursor-pointer ${
+                    active
+                      ? 'bg-[var(--color-accent-soft)] text-[var(--color-accent)] font-bold border-[var(--color-accent)]'
+                      : 'border-transparent text-[var(--color-primary)] hover:bg-[var(--color-elevated)] font-medium'
+                  }`}
+                >
+                  <span className="truncate" title={sec.title}>
+                    {shortLabel}
+                  </span>
+                  <span
+                    className={`text-[10px] font-bold tabular-nums shrink-0 ${
+                      st.filled > 0 && st.filled >= st.total
+                        ? 'text-[var(--color-success)]'
+                        : active
+                        ? 'text-[var(--color-accent)]'
+                        : 'text-[var(--color-muted)]'
+                    }`}
+                  >
+                    {st.filled}/{st.total}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        );
+      })}
 
       {/* Penutup */}
       <div className="p-3 space-y-1">
@@ -676,7 +751,9 @@ export const TadribatBookApp: React.FC = () => {
           }`}
         >
           <span className="truncate">Penutup Kitab</span>
-          <span className="text-[10px] text-[var(--color-muted)] shrink-0">Hal. 106</span>
+          <span className="text-[10px] text-[var(--color-muted)] shrink-0">
+            {activeBook.penutupPage}
+          </span>
         </button>
       </div>
     </div>
@@ -685,9 +762,13 @@ export const TadribatBookApp: React.FC = () => {
   return (
     <StudentAppShell
       activePage="tadribat"
-      pageTitle="Buku Tadribat Mukhtarat — Level 1"
-      pageSubtitle={`${TADRIBAT_BOOK_META.subtitle} · ${TADRIBAT_BOOK_META.author}`}
-      studentBadge={isSuperAdminSession ? 'PRATINJAU LV 1' : studentRegNumber || 'LEVEL 1'}
+      pageTitle={`Buku Tadribat Mukhtarat — Level ${activeBook.levelNum}`}
+      pageSubtitle={`${activeBook.meta.subtitle} · ${activeBook.meta.author}`}
+      studentBadge={
+        isSuperAdminSession
+          ? `PRATINJAU LV ${activeBook.levelNum}`
+          : studentRegNumber || `LEVEL ${activeBook.levelNum}`
+      }
       onLogout={handleLogout}
       headerRight={
         <div className="flex items-center gap-2">
@@ -727,10 +808,29 @@ export const TadribatBookApp: React.FC = () => {
             <Printer className="w-3.5 h-3.5 text-[var(--color-accent)]" />
             <span>Cetak / PDF</span>
           </button>
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold bg-[var(--color-accent-soft)] text-[var(--color-accent)] border border-[var(--color-accent)]/40">
-            <BookMarked className="w-3 h-3" />
-            <span>KHUSUS LV 1</span>
-          </span>
+          {accessibleLevels.length > 1 ? (
+            <div className="inline-flex items-center border border-[var(--color-rule)] bg-[var(--color-elevated)] p-0.5 print:hidden">
+              {(['lv1', 'lv2'] as BookLevel[]).map((lvl) => (
+                <button
+                  key={lvl}
+                  type="button"
+                  onClick={() => setActiveLevel(lvl)}
+                  className={`px-2.5 py-1 text-[11px] font-bold transition-colors cursor-pointer ${
+                    activeLevel === lvl
+                      ? 'bg-[var(--color-obsidian)] text-[#DFBE7D]'
+                      : 'text-[var(--color-secondary)] hover:text-[var(--color-primary)]'
+                  }`}
+                >
+                  {lvl === 'lv1' ? 'Level 1' : 'Level 2'}
+                </button>
+              ))}
+            </div>
+          ) : (
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold bg-[var(--color-accent-soft)] text-[var(--color-accent)] border border-[var(--color-accent)]/40">
+              <BookMarked className="w-3 h-3" />
+              <span>{activeBook.levelBadge}</span>
+            </span>
+          )}
         </div>
       }
     >
@@ -740,21 +840,21 @@ export const TadribatBookApp: React.FC = () => {
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-center">
             <div className="xl:col-span-7 space-y-2">
               <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-[#DFBE7D]">
-                KITAB DIGITAL INTERAKTIF · SERIAL 3 IN 1 BAHASA ARAB · KHUSUS LEVEL 1
+                KITAB DIGITAL INTERAKTIF · SERIAL 3 IN 1 BAHASA ARAB · KHUSUS LEVEL {activeBook.levelNum}
               </p>
               <h2 className="font-display text-2xl sm:text-[28px] font-bold tracking-[-0.02em] text-white leading-tight">
-                {TADRIBAT_BOOK_META.title}
+                {activeBook.meta.title}
               </h2>
               <p
                 dir="rtl"
                 className="font-arabic text-xl sm:text-2xl text-[#DFBE7D] leading-relaxed"
               >
-                {TADRIBAT_BOOK_META.arabicTitle}
+                {activeBook.meta.arabicTitle}
               </p>
               <p className="text-xs text-[#C6D3E3] leading-relaxed">
-                Penyusun: <strong className="text-white">{TADRIBAT_BOOK_META.author}</strong> ·{' '}
-                {TADRIBAT_BOOK_META.publisher} ({TADRIBAT_BOOK_META.edition}) ·{' '}
-                {TADRIBAT_BOOK_SECTIONS.length} Lembar Latihan (Bab 1–3)
+                Penyusun: <strong className="text-white">{activeBook.meta.author}</strong> ·{' '}
+                {activeBook.meta.publisher} ({activeBook.meta.edition}) ·{' '}
+                {activeBook.heroScopeLabel}
               </p>
             </div>
 
@@ -776,9 +876,9 @@ export const TadribatBookApp: React.FC = () => {
               </div>
               <p className="text-xs text-[#EBF0F7] tabular-nums">
                 <strong>{totalFilled.toLocaleString('id-ID')}</strong> dari{' '}
-                <strong>{TADRIBAT_TOTAL_EXERCISES.toLocaleString('id-ID')}</strong> baris latihan
+                <strong>{activeBook.totalExercises.toLocaleString('id-ID')}</strong> baris latihan
                 terisi · <strong>{startedSections}</strong> dari{' '}
-                <strong>{TADRIBAT_BOOK_SECTIONS.length}</strong> fasal dimulai
+                <strong>{activeBook.sections.length}</strong> fasal dimulai
               </p>
               <div className="grid grid-cols-3 gap-2 pt-1">
                 <button
@@ -790,17 +890,23 @@ export const TadribatBookApp: React.FC = () => {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setActiveView('bab2-sharaf')}
+                  onClick={() =>
+                    setActiveView(activeLevel === 'lv2' ? 'lv2-bab1-irab' : 'bab2-sharaf')
+                  }
                   className="px-2 py-1.5 bg-[#253954] border border-[#4A6180] text-[11px] font-semibold text-[#DFBE7D] hover:border-[#DFBE7D] transition-colors cursor-pointer text-center truncate"
                 >
-                  Bab 2 · Isim
+                  {activeLevel === 'lv2' ? "Bab 1 · I'rab" : 'Bab 2 · Isim'}
                 </button>
                 <button
                   type="button"
-                  onClick={() => setActiveView('bab3-fasal1a')}
+                  onClick={() =>
+                    setActiveView(
+                      activeLevel === 'lv2' ? 'lv2-bab2-fasal3g-naat' : 'bab3-fasal1a'
+                    )
+                  }
                   className="px-2 py-1.5 bg-[#253954] border border-[#4A6180] text-[11px] font-semibold text-[#DFBE7D] hover:border-[#DFBE7D] transition-colors cursor-pointer text-center truncate"
                 >
-                  Bab 3 · Fi&apos;il
+                  {activeLevel === 'lv2' ? "Bab 2 · Tawabi'" : "Bab 3 · Fi'il"}
                 </button>
               </div>
             </div>
@@ -876,7 +982,7 @@ export const TadribatBookApp: React.FC = () => {
                     Daftar Isi Kitab
                   </span>
                   <span className="text-[11px] font-bold text-[var(--color-accent)] tabular-nums shrink-0">
-                    {TADRIBAT_BOOK_SECTIONS.length} Fasal
+                    {activeBook.sections.length} Fasal
                   </span>
                 </div>
                 <button
@@ -905,7 +1011,7 @@ export const TadribatBookApp: React.FC = () => {
               <div className="p-6 sm:p-8 space-y-6">
                 <div className="pb-5 border-b border-[var(--color-rule)] space-y-2">
                   <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]">
-                    PENDAHULUAN KITAB · HALAMAN 1–5 BUKU CETAK
+                    PENDAHULUAN KITAB · {activeBook.introPagesLabel}
                   </p>
                   <h3 className="font-display text-2xl font-bold text-[var(--color-primary)]">
                     Kata Pengantar &amp; Informasi Kitab
@@ -919,10 +1025,10 @@ export const TadribatBookApp: React.FC = () => {
                       Judul Kitab
                     </p>
                     <p className="font-bold text-[var(--color-primary)] mt-0.5">
-                      {TADRIBAT_BOOK_META.title}
+                      {activeBook.meta.title}
                     </p>
                     <p className="text-[var(--color-secondary)]">
-                      {TADRIBAT_BOOK_META.subtitle}
+                      {activeBook.meta.subtitle}
                     </p>
                   </div>
                   <div>
@@ -930,11 +1036,11 @@ export const TadribatBookApp: React.FC = () => {
                       Penyusun &amp; Penerbit
                     </p>
                     <p className="font-bold text-[var(--color-primary)] mt-0.5">
-                      {TADRIBAT_BOOK_META.author}
+                      {activeBook.meta.author}
                     </p>
                     <p className="text-[var(--color-secondary)]">
-                      Editor: {TADRIBAT_BOOK_META.editor} · {TADRIBAT_BOOK_META.publisher} (
-                      {TADRIBAT_BOOK_META.edition})
+                      Editor: {activeBook.meta.editor} · {activeBook.meta.publisher} (
+                      {activeBook.meta.edition})
                     </p>
                   </div>
                   <div className="sm:col-span-2 pt-3 border-t border-[var(--color-rule)]">
@@ -942,7 +1048,7 @@ export const TadribatBookApp: React.FC = () => {
                       Catatan Izin Penyebaran Kitab
                     </p>
                     <p className="text-[var(--color-secondary)] mt-0.5 italic">
-                      &ldquo;{TADRIBAT_BOOK_META.licenseNote}&rdquo;
+                      &ldquo;{activeBook.meta.licenseNote}&rdquo;
                     </p>
                   </div>
                 </div>
@@ -960,7 +1066,126 @@ export const TadribatBookApp: React.FC = () => {
                   </p>
                 </div>
 
-                {/* 3 Kitab Rujukan (3 in 1) */}
+                {activeLevel === 'lv2' ? (
+                  <>
+                    {/* Narasi Kata Pengantar Season 2 */}
+                    <div className="space-y-4 text-sm text-[var(--color-secondary)] leading-[1.85]">
+                      <p>
+                        Segala puji hanya bagi Allah atas segala limpahan nikmat dan karunia-Nya.
+                        Dia-lah Dzat yang telah mengajarkan kita ilmu yang bermanfaat sebagai bekal
+                        kita dalam rangka merealisasikan ibadah kepada-Nya.
+                      </p>
+                      <p>
+                        Buku yang berjudul{' '}
+                        <strong className="text-[var(--color-primary)]">
+                          &ldquo;Tadribat Mukhtarat Durus al-Lughah&rdquo;
+                        </strong>
+                        , yang sejak awal memang rencananya terbit berseri dalam 3 season dimudahkan
+                        Allah secara bertahap dapat terwujud nyata. Alhamdulillah setelah season
+                        pertama terbit dan dapat dinikmati oleh masyarakat luas, saya bersyukur
+                        kembali kepada Allah subhanahu wa ta&apos;ala atas pertolongan dari-Nya
+                        sehingga bisa menyelesaikan{' '}
+                        <strong className="text-[var(--color-primary)]">season keduanya</strong>{' '}
+                        ini.
+                      </p>
+                      <p>
+                        Buku yang berisi lembar latihan untuk mempercepat pemahaman kaidah bahasa
+                        Arab yang ada dalam kitab <em>Mukhtarat</em> belumlah tuntas terbahas;
+                        diperlukan season ketiga untuk menuntaskannya. Semoga dengan kehadiran
+                        &ldquo;season kedua&rdquo; ini, akan menjadi jembatan penghubung menuju
+                        season ketiga berikutnya, sehingga semakin memudahkan kita dalam memahami
+                        kitab <em>Mukhtarat</em> dan kitab-kitab dasar kaidah bahasa Arab lainnya.
+                      </p>
+                    </div>
+
+                    {/* Rencana Seri 3 Season (Season 2 aktif) */}
+                    <div className="bg-[var(--color-elevated)] border border-[var(--color-rule)] p-4 sm:p-5 space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-primary)]">
+                          Rencana Penerbitan Berseri (3 Season)
+                        </p>
+                        <span className="text-[11px] text-[var(--color-muted)] italic">
+                          Fokus Kitab Ini: Ilmu Nahwu Lanjutan
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                        <div className="bg-[var(--color-card)] border border-[var(--color-rule)] p-3">
+                          <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--color-muted)]">
+                            Season 1
+                          </p>
+                          <p className="font-semibold text-[var(--color-primary)] mt-0.5">
+                            Latihan Muqaddimah Ilmu Sharaf
+                          </p>
+                        </div>
+                        <div className="bg-[var(--color-accent-soft)] border border-[var(--color-accent)]/40 p-3">
+                          <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--color-accent)]">
+                            Season 2 · Kitab Ini
+                          </p>
+                          <p className="font-semibold text-[var(--color-primary)] mt-0.5">
+                            Lembar Latihan Ilmu Nahwu
+                          </p>
+                        </div>
+                        <div className="bg-[var(--color-card)] border border-[var(--color-rule)] p-3">
+                          <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--color-muted)]">
+                            Season 3
+                          </p>
+                          <p className="font-semibold text-[var(--color-primary)] mt-0.5">
+                            Latihan Rincian Ilmu Sharaf
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Doa Penutup Pengantar & Tanda Tangan Season 2 */}
+                    <div className="space-y-4 text-sm text-[var(--color-secondary)] leading-[1.85]">
+                      <p>
+                        Akhirnya, kami berharap buku sederhana ini dapat memberikan manfaat bagi
+                        Islam dan muslimin, khususnya juga untuk pembaca dan penulisnya. Saran dan
+                        masukan untuk kebaikan di masa mendatang sangat kami harapkan dari para
+                        pembaca, segenap asatidz, guru-guru kami, sahabat dan juga murid-murid kami
+                        yang kami cintai. Saran dan pertanyaan dapat dikirimkan melalui email{' '}
+                        <a
+                          href="mailto:aboe.nizar@gmail.com"
+                          className="font-semibold text-[var(--color-accent)] underline underline-offset-2 hover:opacity-80"
+                        >
+                          aboe.nizar@gmail.com
+                        </a>
+                        .
+                      </p>
+                      <div className="bg-[var(--color-canvas)] border border-[var(--color-rule)] px-5 py-3 text-center">
+                        <p
+                          dir="rtl"
+                          className="font-arabic text-xl sm:text-2xl text-[var(--color-primary)] font-bold leading-loose"
+                        >
+                          هَذَا، وَلَعَلَّ اللهَ أَنْ يَجْعَلَهُ نَافِعًا لِلْمُسْلِمِينَ جَمِيعًا.
+                        </p>
+                      </div>
+                      <div className="flex justify-end pt-2">
+                        <div className="text-right bg-[var(--color-elevated)] border border-[var(--color-rule)] border-r-[3px] border-r-[var(--color-accent)] px-5 py-3">
+                          <p className="text-xs text-[var(--color-muted)]">
+                            Cileungsi, 16 Jumadil Ula 1442 H
+                          </p>
+                          <p className="font-display text-sm font-bold text-[var(--color-primary)] mt-1">
+                            Abu Izza Irham Maulana
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="pt-4 border-t border-[var(--color-rule)] flex justify-end">
+                      <button
+                        type="button"
+                        onClick={() => setActiveView('lv2-muqoddimah')}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 bg-[var(--color-obsidian)] text-white text-xs font-bold hover:opacity-90 transition-opacity cursor-pointer"
+                      >
+                        <span>Mulai Latihan Muqoddimah: Jumlah &amp; Syibhul Jumlah</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    {/* 3 Kitab Rujukan (3 in 1) */}
                 <div className="space-y-3">
                   <p className="text-sm text-[var(--color-secondary)] leading-[1.85]">
                     Sebagaimana judul sampulnya, buku{' '}
@@ -1122,16 +1347,18 @@ export const TadribatBookApp: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-[var(--color-rule)] flex justify-end">
-                  <button
-                    type="button"
-                    onClick={() => setActiveView('bab1')}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-[var(--color-obsidian)] text-white text-xs font-bold hover:opacity-90 transition-opacity cursor-pointer"
-                  >
-                    <span>Mulai Latihan Bab 1: Muqaddimah</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                </div>
+                    <div className="pt-4 border-t border-[var(--color-rule)] flex justify-end">
+                      <button
+                        type="button"
+                        onClick={() => setActiveView('bab1')}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 bg-[var(--color-obsidian)] text-white text-xs font-bold hover:opacity-90 transition-opacity cursor-pointer"
+                      >
+                        <span>Mulai Latihan Bab 1: Muqaddimah</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </>
+                )}
               </div>
             )}
 
@@ -1140,7 +1367,7 @@ export const TadribatBookApp: React.FC = () => {
               <div className="p-6 sm:p-8 space-y-6">
                 <div className="pb-5 border-b border-[var(--color-rule)] space-y-2">
                   <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]">
-                    HALAMAN 106 BUKU CETAK
+                    {activeBook.penutupPage.toUpperCase()} BUKU CETAK
                   </p>
                   <h3 className="font-display text-2xl font-bold text-[var(--color-primary)]">
                     Penutup Kitab
@@ -1162,17 +1389,28 @@ export const TadribatBookApp: React.FC = () => {
                     maupun segala penjagaan yang Allah anugerahkan. Kami memohon kepada-Nya semoga
                     menjadikan amalan ini ikhlas semata-mata mengharapkan ridha-Nya.
                   </p>
-                  <p>
-                    Sebagaimana disampaikan sebelumnya, buku ini direncanakan terbit berseri dalam 3
-                    season—semoga Allah mudahkan, insyaAllah. Buku ini adalah{' '}
-                    <strong className="text-[var(--color-primary)]">Season Pertama</strong> yang
-                    membahas latihan-latihan pengantar memahami istilah dalam bahasa Arab;{' '}
-                    <strong className="text-[var(--color-primary)]">Season Kedua</strong>{' '}
-                    insyaAllah menampilkan lembar latihan ilmu nahwu; dan{' '}
-                    <strong className="text-[var(--color-primary)]">Season Ketiga</strong>{' '}
-                    insyaAllah membahas latihan rincian ilmu sharaf. Semoga para pembaca berkenan
-                    menantikan terbitan selanjutnya dan mendoakan kebaikan bagi penyusunnya.
-                  </p>
+                  {activeLevel === 'lv2' ? (
+                    <p>
+                      Sebagaimana kami sampaikan sebelumnya, buku ini akan terbit berseri menjadi 3
+                      season—semoga Allah mudahkan, insyaAllah. Buku ini adalah{' '}
+                      <strong className="text-[var(--color-primary)]">Season Kedua</strong> yang
+                      insyaAllah menampilkan lembar latihan ilmu nahwu. Semoga dewan pembaca
+                      berkenan menantikan buku-buku selanjutnya dan mendoakan kebaikan untuk
+                      penyusunnya.
+                    </p>
+                  ) : (
+                    <p>
+                      Sebagaimana disampaikan sebelumnya, buku ini direncanakan terbit berseri dalam 3
+                      season—semoga Allah mudahkan, insyaAllah. Buku ini adalah{' '}
+                      <strong className="text-[var(--color-primary)]">Season Pertama</strong> yang
+                      membahas latihan-latihan pengantar memahami istilah dalam bahasa Arab;{' '}
+                      <strong className="text-[var(--color-primary)]">Season Kedua</strong>{' '}
+                      insyaAllah menampilkan lembar latihan ilmu nahwu; dan{' '}
+                      <strong className="text-[var(--color-primary)]">Season Ketiga</strong>{' '}
+                      insyaAllah membahas latihan rincian ilmu sharaf. Semoga para pembaca berkenan
+                      menantikan terbitan selanjutnya dan mendoakan kebaikan bagi penyusunnya.
+                    </p>
+                  )}
                   <p>
                     Tak lupa kami menghaturkan banyak terima kasih kepada seluruh pihak yang telah
                     memberikan bantuan atas terbitnya buku ini. Kami memohon kepada Allah semoga Dia
@@ -1208,11 +1446,11 @@ export const TadribatBookApp: React.FC = () => {
                 <div className="pt-4 border-t border-[var(--color-rule)] flex flex-wrap items-center justify-between gap-3">
                   <button
                     type="button"
-                    onClick={() => setActiveView('bab3-fasal7')}
+                    onClick={() => setActiveView(activeBook.lastSectionId)}
                     className="inline-flex items-center gap-2 px-4 py-2.5 border border-[var(--color-rule)] bg-[var(--color-card)] text-xs font-semibold text-[var(--color-primary)] hover:border-[var(--color-accent)] transition-colors cursor-pointer"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
-                    <span>Kembali ke Bab 3 · Fasal 7</span>
+                    <span>Kembali ke {activeBook.lastSectionLabel}</span>
                   </button>
                   <button
                     type="button"
@@ -1439,7 +1677,7 @@ export const TadribatBookApp: React.FC = () => {
                                             : 'font-medium text-[var(--color-primary)]'
                                         }`}
                                       >
-                                        {rawVal || '—'}
+                                        {renderPromptText(rawVal)}
                                       </td>
                                     );
                                   }
@@ -1568,7 +1806,7 @@ export const TadribatBookApp: React.FC = () => {
                           setActiveView('intro');
                         } else {
                           setActiveView(
-                            TADRIBAT_BOOK_SECTIONS[activeSectionIndex - 1].id
+                            activeBook.sections[activeSectionIndex - 1].id
                           );
                         }
                         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1579,7 +1817,7 @@ export const TadribatBookApp: React.FC = () => {
                       <span>
                         {activeSectionIndex <= 0
                           ? 'Kata Pengantar'
-                          : TADRIBAT_BOOK_SECTIONS[activeSectionIndex - 1].bab}
+                          : activeBook.sections[activeSectionIndex - 1].bab}
                       </span>
                     </button>
 
@@ -1588,12 +1826,12 @@ export const TadribatBookApp: React.FC = () => {
                       onClick={() => {
                         if (
                           activeSectionIndex >=
-                          TADRIBAT_BOOK_SECTIONS.length - 1
+                          activeBook.sections.length - 1
                         ) {
                           setActiveView('penutup');
                         } else {
                           setActiveView(
-                            TADRIBAT_BOOK_SECTIONS[activeSectionIndex + 1].id
+                            activeBook.sections[activeSectionIndex + 1].id
                           );
                         }
                         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1602,10 +1840,10 @@ export const TadribatBookApp: React.FC = () => {
                     >
                       <span>
                         {activeSectionIndex >=
-                        TADRIBAT_BOOK_SECTIONS.length - 1
+                        activeBook.sections.length - 1
                           ? 'Lanjut: Penutup Kitab'
                           : `Lanjut: ${
-                              TADRIBAT_BOOK_SECTIONS[activeSectionIndex + 1].bab
+                              activeBook.sections[activeSectionIndex + 1].bab
                             }`}
                       </span>
                       <ArrowRight className="w-3.5 h-3.5" />

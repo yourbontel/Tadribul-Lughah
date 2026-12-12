@@ -68,7 +68,7 @@ const PRIMARY_NAV: Array<{
   },
   {
     key: 'tadribat',
-    label: 'Buku Tadribat Lv 1',
+    label: 'Buku Tadribat',
     shortLabel: 'Tadribat',
     href: './tadribat.html',
     icon: BookMarked

@@ -2650,14 +2650,25 @@ export default function StudentPortalApp() {
                         </span>
                         <ArrowRight className="w-3.5 h-3.5 text-[var(--color-muted)] shrink-0" />
                       </a>
-                      {enrolledProgram.id === 'tl-level-1' && (
+                      {(enrolledProgram.id === 'tl-level-1' ||
+                        enrolledProgram.id === 'tl-level-2') && (
                         <a
-                          href="./tadribat.html"
+                          href={
+                            enrolledProgram.id === 'tl-level-2'
+                              ? './tadribat.html?level=2'
+                              : './tadribat.html?level=1'
+                          }
                           className="pt-3 flex items-center justify-between gap-2 text-xs font-semibold text-[var(--color-primary)] hover:text-[var(--color-accent)] transition-colors"
                         >
                           <span className="inline-flex items-center gap-2.5">
                             <BookOpen className="w-4 h-4 text-[var(--color-accent)] shrink-0" />
-                            <span>Buku Tadribat Mukhtarat (Level 1)</span>
+                            <span>
+                              Buku Tadribat Mukhtarat (
+                              {enrolledProgram.id === 'tl-level-2'
+                                ? 'Level 2'
+                                : 'Level 1'}
+                              )
+                            </span>
                           </span>
                           <ArrowRight className="w-3.5 h-3.5 text-[var(--color-muted)] shrink-0" />
                         </a>
