@@ -1657,7 +1657,7 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
     if (typeof window !== 'undefined' && window.location.origin && !window.location.origin.includes('localhost')) {
       return window.location.origin;
     }
-    return 'https://tadribullughah.web-id.id';
+    return 'https://tadributdiin.id';
   };
 
   const buildAttendanceWhatsAppText = (
@@ -3154,13 +3154,13 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                     </p>
                   </div>
                   <a
-                    href="https://tadribullughah.web-id.id"
+                    href="https://tadributdiin.id"
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-accent)] hover:underline pt-1"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
-                    <span>Buka tadribullughah.web-id.id</span>
+                    <span>Buka tadributdiin.id</span>
                   </a>
                 </div>
               </div>
