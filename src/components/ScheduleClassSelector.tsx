@@ -81,7 +81,7 @@ export const ScheduleClassSelector: React.FC<ScheduleClassSelectorProps> = ({
               {activeSchedule.batchCode}
             </span>
             {activeAlreadyEnrolled && (
-              <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-100 text-amber-900 border border-amber-300">
+              <span className="inline-flex items-center px-2 py-0.5 rounded-none text-[11px] font-semibold bg-[var(--color-warning-soft)] text-[var(--color-warning)] border border-[var(--color-warning)]/40">
                 Sudah Terdaftar
               </span>
             )}

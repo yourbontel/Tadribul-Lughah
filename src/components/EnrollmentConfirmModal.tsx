@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import {
   AlertCircle,
   Calendar,
@@ -42,15 +42,25 @@ export const EnrollmentConfirmModal: React.FC<EnrollmentConfirmModalProps> = ({
   onCancel,
   onConfirm
 }) => {
+  const confirmBtnRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
     if (!pending) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const timer = window.setTimeout(() => confirmBtnRef.current?.focus(), 50);
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape' && !isSubmitting) {
         onCancel();
       }
     };
     document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      window.clearTimeout(timer);
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, [pending, isSubmitting, onCancel]);
 
   if (!pending) return null;
@@ -93,7 +103,8 @@ export const EnrollmentConfirmModal: React.FC<EnrollmentConfirmModalProps> = ({
             type="button"
             disabled={isSubmitting}
             onClick={onCancel}
-            className="w-8 h-8 flex items-center justify-center text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--color-elevated)] border border-[var(--color-rule)] transition-colors cursor-pointer disabled:opacity-50 shrink-0"
+            aria-label="Tutup & Periksa Kembali"
+            className="w-9 h-9 flex items-center justify-center text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--color-elevated)] border border-[var(--color-rule)] transition-colors cursor-pointer disabled:opacity-50 shrink-0"
             title="Tutup & Periksa Kembali"
           >
             <X className="w-4 h-4" />
@@ -186,6 +197,7 @@ export const EnrollmentConfirmModal: React.FC<EnrollmentConfirmModalProps> = ({
             Periksa Kembali
           </button>
           <button
+            ref={confirmBtnRef}
             type="button"
             disabled={isSubmitting}
             onClick={onConfirm}

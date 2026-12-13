@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   PROGRAM_TRACKS,
   CLASS_SCHEDULES,
@@ -17,7 +17,7 @@ import {
   saveScheduleOverride,
   deleteScheduleOverride,
   syncProgramStatesFromServer,
-  isScheduleRegistrationOpen,
+  isScheduleRegistrationOpen
 } from './data/arabicAcademyData';
 import { PublicAtelierView } from './components/PublicAtelierView';
 import { CpanelDbConfig } from './utils/cpanelSqlGenerator';
@@ -26,30 +26,13 @@ import {
   fetchServerRegistrations
 } from './utils/studentAccountStore';
 import {
-  db,
-  auth,
-  googleProvider,
-  doc,
-  setDoc,
-  deleteDoc,
-  onSnapshot,
-  collection,
-  signInWithPopup,
-  signOut,
-  onAuthStateChanged,
-  User,
-  isUserSuperAdmin,
-  testFirestoreConnection,
-  handleFirestoreError,
-  OperationType,
-  programToFirestoreDoc,
-  firestoreDocToProgram,
-  scheduleToFirestoreDoc,
-  firestoreDocToSchedule,
-  registrationToPrivateFirestoreDoc,
-  registrationToPublicStatusDoc,
-  firestoreDocToRegistration
-} from './firebase';
+  SUPERADMIN_EMAIL,
+  SUPERADMIN_SESSION_KEY,
+  getAuthHeaders,
+  logoutServerSession,
+  verifySuperadminSessionOnServer
+} from './utils/serverAuth';
+import type { User } from './firebase';
 
 const STORAGE_KEY = 'tadribul_lughah_registrations_v3';
 const CPANEL_CONFIG_KEY = 'tadribul_lughah_cpanel_sql_config_v1';
@@ -72,7 +55,6 @@ function parseHashToPage(hash: string): PageRoute {
 }
 
 export default function App() {
-  // Multi-Page Navigation State synced with URL Hash
   const [activePage, setActivePage] = useState<PageRoute>(() =>
     parseHashToPage(window.location.hash)
   );
@@ -86,7 +68,6 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  // Listen to program registration open / close (ON / OFF) state changes across tabs & cPanel server
   useEffect(() => {
     const sync = () => {
       syncProgramStatesFromServer().catch(() => {});
@@ -104,7 +85,7 @@ export default function App() {
     window.addEventListener('focus', sync);
     document.addEventListener('visibilitychange', sync);
 
-    const interval = setInterval(sync, 6000);
+    const interval = setInterval(sync, 10000);
 
     return () => {
       window.removeEventListener('program-open-updated', reloadOverrides);
@@ -120,12 +101,11 @@ export default function App() {
     try {
       window.location.hash = `/${page}`;
     } catch {
-      // Ignore hash restrictions in sandboxed environments
+      // Ignore hash restrictions
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Dynamic Firestore-Backed State (with immediate fallback to defaults)
   const [programs, setPrograms] = useState<ProgramTrack[]>(() =>
     applyRegistrationOpenOverrides(PROGRAM_TRACKS)
   );
@@ -144,20 +124,14 @@ export default function App() {
         }
       }
     } catch {
-      // Fallback to initial registrations
+      // Fallback
     }
     return INITIAL_REGISTRATIONS;
   });
-  const [privateRegistrations, setPrivateRegistrations] = useState<
-    RegistrationRecord[]
-  >([]);
 
-  // Auth State
-  const [currentUser, setCurrentUser] = useState<User | null>(null);
-  const [authLoading, setAuthLoading] = useState<boolean>(false);
-  const hasAutoSeededRef = useRef<boolean>(false);
+  const [isSuperAdmin, setIsSuperAdmin] = useState<boolean>(false);
+  const [authLoading] = useState<boolean>(false);
 
-  // cPanel MySQL Configuration State
   const [cpanelConfig, setCpanelConfig] = useState<CpanelDbConfig>(() => {
     try {
       const saved = localStorage.getItem(CPANEL_CONFIG_KEY);
@@ -194,7 +168,7 @@ export default function App() {
     try {
       await fetch(`${endpoint}?entity=${entity}`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify(payload)
       });
     } catch (err) {
@@ -202,9 +176,6 @@ export default function App() {
     }
   };
 
-  const isSuperAdmin = isUserSuperAdmin(currentUser);
-
-  // Interactive Filter States
   const [programCategoryFilter, setProgramCategoryFilter] = useState<
     'all' | 'nahwu' | 'shorof'
   >('all');
@@ -214,20 +185,30 @@ export default function App() {
   const [expandedSyllabusProgramId, setExpandedSyllabusProgramId] =
     useState<string>('tl-level-1');
 
-  // Registration Shared State
   const [selectedProgramId, setSelectedProgramId] =
     useState<string>('tl-level-1');
   const [selectedScheduleId, setSelectedScheduleId] =
     useState<string>('sch-lv1-malam');
 
-  // Image Error Fallbacks (Zero-Broken-Image Policy)
   const [brokenImages, setBrokenImages] = useState<Record<string, boolean>>({});
 
-  // Test Firestore connection & listen to Auth state
   useEffect(() => {
+    let mounted = true;
+    const hasSavedSuperFlag = Boolean(
+      localStorage.getItem(SUPERADMIN_SESSION_KEY) ||
+      sessionStorage.getItem(SUPERADMIN_SESSION_KEY)
+    );
+    if (hasSavedSuperFlag) {
+      verifySuperadminSessionOnServer()
+        .then((valid) => {
+          if (mounted) setIsSuperAdmin(valid);
+        })
+        .catch(() => {});
+    }
+
     fetchServerRegistrations()
       .then((serverRegs) => {
-        if (serverRegs.length === 0) return;
+        if (!mounted || serverRegs.length === 0) return;
         setPublicRegistrations((prev) => {
           const map = new Map<string, RegistrationRecord>();
           for (const item of prev) {
@@ -243,105 +224,11 @@ export default function App() {
         });
       })
       .catch(() => {});
-    testFirestoreConnection();
-    const unsubAuth = onAuthStateChanged(auth, (user) => {
-      setCurrentUser(user);
-    });
-    return () => unsubAuth();
-  }, []);
-
-  // Real-time listeners for public collections: /programs, /schedules, /registrationStatuses
-  useEffect(() => {
-    const unsubPrograms = onSnapshot(
-      collection(db, 'programs'),
-      (snap) => {
-        if (!snap.empty) {
-          const loaded = snap.docs
-            .map((d) =>
-              firestoreDocToProgram(d.data() as Record<string, unknown>, d.id)
-            )
-            .sort((a, b) => a.levelNumber - b.levelNumber);
-          setPrograms(applyRegistrationOpenOverrides(loaded));
-        }
-      },
-      (error) => {
-        console.warn('Programs listener fallback:', error.message);
-      }
-    );
-
-    const unsubSchedules = onSnapshot(
-      collection(db, 'schedules'),
-      (snap) => {
-        if (!snap.empty) {
-          const loaded = snap.docs
-            .map((d) =>
-              firestoreDocToSchedule(d.data() as Record<string, unknown>)
-            )
-            .sort((a, b) => a.levelNumber - b.levelNumber);
-          setSchedules(applyScheduleStartDateOverrides(loaded));
-        }
-      },
-      (error) => {
-        console.warn('Schedules listener fallback:', error.message);
-      }
-    );
-
-    const unsubPublicStatuses = onSnapshot(
-      collection(db, 'registrationStatuses'),
-      (snap) => {
-        if (!snap.empty) {
-          const loaded = snap.docs.map((d) =>
-            firestoreDocToRegistration(d.data() as Record<string, unknown>)
-          );
-          setPublicRegistrations(loaded);
-        }
-      },
-      (error) => {
-        console.warn('RegistrationStatuses listener fallback:', error.message);
-      }
-    );
 
     return () => {
-      unsubPrograms();
-      unsubSchedules();
-      unsubPublicStatuses();
+      mounted = false;
     };
   }, []);
-
-  // Real-time listener for private PII registrations when logged in as Superadmin
-  useEffect(() => {
-    if (!isSuperAdmin) {
-      setPrivateRegistrations([]);
-      return;
-    }
-
-    const unsubPrivate = onSnapshot(
-      collection(db, 'registrations'),
-      (snap) => {
-        if (!snap.empty) {
-          const loaded = snap.docs.map((d) =>
-            firestoreDocToRegistration(d.data() as Record<string, unknown>)
-          );
-          setPrivateRegistrations(loaded);
-        } else if (!hasAutoSeededRef.current) {
-          hasAutoSeededRef.current = true;
-          handleSeedDefaults().catch((err) =>
-            console.warn('Initial seed warning:', err)
-          );
-        }
-      },
-      (error) => {
-        console.warn('Private registrations listener error:', error.message);
-      }
-    );
-
-    return () => unsubPrivate();
-  }, [isSuperAdmin]);
-
-  const activeRegistrations =
-    isSuperAdmin && privateRegistrations.length > 0
-      ? privateRegistrations
-      : publicRegistrations;
 
   useEffect(() => {
     try {
@@ -351,18 +238,13 @@ export default function App() {
     }
   }, [publicRegistrations]);
 
-  // Superadmin CRUD Operations
   const handleLoginGoogle = async () => {
-    setAuthLoading(true);
-    try {
-      await signInWithPopup(auth, googleProvider);
-    } finally {
-      setAuthLoading(false);
-    }
+    window.location.href = './login.html?role=superadmin';
   };
 
   const handleLogout = async () => {
-    await signOut(auth);
+    await logoutServerSession();
+    setIsSuperAdmin(false);
   };
 
   const handleSaveProgram = async (prog: ProgramTrack) => {
@@ -384,25 +266,6 @@ export default function App() {
       )
     );
     await syncToCpanelMySql('program', prog);
-    const matchingSchedule = schedules.find(
-      (s) => s.programId === prog.id || s.levelNumber === prog.levelNumber
-    );
-    if (matchingSchedule && prog.startDate) {
-      const updatedSch = { ...matchingSchedule, startDate: prog.startDate };
-      await syncToCpanelMySql('schedule', updatedSch);
-    }
-    const path = `programs/${prog.id}`;
-    if (isUserSuperAdmin(currentUser)) {
-      try {
-        await setDoc(doc(db, 'programs', prog.id), programToFirestoreDoc(prog));
-        if (matchingSchedule && prog.startDate) {
-          const updatedSch = { ...matchingSchedule, startDate: prog.startDate };
-          await setDoc(doc(db, 'schedules', updatedSch.id), scheduleToFirestoreDoc(updatedSch));
-        }
-      } catch (error) {
-        handleFirestoreError(error, OperationType.WRITE, path);
-      }
-    }
   };
 
   const handleSaveSchedule = async (sch: ClassSchedule) => {
@@ -415,56 +278,41 @@ export default function App() {
       return applyScheduleStartDateOverrides(updated);
     });
     await syncToCpanelMySql('schedule', sch);
-    const path = `schedules/${sch.id}`;
-    if (isUserSuperAdmin(currentUser)) {
-      try {
-        await setDoc(doc(db, 'schedules', sch.id), scheduleToFirestoreDoc(sch));
-      } catch (error) {
-        handleFirestoreError(error, OperationType.WRITE, path);
-      }
-    }
   };
 
   const handleDeleteSchedule = async (scheduleId: string) => {
     deleteScheduleOverride(scheduleId);
     setSchedules((prev) => prev.filter((s) => s.id !== scheduleId));
-    const path = `schedules/${scheduleId}`;
-    if (isUserSuperAdmin(currentUser)) {
-      try {
-        await deleteDoc(doc(db, 'schedules', scheduleId));
-      } catch (error) {
-        handleFirestoreError(error, OperationType.DELETE, path);
-      }
-    }
   };
 
   const handleSaveRegistration = async (record: RegistrationRecord) => {
-    const privatePath = `registrations/${record.registrationNumber}`;
+    setPublicRegistrations((prev) => {
+      const exists = prev.some((r) => r.registrationNumber === record.registrationNumber);
+      return exists
+        ? prev.map((r) => (r.registrationNumber === record.registrationNumber ? record : r))
+        : [record, ...prev];
+    });
     try {
-      await setDoc(
-        doc(db, 'registrations', record.registrationNumber),
-        registrationToPrivateFirestoreDoc(record)
-      );
-      await setDoc(
-        doc(db, 'registrationStatuses', record.registrationNumber),
-        registrationToPublicStatusDoc(record)
-      );
-      await syncToCpanelMySql('registration', record);
-    } catch (error) {
-      handleFirestoreError(error, OperationType.WRITE, privatePath);
+      await fetch('./api.php?entity=registrations', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify(record)
+      });
+    } catch (err) {
+      console.warn('cPanel registration sync notice:', err);
     }
+    await syncToCpanelMySql('registration', record);
   };
 
   const handleDeleteRegistration = async (registrationNumber: string) => {
-    const deletedRecord =
-      publicRegistrations.find((r) => r.registrationNumber === registrationNumber) ||
-      privateRegistrations.find((r) => r.registrationNumber === registrationNumber);
-    const remainingPublic = publicRegistrations.filter((r) => r.registrationNumber !== registrationNumber);
-    const remainingPrivate = privateRegistrations.filter((r) => r.registrationNumber !== registrationNumber);
-    const remainingAll =
-      isSuperAdmin && privateRegistrations.length > 0 ? remainingPrivate : remainingPublic;
+    const deletedRecord = publicRegistrations.find(
+      (r) => r.registrationNumber === registrationNumber
+    );
+    const remainingPublic = publicRegistrations.filter(
+      (r) => r.registrationNumber !== registrationNumber
+    );
 
-    // 1. Update React state & localStorage
     setPublicRegistrations((prev) => {
       const updated = prev.filter((r) => r.registrationNumber !== registrationNumber);
       try {
@@ -474,58 +322,29 @@ export default function App() {
       } catch {}
       return updated;
     });
-    setPrivateRegistrations((prev) =>
-      prev.filter((r) => r.registrationNumber !== registrationNumber)
-    );
 
-    // 2. Remove registration from student account, or delete account completely if no other registrations left
     cleanupStudentAccountAfterRegistrationDelete(
       registrationNumber,
       deletedRecord?.email,
-      remainingAll
+      remainingPublic
     );
 
-    // 3. Delete from cPanel registrations.json
     try {
-      fetch(`./api.php?entity=registrations&action=delete&key=${encodeURIComponent(registrationNumber)}`, {
-        method: 'POST'
-      }).catch(() => {});
+      fetch(
+        `./api.php?entity=registrations&action=delete&key=${encodeURIComponent(registrationNumber)}`,
+        {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: getAuthHeaders()
+        }
+      ).catch(() => {});
     } catch {}
-
-    // 4. Delete from Firestore
-    const privatePath = `registrations/${registrationNumber}`;
-    try {
-      await deleteDoc(doc(db, 'registrations', registrationNumber));
-      await deleteDoc(doc(db, 'registrationStatuses', registrationNumber));
-    } catch (error) {
-      handleFirestoreError(error, OperationType.DELETE, privatePath);
-    }
   };
 
   const handleSeedDefaults = async () => {
-    try {
-      for (const prog of PROGRAM_TRACKS) {
-        await setDoc(doc(db, 'programs', prog.id), programToFirestoreDoc(prog));
-      }
-      for (const sch of CLASS_SCHEDULES) {
-        await setDoc(
-          doc(db, 'schedules', sch.id),
-          scheduleToFirestoreDoc(sch)
-        );
-      }
-      for (const rec of INITIAL_REGISTRATIONS) {
-        await setDoc(
-          doc(db, 'registrations', rec.registrationNumber),
-          registrationToPrivateFirestoreDoc(rec)
-        );
-        await setDoc(
-          doc(db, 'registrationStatuses', rec.registrationNumber),
-          registrationToPublicStatusDoc(rec)
-        );
-      }
-    } catch (error) {
-      handleFirestoreError(error, OperationType.WRITE, 'seedDefaults');
-    }
+    setPrograms(PROGRAM_TRACKS);
+    setSchedules(CLASS_SCHEDULES);
+    setPublicRegistrations(INITIAL_REGISTRATIONS);
   };
 
   const handleChooseProgram = (programId: string) => {
@@ -546,18 +365,16 @@ export default function App() {
   const handleAddRegistration = async (newRecord: RegistrationRecord) => {
     setPublicRegistrations((prev) => [newRecord, ...prev]);
     try {
-      await syncToCpanelMySql('registration', newRecord);
-      await setDoc(
-        doc(db, 'registrations', newRecord.registrationNumber),
-        registrationToPrivateFirestoreDoc(newRecord)
-      );
-      await setDoc(
-        doc(db, 'registrationStatuses', newRecord.registrationNumber),
-        registrationToPublicStatusDoc(newRecord)
-      );
+      await fetch('./api.php?entity=registrations', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify(newRecord)
+      });
     } catch (error) {
-      console.warn('Firestore registration sync warning:', error);
+      console.warn('cPanel registration sync warning:', error);
     }
+    await syncToCpanelMySql('registration', newRecord);
   };
 
   const filteredPrograms = programs.filter((p) =>
@@ -572,7 +389,7 @@ export default function App() {
       )
     )
     .map((s) => {
-      const realCount = activeRegistrations.filter(
+      const realCount = publicRegistrations.filter(
         (r) =>
           r.selectedScheduleId === s.id ||
           (r.selectedScheduleSummary && r.selectedScheduleSummary.includes(s.batchCode)) ||
@@ -588,7 +405,9 @@ export default function App() {
     return s.levelNumber === 3 || s.levelNumber === 4;
   });
 
-  const primaryProgramTuition = programs[0]?.tuitionIDR || 85000;
+  const currentUser: User | null = isSuperAdmin
+    ? ({ email: SUPERADMIN_EMAIL, emailVerified: true } as User)
+    : null;
 
   return (
     <PublicAtelierView
@@ -599,7 +418,7 @@ export default function App() {
       schedules={schedules}
       openSchedules={openSchedules}
       filteredSchedules={filteredSchedules}
-      activeRegistrations={activeRegistrations}
+      activeRegistrations={publicRegistrations}
       programCategoryFilter={programCategoryFilter}
       setProgramCategoryFilter={setProgramCategoryFilter}
       scheduleLevelFilter={scheduleLevelFilter}

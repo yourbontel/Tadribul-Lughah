@@ -15,6 +15,7 @@
   --color-accent: #8A6523;
   --color-accent-hover: #72531B;
   --color-accent-soft: #F6F0E4;
+  --color-on-accent: #FFFFFF;
   --color-rule: #DDE2EA;
   --color-strong: #B7C2D1;
   --color-success: #1E6B43;
@@ -43,6 +44,7 @@
   --color-accent: #DFBE7D;
   --color-accent-hover: #E9CE99;
   --color-accent-soft: #24282E;
+  --color-on-accent: #101722;
   --color-rule: #253245;
   --color-strong: #3B4D66;
   --color-success: #6BBF8A;

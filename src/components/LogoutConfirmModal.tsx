@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { LogOut, X } from 'lucide-react';
 
 interface LogoutConfirmModalProps {
@@ -22,15 +22,25 @@ export const LogoutConfirmModal: React.FC<LogoutConfirmModalProps> = ({
   onCancel,
   onConfirm
 }) => {
+  const cancelBtnRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
     if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const timer = window.setTimeout(() => cancelBtnRef.current?.focus(), 50);
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape' && !isLoading) {
         onCancel();
       }
     };
     document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      window.clearTimeout(timer);
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, [isOpen, isLoading, onCancel]);
 
   if (!isOpen) return null;
@@ -63,7 +73,8 @@ export const LogoutConfirmModal: React.FC<LogoutConfirmModalProps> = ({
               type="button"
               onClick={onCancel}
               disabled={isLoading}
-              className="w-8 h-8 flex items-center justify-center text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--color-elevated)] border border-[var(--color-rule)] transition-colors cursor-pointer disabled:opacity-50"
+              aria-label="Tutup dialog konfirmasi keluar"
+              className="w-9 h-9 flex items-center justify-center text-[var(--color-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--color-elevated)] border border-[var(--color-rule)] transition-colors cursor-pointer disabled:opacity-50"
               title="Tutup"
             >
               <X className="w-4 h-4" />
@@ -83,6 +94,7 @@ export const LogoutConfirmModal: React.FC<LogoutConfirmModalProps> = ({
 
         <div className="px-5 sm:px-6 py-4 bg-[var(--color-elevated)] border-t border-[var(--color-rule)] flex items-center justify-end gap-2.5">
           <button
+            ref={cancelBtnRef}
             type="button"
             onClick={onCancel}
             disabled={isLoading}

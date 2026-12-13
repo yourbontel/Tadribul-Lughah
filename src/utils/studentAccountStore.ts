@@ -3,6 +3,11 @@ import {
   RegistrationRecord,
   formatWhatsAppNumber
 } from '../data/arabicAcademyData';
+import {
+  getAuthHeaders,
+  logoutServerSession,
+  setStoredAuthToken
+} from './serverAuth';
 
 export const STUDENT_ACCOUNTS_STORAGE_KEY = 'tl_student_accounts_v1';
 export const STUDENT_SESSION_STORAGE_KEY = 'tl_student_verified_session_v1';
@@ -15,7 +20,7 @@ export interface StudentAccount {
   whatsapp: string;
   city?: string;
   occupation?: string;
-  password: string;
+  password?: string;
   enrolledProgramIds?: string[];
   enrolledRegistrationNumbers?: string[];
   completedModuleKeys: string[];
@@ -24,6 +29,38 @@ export interface StudentAccount {
   quizAnswersRecord?: Record<string, Record<number, number>>; // Rekaman jawaban santri saat ujian
   createdAt: string;
 }
+
+export interface DemoStudentPreset {
+  registrationNumber: string;
+  fullName: string;
+  email: string;
+  demoPassword: string;
+  enrolledCount: number;
+}
+
+export const PUBLIC_DEMO_STUDENT_ACCOUNTS: DemoStudentPreset[] = [
+  {
+    registrationNumber: 'TL-2026-8419',
+    fullName: 'Rizky Pratama Wijaya',
+    email: 'rizky.wijaya@alumni.ui.ac.id',
+    demoPassword: 'TL-2026-8419',
+    enrolledCount: 1
+  },
+  {
+    registrationNumber: 'TL-2026-8452',
+    fullName: 'Siti Aisyah Nurhaliza',
+    email: 'aisyah.nurhaliza@gmail.com',
+    demoPassword: 'TL-2026-8452',
+    enrolledCount: 2
+  },
+  {
+    registrationNumber: 'TL-2026-8477',
+    fullName: 'Muhammad Farhan Al-Farisi',
+    email: 'farhan.alfarisi@ugm.ac.id',
+    demoPassword: 'TL-2026-8477',
+    enrolledCount: 1
+  }
+];
 
 export interface StudentSessionPayload {
   registrationNumber: string;
@@ -259,6 +296,10 @@ export function saveStudentAccount(account: StudentAccount): void {
     registrationNumber: normalizedRegNo,
     email: normalizedEmail
   };
+  // Jangan pernah menyimpan plaintext password ke localStorage di produksi
+  if (!import.meta.env.DEV) {
+    delete sanitizedAcc.password;
+  }
   updated.unshift(sanitizedAcc);
 
   try {
@@ -273,13 +314,16 @@ export function saveStudentAccount(account: StudentAccount): void {
     );
   } catch {}
 
-  // Sync async ke cPanel hosting (api.php?entity=student_accounts) agar akun langsung tersinkron di seluruh perangkat
+  // Sync async ke cPanel hosting (api.php?entity=student_accounts) dengan token otentikasi
+  const syncCopy = { ...sanitizedAcc };
+  delete syncCopy.password;
   try {
     fetch('./api.php?entity=student_accounts', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify({
-        [normalizedRegNo]: sanitizedAcc
+        [normalizedRegNo]: syncCopy
       })
     }).catch(() => {});
   } catch {}
@@ -342,13 +386,17 @@ export function deleteStudentAccount(registrationNumberOrEmail: string, studentE
       params.append('email', studentEmail.trim());
     }
     fetch(`./api.php?${params.toString()}`, {
-      method: 'POST'
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: getAuthHeaders()
     }).catch(() => {});
 
     // Jika studentEmail berbeda dengan registrationNumberOrEmail, kirim request delete juga dengan key email
     if (studentEmail && studentEmail.trim().toLowerCase() !== registrationNumberOrEmail.trim().toLowerCase()) {
       fetch(`./api.php?entity=student_accounts&action=delete&key=${encodeURIComponent(studentEmail.trim())}`, {
-        method: 'POST'
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: getAuthHeaders()
       }).catch(() => {});
     }
   } catch {}
@@ -426,7 +474,9 @@ export function cleanupStudentAccountAfterRegistrationDelete(
 export async function fetchServerRegistrations(): Promise<RegistrationRecord[]> {
   try {
     const res = await fetch(`./api.php?entity=registrations&_t=${Date.now()}`, {
-      cache: 'no-store'
+      cache: 'no-store',
+      credentials: 'same-origin',
+      headers: getAuthHeaders()
     });
     if (!res.ok) return [];
     const data = await res.json();
@@ -447,7 +497,9 @@ export async function syncStudentAccountsFromServer(): Promise<StudentAccount[]>
   try {
     const timestamp = Date.now();
     const res = await fetch(`./api.php?entity=student_accounts&_t=${timestamp}`, {
-      cache: 'no-store'
+      cache: 'no-store',
+      credentials: 'same-origin',
+      headers: getAuthHeaders()
     });
     if (!res.ok) {
       return getStudentAccounts();
@@ -564,7 +616,9 @@ export async function syncRegistrationsFromServer(): Promise<RegistrationRecord[
   try {
     const timestamp = Date.now();
     const res = await fetch(`./api.php?entity=registrations&_t=${timestamp}`, {
-      cache: 'no-store'
+      cache: 'no-store',
+      credentials: 'same-origin',
+      headers: getAuthHeaders()
     });
     if (!res.ok) {
       return loadMergedRegistrations();
@@ -608,12 +662,27 @@ export async function syncRegistrationsFromServer(): Promise<RegistrationRecord[
   return loadMergedRegistrations();
 }
 
+const STUDENT_SESSION_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000; // 7 hari
+
 export function getActiveStudentSession(): StudentSessionPayload | null {
   try {
-    const raw = sessionStorage.getItem(STUDENT_SESSION_STORAGE_KEY);
+    const raw =
+      sessionStorage.getItem(STUDENT_SESSION_STORAGE_KEY) ||
+      localStorage.getItem(STUDENT_SESSION_STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as StudentSessionPayload;
     if (parsed && parsed.registrationNumber && parsed.email) {
+      if (parsed.loginAt) {
+        const ts = Date.parse(parsed.loginAt);
+        if (!Number.isNaN(ts) && Date.now() - ts > STUDENT_SESSION_MAX_AGE_MS) {
+          clearActiveStudentSession();
+          return null;
+        }
+      }
+      // Sinkronkan ke sessionStorage tab baru agar selalu konsisten
+      try {
+        sessionStorage.setItem(STUDENT_SESSION_STORAGE_KEY, raw);
+      } catch {}
       return parsed;
     }
   } catch {
@@ -623,22 +692,23 @@ export function getActiveStudentSession(): StudentSessionPayload | null {
 }
 
 export function setActiveStudentSession(session: StudentSessionPayload): void {
+  const serialized = JSON.stringify(session);
   try {
-    sessionStorage.setItem(
-      STUDENT_SESSION_STORAGE_KEY,
-      JSON.stringify(session)
-    );
-  } catch {
-    // Ignore
-  }
+    sessionStorage.setItem(STUDENT_SESSION_STORAGE_KEY, serialized);
+  } catch {}
+  try {
+    localStorage.setItem(STUDENT_SESSION_STORAGE_KEY, serialized);
+  } catch {}
 }
 
 export function clearActiveStudentSession(): void {
   try {
     sessionStorage.removeItem(STUDENT_SESSION_STORAGE_KEY);
-  } catch {
-    // Ignore
-  }
+  } catch {}
+  try {
+    localStorage.removeItem(STUDENT_SESSION_STORAGE_KEY);
+  } catch {}
+  logoutServerSession().catch(() => {});
 }
 
 export function registerNewStudentAccount(params: {
@@ -770,9 +840,7 @@ export function loginStudentAccount(
   }
 
   const isPasswordMatch =
-    matchedAccount.password === cleanPass ||
-    matchedAccount.password.toLowerCase() === cleanPass.toLowerCase() ||
-    cleanPass.toUpperCase() === matchedAccount.registrationNumber.toUpperCase();
+    Boolean(matchedAccount.password) && matchedAccount.password === cleanPass;
 
   if (!isPasswordMatch) {
     return {
@@ -957,22 +1025,15 @@ export function authenticateStudentCredentials(
     };
   }
 
-  // Verify password (accept account password, or registrationNumber for initial demo convenience)
+  // Verify exact case-sensitive password (no master password or registrationNumber bypass)
   const isPasswordMatch =
-    account.password === cleanPass ||
-    account.password.toLowerCase() === cleanPass.toLowerCase() ||
-    cleanPass.toUpperCase() === account.registrationNumber.toUpperCase() ||
-    (account.enrolledRegistrationNumbers &&
-      account.enrolledRegistrationNumbers.some(
-        (rn) => rn.toUpperCase() === cleanPass.toUpperCase()
-      )) ||
-    cleanPass === 'pelajar123';
+    Boolean(account.password) && account.password === cleanPass;
 
   if (!isPasswordMatch) {
     return {
       ok: false,
       reason:
-        'Kata sandi akun pelajar tidak sesuai. Gunakan kata sandi yang Anda buat saat pendaftaran atau gunakan Nomor Registrasi Anda.'
+        'Kata sandi akun pelajar tidak sesuai. Pastikan penulisan huruf besar/kecil sudah benar.'
     };
   }
 
@@ -1094,13 +1155,195 @@ let serverQuizScoresCache: Record<string, ServerQuizScoreEntry> = {};
  * Sinkronisasi data nilai dan kunci ujian santri langsung dari server cPanel (api.php?entity=quiz_scores).
  * Memastikan status ujian santri yang sudah pernah disubmit di-lock secara permanen di seluruh perangkat & browser.
  */
+export async function authenticateStudentOnServer(
+  identifier: string,
+  passwordInput: string
+): Promise<
+  | { ok: true; account: StudentAccount; registration: RegistrationRecord }
+  | { ok: false; reason: string }
+> {
+  const cleanId = identifier.trim();
+  const cleanPass = passwordInput.trim();
+  if (!cleanId || !cleanPass) {
+    return {
+      ok: false,
+      reason: 'Masukkan Email / Nomor Registrasi beserta Kata Sandi Akun Pelajar.'
+    };
+  }
+
+  try {
+    const res = await fetch('./api.php?action=auth_student_login', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ identifier: cleanId, password: cleanPass })
+    });
+
+    const rawText = (await res.text()).trim();
+    if (rawText.startsWith('<?php') && import.meta.env.DEV) {
+      return authenticateStudentCredentials(cleanId, cleanPass);
+    }
+
+    let data: Record<string, unknown> | null = null;
+    try {
+      data = JSON.parse(rawText);
+    } catch {
+      if (import.meta.env.DEV && res.status === 404) {
+        return authenticateStudentCredentials(cleanId, cleanPass);
+      }
+    }
+
+    if (!res.ok || !data || data.status !== 'ok' || !data.account) {
+      return {
+        ok: false,
+        reason:
+          (typeof data?.message === 'string' && data.message) ||
+          'Email/Nomor Registrasi atau Kata Sandi Akun Pelajar tidak sesuai.'
+      };
+    }
+
+    if (typeof data.token === 'string' && data.token) {
+      setStoredAuthToken(data.token);
+    }
+
+    const srvAcc = data.account as StudentAccount;
+    // Update cache lokal tanpa password
+    const existingList = getStudentAccounts().filter(
+      (a) =>
+        a.registrationNumber.toUpperCase() !== srvAcc.registrationNumber.toUpperCase() &&
+        a.email.toLowerCase() !== srvAcc.email.toLowerCase()
+    );
+    existingList.unshift(srvAcc);
+    try {
+      localStorage.setItem(STUDENT_ACCOUNTS_STORAGE_KEY, JSON.stringify(existingList));
+    } catch {}
+
+    setActiveStudentSession({
+      registrationNumber: srvAcc.registrationNumber,
+      email: srvAcc.email,
+      fullName: srvAcc.fullName,
+      loginAt: new Date().toISOString()
+    });
+
+    await syncRegistrationsFromServer().catch(() => {});
+    const regs = loadMergedRegistrations();
+    const matchedReg =
+      regs.find(
+        (r) =>
+          r.registrationNumber.toUpperCase() === srvAcc.registrationNumber.toUpperCase() ||
+          (r.email && r.email.toLowerCase() === srvAcc.email.toLowerCase())
+      ) || {
+        registrationNumber: srvAcc.registrationNumber,
+        fullName: srvAcc.fullName,
+        email: srvAcc.email,
+        whatsapp: srvAcc.whatsapp,
+        occupation: srvAcc.occupation || 'Pelajar Terdaftar',
+        city: srvAcc.city || 'Indonesia',
+        selectedProgramId: srvAcc.enrolledProgramIds?.[0] || '',
+        selectedProgramName: srvAcc.enrolledProgramIds?.[0] ? 'Tadribul Lughah' : '',
+        selectedScheduleId: '',
+        selectedScheduleSummary: '',
+        learningGoal: 'Belajar kaidah Nahwu dan Shorof secara sistematis.',
+        totalTuitionIDR: 510000,
+        registeredAt: srvAcc.createdAt,
+        status: 'Terverifikasi — Menunggu Orientasi'
+      };
+
+    return { ok: true, account: srvAcc, registration: matchedReg };
+  } catch {
+    if (import.meta.env.DEV) {
+      return authenticateStudentCredentials(cleanId, cleanPass);
+    }
+    return {
+      ok: false,
+      reason: 'Tidak dapat menghubungi server otentikasi (api.php). Periksa koneksi internet Anda.'
+    };
+  }
+}
+
+export async function registerNewStudentAccountOnServer(params: {
+  fullName: string;
+  gender: 'Laki-laki' | 'Perempuan';
+  email: string;
+  whatsapp: string;
+  city: string;
+  occupation: string;
+  password: string;
+}): Promise<{ ok: true; account: StudentAccount } | { ok: false; reason: string }> {
+  try {
+    const res = await fetch('./api.php?action=auth_student_register', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(params)
+    });
+
+    const rawText = (await res.text()).trim();
+    if (rawText.startsWith('<?php') && import.meta.env.DEV) {
+      return registerNewStudentAccount(params);
+    }
+
+    let data: Record<string, unknown> | null = null;
+    try {
+      data = JSON.parse(rawText);
+    } catch {
+      if (import.meta.env.DEV && res.status === 404) {
+        return registerNewStudentAccount(params);
+      }
+    }
+
+    if (!res.ok || !data || data.status !== 'ok' || !data.account) {
+      return {
+        ok: false,
+        reason:
+          (typeof data?.message === 'string' && data.message) ||
+          'Gagal membuat akun pelajar di server.'
+      };
+    }
+
+    if (typeof data.token === 'string' && data.token) {
+      setStoredAuthToken(data.token);
+    }
+
+    const createdAcc = data.account as StudentAccount;
+    const existingList = getStudentAccounts().filter(
+      (a) =>
+        a.registrationNumber.toUpperCase() !== createdAcc.registrationNumber.toUpperCase() &&
+        a.email.toLowerCase() !== createdAcc.email.toLowerCase()
+    );
+    existingList.unshift(createdAcc);
+    try {
+      localStorage.setItem(STUDENT_ACCOUNTS_STORAGE_KEY, JSON.stringify(existingList));
+    } catch {}
+
+    setActiveStudentSession({
+      registrationNumber: createdAcc.registrationNumber,
+      email: createdAcc.email,
+      fullName: createdAcc.fullName,
+      loginAt: new Date().toISOString()
+    });
+
+    return { ok: true, account: createdAcc };
+  } catch {
+    if (import.meta.env.DEV) {
+      return registerNewStudentAccount(params);
+    }
+    return {
+      ok: false,
+      reason: 'Tidak dapat menghubungi server pendaftaran (api.php). Periksa koneksi internet Anda.'
+    };
+  }
+}
+
 export async function syncQuizScoresFromServer(
   userIdent?: string
 ): Promise<Record<string, ServerQuizScoreEntry>> {
   try {
     const timestamp = Date.now();
     const res = await fetch(`./api.php?entity=quiz_scores&_t=${timestamp}`, {
-      cache: 'no-store'
+      cache: 'no-store',
+      credentials: 'same-origin',
+      headers: getAuthHeaders()
     });
     if (!res.ok) {
       return serverQuizScoresCache;
@@ -1541,7 +1784,8 @@ export function saveStudentQuizScore(
   try {
     fetch('./api.php?entity=quiz_scores', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify({
         [payloadKey]: {
           user: userIdentForServer,
@@ -1811,7 +2055,8 @@ export function saveStudentAttendanceEntry(entry: AttendanceEntry): void {
   try {
     fetch('./api.php?entity=attendance', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify({ [key]: normalizedEntry })
     }).catch(() => {});
   } catch {}
@@ -1821,7 +2066,11 @@ export async function syncAttendanceFromServer(
   registrationNumber?: string
 ): Promise<Record<string, AttendanceEntry>> {
   try {
-    const res = await fetch(`./api.php?entity=attendance&_t=${Date.now()}`, { cache: 'no-store' });
+    const res = await fetch(`./api.php?entity=attendance&_t=${Date.now()}`, {
+      cache: 'no-store',
+      credentials: 'same-origin',
+      headers: getAuthHeaders()
+    });
     if (!res.ok) return getAllAttendanceRecords();
     const data = await res.json();
     if (data && typeof data === 'object') {
@@ -1910,7 +2159,8 @@ export function saveAttendanceSessionUnlockState(
     try {
       fetch('./api.php?entity=attendance_unlock', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify({ [`${progId}_s${num}`]: isUnlocked })
       }).catch(() => {});
     } catch {}
@@ -1955,7 +2205,8 @@ export function setAttendanceSessionUnlockBatch(
     try {
       fetch('./api.php?entity=attendance_unlock', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify(payload)
       }).catch(() => {});
     } catch {}
@@ -1999,7 +2250,8 @@ export function setAllAttendanceSessionsUnlockState(
     try {
       fetch('./api.php?entity=attendance_unlock', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify(payload)
       }).catch(() => {});
     } catch {}

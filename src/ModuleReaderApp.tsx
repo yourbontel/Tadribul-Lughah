@@ -45,9 +45,12 @@ import {
   fetchYouTubeMetadata,
   YouTubeVideoMetadata
 } from './utils/youtubeVideoMetadata';
-import { auth, isUserSuperAdmin, SUPERADMIN_EMAIL } from './firebase';
-import { SUPERADMIN_SESSION_KEY } from './LoginApp';
-import { onAuthStateChanged } from 'firebase/auth';
+import {
+  SUPERADMIN_EMAIL,
+  SUPERADMIN_SESSION_KEY,
+  verifySuperadminSessionOnServer
+} from './utils/serverAuth';
+import { getActiveStudentSession } from './utils/studentAccountStore';
 import {
   ArrowLeft,
   ArrowRight,
@@ -155,17 +158,8 @@ export default function ModuleReaderApp() {
   const [enrolledProgramIds, setEnrolledProgramIds] = useState<string[]>([]);
   const [authChecking, setAuthChecking] = useState<boolean>(true);
 
-  // Check if visitor is verified Superadmin (mazharhajid@gmail.com)
-  const [isSuperAdmin, setIsSuperAdmin] = useState<boolean>(() => {
-    try {
-      const saved =
-        localStorage.getItem(SUPERADMIN_SESSION_KEY) ||
-        sessionStorage.getItem(SUPERADMIN_SESSION_KEY);
-      return saved === SUPERADMIN_EMAIL;
-    } catch {
-      return false;
-    }
-  });
+  // Check if visitor is verified Superadmin on server
+  const [isSuperAdmin, setIsSuperAdmin] = useState<boolean>(false);
 
   // Read URL parameters: ?program=tl-level-1&pekan=1&schedule=sch-lv1-malam
   const [selectedProgramId, setSelectedProgramId] = useState<string>(() => {
@@ -260,25 +254,27 @@ export default function ModuleReaderApp() {
     };
   }, []);
 
-  // Listen to Firebase Auth to recognize Superadmin
+  // Verify Superadmin session against server (no Firebase dependency)
   useEffect(() => {
-    const unsub = onAuthStateChanged(auth, (user) => {
-      if (user && isUserSuperAdmin(user)) {
-        setIsSuperAdmin(true);
-        try {
-          localStorage.setItem(SUPERADMIN_SESSION_KEY, SUPERADMIN_EMAIL);
-          sessionStorage.setItem(SUPERADMIN_SESSION_KEY, SUPERADMIN_EMAIL);
-        } catch {
-          // Ignore
-        }
-      }
-    });
-    return () => unsub();
+    let active = true;
+    const saved =
+      localStorage.getItem(SUPERADMIN_SESSION_KEY) ||
+      sessionStorage.getItem(SUPERADMIN_SESSION_KEY);
+    if (saved) {
+      verifySuperadminSessionOnServer()
+        .then((valid) => {
+          if (active) setIsSuperAdmin(valid);
+        })
+        .catch(() => {});
+    }
+    return () => {
+      active = false;
+    };
   }, []);
 
   useEffect(() => {
-    const raw = sessionStorage.getItem('tl_student_verified_session_v1');
-    if (!raw) {
+    const parsed = getActiveStudentSession();
+    if (!parsed) {
       setAuthChecking(false);
       return;
     }
@@ -286,7 +282,6 @@ export default function ModuleReaderApp() {
     let isMounted = true;
     const initData = async () => {
       try {
-        const parsed = JSON.parse(raw);
         if (isMounted) {
           setStudentSession(parsed);
         }
@@ -355,20 +350,15 @@ export default function ModuleReaderApp() {
 
     const handleScoresUpdate = () => {
       const accounts = getStudentAccounts();
-      const rawSess = sessionStorage.getItem('tl_student_verified_session_v1');
-      if (rawSess) {
-        try {
-          const parsed = JSON.parse(rawSess);
-          const match = accounts.find(
-            (a) =>
-              a.email.toLowerCase() === (parsed.email || '').toLowerCase() ||
-              a.registrationNumber.toUpperCase() === (parsed.registrationNumber || '').toUpperCase()
-          );
-          if (match && isMounted) {
-            setStudentAccount(match);
-          }
-        } catch {
-          // Ignore
+      const parsed = getActiveStudentSession();
+      if (parsed) {
+        const match = accounts.find(
+          (a) =>
+            a.email.toLowerCase() === (parsed.email || '').toLowerCase() ||
+            a.registrationNumber.toUpperCase() === (parsed.registrationNumber || '').toUpperCase()
+        );
+        if (match && isMounted) {
+          setStudentAccount(match);
         }
       }
     };

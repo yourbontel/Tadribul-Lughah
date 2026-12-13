@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -22,10 +22,13 @@ import {
 import { BrandLogo } from './BrandLogo';
 import { ThemeToggle } from './ThemeToggle';
 import { RegistrationWorkspace } from './RegistrationWorkspace';
-import { SuperAdminPanel } from './SuperAdminPanel';
 import { CpanelDbConfig } from '../utils/cpanelSqlGenerator';
 import type { User } from '../firebase';
 import type { PageRoute } from '../App';
+
+const LazySuperAdminPanel = lazy(() =>
+  import('./SuperAdminPanel').then((mod) => ({ default: mod.SuperAdminPanel }))
+);
 
 interface PublicAtelierViewProps {
   activePage: PageRoute;
@@ -113,6 +116,20 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [mobileMenuOpen]);
+
   const handleNavClick = (page: PageRoute) => {
     setMobileMenuOpen(false);
     navigateToPage(page);
@@ -135,6 +152,12 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
 
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-[var(--color-canvas)] text-[var(--color-primary)] overflow-x-clip">
+      <a
+        href="#atelier-main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:text-xs focus:font-bold atelier-btn-accent"
+      >
+        Lewati ke konten utama
+      </a>
       {/* =====================================================================
           DESKTOP FIXED LEFT ARCHITECTURAL INDEX RAIL (Sharjah Atelier 236px)
          ===================================================================== */}
@@ -239,7 +262,8 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label="Buka menu navigasi"
-              className="w-8 h-8 border border-[var(--color-rule)] bg-[var(--color-card)] text-[var(--color-primary)] inline-flex items-center justify-center cursor-pointer"
+              aria-expanded={mobileMenuOpen}
+              className="w-9 h-9 border border-[var(--color-rule)] bg-[var(--color-card)] text-[var(--color-primary)] inline-flex items-center justify-center cursor-pointer"
             >
               {mobileMenuOpen ? (
                 <X className="w-4 h-4" />
@@ -279,7 +303,12 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
 
       {/* Mobile Full Architectural Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-0 z-40 flex">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu Navigasi Tadribul Lughah"
+          className="lg:hidden fixed inset-0 z-40 flex"
+        >
           <div
             className="fixed inset-0 bg-black/50"
             onClick={() => setMobileMenuOpen(false)}
@@ -363,7 +392,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
           </div>
         </div>
 
-        <main className="flex-1">
+        <main id="atelier-main-content" className="flex-1">
           {/* =================================================================
               HALAMAN 1: BERANDA — SHARJAH ATELIER SWISS-ARABIC ARCHITECTURE
              ================================================================= */}
@@ -411,6 +440,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                   <div className="xl:col-span-5 xl:pt-1 space-y-4">
                     <p
                       dir="rtl"
+                      lang="ar"
                       className="font-arabic-ui text-2xl sm:text-3xl lg:text-[32px] font-semibold text-[var(--color-ochre-display)] text-right xl:text-right leading-snug"
                     >
                       تَدْرِيبُ اللُّغَةِ العَرَبِيَّةِ
@@ -614,6 +644,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                     </div>
                     <p
                       dir="rtl"
+                      lang="ar"
                       className="font-arabic text-2xl sm:text-3xl text-[var(--color-primary)] text-right leading-[2]"
                     >
                       الكِتَابُ جَدِيدٌ وَالقَلَمُ قَدِيمٌ، البَيْتُ قَرِيبٌ
@@ -674,7 +705,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
 
                 {/* Sharp 0px Filter Strip */}
                 <div
-                  role="tablist"
+                  role="group"
                   aria-label="Filter kategori kurikulum"
                   className="grid grid-cols-3 sm:inline-flex sm:flex-nowrap border border-[var(--color-rule)] bg-[var(--color-card)] w-full sm:w-auto self-start xl:self-auto shrink-0"
                 >
@@ -686,8 +717,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                     <button
                       key={tab.id}
                       type="button"
-                      role="tab"
-                      aria-selected={programCategoryFilter === tab.id}
+                      aria-pressed={programCategoryFilter === tab.id}
                       onClick={() =>
                         setProgramCategoryFilter(
                           tab.id as 'all' | 'nahwu' | 'shorof'
@@ -906,6 +936,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                                             </td>
                                             <td
                                               dir="rtl"
+                                              lang="ar"
                                               className="py-2.5 pl-2 pr-3 sm:pr-4 font-arabic text-sm sm:text-base text-[var(--color-primary)] text-right"
                                             >
                                               {row.arabicTerm}
@@ -938,6 +969,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                                         </div>
                                         <span
                                           dir="rtl"
+                                          lang="ar"
                                           className="font-arabic text-lg text-[var(--color-primary)] shrink-0"
                                         >
                                           {mod.arabicTerm}
@@ -1034,7 +1066,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
 
                 {/* Sharp 0px Level Filter Tabs */}
                 <div
-                  role="tablist"
+                  role="group"
                   aria-label="Filter jadwal berdasarkan level"
                   className="grid grid-cols-2 sm:inline-flex sm:flex-nowrap border border-[var(--color-rule)] bg-[var(--color-card)] w-full sm:w-auto self-start xl:self-auto shrink-0"
                 >
@@ -1047,8 +1079,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                     <button
                       key={tab.id}
                       type="button"
-                      role="tab"
-                      aria-selected={scheduleLevelFilter === tab.id}
+                      aria-pressed={scheduleLevelFilter === tab.id}
                       onClick={() =>
                         setScheduleLevelFilter(
                           tab.id as 'all' | 'lv1' | 'lv2' | 'lv3-4'
@@ -1344,26 +1375,34 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
              ================================================================= */}
           {activePage === 'superadmin' &&
             (isSuperAdmin ? (
-              <SuperAdminPanel
-                isOpen={true}
-                onNavigateHome={() => handleNavClick('beranda')}
-                currentUser={currentUser}
-                isSuperAdmin={isSuperAdmin}
-                authLoading={authLoading}
-                onLoginGoogle={handleLoginGoogle}
-                onLogout={handleLogout}
-                programs={programs}
-                schedules={schedules}
-                registrations={activeRegistrations}
-                onSaveProgram={handleSaveProgram}
-                onSaveSchedule={handleSaveSchedule}
-                onDeleteSchedule={handleDeleteSchedule}
-                onSaveRegistration={handleSaveRegistration}
-                onDeleteRegistration={handleDeleteRegistration}
-                onSeedDefaults={handleSeedDefaults}
-                cpanelConfig={cpanelConfig}
-                onSaveCpanelConfig={handleSaveCpanelConfig}
-              />
+              <Suspense
+                fallback={
+                  <div className="px-8 py-16 text-xs font-semibold text-[var(--color-muted)]">
+                    Memuat Panel Superadmin...
+                  </div>
+                }
+              >
+                <LazySuperAdminPanel
+                  isOpen={true}
+                  onNavigateHome={() => handleNavClick('beranda')}
+                  currentUser={currentUser}
+                  isSuperAdmin={isSuperAdmin}
+                  authLoading={authLoading}
+                  onLoginGoogle={handleLoginGoogle}
+                  onLogout={handleLogout}
+                  programs={programs}
+                  schedules={schedules}
+                  registrations={activeRegistrations}
+                  onSaveProgram={handleSaveProgram}
+                  onSaveSchedule={handleSaveSchedule}
+                  onDeleteSchedule={handleDeleteSchedule}
+                  onSaveRegistration={handleSaveRegistration}
+                  onDeleteRegistration={handleDeleteRegistration}
+                  onSeedDefaults={handleSeedDefaults}
+                  cpanelConfig={cpanelConfig}
+                  onSaveCpanelConfig={handleSaveCpanelConfig}
+                />
+              </Suspense>
             ) : (
               <section className="px-5 sm:px-8 lg:px-12 py-16">
                 <div className="max-w-lg border border-[var(--color-rule)] bg-[var(--color-card)] p-8 space-y-5">
@@ -1412,14 +1451,16 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-[var(--color-rule)]">
             <div className="md:col-span-5 space-y-3">
               <BrandLogo size="sm" subtitle="Program Bahasa Arab Online" />
-              <p
-                dir="rtl"
-                lang="ar"
-                className="font-arabic-ui text-base font-medium text-[var(--color-accent)] text-left"
-              >
-                بَرْنَامَجُ تَدْرِيبِ اللُّغَةِ العَرَبِيَّةِ — النَّحْوُ
-                وَالصَّرْفُ
-              </p>
+              <div className="w-fit max-w-full">
+                <p
+                  dir="rtl"
+                  lang="ar"
+                  className="font-arabic-ui text-base font-medium text-[var(--color-accent)] text-right"
+                >
+                  بَرْنَامَجُ تَدْرِيبِ اللُّغَةِ العَرَبِيَّةِ — النَّحْوُ
+                  وَالصَّرْفُ
+                </p>
+              </div>
               <p className="text-xs text-[var(--color-secondary)] leading-relaxed max-w-sm">
                 Kurikulum berjenjang Level 1–3 Ilmu Nahwu dan Level 4 Ilmu
                 Shorof. Dilaksanakan daring setiap malam pukul 20.00–22.00 WIB.

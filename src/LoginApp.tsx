@@ -1,39 +1,57 @@
 import React, { useState, useEffect } from 'react';
 import {
-  auth,
-  signOut,
-  onAuthStateChanged,
-  User,
-  isUserSuperAdmin,
-  SUPERADMIN_EMAIL
-} from './firebase';
-import {
-  authenticateStudentCredentials,
+  PUBLIC_DEMO_STUDENT_ACCOUNTS,
+  authenticateStudentOnServer,
   setActiveStudentSession,
   getActiveStudentSession,
-  clearActiveStudentSession,
-  getStudentAccounts,
-  syncStudentAccountsFromServer,
-  syncRegistrationsFromServer
+  clearActiveStudentSession
 } from './utils/studentAccountStore';
+import {
+  SUPERADMIN_EMAIL,
+  SUPERADMIN_SESSION_KEY,
+  checkSuperadminConfiguredOnServer,
+  loginSuperadminOnServer,
+  logoutServerSession,
+  resolveSafeInternalRedirect,
+  setupInitialSuperadminPasswordOnServer
+} from './utils/serverAuth';
 import {
   ArrowLeft,
   ArrowRight,
   AlertCircle,
   CheckCircle2,
-  LogOut,
   Eye,
   EyeOff,
   ChevronDown,
-  ChevronUp
+  ChevronUp,
+  ShieldCheck
 } from 'lucide-react';
 import { BrandLogo } from './components/BrandLogo';
 import { ThemeToggle } from './components/ThemeToggle';
 import { TURATS_IMAGE_PATH } from './data/arabicAcademyData';
 
-export const SUPERADMIN_SESSION_KEY = 'tl_superadmin_verified_session_v1';
+export { SUPERADMIN_SESSION_KEY };
 
 type LoginPortalRole = 'pelajar' | 'superadmin';
+
+const STUDENT_ALLOWED_REDIRECTS = [
+  'pelajar.html',
+  'materi.html',
+  'ujian.html',
+  'latihan.html',
+  'mutolaah.html',
+  'tadribat.html'
+];
+
+const SUPERADMIN_ALLOWED_REDIRECTS = [
+  'superadmin.html',
+  'edit-jadwal.html',
+  'materi.html',
+  'ujian.html',
+  'latihan.html',
+  'mutolaah.html',
+  'tadribat.html'
+];
 
 export default function LoginApp() {
   const [portalRole, setPortalRole] = useState<LoginPortalRole>(() => {
@@ -44,7 +62,6 @@ export default function LoginApp() {
     return 'pelajar';
   });
 
-  const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
   // Student Login Inputs
@@ -56,34 +73,21 @@ export default function LoginApp() {
   // Superadmin Inputs
   const [emailInput, setEmailInput] = useState<string>('');
   const [passwordInput, setPasswordInput] = useState<string>('');
+  const [confirmPasswordInput, setConfirmPasswordInput] = useState<string>('');
   const [showSuperadminPassword, setShowSuperadminPassword] = useState<boolean>(false);
+  const [isSuperadminConfigured, setIsSuperadminConfigured] = useState<boolean | null>(null);
 
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [redirectTarget, setRedirectTarget] = useState<string | null>(null);
 
   const redirectToSuperAdminPage = () => {
-    let target = './superadmin.html';
-    if (typeof window !== 'undefined') {
-      const params = new URLSearchParams(window.location.search);
-      const redirectParam = params.get('redirect');
-      if (
-        redirectParam &&
-        !redirectParam.startsWith('http') &&
-        (redirectParam.includes('edit-jadwal.html') ||
-          redirectParam.includes('superadmin.html'))
-      ) {
-        target = redirectParam.startsWith('./')
-          ? redirectParam
-          : `./${redirectParam}`;
-      }
-    }
+    const params = new URLSearchParams(window.location.search);
+    const target = resolveSafeInternalRedirect(
+      params.get('redirect'),
+      './superadmin.html',
+      SUPERADMIN_ALLOWED_REDIRECTS
+    );
     setRedirectTarget(target.replace(/^\.\//, ''));
-    try {
-      localStorage.setItem(SUPERADMIN_SESSION_KEY, SUPERADMIN_EMAIL);
-      sessionStorage.setItem(SUPERADMIN_SESSION_KEY, SUPERADMIN_EMAIL);
-    } catch {
-      // Ignore storage errors
-    }
     window.location.replace(target);
   };
 
@@ -92,20 +96,12 @@ export default function LoginApp() {
     email: string,
     fullName: string
   ) => {
-    let target = './pelajar.html';
-    if (typeof window !== 'undefined') {
-      const params = new URLSearchParams(window.location.search);
-      const redirectParam = params.get('redirect');
-      if (
-        redirectParam &&
-        !redirectParam.startsWith('http') &&
-        redirectParam.includes('pelajar.html')
-      ) {
-        target = redirectParam.startsWith('./')
-          ? redirectParam
-          : `./${redirectParam}`;
-      }
-    }
+    const params = new URLSearchParams(window.location.search);
+    const target = resolveSafeInternalRedirect(
+      params.get('redirect'),
+      './pelajar.html',
+      STUDENT_ALLOWED_REDIRECTS
+    );
     setRedirectTarget(target);
     setActiveStudentSession({
       registrationNumber: regNo,
@@ -117,54 +113,30 @@ export default function LoginApp() {
   };
 
   useEffect(() => {
-    syncStudentAccountsFromServer().catch(() => {});
-    syncRegistrationsFromServer().catch(() => {});
+    let active = true;
 
-    try {
-      const savedSuperSession =
-        localStorage.getItem(SUPERADMIN_SESSION_KEY) ||
-        sessionStorage.getItem(SUPERADMIN_SESSION_KEY);
-      if (
-        portalRole === 'superadmin' &&
-        savedSuperSession &&
-        savedSuperSession.toLowerCase() === SUPERADMIN_EMAIL.toLowerCase()
-      ) {
-        redirectToSuperAdminPage();
-        return;
-      }
-
-      const savedStudentSession = getActiveStudentSession();
-      if (portalRole === 'pelajar' && savedStudentSession) {
-        const accounts = getStudentAccounts();
-        const isValid = accounts.some(
-          (a) =>
-            a.registrationNumber.toUpperCase() ===
-              savedStudentSession.registrationNumber.toUpperCase() ||
-            a.email.toLowerCase() === savedStudentSession.email.toLowerCase()
-        );
-        if (isValid) {
-          redirectToStudentPortalPage(
-            savedStudentSession.registrationNumber,
-            savedStudentSession.email,
-            savedStudentSession.fullName
-          );
-          return;
-        } else {
-          clearActiveStudentSession();
+    if (portalRole === 'superadmin') {
+      checkSuperadminConfiguredOnServer().then(({ configured, authenticatedAsSuperadmin }) => {
+        if (!active) return;
+        setIsSuperadminConfigured(configured);
+        if (configured && authenticatedAsSuperadmin) {
+          redirectToSuperAdminPage();
         }
+      });
+    } else if (portalRole === 'pelajar') {
+      const savedStudentSession = getActiveStudentSession();
+      if (savedStudentSession) {
+        redirectToStudentPortalPage(
+          savedStudentSession.registrationNumber,
+          savedStudentSession.email,
+          savedStudentSession.fullName
+        );
       }
-    } catch {
-      // Ignore
     }
 
-    const unsub = onAuthStateChanged(auth, (user) => {
-      setCurrentUser(user);
-      if (user && isUserSuperAdmin(user)) {
-        redirectToSuperAdminPage();
-      }
-    });
-
-    return () => unsub();
+    return () => {
+      active = false;
+    };
   }, [portalRole]);
 
   const handleStudentLoginSubmit = async (e: React.FormEvent) => {
@@ -175,22 +147,18 @@ export default function LoginApp() {
     const cleanedId = studentIdentifier.trim();
     const cleanedPass = studentPassword.trim();
 
-    if (
-      cleanedId.toLowerCase() === SUPERADMIN_EMAIL.toLowerCase() &&
-      cleanedPass.length >= 4
-    ) {
+    if (cleanedId.toLowerCase() === SUPERADMIN_EMAIL.toLowerCase()) {
+      const saRes = await loginSuperadminOnServer(cleanedId, cleanedPass);
+      if (!saRes.ok) {
+        setErrorMsg(saRes.reason);
+        setIsSubmitting(false);
+        return;
+      }
       redirectToSuperAdminPage();
       return;
     }
 
-    try {
-      await syncStudentAccountsFromServer();
-      await syncRegistrationsFromServer();
-    } catch {
-      // Ignore
-    }
-
-    const authResult = authenticateStudentCredentials(cleanedId, cleanedPass);
+    const authResult = await authenticateStudentOnServer(cleanedId, cleanedPass);
     if (!authResult.ok) {
       setErrorMsg(authResult.reason);
       setIsSubmitting(false);
@@ -204,42 +172,53 @@ export default function LoginApp() {
     );
   };
 
-  const handleSuperadminFormLogin = (e: React.FormEvent) => {
+  const handleSuperadminFormLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
-    const cleanedEmail = emailInput.trim().toLowerCase();
-    const cleanedPass = passwordInput.trim();
 
-    if (cleanedEmail !== SUPERADMIN_EMAIL.toLowerCase()) {
-      setErrorMsg(
-        `Akses ditolak! Email "${emailInput}" tidak terdaftar sebagai Superadmin.`
-      );
+    if (isSuperadminConfigured === false) {
+      if (passwordInput.trim().length < 8) {
+        setErrorMsg('Kata sandi baru Superadmin minimal harus terdiri dari 8 karakter.');
+        return;
+      }
+      if (passwordInput.trim() !== confirmPasswordInput.trim()) {
+        setErrorMsg('Konfirmasi kata sandi Superadmin tidak cocok.');
+        return;
+      }
+      setIsSubmitting(true);
+      const setupRes = await setupInitialSuperadminPasswordOnServer(emailInput, passwordInput);
+      if (!setupRes.ok) {
+        if (setupRes.alreadyConfigured) {
+          setIsSuperadminConfigured(true);
+          setConfirmPasswordInput('');
+        }
+        setErrorMsg(setupRes.reason);
+        setIsSubmitting(false);
+        return;
+      }
+      redirectToSuperAdminPage();
       return;
     }
 
-    if (cleanedPass.length < 4) {
-      setErrorMsg(
-        'Masukkan kata sandi / kode akses Superadmin minimal 4 karakter.'
-      );
+    setIsSubmitting(true);
+    const res = await loginSuperadminOnServer(emailInput, passwordInput);
+    if (!res.ok) {
+      if (res.reason.includes('belum disetel di server')) {
+        setIsSuperadminConfigured(false);
+      }
+      setErrorMsg(res.reason);
+      setIsSubmitting(false);
       return;
     }
 
     redirectToSuperAdminPage();
   };
 
-  const handleSwitchAccount = async () => {
+  const handleResetSessions = async () => {
     setErrorMsg(null);
-    try {
-      localStorage.removeItem(SUPERADMIN_SESSION_KEY);
-      sessionStorage.removeItem(SUPERADMIN_SESSION_KEY);
-      clearActiveStudentSession();
-    } catch {
-      // Ignore
-    }
-    await signOut(auth);
+    clearActiveStudentSession();
+    await logoutServerSession();
   };
-
-  const sampleAccounts = getStudentAccounts().slice(0, 3);
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--color-canvas)] text-[var(--color-primary)]">
@@ -258,7 +237,7 @@ export default function LoginApp() {
           </div>
           <a
             href="./index.html"
-            className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 h-9 sm:h-auto sm:py-1.5 text-xs font-semibold border border-[var(--color-rule)] bg-[var(--color-card)] text-[var(--color-primary)] hover:border-[var(--color-primary)] transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 h-10 sm:h-9 text-xs font-semibold border border-[var(--color-rule)] bg-[var(--color-card)] text-[var(--color-primary)] hover:border-[var(--color-primary)] transition-colors whitespace-nowrap"
           >
             <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
             <span className="hidden sm:inline">Kembali ke Beranda</span>
@@ -280,13 +259,16 @@ export default function LoginApp() {
             />
 
             <div className="space-y-4 pt-2">
-              <p
-                dir="rtl"
-                className="font-arabic-ui text-2xl sm:text-3xl font-semibold text-[#DFBE7D] text-right lg:text-left"
-              >
-                أَهْلًا وَسَهْلًا فِي تَدْرِيبِ اللُّغَةِ
-              </p>
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--color-on-obsidian-muted)]">
+              <div className="w-fit max-w-full">
+                <p
+                  dir="rtl"
+                  lang="ar"
+                  className="font-arabic-ui text-2xl sm:text-3xl font-semibold text-[#DFBE7D] text-right"
+                >
+                  أَهْلًا وَسَهْلًا فِي تَدْرِيبِ اللُّغَةِ
+                </p>
+              </div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--color-on-obsidian-muted)]">
                 {portalRole === 'pelajar'
                   ? 'OTENTIKASI AKUN PELAJAR'
                   : 'OTENTIKASI PENGELOLA SUPERADMIN'}
@@ -297,7 +279,7 @@ export default function LoginApp() {
               <p className="text-sm text-[var(--color-on-obsidian-muted)] leading-relaxed max-w-md">
                 {portalRole === 'pelajar'
                   ? "Masuk untuk mengakses modul PDF pekanan, rekaman kelas malam 20.00–22.00 WIB, ruang Muthola'ah berharokat adaptif, absensi, dan nilai ujian."
-                  : 'Masuk menggunakan akun Superadmin resmi untuk mengelola jadwal, angkatan, peserta terdaftar, materi, dan keuangan.'}
+                  : 'Masuk menggunakan akun Superadmin resmi yang diverifikasi langsung oleh server cPanel untuk mengelola jadwal, angkatan, peserta, materi, dan keuangan.'}
               </p>
             </div>
           </div>
@@ -359,12 +341,16 @@ export default function LoginApp() {
               <h2 className="font-display font-bold text-2xl sm:text-3xl tracking-[-0.02em] text-[var(--color-primary)]">
                 {portalRole === 'pelajar'
                   ? 'Masuk ke Portal Pelajar'
-                  : 'Masuk ke Panel Superadmin'}
+                  : isSuperadminConfigured === false
+                    ? 'Buat Kata Sandi Superadmin'
+                    : 'Masuk ke Panel Superadmin'}
               </h2>
               <p className="text-xs text-[var(--color-muted)]">
                 {portalRole === 'pelajar'
                   ? 'Gunakan email terdaftar atau nomor registrasi Anda.'
-                  : 'Khusus pengelola resmi Tadribul Lughah.'}
+                  : isSuperadminConfigured === false
+                    ? 'Aktivasi satu kali di web: kata sandi Anda langsung dienkripsi Bcrypt dan dikunci permanen di server cPanel.'
+                    : 'Otentikasi terenkripsi melalui server cPanel Tadribul Lughah.'}
               </p>
             </div>
 
@@ -375,7 +361,7 @@ export default function LoginApp() {
                   Otentikasi Berhasil
                 </h3>
                 <p className="text-xs text-[var(--color-secondary)]">
-                  Mengarahkan Anda secara otomatis ke portal tujuan...
+                  Mengarahkan Anda secara otomatis ke halaman tujuan...
                 </p>
               </div>
             ) : (
@@ -409,6 +395,7 @@ export default function LoginApp() {
                           id="student-id-input"
                           type="text"
                           required
+                          autoComplete="username"
                           value={studentIdentifier}
                           onChange={(e) => setStudentIdentifier(e.target.value)}
                           placeholder="TL-2026-8419 atau email Anda"
@@ -428,6 +415,7 @@ export default function LoginApp() {
                             id="student-pass-input"
                             type={showStudentPassword ? 'text' : 'password'}
                             required
+                            autoComplete="current-password"
                             value={studentPassword}
                             onChange={(e) => setStudentPassword(e.target.value)}
                             placeholder="Masukkan kata sandi akun pelajar"
@@ -441,7 +429,7 @@ export default function LoginApp() {
                                 ? 'Sembunyikan kata sandi'
                                 : 'Lihat kata sandi'
                             }
-                            className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-[var(--color-muted)] hover:text-[var(--color-primary)] cursor-pointer"
+                            className="absolute right-1.5 top-1/2 -translate-y-1/2 w-9 h-9 inline-flex items-center justify-center text-[var(--color-muted)] hover:text-[var(--color-primary)] cursor-pointer"
                           >
                             {showStudentPassword ? (
                               <EyeOff className="w-4 h-4" />
@@ -470,6 +458,7 @@ export default function LoginApp() {
                     <div className="border border-[var(--color-rule)] bg-[var(--color-card)]">
                       <button
                         type="button"
+                        aria-expanded={showDemoAccounts}
                         onClick={() => setShowDemoAccounts((v) => !v)}
                         className="w-full px-4 py-3 flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--color-secondary)] hover:bg-[var(--color-elevated)] transition-colors cursor-pointer"
                       >
@@ -484,17 +473,15 @@ export default function LoginApp() {
                       {showDemoAccounts && (
                         <div className="px-4 py-3.5 border-t border-[var(--color-rule)] space-y-3">
                           <div className="flex flex-wrap gap-2">
-                            {sampleAccounts.map((acc) => {
-                              const isMulti =
-                                (acc.enrolledRegistrationNumbers?.length || 0) >
-                                1;
+                            {PUBLIC_DEMO_STUDENT_ACCOUNTS.map((demo) => {
+                              const isMulti = demo.enrolledCount > 1;
                               return (
                                 <button
-                                  key={acc.registrationNumber}
+                                  key={demo.registrationNumber}
                                   type="button"
                                   onClick={() => {
-                                    setStudentIdentifier(acc.email);
-                                    setStudentPassword(acc.password);
+                                    setStudentIdentifier(demo.email);
+                                    setStudentPassword(demo.demoPassword);
                                     setErrorMsg(null);
                                   }}
                                   className={`px-2.5 py-1.5 text-[11px] tabular-nums border transition-colors cursor-pointer ${
@@ -503,8 +490,8 @@ export default function LoginApp() {
                                       : 'bg-[var(--color-canvas)] border-[var(--color-rule)] hover:border-[var(--color-primary)] text-[var(--color-primary)]'
                                   }`}
                                 >
-                                  {acc.registrationNumber} (
-                                  {acc.fullName.split(' ')[0]}
+                                  {demo.registrationNumber} (
+                                  {demo.fullName.split(' ')[0]}
                                   {isMulti ? ' · Demo Lv 1 2x' : ''})
                                 </button>
                               );
@@ -533,22 +520,17 @@ export default function LoginApp() {
 
                 {portalRole === 'superadmin' && (
                   <div className="space-y-5">
-                    {currentUser && !isUserSuperAdmin(currentUser) && (
-                      <div className="p-4 border-l-2 border-[var(--color-warning)] bg-[var(--color-warning-soft)] space-y-2.5 text-xs">
-                        <p className="font-semibold text-[var(--color-primary)]">
-                          Sesi aktif: {currentUser.email}
-                        </p>
-                        <p className="text-[var(--color-secondary)] leading-relaxed">
-                          Akun ini tidak memiliki hak akses Superadmin.
-                        </p>
-                        <button
-                          type="button"
-                          onClick={handleSwitchAccount}
-                          className="atelier-btn-obsidian px-3 py-1.5 inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer"
-                        >
-                          <LogOut className="w-3.5 h-3.5" />
-                          <span>Keluar &amp; Ganti Akun</span>
-                        </button>
+                    {isSuperadminConfigured === false && (
+                      <div className="p-4 border border-[var(--color-rule)] border-l-[3px] border-l-[var(--color-accent)] bg-[var(--color-accent-soft)] flex items-start gap-3 text-xs">
+                        <ShieldCheck className="w-4 h-4 text-[var(--color-accent)] shrink-0 mt-0.5" />
+                        <div className="space-y-1 leading-relaxed">
+                          <p className="font-bold text-[var(--color-primary)]">
+                            Aktivasi Awal Kata Sandi Superadmin
+                          </p>
+                          <p className="text-[var(--color-secondary)]">
+                            Server mendeteksi belum ada kata sandi Superadmin. Masukkan email resmi Superadmin dan buat kata sandi baru (minimal 8 karakter). Setelah disimpan, formulir ini otomatis terkunci permanen.
+                          </p>
+                        </div>
                       </div>
                     )}
 
@@ -567,6 +549,7 @@ export default function LoginApp() {
                           id="superadmin-email"
                           type="email"
                           required
+                          autoComplete="username"
                           value={emailInput}
                           onChange={(e) => setEmailInput(e.target.value)}
                           placeholder="Masukkan email Superadmin"
@@ -579,16 +562,28 @@ export default function LoginApp() {
                           htmlFor="superadmin-pass"
                           className="block text-xs font-bold uppercase tracking-[0.08em] text-[var(--color-secondary)]"
                         >
-                          Kode Akses / Kata Sandi *
+                          {isSuperadminConfigured === false
+                            ? 'Buat Kata Sandi Baru (Min. 8 Karakter) *'
+                            : 'Kata Sandi Superadmin *'}
                         </label>
                         <div className="relative">
                           <input
                             id="superadmin-pass"
                             type={showSuperadminPassword ? 'text' : 'password'}
                             required
+                            minLength={isSuperadminConfigured === false ? 8 : undefined}
+                            autoComplete={
+                              isSuperadminConfigured === false
+                                ? 'new-password'
+                                : 'current-password'
+                            }
                             value={passwordInput}
                             onChange={(e) => setPasswordInput(e.target.value)}
-                            placeholder="••••••••"
+                            placeholder={
+                              isSuperadminConfigured === false
+                                ? 'Minimal 8 karakter'
+                                : '••••••••'
+                            }
                             className="w-full h-11 px-3.5 pr-11 text-sm bg-[var(--color-card)] text-[var(--color-primary)] border border-[var(--color-strong)] focus:border-[var(--color-accent)]"
                           />
                           <button
@@ -601,7 +596,7 @@ export default function LoginApp() {
                                 ? 'Sembunyikan kata sandi'
                                 : 'Lihat kata sandi'
                             }
-                            className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-[var(--color-muted)] hover:text-[var(--color-primary)] cursor-pointer"
+                            className="absolute right-1.5 top-1/2 -translate-y-1/2 w-9 h-9 inline-flex items-center justify-center text-[var(--color-muted)] hover:text-[var(--color-primary)] cursor-pointer"
                           >
                             {showSuperadminPassword ? (
                               <EyeOff className="w-4 h-4" />
@@ -612,14 +607,56 @@ export default function LoginApp() {
                         </div>
                       </div>
 
+                      {isSuperadminConfigured === false && (
+                        <div className="space-y-1.5">
+                          <label
+                            htmlFor="superadmin-pass-confirm"
+                            className="block text-xs font-bold uppercase tracking-[0.08em] text-[var(--color-secondary)]"
+                          >
+                            Konfirmasi Kata Sandi Baru *
+                          </label>
+                          <input
+                            id="superadmin-pass-confirm"
+                            type={showSuperadminPassword ? 'text' : 'password'}
+                            required
+                            minLength={8}
+                            autoComplete="new-password"
+                            value={confirmPasswordInput}
+                            onChange={(e) => setConfirmPasswordInput(e.target.value)}
+                            placeholder="Ketik ulang kata sandi baru"
+                            className="w-full h-11 px-3.5 text-sm bg-[var(--color-card)] text-[var(--color-primary)] border border-[var(--color-strong)] focus:border-[var(--color-accent)]"
+                          />
+                        </div>
+                      )}
+
                       <button
                         type="submit"
-                        className="atelier-btn-obsidian w-full h-12 px-5 inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.12em] cursor-pointer"
+                        disabled={isSubmitting}
+                        className="atelier-btn-obsidian w-full h-12 px-5 inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.12em] disabled:opacity-50 cursor-pointer"
                       >
-                        <span>Masuk ke Panel Superadmin</span>
+                        <span>
+                          {isSubmitting
+                            ? isSuperadminConfigured === false
+                              ? 'Mengenkripsi & Mengunci Sandi...'
+                              : 'Memverifikasi Sesi Server...'
+                            : isSuperadminConfigured === false
+                              ? 'Simpan & Kunci Kata Sandi Superadmin'
+                              : 'Masuk ke Panel Superadmin'}
+                        </span>
                         <ArrowRight className="w-4 h-4" />
                       </button>
                     </form>
+
+                    <div className="pt-3 border-t border-[var(--color-rule)] flex items-center justify-between text-[11px] text-[var(--color-muted)]">
+                      <span>Ingin membersihkan sesi tersimpan?</span>
+                      <button
+                        type="button"
+                        onClick={handleResetSessions}
+                        className="font-semibold text-[var(--color-secondary)] hover:text-[var(--color-primary)] underline cursor-pointer"
+                      >
+                        Reset Sesi Browser
+                      </button>
+                    </div>
                   </div>
                 )}
               </div>

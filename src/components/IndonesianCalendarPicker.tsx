@@ -240,19 +240,19 @@ export const IndonesianCalendarPicker: React.FC<IndonesianCalendarPickerProps> =
             {/* Tanggal Merah Status Tag */}
             {selectedInfo.isTanggalMerah ? (
               <span
-                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold shadow-2xs border ${
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-none text-[11px] font-bold border ${
                   selectedInfo.isHoliday
-                    ? 'bg-rose-100 text-rose-800 border-rose-300'
-                    : 'bg-amber-100 text-amber-900 border-amber-300'
+                    ? 'bg-[var(--color-danger-soft)] text-[var(--color-danger)] border-[var(--color-danger)]/40'
+                    : 'bg-[var(--color-warning-soft)] text-[var(--color-warning)] border-[var(--color-warning)]/40'
                 }`}
                 title={selectedInfo.holidayName}
               >
-                <span className="w-2 h-2 rounded-full bg-rose-600 animate-pulse"></span>
-                <span>🔴 Tanggal Merah ({selectedInfo.holidayName})</span>
+                <span className="w-2 h-2 rounded-none bg-[var(--color-danger)] animate-pulse"></span>
+                <span>Tanggal Merah ({selectedInfo.holidayName})</span>
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold bg-emerald-100 text-emerald-900 border border-emerald-300">
-                <CheckCircle2 className="w-3 h-3 text-emerald-700" />
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-none text-[11px] font-semibold bg-[var(--color-success-soft)] text-[var(--color-success)] border border-[var(--color-success)]/40">
+                <CheckCircle2 className="w-3 h-3 text-[var(--color-success)]" />
                 <span>Hari Kerja / Aktif</span>
               </span>
             )}
@@ -281,11 +281,11 @@ export const IndonesianCalendarPicker: React.FC<IndonesianCalendarPickerProps> =
               <span>{isOpen ? 'Tutup Kalender Indonesia' : 'Buka Kalender Tanggal Merah'}</span>
             </span>
             <span
-              className={`text-[10px] font-bold px-2 py-0.5 rounded ${
-                isOpen ? 'bg-white/20 text-white' : 'bg-rose-100 text-rose-700'
+              className={`text-[11px] font-bold px-2 py-0.5 rounded-none ${
+                isOpen ? 'bg-white/20 text-white' : 'bg-[var(--color-danger-soft)] text-[var(--color-danger)]'
               }`}
             >
-              🇮🇩 SKB 3 Menteri
+              SKB 3 Menteri
             </span>
           </button>
         </div>
@@ -312,7 +312,7 @@ export const IndonesianCalendarPicker: React.FC<IndonesianCalendarPickerProps> =
 
       {/* Warning Notice if Tanggal Merah is Selected */}
       {selectedInfo.isHoliday && (
-        <div className="bg-rose-50 border-l-4 border-rose-500 p-3 rounded-r-lg flex items-start gap-2.5">
+        <div className="bg-[var(--color-danger-soft)] border-l-4 border-[var(--color-danger)] p-3 rounded-none flex items-start gap-2.5">
           <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
           <div className="text-xs text-rose-950 leading-relaxed">
             <span className="font-bold text-rose-900">Perhatian Tanggal Merah: </span>
@@ -390,8 +390,8 @@ export const IndonesianCalendarPicker: React.FC<IndonesianCalendarPickerProps> =
 
             {/* Sync Status Badge */}
             <div className="flex items-center gap-2 self-start md:self-auto">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-600 bg-slate-50 px-2.5 py-1 rounded-md border border-[var(--color-rule)]">
-                <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--color-secondary)] bg-[var(--color-canvas)] px-2.5 py-1 rounded-none border border-[var(--color-rule)]">
+                <span className="w-2 h-2 rounded-none bg-[var(--color-success)]"></span>
                 <span>Sinkron SKB 3 Menteri ({viewYear})</span>
               </span>
               <button
@@ -407,21 +407,21 @@ export const IndonesianCalendarPicker: React.FC<IndonesianCalendarPickerProps> =
           </div>
 
           {syncMessage && (
-            <div className="text-[11px] text-emerald-800 bg-emerald-50 px-3 py-1.5 rounded-md border border-emerald-200 flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+            <div className="text-[11px] text-[var(--color-success)] bg-[var(--color-success-soft)] px-3 py-1.5 rounded-none border border-[var(--color-success)]/40 flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-[var(--color-success)]" />
               <span>{syncMessage}</span>
             </div>
           )}
 
           {/* Calendar Day Header */}
           <div className="grid grid-cols-7 gap-1 text-center font-bold text-xs select-none">
-            <div className="py-1.5 text-slate-700 bg-slate-50 rounded">Sen</div>
-            <div className="py-1.5 text-slate-700 bg-slate-50 rounded">Sel</div>
-            <div className="py-1.5 text-slate-700 bg-slate-50 rounded">Rab</div>
-            <div className="py-1.5 text-slate-700 bg-slate-50 rounded">Kam</div>
-            <div className="py-1.5 text-slate-700 bg-slate-50 rounded">Jum</div>
-            <div className="py-1.5 text-slate-700 bg-slate-50 rounded">Sab</div>
-            <div className="py-1.5 text-rose-700 bg-rose-50 rounded border border-rose-200 font-extrabold" title="Hari Ahad (Tanggal Merah)">
+            <div className="py-1.5 text-slate-700 bg-slate-50 rounded-none">Sen</div>
+            <div className="py-1.5 text-slate-700 bg-slate-50 rounded-none">Sel</div>
+            <div className="py-1.5 text-slate-700 bg-slate-50 rounded-none">Rab</div>
+            <div className="py-1.5 text-slate-700 bg-slate-50 rounded-none">Kam</div>
+            <div className="py-1.5 text-slate-700 bg-slate-50 rounded-none">Jum</div>
+            <div className="py-1.5 text-slate-700 bg-slate-50 rounded-none">Sab</div>
+            <div className="py-1.5 text-rose-700 bg-rose-50 rounded-none border border-rose-200 font-extrabold" title="Hari Ahad (Tanggal Merah)">
               Ahd
             </div>
           </div>
@@ -442,7 +442,7 @@ export const IndonesianCalendarPicker: React.FC<IndonesianCalendarPickerProps> =
                 cellClasses += 'text-slate-300 hover:text-slate-500 hover:bg-slate-50/70 ';
               } else if (isSelected) {
                 cellClasses +=
-                  'bg-emerald-800 text-white font-extrabold ring-2 ring-emerald-500 shadow-sm hover:bg-[var(--color-accent)] ';
+                  'atelier-btn-accent font-extrabold ring-2 ring-[var(--color-accent)] ';
               } else if (hasHoliday) {
                 // National Holiday or Cuti Bersama
                 cellClasses +=
@@ -482,7 +482,7 @@ export const IndonesianCalendarPicker: React.FC<IndonesianCalendarPickerProps> =
                   {/* Holiday / Tanggal Merah Marker */}
                   {cell.isCurrentMonth && hasHoliday && (
                     <span
-                      className={`w-1.5 h-1.5 rounded-full mt-0.5 ${
+                      className={`w-1.5 h-1.5 rounded-none mt-0.5 ${
                         isSelected ? 'bg-amber-300' : 'bg-rose-600 animate-pulse'
                       }`}
                     />
@@ -491,8 +491,8 @@ export const IndonesianCalendarPicker: React.FC<IndonesianCalendarPickerProps> =
                   {/* Today subtle marker */}
                   {cell.isCurrentMonth && isToday && !hasHoliday && (
                     <span
-                      className={`text-[9px] font-bold leading-none scale-75 ${
-                        isSelected ? 'text-emerald-200' : 'text-blue-600'
+                      className={`text-[10px] font-bold leading-none mt-0.5 ${
+                        isSelected ? 'opacity-90' : 'text-[var(--color-accent)]'
                       }`}
                     >
                       Kini
@@ -507,19 +507,19 @@ export const IndonesianCalendarPicker: React.FC<IndonesianCalendarPickerProps> =
           <div className="flex flex-wrap items-center gap-3 pt-2 text-[11px] text-slate-600 border-t border-[var(--color-rule)]">
             <span className="font-semibold text-slate-700">Keterangan:</span>
             <span className="flex items-center gap-1.5">
-              <span className="w-3.5 h-3.5 rounded bg-emerald-800 text-white flex items-center justify-center text-[9px] font-bold">✓</span>
+              <span className="w-4 h-4 rounded-none atelier-btn-accent flex items-center justify-center text-[10px] font-bold">✓</span>
               <span>Tanggal Terpilih</span>
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="w-3.5 h-3.5 rounded bg-rose-100 border border-rose-300 flex items-center justify-center text-rose-700 text-[9px] font-bold">🔴</span>
+              <span className="w-4 h-4 rounded-none bg-rose-100 border border-rose-300 flex items-center justify-center text-rose-700 text-[10px] font-bold">!</span>
               <span>Libur Nasional / Cuti Bersama</span>
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="w-3.5 h-3.5 rounded bg-rose-50 text-rose-600 flex items-center justify-center text-[9px] font-bold">Ahd</span>
+              <span className="w-4 h-4 rounded-none bg-rose-50 text-rose-600 border border-rose-200 flex items-center justify-center text-[10px] font-bold">A</span>
               <span>Hari Ahad (Minggu)</span>
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="w-3.5 h-3.5 rounded ring-1.5 ring-blue-500 bg-white"></span>
+              <span className="w-4 h-4 rounded-none ring-1.5 ring-blue-500 bg-white"></span>
               <span>Hari Ini</span>
             </span>
           </div>
@@ -553,12 +553,12 @@ export const IndonesianCalendarPicker: React.FC<IndonesianCalendarPickerProps> =
                           : 'bg-white border-[var(--color-rule)] hover:border-rose-300 text-slate-800'
                       }`}
                     >
-                      <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-600 text-white shrink-0 mt-0.5">
+                      <span className="px-1.5 py-0.5 rounded-none text-[11px] font-bold bg-[var(--color-danger)] text-white shrink-0 mt-0.5 tabular-nums">
                         {h.day} {INDO_MONTH_NAMES[viewMonth].slice(0, 3)}
                       </span>
                       <span className="leading-tight">
                         <span className="block font-semibold">{h.name}</span>
-                        <span className="text-[10px] text-slate-500">
+                        <span className="text-[11px] text-slate-500">
                           {h.type === 'cuti' ? 'Cuti Bersama' : 'Hari Libur Nasional'}
                         </span>
                       </span>
@@ -578,7 +578,7 @@ export const IndonesianCalendarPicker: React.FC<IndonesianCalendarPickerProps> =
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="px-3.5 py-1.5 text-xs font-semibold bg-emerald-800 hover:bg-[var(--color-accent)] text-white rounded-none transition-colors shadow-2xs"
+              className="px-4 py-2 text-xs font-semibold atelier-btn-accent rounded-none transition-colors cursor-pointer"
             >
               Selesai & Gunakan Tanggal Ini
             </button>

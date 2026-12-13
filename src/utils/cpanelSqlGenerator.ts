@@ -175,7 +175,16 @@ export function generateCpanelSqlDump(
   return lines.join('\n');
 }
 
+function escapePhpSingleQuoted(val: string | undefined | null, fallback: string): string {
+  const raw = (val && val.trim() ? val.trim() : fallback);
+  return raw.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+}
+
 export function generateCpanelPhpApi(config: CpanelDbConfig): string {
+  const safeHost = escapePhpSingleQuoted(config.dbHost, 'localhost');
+  const safeName = escapePhpSingleQuoted(config.dbName, 'cpaneluser_tadribullughah');
+  const safeUser = escapePhpSingleQuoted(config.dbUser, 'cpaneluser_admin');
+  const safePass = escapePhpSingleQuoted(config.dbPassPlaceholder, 'GANTI_PASSWORD_MYSQL_CPANEL_ANDA');
   return `<?php
 /**
  * ============================================================================
@@ -198,11 +207,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit;
 }
 
-define('DB_HOST', '${config.dbHost || 'localhost'}');
-define('DB_NAME', '${config.dbName || 'cpaneluser_tadribullughah'}');
-define('DB_USER', '${config.dbUser || 'cpaneluser_admin'}');
-define('DB_PASS', '${config.dbPassPlaceholder || 'GANTI_PASSWORD_MYSQL_CPANEL_ANDA'}');
+define('DB_HOST', '${safeHost}');
+define('DB_NAME', '${safeName}');
+define('DB_USER', '${safeUser}');
+define('DB_PASS', '${safePass}');
 define('SUPERADMIN_EMAIL', 'mazharhajid@gmail.com');
+define('SUPERADMIN_API_TOKEN', getenv('TL_CPANEL_API_TOKEN') ?: '');
 
 try {
     $pdo = new PDO(
@@ -224,11 +234,15 @@ $entity = $_GET['entity'] ?? 'all';
 $method = $_SERVER['REQUEST_METHOD'];
 $input = json_decode(file_get_contents('php://input'), true) ?? [];
 
-// GET semua data (Kurikulum, Jadwal, dan Pendaftar)
+// GET data publik (Kurikulum & Jadwal; PII Pendaftar hanya disertakan bila token Superadmin valid)
 if ($method === 'GET') {
     $programs = $pdo->query("SELECT * FROM programs ORDER BY level_number ASC")->fetchAll();
     $schedules = $pdo->query("SELECT * FROM schedules ORDER BY level_number ASC")->fetchAll();
-    $registrations = $pdo->query("SELECT * FROM registrations ORDER BY created_at DESC")->fetchAll();
+    $authHeader = $_SERVER['HTTP_AUTHORIZATION'] ?? '';
+    $isAdmin = SUPERADMIN_API_TOKEN !== '' && hash_equals('Bearer ' . SUPERADMIN_API_TOKEN, trim($authHeader));
+    $registrations = $isAdmin
+        ? $pdo->query("SELECT * FROM registrations ORDER BY created_at DESC")->fetchAll()
+        : [];
     echo json_encode([
         "status" => "ok",
         "programs" => $programs,
@@ -240,6 +254,13 @@ if ($method === 'GET') {
 
 // POST pendaftaran peserta baru atau update dari Superadmin
 if ($method === 'POST') {
+    $authHeader = $_SERVER['HTTP_AUTHORIZATION'] ?? '';
+    $isAdmin = SUPERADMIN_API_TOKEN !== '' && hash_equals('Bearer ' . SUPERADMIN_API_TOKEN, trim($authHeader));
+    if (($entity === 'program' || $entity === 'schedule') && !$isAdmin) {
+        http_response_code(403);
+        echo json_encode(["error" => "Otorisasi token Superadmin diperlukan."]);
+        exit;
+    }
     if ($entity === 'registration') {
         $stmt = $pdo->prepare("
             INSERT INTO registrations (

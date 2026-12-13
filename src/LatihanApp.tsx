@@ -15,6 +15,7 @@ import {
   syncProgramStatesFromServer
 } from './data/arabicAcademyData';
 import {
+  getActiveStudentSession,
   getStudentAccounts,
   getStudentRegistrations,
   syncRegistrationsFromServer,
@@ -23,6 +24,10 @@ import {
   isPekanExamAlreadySubmitted,
   syncQuizScoresFromServer
 } from './utils/studentAccountStore';
+import {
+  SUPERADMIN_EMAIL,
+  verifySuperadminSessionOnServer
+} from './utils/serverAuth';
 import {
   getWeeklyPekanContent,
   getProgramPekanList,
@@ -120,11 +125,7 @@ export default function LatihanApp() {
 
   const pekanCompletionKey = `${activeProgram.id}-pekan-${selectedPekan}`;
 
-  const isSuperAdmin = Boolean(
-    sessionStorage.getItem('tl_superadmin_verified_session_v1') ||
-    sessionStorage.getItem('tl_superadmin_authenticated_session_v1') ||
-    sessionStorage.getItem('tl_superadmin_session_mazhar')
-  );
+  const [isSuperAdmin, setIsSuperAdmin] = useState<boolean>(false);
 
   const isCurrentPekanUnlocked = isPekanUnlocked(activeProgram.id, selectedPekan, activeScheduleId);
 
@@ -151,11 +152,21 @@ export default function LatihanApp() {
   useEffect(() => {
     let isMounted = true;
     const initAuthAndScores = async () => {
-      const raw = sessionStorage.getItem('tl_student_verified_session_v1');
-      const superSession = sessionStorage.getItem('tl_superadmin_verified_session_v1');
+      const parsedStudent = getActiveStudentSession();
+      const rawSuperFlag =
+        localStorage.getItem('tl_superadmin_verified_session_v1') ||
+        sessionStorage.getItem('tl_superadmin_verified_session_v1');
+      const verifiedSuper = rawSuperFlag ? await verifySuperadminSessionOnServer() : false;
+      if (isMounted) {
+        setIsSuperAdmin(verifiedSuper);
+      }
 
-      if (!raw && !superSession) {
-        window.location.replace('./login.html?role=pelajar');
+      if (!parsedStudent && !verifiedSuper) {
+        const pageFile = window.location.pathname.toLowerCase().includes('latihan')
+          ? 'latihan.html'
+          : 'ujian.html';
+        const ret = `${pageFile}${window.location.search || ''}`;
+        window.location.replace(`./login.html?role=pelajar&redirect=${encodeURIComponent(ret)}`);
         return;
       }
 
@@ -163,22 +174,21 @@ export default function LatihanApp() {
         let currentEmail = '';
         let currentReg = '';
 
-        if (raw) {
-          const parsed = JSON.parse(raw);
+        if (parsedStudent) {
           if (isMounted) {
-            setStudentSession(parsed);
+            setStudentSession(parsedStudent);
           }
-          currentEmail = parsed.email || '';
-          currentReg = parsed.registrationNumber || '';
-        } else if (superSession) {
+          currentEmail = parsedStudent.email || '';
+          currentReg = parsedStudent.registrationNumber || '';
+        } else if (verifiedSuper) {
           if (isMounted) {
             setStudentSession({
-              email: superSession,
-              fullName: 'Superadmin Ma\'had (Pratinjau Hasil Latihan)',
+              email: SUPERADMIN_EMAIL,
+              fullName: "Superadmin Ma'had (Pratinjau Hasil Latihan)",
               registrationNumber: 'ADMIN'
             });
           }
-          currentEmail = superSession;
+          currentEmail = SUPERADMIN_EMAIL;
           currentReg = 'ADMIN';
         }
 
@@ -232,7 +242,7 @@ export default function LatihanApp() {
 
           if (isMounted) {
             setEnrolledScheduleMap(schedMap);
-            if (!superSession) {
+            if (!verifiedSuper) {
               setEnrolledProgramIds(finalEnrolled);
               setSelectedProgramId((prev) =>
                 finalEnrolled.includes(prev) ? prev : finalEnrolled[0]
@@ -279,20 +289,15 @@ export default function LatihanApp() {
 
     const handleScoresUpdate = () => {
       const accounts = getStudentAccounts();
-      const raw = sessionStorage.getItem('tl_student_verified_session_v1');
-      if (raw) {
-        try {
-          const parsed = JSON.parse(raw);
-          const match = accounts.find(
-            (a) =>
-              a.email.toLowerCase() === (parsed.email || '').toLowerCase() ||
-              a.registrationNumber.toUpperCase() === (parsed.registrationNumber || '').toUpperCase()
-          );
-          if (match && isMounted) {
-            setStudentAccount(match);
-          }
-        } catch {
-          // Ignore
+      const parsed = getActiveStudentSession();
+      if (parsed) {
+        const match = accounts.find(
+          (a) =>
+            a.email.toLowerCase() === (parsed.email || '').toLowerCase() ||
+            a.registrationNumber.toUpperCase() === (parsed.registrationNumber || '').toUpperCase()
+        );
+        if (match && isMounted) {
+          setStudentAccount(match);
         }
       }
     };

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { ThemeToggle } from './ThemeToggle';
 import { SuperAdminCalendarEditor } from './SuperAdminCalendarEditor';
+import { getAuthHeaders, sanitizeExternalHttpUrl } from '../utils/serverAuth';
 import {
   ProgramTrack,
   ClassSchedule,
@@ -620,7 +621,9 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
     const loadServerExpenses = async () => {
       try {
         const res = await fetch(`./api.php?entity=finance_expenses&_t=${Date.now()}`, {
-          cache: 'no-store'
+          cache: 'no-store',
+          credentials: 'same-origin',
+          headers: getAuthHeaders()
         });
         if (!res.ok) return;
         const data = await res.json();
@@ -701,7 +704,8 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
     try {
       const res = await fetch('./api.php?entity=finance_expenses', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify(newRecord)
       });
       if (res.ok) {
@@ -735,7 +739,11 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
     try {
       const res = await fetch(
         `./api.php?entity=finance_expenses&action=delete&key=${encodeURIComponent(expense.id)}`,
-        { method: 'POST' }
+        {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: getAuthHeaders()
+        }
       );
       if (res.ok) {
         const json = await res.json();
@@ -4292,18 +4300,21 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({
                               <label className="block text-xs font-semibold text-slate-800">
                                 Link Pertemuan Online (URL)
                               </label>
-                              {editingSchedule.meetingLink && editingSchedule.meetingLink.trim() && (
-                                <a
-                                  href={editingSchedule.meetingLink.trim()}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="text-[11px] font-semibold text-emerald-800 hover:text-[var(--color-navy)] underline flex items-center gap-1 cursor-pointer"
-                                  title="Buka link di tab baru untuk menguji tautan"
-                                >
-                                  <span>Uji Tautan</span>
-                                  <ExternalLink className="w-3 h-3" />
-                                </a>
-                              )}
+                              {(() => {
+                                const safeTestLink = sanitizeExternalHttpUrl(editingSchedule.meetingLink);
+                                return safeTestLink ? (
+                                  <a
+                                    href={safeTestLink}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-[11px] font-semibold text-emerald-800 hover:text-[var(--color-navy)] underline flex items-center gap-1 cursor-pointer"
+                                    title="Buka link di tab baru untuk menguji tautan"
+                                  >
+                                    <span>Uji Tautan</span>
+                                    <ExternalLink className="w-3 h-3" />
+                                  </a>
+                                ) : null;
+                              })()}
                             </div>
                             <input
                               type="url"

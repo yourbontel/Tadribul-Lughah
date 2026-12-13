@@ -5,7 +5,7 @@
   --font-sans: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-display: "Archivo", "Hanken Grotesk", sans-serif;
   --font-serif: "Archivo", "Hanken Grotesk", sans-serif;
-  --font-mono: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace;
   --font-arabic-ui: "Readex Pro", "Amiri", sans-serif;
   --font-arabic: "Amiri", "Readex Pro", "Traditional Arabic", serif;
 
@@ -59,6 +59,11 @@
   :where(a, button, input, select, textarea, [tabindex]):focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
   }
 
   .font-mono,
@@ -172,6 +177,8 @@
 
 [data-theme="Dark"] [class*="bg-emerald-50"],
 [data-theme="Dark"] [class*="bg-emerald-100"],
+[data-theme="Dark"] [class*="bg-teal-50"],
+[data-theme="Dark"] [class*="bg-teal-100"],
 [data-theme="Dark"] [class*="bg-blue-50"],
 [data-theme="Dark"] [class*="bg-blue-100"],
 [data-theme="Dark"] [class*="bg-sky-50"],
@@ -224,6 +231,8 @@
 [data-theme="Dark"] .text-emerald-900,
 [data-theme="Dark"] .text-emerald-800,
 [data-theme="Dark"] .text-emerald-700,
+[data-theme="Dark"] .text-teal-950,
+[data-theme="Dark"] .text-teal-900,
 [data-theme="Dark"] .text-blue-700,
 [data-theme="Dark"] .text-indigo-700 {
   color: var(--color-accent) !important;
@@ -244,6 +253,7 @@
 [data-theme="Dark"] .text-rose-900,
 [data-theme="Dark"] .text-rose-800,
 [data-theme="Dark"] .text-rose-700,
+[data-theme="Dark"] .text-rose-600,
 [data-theme="Dark"] .text-red-800,
 [data-theme="Dark"] .text-red-700 {
   color: var(--color-danger) !important;
@@ -253,14 +263,22 @@
 [data-theme="Dark"] .border-slate-200,
 [data-theme="Dark"] .border-slate-200\/80,
 [data-theme="Dark"] .border-slate-100,
-[data-theme="Dark"] .border-stone-200 {
+[data-theme="Dark"] .border-stone-200,
+[data-theme="Dark"] .border-emerald-100 {
   border-color: var(--color-rule) !important;
 }
 
 [data-theme="Dark"] .border-slate-300,
 [data-theme="Dark"] .border-emerald-200,
-[data-theme="Dark"] .border-emerald-300 {
+[data-theme="Dark"] .border-emerald-300,
+[data-theme="Dark"] .border-teal-300,
+[data-theme="Dark"] .border-blue-200 {
   border-color: var(--color-strong) !important;
+}
+
+[data-theme="Dark"] .border-rose-200,
+[data-theme="Dark"] .border-rose-300 {
+  border-color: #5C2323 !important;
 }
 
 [data-theme="Dark"] .border-amber-200,
@@ -319,12 +337,14 @@
   background-color: var(--color-accent-hover);
 }
 
-/* Guarantee WCAG AAA dark ink on pale Sand Ochre (#DFBE7D) filled badges/buttons in Dark Mode */
-[data-theme="Dark"] .bg-\[var\(--color-accent\)\] {
+/* Guarantee WCAG AAA dark ink on pale Sand Ochre (#DFBE7D) filled or hovered badges/buttons in Dark Mode */
+[data-theme="Dark"] .bg-\[var\(--color-accent\)\],
+[data-theme="Dark"] .hover\:bg-\[var\(--color-accent\)\]:hover {
   color: #101722 !important;
 }
 
-[data-theme="Dark"] .bg-\[var\(--color-accent\)\] * {
+[data-theme="Dark"] .bg-\[var\(--color-accent\)\] *,
+[data-theme="Dark"] .hover\:bg-\[var\(--color-accent\)\]:hover * {
   color: inherit !important;
 }
 

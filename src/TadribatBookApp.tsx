@@ -31,11 +31,16 @@ import {
   TADRIBAT_LV2_TOTAL_EXERCISES
 } from './data/tadribatBookLevel2';
 import {
+  clearActiveStudentSession,
   getActiveStudentSession,
   getStudentAccounts,
   getStudentRegistrations,
   syncRegistrationsFromServer
 } from './utils/studentAccountStore';
+import {
+  getAuthHeaders,
+  verifySuperadminSessionOnServer
+} from './utils/serverAuth';
 import { StudentAppShell } from './components/StudentAppShell';
 
 type BookLevel = 'lv1' | 'lv2';
@@ -142,11 +147,10 @@ export const TadribatBookApp: React.FC = () => {
       try {
         const requestedLevel = getRequestedLevelFromUrl();
         const superAdminSession =
-          sessionStorage.getItem('tl_superadmin_verified_session_v1') ||
-          sessionStorage.getItem('tl_superadmin_authenticated_session_v1') ||
-          sessionStorage.getItem('tl_superadmin_session_mazhar');
+          localStorage.getItem('tl_superadmin_verified_session_v1') ||
+          sessionStorage.getItem('tl_superadmin_verified_session_v1');
 
-        if (superAdminSession) {
+        if (superAdminSession && (await verifySuperadminSessionOnServer())) {
           if (mounted) {
             setIsSuperAdminSession(true);
             setAccessibleLevels(['lv1', 'lv2']);
@@ -160,7 +164,10 @@ export const TadribatBookApp: React.FC = () => {
 
         const studentSession = getActiveStudentSession();
         if (!studentSession) {
-          window.location.replace('./login.html?role=pelajar');
+          const returnTarget = `tadribat.html${window.location.search}`;
+          window.location.replace(
+            `./login.html?role=pelajar&redirect=${encodeURIComponent(returnTarget)}`
+          );
           return;
         }
 
@@ -409,7 +416,9 @@ export const TadribatBookApp: React.FC = () => {
       setSyncStatus('loading');
       try {
         const res = await fetch(`${TADRIBAT_API_URL}&_ts=${Date.now()}`, {
-          cache: 'no-store'
+          cache: 'no-store',
+          credentials: 'same-origin',
+          headers: getAuthHeaders()
         });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const payload = await res.json();
@@ -448,7 +457,8 @@ export const TadribatBookApp: React.FC = () => {
       try {
         const res = await fetch(TADRIBAT_API_URL, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
           body: JSON.stringify({
             [ownerKey]: nextAnswers
           })
@@ -584,11 +594,7 @@ export const TadribatBookApp: React.FC = () => {
   }, [activeSection, answers, rowFilter, searchQuery]);
 
   const handleLogout = () => {
-    try {
-      sessionStorage.removeItem('tl_student_verified_session_v1');
-    } catch {
-      // ignore
-    }
+    clearActiveStudentSession();
     window.location.replace('./login.html?role=pelajar');
   };
 
@@ -848,7 +854,8 @@ export const TadribatBookApp: React.FC = () => {
               </h2>
               <p
                 dir="rtl"
-                className="font-arabic text-xl sm:text-2xl text-[#DFBE7D] leading-relaxed"
+                lang="ar"
+                className="font-arabic text-xl sm:text-2xl text-[#DFBE7D] leading-relaxed text-right"
               >
                 {activeBook.meta.arabicTitle}
               </p>
@@ -1608,7 +1615,7 @@ export const TadribatBookApp: React.FC = () => {
                                       {rowNo}
                                     </span>
                                     {isExample && (
-                                      <span className="text-[9px] font-bold uppercase tracking-wider px-1 py-0.5 bg-[var(--color-accent)] text-white">
+                                      <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 bg-[var(--color-accent)] text-[var(--color-on-accent)]">
                                         Contoh
                                       </span>
                                     )}
@@ -1635,6 +1642,7 @@ export const TadribatBookApp: React.FC = () => {
                                       <td
                                         key={ci}
                                         dir={isArabic ? 'rtl' : 'ltr'}
+                                        lang={isArabic ? 'ar' : undefined}
                                         className={`py-2.5 px-3 border-r border-[var(--color-rule)] last:border-r-0 align-middle ${
                                           isArabic
                                             ? 'font-arabic text-[20px] sm:text-[22px] leading-[1.85] text-right font-bold text-[var(--color-primary)]'
@@ -1732,6 +1740,7 @@ export const TadribatBookApp: React.FC = () => {
                                       <input
                                         type="text"
                                         dir={isArabic ? 'rtl' : 'ltr'}
+                                        lang={isArabic ? 'ar' : undefined}
                                         value={userVal}
                                         onChange={(e) =>
                                           handleCellChange(
@@ -1832,7 +1841,7 @@ export const TadribatBookApp: React.FC = () => {
             onClick={toggleTocDesktop}
             title="Tampilkan Daftar Isi Kitab"
             aria-label="Tampilkan Daftar Isi Kitab"
-            className="pointer-events-auto inline-flex items-center gap-2 px-3 py-2 text-[11px] font-bold uppercase tracking-[0.08em] bg-[var(--color-card)] text-[var(--color-primary)] border border-[var(--color-accent)]/55 border-l-[3px] border-l-[var(--color-accent)] shadow-[0_6px_18px_rgba(15,23,42,0.14)] hover:bg-[var(--color-accent)] hover:text-white hover:border-[var(--color-accent)] transition-colors cursor-pointer"
+            className="pointer-events-auto inline-flex items-center gap-2 px-3 py-2 text-[11px] font-bold uppercase tracking-[0.08em] bg-[var(--color-card)] text-[var(--color-primary)] border border-[var(--color-accent)]/55 border-l-[3px] border-l-[var(--color-accent)] shadow-[0_6px_18px_rgba(15,23,42,0.14)] hover:bg-[var(--color-accent)] hover:text-[var(--color-on-accent)] hover:border-[var(--color-accent)] transition-colors cursor-pointer"
           >
             <PanelLeftOpen className="w-3.5 h-3.5 shrink-0" />
             <span>Daftar Isi</span>
@@ -1847,7 +1856,7 @@ export const TadribatBookApp: React.FC = () => {
           onClick={() => setTocOpenMobile(true)}
           title="Buka Daftar Isi Kitab"
           aria-label="Buka Daftar Isi Kitab"
-          className="lg:hidden inline-flex items-center gap-2 fixed bottom-20 left-4 z-40 px-3 py-2 text-[11px] font-bold uppercase tracking-[0.08em] bg-[var(--color-card)] text-[var(--color-primary)] border border-[var(--color-accent)]/55 border-l-[3px] border-l-[var(--color-accent)] shadow-[0_6px_18px_rgba(15,23,42,0.16)] hover:bg-[var(--color-accent)] hover:text-white hover:border-[var(--color-accent)] transition-colors cursor-pointer print:hidden"
+          className="lg:hidden inline-flex items-center gap-2 fixed bottom-20 left-4 z-40 px-3 py-2 text-[11px] font-bold uppercase tracking-[0.08em] bg-[var(--color-card)] text-[var(--color-primary)] border border-[var(--color-accent)]/55 border-l-[3px] border-l-[var(--color-accent)] shadow-[0_6px_18px_rgba(15,23,42,0.16)] hover:bg-[var(--color-accent)] hover:text-[var(--color-on-accent)] hover:border-[var(--color-accent)] transition-colors cursor-pointer print:hidden"
         >
           <PanelLeftOpen className="w-3.5 h-3.5 shrink-0" />
           <span>Daftar Isi</span>
@@ -1857,6 +1866,9 @@ export const TadribatBookApp: React.FC = () => {
       {/* Mobile Floating Slide-Over Drawer for Daftar Isi */}
       {tocOpenMobile && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Daftar Isi Kitab"
           className="lg:hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-[1px] print:hidden"
           onClick={() => setTocOpenMobile(false)}
         >

@@ -23,13 +23,17 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   const iconDim =
     size === 'sm' ? 'w-7 h-7' : size === 'lg' ? 'w-10 h-10' : 'w-8 h-8';
 
+  const markFrameClass = inverted
+    ? 'ring-1 ring-white/25'
+    : 'ring-1 ring-[var(--color-strong)]/45';
+
   if (stacked) {
     return (
       <div className={`flex flex-col items-start gap-3 ${className}`}>
         <img
           src={markSvg}
           alt="Monogram Tadribul Lughah"
-          className={`${iconDim} shrink-0 block`}
+          className={`${iconDim} ${markFrameClass} shrink-0 block`}
         />
         {!hideWordmark && (
           <div className="space-y-1">
@@ -45,7 +49,8 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
             {arabicSubtitle && (
               <div
                 dir="rtl"
-                className={`font-arabic-ui text-xs ${
+                lang="ar"
+                className={`font-arabic-ui text-xs text-right ${
                   inverted
                     ? 'text-[var(--color-on-obsidian-muted)]'
                     : 'text-[var(--color-muted)]'
@@ -76,7 +81,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       <img
         src={markSvg}
         alt="Monogram Tadribul Lughah"
-        className={`${iconDim} shrink-0 block`}
+        className={`${iconDim} ${markFrameClass} shrink-0 block`}
       />
       {!hideWordmark && (
         <span className="flex flex-col min-w-0 leading-tight">

@@ -16,10 +16,16 @@ import {
   syncProgramStatesFromServer
 } from './data/arabicAcademyData';
 import { SuperAdminPanel } from './components/SuperAdminPanel';
+import { SuperAdminPasswordModal } from './components/SuperAdminPasswordModal';
 import { BrandLogo } from './components/BrandLogo';
 import { ThemeToggle } from './components/ThemeToggle';
 import { CpanelDbConfig } from './utils/cpanelSqlGenerator';
 import { SUPERADMIN_SESSION_KEY } from './LoginApp';
+import {
+  getAuthHeaders,
+  logoutServerSession,
+  verifySuperadminSessionOnServer
+} from './utils/serverAuth';
 import {
   db,
   auth,
@@ -46,7 +52,7 @@ import {
   registrationToPublicStatusDoc,
   firestoreDocToRegistration
 } from './firebase';
-import { BookOpen, ExternalLink, ShieldCheck, Lock, Menu } from 'lucide-react';
+import { BookOpen, ExternalLink, KeyRound, ShieldCheck, Lock, Menu } from 'lucide-react';
 import {
   cleanupStudentAccountAfterRegistrationDelete,
   fetchServerRegistrations
@@ -108,23 +114,9 @@ export default function SuperAdminApp({
       // Ignore storage errors
     }
   }, [isNavHidden]);
-  const [hasSessionToken, setHasSessionToken] = useState<boolean>(() => {
-    try {
-      const saved =
-        localStorage.getItem(SUPERADMIN_SESSION_KEY) ||
-        sessionStorage.getItem(SUPERADMIN_SESSION_KEY);
-      if (
-        Boolean(saved) &&
-        saved!.toLowerCase() === SUPERADMIN_EMAIL.toLowerCase()
-      ) {
-        localStorage.setItem(SUPERADMIN_SESSION_KEY, SUPERADMIN_EMAIL);
-        return true;
-      }
-      return false;
-    } catch {
-      return false;
-    }
-  });
+  const [hasSessionToken, setHasSessionToken] = useState<boolean>(false);
+  const [serverAuthChecked, setServerAuthChecked] = useState<boolean>(false);
+  const [showPasswordModal, setShowPasswordModal] = useState<boolean>(false);
   const hasAutoSeededRef = useRef<boolean>(false);
 
   const [cpanelConfig, setCpanelConfig] = useState<CpanelDbConfig>(() => {
@@ -175,57 +167,68 @@ export default function SuperAdminApp({
   const isAuthorizedSuperAdmin = isFirebaseSuperAdmin || hasSessionToken;
 
   useEffect(() => {
+    let mounted = true;
     syncProgramStatesFromServer().catch(() => {});
-    fetchServerRegistrations()
-      .then((serverRegs) => {
-        if (serverRegs.length === 0) return;
-        setPublicRegistrations((prev) => {
-          const map = new Map<string, RegistrationRecord>();
-          for (const item of prev) {
-            if (item?.registrationNumber) {
-              map.set(item.registrationNumber.toUpperCase(), item);
-            }
-          }
-          for (const srv of serverRegs) {
-            const key = srv.registrationNumber.toUpperCase();
-            map.set(key, { ...(map.get(key) || {}), ...srv });
-          }
-          return Array.from(map.values());
-        });
+
+    verifySuperadminSessionOnServer()
+      .then((verified) => {
+        if (!mounted) return;
+        setHasSessionToken(verified);
+        setServerAuthChecked(true);
+        if (verified) {
+          fetchServerRegistrations()
+            .then((serverRegs) => {
+              if (!mounted || serverRegs.length === 0) return;
+              setPublicRegistrations((prev) => {
+                const map = new Map<string, RegistrationRecord>();
+                for (const item of prev) {
+                  if (item?.registrationNumber) {
+                    map.set(item.registrationNumber.toUpperCase(), item);
+                  }
+                }
+                for (const srv of serverRegs) {
+                  const key = srv.registrationNumber.toUpperCase();
+                  map.set(key, { ...(map.get(key) || {}), ...srv });
+                }
+                return Array.from(map.values());
+              });
+            })
+            .catch(() => {});
+        }
       })
-      .catch(() => {});
-    testFirestoreConnection();
+      .catch(() => {
+        if (mounted) {
+          setHasSessionToken(false);
+          setServerAuthChecked(true);
+        }
+      });
+
     const unsubAuth = onAuthStateChanged(auth, (user) => {
       setCurrentUser(user);
       setAuthInitialized(true);
-      if (user && isUserSuperAdmin(user)) {
-        try {
-          localStorage.setItem(SUPERADMIN_SESSION_KEY, SUPERADMIN_EMAIL);
-          sessionStorage.setItem(SUPERADMIN_SESSION_KEY, SUPERADMIN_EMAIL);
-          setHasSessionToken(true);
-        } catch {
-          // Ignore
-        }
-      }
     });
-    return () => unsubAuth();
+    return () => {
+      mounted = false;
+      unsubAuth();
+    };
   }, []);
 
   // Strict Route Protection: Redirect non-superadmin visitors immediately to ./login.html
   useEffect(() => {
-    if (!authInitialized) return;
+    if (!serverAuthChecked) return;
     if (!isAuthorizedSuperAdmin) {
       const timer = setTimeout(() => {
         const currentSearch = typeof window !== 'undefined' ? window.location.search : '';
-        const targetFile = pageMode === 'edit-jadwal' ? `edit-jadwal.html${currentSearch}` : '';
-        const redirectQuery = targetFile
-          ? `?role=superadmin&redirect=${encodeURIComponent(targetFile)}`
-          : '?role=superadmin';
+        const targetFile =
+          pageMode === 'edit-jadwal'
+            ? `edit-jadwal.html${currentSearch}`
+            : `superadmin.html${currentSearch}`;
+        const redirectQuery = `?role=superadmin&redirect=${encodeURIComponent(targetFile)}`;
         window.location.replace(`./login.html${redirectQuery}`);
-      }, 600);
+      }, 450);
       return () => clearTimeout(timer);
     }
-  }, [authInitialized, isAuthorizedSuperAdmin, pageMode]);
+  }, [serverAuthChecked, isAuthorizedSuperAdmin, pageMode]);
 
   useEffect(() => {
     if (!isAuthorizedSuperAdmin) return;
@@ -343,15 +346,12 @@ export default function SuperAdminApp({
   };
 
   const handleLogout = async () => {
-    try {
-      localStorage.removeItem(SUPERADMIN_SESSION_KEY);
-      sessionStorage.removeItem(SUPERADMIN_SESSION_KEY);
-    } catch {
-      // Ignore
-    }
+    await logoutServerSession();
     setHasSessionToken(false);
-    await signOut(auth);
-    window.location.replace('./login.html');
+    try {
+      await signOut(auth);
+    } catch {}
+    window.location.replace('./login.html?role=superadmin');
   };
 
   const handleSaveProgram = async (prog: ProgramTrack) => {
@@ -457,7 +457,8 @@ export default function SuperAdminApp({
     try {
       fetch('./api.php?entity=registrations', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify(record)
       }).catch((e) => console.warn('Sync registration notice:', e));
     } catch {
@@ -516,7 +517,9 @@ export default function SuperAdminApp({
     // 3. Delete from cPanel registrations.json
     try {
       fetch(`./api.php?entity=registrations&action=delete&key=${encodeURIComponent(registrationNumber)}`, {
-        method: 'POST'
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: getAuthHeaders()
       }).catch(() => {});
     } catch {}
 
@@ -566,8 +569,8 @@ export default function SuperAdminApp({
     }
   };
 
-  // Strict Gate: Never render SuperAdminPanel if not authenticated as Superadmin
-  if (!authInitialized || !isAuthorizedSuperAdmin) {
+  // Strict Gate: Never render SuperAdminPanel if not authenticated as Superadmin on server
+  if (!serverAuthChecked || !isAuthorizedSuperAdmin) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[var(--color-canvas)] text-[var(--color-primary)] p-5 sm:p-6">
         <div className="max-w-md w-full bg-[var(--color-card)] border border-[var(--color-rule)] border-t-[3px] border-t-[var(--color-navy)] rounded-none p-7 sm:p-8 space-y-5">
@@ -645,7 +648,7 @@ export default function SuperAdminApp({
                 aria-label={isNavHidden ? 'Tampilkan navigasi superadmin' : 'Sembunyikan navigasi superadmin'}
                 aria-pressed={!isNavHidden}
                 title={isNavHidden ? 'Tampilkan Navigasi' : 'Sembunyikan Navigasi'}
-                className="w-8 h-8 sm:w-9 sm:h-9 border border-[var(--color-rule)] flex items-center justify-center bg-[var(--color-card)] text-[var(--color-primary)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors cursor-pointer shrink-0"
+                className="w-9 h-9 sm:w-10 sm:h-10 border border-[var(--color-rule)] flex items-center justify-center bg-[var(--color-card)] text-[var(--color-primary)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors cursor-pointer shrink-0"
               >
                 <Menu className="w-4 h-4" />
               </button>
@@ -678,6 +681,16 @@ export default function SuperAdminApp({
             <div className="sm:hidden">
               <ThemeToggle variant="compact" />
             </div>
+            <button
+              type="button"
+              onClick={() => setShowPasswordModal(true)}
+              title="Ubah Kata Sandi Superadmin"
+              aria-label="Ubah Kata Sandi Superadmin"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 h-9 text-xs font-semibold border border-[var(--color-rule)] bg-[var(--color-card)] text-[var(--color-primary)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] transition-colors whitespace-nowrap cursor-pointer shrink-0"
+            >
+              <KeyRound className="w-3.5 h-3.5 shrink-0" />
+              <span className="hidden lg:inline">Ganti Sandi</span>
+            </button>
             {pageMode === 'edit-jadwal' ? (
               <a
                 href="./superadmin.html?tab=schedules"
@@ -738,6 +751,11 @@ export default function SuperAdminApp({
           onSaveCpanelConfig={handleSaveCpanelConfig}
         />
       </main>
+
+      <SuperAdminPasswordModal
+        isOpen={showPasswordModal}
+        onClose={() => setShowPasswordModal(false)}
+      />
     </div>
   );
 }

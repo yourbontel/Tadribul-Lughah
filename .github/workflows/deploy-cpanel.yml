@@ -49,6 +49,8 @@ jobs:
           CPANEL_SSH_KEY: ${{ secrets.CPANEL_SSH_KEY }}
           CPANEL_SSH_PORT: ${{ secrets.CPANEL_SSH_PORT || vars.CPANEL_SSH_PORT || '22' }}
           CPANEL_REMOTE_DIR: ${{ secrets.CPANEL_REMOTE_DIR || vars.CPANEL_REMOTE_DIR || 'public_html' }}
+          CPANEL_SSH_KNOWN_HOSTS: ${{ secrets.CPANEL_SSH_KNOWN_HOSTS }}
+          SUPERADMIN_PASSWORD: ${{ secrets.SUPERADMIN_PASSWORD }}
         run: |
           set -euo pipefail
 
@@ -94,15 +96,22 @@ jobs:
               ;;
           esac
 
+          HOST_KEY_OPT="accept-new"
+          if [ -n "${CPANEL_SSH_KNOWN_HOSTS:-}" ]; then
+            printf '%s\n' "$CPANEL_SSH_KNOWN_HOSTS" | tr -d '\r' > "$HOME/.ssh/known_hosts"
+            chmod 600 "$HOME/.ssh/known_hosts"
+            HOST_KEY_OPT="yes"
+          fi
+
           SSH_OPTS=(
             -p "$SSH_PORT"
             -i "$KEY_FILE"
             -o BatchMode=yes
-            -o StrictHostKeyChecking=accept-new
+            -o "StrictHostKeyChecking=${HOST_KEY_OPT}"
             -o ConnectTimeout=20
             -o ServerAliveInterval=15
           )
-          SSH_CMD="ssh -p ${SSH_PORT} -i ${KEY_FILE} -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20 -o ServerAliveInterval=15"
+          SSH_CMD="ssh -p ${SSH_PORT} -i ${KEY_FILE} -o BatchMode=yes -o StrictHostKeyChecking=${HOST_KEY_OPT} -o ConnectTimeout=20 -o ServerAliveInterval=15"
           REMOTE_TARGET="${CPANEL_SSH_USER}@${CPANEL_SSH_HOST}"
 
           echo "Menghubungkan ke ${REMOTE_TARGET}:${SSH_PORT} (tujuan: ${REMOTE_DIR}/)..."
@@ -123,6 +132,12 @@ jobs:
               --exclude='gemini_config.json' \
               --exclude='finance_expenses.json' \
               --exclude='mutolaah_progress.json' \
+              --exclude='tadribat_progress.json' \
+              --exclude='academic_calendar.json' \
+              --exclude='superadmin_auth.json' \
+              --exclude='auth_ratelimit.json' \
+              --exclude='server_secret.key' \
+              --exclude='.tl_private_data' \
               -e "$SSH_CMD" \
               dist/ "${REMOTE_TARGET}:${REMOTE_DIR}/"
           elif ssh "${SSH_OPTS[@]}" "$REMOTE_TARGET" "command -v tar >/dev/null 2>&1"; then
@@ -139,6 +154,12 @@ jobs:
               --exclude='gemini_config.json' \
               --exclude='finance_expenses.json' \
               --exclude='mutolaah_progress.json' \
+              --exclude='tadribat_progress.json' \
+              --exclude='academic_calendar.json' \
+              --exclude='superadmin_auth.json' \
+              --exclude='auth_ratelimit.json' \
+              --exclude='server_secret.key' \
+              --exclude='.tl_private_data' \
               -C dist . \
               | ssh "${SSH_OPTS[@]}" "$REMOTE_TARGET" \
                   "tar --no-same-owner --no-same-permissions --no-overwrite-dir -xzf - -C '${REMOTE_DIR}'"
@@ -150,6 +171,31 @@ jobs:
           fi
 
           # 5. Pastikan permission file web inti aman untuk Apache / suPHP cPanel
-          ssh "${SSH_OPTS[@]}" "$REMOTE_TARGET" "cd -- '${REMOTE_DIR}' && chmod 644 api.php .htaccess *.html 2>/dev/null || true; chmod -R u=rwX,go=rX assets 2>/dev/null || true"
+          ssh "${SSH_OPTS[@]}" "$REMOTE_TARGET" "cd -- '${REMOTE_DIR}' && chmod 644 api.php superadmin_hash.php .htaccess *.html 2>/dev/null || true; chmod -R u=rwX,go=rX assets 2>/dev/null || true"
+
+          # 6. Opsional: Jika GitHub Secret SUPERADMIN_PASSWORD diisi, tulis hash Bcrypt langsung di storage privat cPanel via STDIN
+          if [ -n "${SUPERADMIN_PASSWORD:-}" ]; then
+            printf '%s' "$SUPERADMIN_PASSWORD" | ssh "${SSH_OPTS[@]}" "$REMOTE_TARGET" "php -r '
+              \$pass = trim(stream_get_contents(STDIN));
+              if (strlen(\$pass) >= 8) {
+                \$webDir = realpath(\"${REMOTE_DIR}\") ?: \"${REMOTE_DIR}\";
+                \$privDir = dirname(\$webDir) . \"/.tadribul_lughah_data\";
+                if (!@is_dir(\$privDir) && !@mkdir(\$privDir, 0700, true)) {
+                  \$privDir = \$webDir . \"/.tl_private_data\";
+                  @mkdir(\$privDir, 0700, true);
+                }
+                \$authFile = \$privDir . \"/superadmin_auth.json\";
+                if (!file_exists(\$authFile)) {
+                  file_put_contents(\$authFile, json_encode([
+                    \"email\" => \"mazharhajid@gmail.com\",
+                    \"passwordHash\" => password_hash(\$pass, PASSWORD_BCRYPT, [\"cost\" => 12]),
+                    \"pwdVer\" => 1,
+                    \"updatedAt\" => gmdate(\"c\")
+                  ], JSON_PRETTY_PRINT));
+                  @chmod(\$authFile, 0600);
+                }
+              }
+            '"
+          fi
 
           echo "Deploy ke cPanel via SSH selesai!"

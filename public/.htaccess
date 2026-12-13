@@ -2,32 +2,37 @@
 # TADRIBUL LUGHAH — KONFIGURASI APACHE UNTUK CPANEL (public_html/.htaccess)
 # ==============================================================================
 
-# 1. UTF-8 Charset untuk Teks Bahasa Arab & Terjemahan
+# 1. UTF-8 Charset & Matikan Directory Listing
 AddDefaultCharset UTF-8
-IndexOptions +Charset=UTF-8
+Options -Indexes
 
-# 2. Aktifkan Rewrite Engine
+# 2. Aktifkan Rewrite Engine & Paksa HTTPS di Produksi
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
 
-  # Opsional: Paksa HTTPS jika SSL aktif di cPanel
-  # RewriteCond %{HTTPS} !=on
-  # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # Blokir akses langsung ke folder tersembunyi / storage privat (.tl_private_data, .git, dll.)
+  RewriteRule (^|/)\.(?!well-known/) - [F,L]
 
-  # Allow direct access to existing files and directories
+  # Paksa HTTPS otomatis di server produksi (aman untuk Cloudflare/Proxy & tidak mengganggu localhost)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:[0-9]+)?$ [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Allow direct access to existing public files and directories
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteRule ^ - [L]
 
-  # Rewrites untuk URL bersih tanpa .html (opsional & memudahkan navigasi)
+  # Rewrites untuk URL bersih tanpa .html
   RewriteCond %{DOCUMENT_ROOT}/$1.html -f
   RewriteRule ^([^/]+)/?$ $1.html [L]
 </IfModule>
 
 # 3. Kompresi Gzip untuk Kecepatan Loading di cPanel
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json application/xml
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json image/svg+xml
 </IfModule>
 
 # 4. Cache Control untuk Aset Statis
@@ -36,22 +41,26 @@ IndexOptions +Charset=UTF-8
   ExpiresByType image/jpg "access plus 1 month"
   ExpiresByType image/jpeg "access plus 1 month"
   ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
   ExpiresByType text/css "access plus 1 month"
   ExpiresByType application/javascript "access plus 1 month"
 </IfModule>
 
-# 5. Keamanan Tambahan & Anti-Cache untuk HTML agar deploy GitHub langsung tampil
+# 5. Security Headers & Anti-Cache untuk HTML agar deploy GitHub langsung tampil
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"
   Header set X-Frame-Options "SAMEORIGIN"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' https://drive.google.com https://*.googleusercontent.com blob: data:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://drive.google.com https://docs.google.com https://*.firebaseapp.com; connect-src 'self' https://apiindonesia.id https://raw.githubusercontent.com https://noembed.com https://www.youtube.com https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self';"
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
 </IfModule>
 
-# Lindungi file konfigurasi rahasia API key agar tidak bisa diakses langsung dari browser
-<Files "gemini_config.json">
+# 6. Blokir Akses HTTP Langsung ke Seluruh File Database JSON, SQL, Lock, Key, dan File Hash Internal
+<FilesMatch "(^superadmin_hash\.php$|\.(json|sql|lock|key|bak|env)$)">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>
@@ -59,4 +68,4 @@ IndexOptions +Charset=UTF-8
     Order allow,deny
     Deny from all
   </IfModule>
-</Files>
+</FilesMatch>

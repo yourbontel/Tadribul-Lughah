@@ -103,8 +103,28 @@ export const StudentAppShell: React.FC<StudentAppShellProps> = ({
     }
   }, [collapsed]);
 
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setDrawerOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [drawerOpen]);
+
   return (
     <div className="min-h-screen flex bg-[var(--color-canvas)] text-[var(--color-primary)]">
+      <a
+        href="#student-main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:text-xs focus:font-bold atelier-btn-accent"
+      >
+        Lewati ke konten utama
+      </a>
       {/* Desktop Collapsible Sharjah Atelier Architectural Rail */}
       <aside
         aria-label="Navigasi Ruang Pelajar"
@@ -278,7 +298,7 @@ export const StudentAppShell: React.FC<StudentAppShellProps> = ({
         </header>
 
         {/* Page Body */}
-        <main className="flex-1 min-w-0 pb-mobile-nav">{children}</main>
+        <main id="student-main-content" className="flex-1 min-w-0 pb-mobile-nav">{children}</main>
       </div>
 
       {/* Mobile Bottom 4-Tab Architectural Bar */}
@@ -327,7 +347,7 @@ export const StudentAppShell: React.FC<StudentAppShellProps> = ({
                 type="button"
                 onClick={() => setDrawerOpen(false)}
                 aria-label="Tutup menu"
-                className="w-8 h-8 border border-[var(--color-rule)] flex items-center justify-center text-[var(--color-primary)] cursor-pointer"
+                className="w-9 h-9 border border-[var(--color-rule)] flex items-center justify-center text-[var(--color-primary)] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>

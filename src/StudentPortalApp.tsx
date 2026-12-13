@@ -3,6 +3,7 @@ import { BrandLogo } from './components/BrandLogo';
 import { ThemeToggle } from './components/ThemeToggle';
 import { StudentAppShell } from './components/StudentAppShell';
 import { AcademicCalendarView } from './components/AcademicCalendarView';
+import { sanitizeExternalHttpUrl } from './utils/serverAuth';
 import {
   PROGRAM_TRACKS,
   CLASS_SCHEDULES,
@@ -2265,56 +2266,58 @@ export default function StudentPortalApp() {
                       </span>
                     </p>
 
-                    {enrolledSchedule.meetingLink && enrolledSchedule.meetingLink.trim() ? (
-                      <div className="space-y-3 bg-[var(--color-canvas)] p-4 sm:p-5 border border-[var(--color-rule)]">
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                          <div className="min-w-0">
-                            <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--color-muted)] block">
-                              Tautan Resmi {enrolledSchedule.meetingPlatform || 'Google Meet'}
-                            </span>
-                            <a
-                              href={enrolledSchedule.meetingLink.trim()}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="font-mono text-xs sm:text-[13px] font-semibold text-[var(--color-primary)] hover:text-[var(--color-accent)] underline truncate block mt-1"
-                              title={enrolledSchedule.meetingLink.trim()}
-                            >
-                              {enrolledSchedule.meetingLink.trim()}
-                            </a>
-                          </div>
+                    {(() => {
+                      const safeMeetingUrl = sanitizeExternalHttpUrl(enrolledSchedule.meetingLink);
+                      return safeMeetingUrl ? (
+                        <div className="space-y-3 bg-[var(--color-canvas)] p-4 sm:p-5 border border-[var(--color-rule)]">
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div className="min-w-0">
+                              <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--color-muted)] block">
+                                Tautan Resmi {enrolledSchedule.meetingPlatform || 'Google Meet'}
+                              </span>
+                              <a
+                                href={safeMeetingUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="font-mono text-xs sm:text-[13px] font-semibold text-[var(--color-primary)] hover:text-[var(--color-accent)] underline truncate block mt-1"
+                                title={safeMeetingUrl}
+                              >
+                                {safeMeetingUrl}
+                              </a>
+                            </div>
 
-                          <div className="flex flex-wrap items-center gap-2 shrink-0">
-                            <button
-                              type="button"
-                              onClick={() => handleCopyMeetingLink(enrolledSchedule.meetingLink!.trim())}
-                              className="px-3.5 py-2 text-xs font-semibold atelier-btn-outline inline-flex items-center gap-1.5 cursor-pointer"
-                              title="Salin tautan ke clipboard"
-                            >
-                              {copiedMeetingLink ? (
-                                <>
-                                  <Check className="w-3.5 h-3.5 text-[var(--color-success)]" />
-                                  <span>Tersalin</span>
-                                </>
-                              ) : (
-                                <>
-                                  <Copy className="w-3.5 h-3.5" />
-                                  <span>Salin Link</span>
-                                </>
-                              )}
-                            </button>
+                            <div className="flex flex-wrap items-center gap-2 shrink-0">
+                              <button
+                                type="button"
+                                onClick={() => handleCopyMeetingLink(safeMeetingUrl)}
+                                className="px-3.5 py-2 text-xs font-semibold atelier-btn-outline inline-flex items-center gap-1.5 cursor-pointer"
+                                title="Salin tautan ke clipboard"
+                              >
+                                {copiedMeetingLink ? (
+                                  <>
+                                    <Check className="w-3.5 h-3.5 text-[var(--color-success)]" />
+                                    <span>Tersalin</span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <Copy className="w-3.5 h-3.5" />
+                                    <span>Salin Link</span>
+                                  </>
+                                )}
+                              </button>
 
-                            <a
-                              href={enrolledSchedule.meetingLink.trim()}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold atelier-btn-accent whitespace-nowrap"
-                            >
-                              <Video className="w-4 h-4 shrink-0" />
-                              <span>Masuk Ruang Kelas</span>
-                              <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                            </a>
+                              <a
+                                href={safeMeetingUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-bold atelier-btn-accent whitespace-nowrap"
+                              >
+                                <Video className="w-4 h-4 shrink-0" />
+                                <span>Masuk Ruang Kelas</span>
+                                <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                              </a>
+                            </div>
                           </div>
-                        </div>
 
                         {enrolledSchedule.meetingNotes && enrolledSchedule.meetingNotes.trim() && (
                           <div className="pt-3 border-t border-[var(--color-rule)] flex items-start gap-2.5 text-xs bg-[var(--color-warning-soft)] p-3 border-l-2 border-l-[var(--color-warning)] text-[var(--color-primary)]">
@@ -2337,7 +2340,8 @@ export default function StudentPortalApp() {
                           </p>
                         </div>
                       </div>
-                    )}
+                      );
+                    })()}
 
                     <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[var(--color-rule)]">
                       <p className="text-xs text-[var(--color-muted)]">

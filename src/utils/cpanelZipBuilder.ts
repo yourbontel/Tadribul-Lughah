@@ -148,10 +148,10 @@ function generateStandaloneCpanelHtml(
   const initialDataJson = JSON.stringify({
     programs,
     schedules,
-    registrations,
+    registrations: [],
     level1Materi: LEVEL_1_MATERI_TABLE,
     level2Materi: LEVEL_2_MATERI_TABLE
-  });
+  }).replace(/</g, '\\u003c');
 
   return `<!DOCTYPE html>
 <html lang="id">
@@ -491,12 +491,6 @@ function generateStandaloneCpanelHtml(
         registeredAt: nowStr,
         status: 'Terverifikasi — Menunggu Orientasi'
       };
-
-      state.registrations.unshift(newRecord);
-      localStorage.setItem('tl_cpanel_registrations', JSON.stringify(state.registrations));
-      state.submittedRecord = newRecord;
-      render();
-    }
 
       state.registrations.unshift(newRecord);
       state.submittedRecord = newRecord;

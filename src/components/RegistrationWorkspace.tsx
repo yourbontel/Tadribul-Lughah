@@ -45,11 +45,12 @@ import {
 } from 'lucide-react';
 import {
   StudentAccount,
+  PUBLIC_DEMO_STUDENT_ACCOUNTS,
   getStudentAccounts,
   getActiveStudentSession,
   clearActiveStudentSession,
-  registerNewStudentAccount,
-  loginStudentAccount,
+  registerNewStudentAccountOnServer,
+  authenticateStudentOnServer,
   enrollStudentInProgram,
   getStudentRegistrations,
   syncStudentAccountsFromServer,
@@ -217,7 +218,7 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
   });
 
   // Handle Account Registration (Step 1)
-  const handleRegisterAccount = (e?: React.FormEvent | React.MouseEvent) => {
+  const handleRegisterAccount = async (e?: React.FormEvent | React.MouseEvent) => {
     if (e && typeof e.preventDefault === 'function') {
       e.preventDefault();
     }
@@ -302,7 +303,7 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
     setInvalidField(null);
     setIsSubmittingAccount(true);
     try {
-      const res = registerNewStudentAccount({
+      const res = await registerNewStudentAccountOnServer({
         fullName: newFullName,
         gender: newGender,
         email: newEmail,
@@ -345,22 +346,21 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
   const handleLoginAccount = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage(null);
-
+    setIsSubmittingAccount(true);
     try {
-      await syncStudentAccountsFromServer();
-      await syncRegistrationsFromServer();
-    } catch {}
+      const res = await authenticateStudentOnServer(loginIdentifier, loginPassword);
+      if (!res.ok) {
+        setErrorMessage(res.reason);
+        return;
+      }
 
-    const res = loginStudentAccount(loginIdentifier, loginPassword);
-    if (!res.ok) {
-      setErrorMessage(res.reason);
-      return;
+      setActiveAccount(res.account);
+      setSuccessBanner(
+        `Selamat datang kembali, ${res.account.fullName}! Akun Anda aktif. Anda dapat mendaftar level baru di bawah.`
+      );
+    } finally {
+      setIsSubmittingAccount(false);
     }
-
-    setActiveAccount(res.account);
-    setSuccessBanner(
-      `Selamat datang kembali, ${res.account.fullName}! Akun Anda aktif. Anda dapat mendaftar level baru di bawah.`
-    );
   };
 
   // Handle Logout / Switch Account
@@ -557,7 +557,7 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
     URL.revokeObjectURL(url);
   };
 
-  const sampleAccounts = getStudentAccounts().slice(0, 3);
+  const sampleAccounts = PUBLIC_DEMO_STUDENT_ACCOUNTS;
 
   return (
     <section className="py-12 sm:py-16 bg-[var(--color-canvas)]">
@@ -1279,14 +1279,14 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
                           </p>
                           <div className="flex flex-wrap gap-1.5">
                             {sampleAccounts.map((acc) => {
-                              const isMulti = (acc.enrolledRegistrationNumbers?.length || 0) > 1;
+                              const isMulti = acc.enrolledCount > 1;
                               return (
                                 <button
                                   key={acc.registrationNumber}
                                   type="button"
                                   onClick={() => {
                                     setLoginIdentifier(acc.email);
-                                    setLoginPassword(acc.password);
+                                    setLoginPassword(acc.demoPassword);
                                     setErrorMessage(null);
                                   }}
                                   className={`px-2.5 py-1 text-[11px] font-mono transition-colors cursor-pointer ${

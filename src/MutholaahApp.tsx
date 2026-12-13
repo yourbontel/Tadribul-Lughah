@@ -31,6 +31,10 @@ import {
   getStudentRegistrations,
   syncRegistrationsFromServer
 } from './utils/studentAccountStore';
+import {
+  getAuthHeaders,
+  verifySuperadminSessionOnServer
+} from './utils/serverAuth';
 import { StudentAppShell } from './components/StudentAppShell';
 
 type MutholaahLevelId = 'tl-level-1' | 'tl-level-2' | 'tl-level-3' | 'tl-level-4';
@@ -175,18 +179,19 @@ export function MutholaahApp() {
   useEffect(() => {
     let isMounted = true;
     const verifyAccess = async () => {
-      const rawStudent = sessionStorage.getItem('tl_student_verified_session_v1');
-      const superSession =
-        sessionStorage.getItem('tl_superadmin_verified_session_v1') ||
-        sessionStorage.getItem('tl_superadmin_authenticated_session_v1') ||
-        sessionStorage.getItem('tl_superadmin_session_mazhar');
+      const parsedStudent = getActiveStudentSession();
+      const superFlag =
+        localStorage.getItem('tl_superadmin_verified_session_v1') ||
+        sessionStorage.getItem('tl_superadmin_verified_session_v1');
+      const verifiedSuper = superFlag ? await verifySuperadminSessionOnServer() : false;
 
-      if (!rawStudent && !superSession) {
-        window.location.replace('./login.html?role=pelajar');
+      if (!parsedStudent && !verifiedSuper) {
+        const ret = `mutolaah.html${window.location.search || ''}`;
+        window.location.replace(`./login.html?role=pelajar&redirect=${encodeURIComponent(ret)}`);
         return;
       }
 
-      if (superSession && !rawStudent) {
+      if (verifiedSuper && !parsedStudent) {
         if (isMounted) {
           setIsSuperAdminSession(true);
           setEnrolledLevels(VALID_MUTHOLAAH_LEVELS);
@@ -196,9 +201,8 @@ export function MutholaahApp() {
       }
 
       try {
-        const parsed = rawStudent ? JSON.parse(rawStudent) : null;
-        const currentEmail: string = parsed?.email || '';
-        const currentReg: string = parsed?.registrationNumber || '';
+        const currentEmail: string = parsedStudent?.email || '';
+        const currentReg: string = parsedStudent?.registrationNumber || '';
         const userIdent = currentEmail || currentReg;
 
         await syncRegistrationsFromServer().catch(() => {});
@@ -222,8 +226,8 @@ export function MutholaahApp() {
           combined.length > 0 ? combined : ['tl-level-1'];
 
         if (isMounted) {
-          setIsSuperAdminSession(Boolean(superSession));
-          setEnrolledLevels(superSession ? VALID_MUTHOLAAH_LEVELS : allowedLevels);
+          setIsSuperAdminSession(verifiedSuper);
+          setEnrolledLevels(verifiedSuper ? VALID_MUTHOLAAH_LEVELS : allowedLevels);
           // Jika URL tidak menyebut ?program= spesifik, langsung buka level milik peserta
           if (!requestedExplicitLevel) {
             setSelectedLevelId(allowedLevels[0]);
@@ -378,7 +382,8 @@ export function MutholaahApp() {
       try {
         const res = await fetch(MUTHOLAAH_API_URL, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          headers: getAuthHeaders({ 'Content-Type': 'application/json' }),
           body: JSON.stringify({
             [progressOwnerKey]: {
               completedIds: nextIds,
@@ -406,7 +411,9 @@ export function MutholaahApp() {
       setDbSyncStatus('loading');
       try {
         const res = await fetch(`${MUTHOLAAH_API_URL}&_t=${Date.now()}`, {
-          cache: 'no-store'
+          cache: 'no-store',
+          credentials: 'same-origin',
+          headers: getAuthHeaders()
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();

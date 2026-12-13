@@ -181,7 +181,12 @@ async function deploy() {
     'attendance_unlock.json',
     'gemini_config.json',
     'finance_expenses.json',
-    'mutolaah_progress.json'
+    'mutolaah_progress.json',
+    'tadribat_progress.json',
+    'academic_calendar.json',
+    'superadmin_auth.json',
+    'auth_ratelimit.json',
+    'server_secret.key'
   ];
   for (const file of runtimeFilesToPreserve) {
     const filePath = path.join(distDir, file);

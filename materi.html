@@ -14,18 +14,21 @@
           document.documentElement.setAttribute('data-theme', localStorage.getItem('tl_theme_mode_v1') === 'Dark' ? 'Dark' : 'Light');
         } catch (e) {}
       })();
-      // Proteksi Akses Halaman Terpisah: Wajib login akun pelajar atau Superadmin
-      const isStudent = Boolean(sessionStorage.getItem('tl_student_verified_session_v1'));
-      const isSuper = Boolean(sessionStorage.getItem('tl_superadmin_verified_session_v1'));
-      if (!isStudent && !isSuper) {
-        window.location.replace('./login.html?role=pelajar');
-      }
+      // Proteksi Akses Halaman Terpisah: Wajib login akun pelajar atau Superadmin (pertahankan deep-link)
+      try {
+        const isStudent = Boolean(sessionStorage.getItem('tl_student_verified_session_v1') || localStorage.getItem('tl_student_verified_session_v1'));
+        const isSuper = Boolean(sessionStorage.getItem('tl_superadmin_verified_session_v1') || localStorage.getItem('tl_superadmin_verified_session_v1'));
+        if (!isStudent && !isSuper) {
+          const ret = 'materi.html' + (window.location.search || '');
+          window.location.replace('./login.html?role=pelajar&redirect=' + encodeURIComponent(ret));
+        }
+      } catch (e) {}
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Archivo:wght@500;600;700;800&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
-  <body class="bg-[var(--color-canvas)] text-[var(--color-primary)] antialiased selection:bg-[var(--color-accent)] selection:text-white">
+  <body class="bg-[var(--color-canvas)] text-[var(--color-primary)] antialiased selection:bg-[var(--color-accent)] selection:text-[var(--color-on-accent)]">
     <div id="materi-root"></div>
     <script type="module" src="/src/materi.tsx"></script>
   </body>
