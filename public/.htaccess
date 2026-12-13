@@ -14,9 +14,10 @@ Options -Indexes
   # Blokir akses langsung ke folder tersembunyi / storage privat (.tl_private_data, .git, dll.)
   RewriteRule (^|/)\.(?!well-known/) - [F,L]
 
-  # Paksa HTTPS otomatis di server produksi (aman untuk Cloudflare/Proxy & tidak mengganggu localhost)
+  # Paksa HTTPS otomatis di server produksi (aman untuk Cloudflare/Proxy, AutoSSL DCV, & localhost)
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteCond %{REQUEST_URI} !^/\.well-known/ [NC]
   RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:[0-9]+)?$ [NC]
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
