@@ -184,13 +184,25 @@ export function firestoreDocToProgram(
   const sessionsPerWeek = Number(data.sessionsPerWeek) || 2;
   const imageKey = String(data.imageKey || '');
 
+  const rawTitle = isLegacyLevel2Doc ? fallback.title : String(data.title || fallback.title);
+  const cleanedTitle = rawTitle
+    .replace(
+      /\s*[—–-]\s*(Nahwu\s+(Dasar|Menengah|Lanjutan)|Shorof\s*&\s*Tashrif\s+Aplikatif)(\s*\([^)]*\))?\s*$/i,
+      ''
+    )
+    .trim();
+  const rawArabicTitle = String(data.arabicTitle ?? fallback.arabicTitle).trim();
+  const cleanedArabicTitle = /^تَدْرِيبُ اللُّغَةِ\s*[—–-]\s*المُسْتَوَى/.test(rawArabicTitle)
+    ? ''
+    : rawArabicTitle;
+
   return {
     id,
     code: `TL-LV${order}`,
     indexNumber: String(order).padStart(2, '0'),
     levelNumber: order,
-    title: isLegacyLevel2Doc ? fallback.title : String(data.title || fallback.title),
-    arabicTitle: String(data.arabicTitle || fallback.arabicTitle),
+    title: cleanedTitle || fallback.title,
+    arabicTitle: cleanedArabicTitle,
     category: isShorof ? 'shorof' : 'nahwu',
     categoryLabel: String(data.levelBadge || fallback.categoryLabel),
     scheduleDays: String(data.scheduleDays || fallback.scheduleDays),

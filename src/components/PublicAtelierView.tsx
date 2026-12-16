@@ -562,13 +562,15 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                             {prog.title}
                           </h2>
 
-                          <p
-                            dir="rtl"
-                            lang="ar"
-                            className="font-arabic text-lg font-bold text-[var(--color-primary)] text-right leading-[1.85] break-words"
-                          >
-                            {prog.arabicTitle}
-                          </p>
+                          {prog.arabicTitle && (
+                            <p
+                              dir="rtl"
+                              lang="ar"
+                              className="font-arabic text-lg font-bold text-[var(--color-primary)] text-right leading-[1.85] break-words"
+                            >
+                              {prog.arabicTitle}
+                            </p>
+                          )}
 
                           <p className="text-xs sm:text-[13px] text-[var(--color-secondary)] leading-relaxed line-clamp-2">
                             {prog.summary}
@@ -760,13 +762,15 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                             </span>
                           </div>
 
-                          <p
-                            dir="rtl"
-                            lang="ar"
-                            className="font-arabic text-lg sm:text-xl font-bold text-[var(--color-primary)] text-right leading-[1.85] break-words"
-                          >
-                            {prog.arabicTitle}
-                          </p>
+                          {prog.arabicTitle && (
+                            <p
+                              dir="rtl"
+                              lang="ar"
+                              className="font-arabic text-lg sm:text-xl font-bold text-[var(--color-primary)] text-right leading-[1.85] break-words"
+                            >
+                              {prog.arabicTitle}
+                            </p>
+                          )}
 
                           {prog.image && !brokenImages[prog.id] ? (
                             <div className="w-full h-44 overflow-hidden border border-[var(--color-rule)] bg-[var(--color-obsidian)]">

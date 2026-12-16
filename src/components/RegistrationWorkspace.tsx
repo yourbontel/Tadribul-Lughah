@@ -1464,13 +1464,15 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
                               <h4 className="font-display text-base sm:text-lg font-bold text-[var(--color-primary)] leading-snug">
                                 {prog.title}
                               </h4>
-                              <p
-                                dir="rtl"
-                                lang="ar"
-                                className="font-arabic text-base sm:text-lg text-[var(--color-secondary)] text-right leading-[1.85] break-words"
-                              >
-                                {prog.arabicTitle}
-                              </p>
+                              {prog.arabicTitle && (
+                                <p
+                                  dir="rtl"
+                                  lang="ar"
+                                  className="font-arabic text-base sm:text-lg text-[var(--color-secondary)] text-right leading-[1.85] break-words"
+                                >
+                                  {prog.arabicTitle}
+                                </p>
+                              )}
                             </div>
 
                             <p className="text-xs text-[var(--color-secondary)] leading-relaxed line-clamp-2">
