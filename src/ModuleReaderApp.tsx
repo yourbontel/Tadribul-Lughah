@@ -461,6 +461,10 @@ export default function ModuleReaderApp() {
   const youtubeWatchUrl = effectiveYouTubeId
     ? `https://www.youtube.com/watch?v=${effectiveYouTubeId}`
     : '';
+  const originalYoutubeId = extractOptionalYouTubeId(pekanData.originalYoutubeVideoId);
+  const originalYoutubeWatchUrl = originalYoutubeId
+    ? `https://www.youtube.com/watch?v=${originalYoutubeId}`
+    : '';
   const youtubeEmbedUrl = effectiveYouTubeId
     ? `https://www.youtube.com/embed/${effectiveYouTubeId}?rel=0&modestbranding=1`
     : '';
@@ -1245,6 +1249,19 @@ export default function ModuleReaderApp() {
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                     <span>Tonton di YouTube ↗</span>
+                  </a>
+                )}
+
+                {originalYoutubeWatchUrl && (
+                  <a
+                    href={originalYoutubeWatchUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 h-9 px-3.5 text-xs font-semibold text-[var(--color-primary)] bg-[var(--color-elevated)] hover:bg-[var(--color-rule)] border border-[var(--color-strong)] transition-colors"
+                    title="Tonton video rekaman asli di YouTube"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>Video Asli ↗</span>
                   </a>
                 )}
 

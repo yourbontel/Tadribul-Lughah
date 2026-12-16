@@ -133,6 +133,7 @@ export interface WeeklyPekanData {
   videoTitle?: string;
   videoInstructor?: string;
   youtubeVideoId?: string;
+  originalYoutubeVideoId?: string;
   youtubeTitle?: string;
   youtubeChannel?: string;
   videoItems?: WeeklyVideoItem[];
@@ -1744,8 +1745,9 @@ export const LEVEL_2_PEKAN_MAP: Record<number, WeeklyPekanData> = {
     title: 'Pekan 1: MATERI 1: Muqaddimah (Jumlah dan Syibhul Jumlah)',
     arabicTitle: 'مُقَدِّمَةٌ (الجُمْلَةُ وَشِبْهُ الجُمْلَة)',
     kitabReference: "Mukhtarot Qawa'id al-Lughah al-'Arabiyyah — Bagian 2: Kaidah-Kaidah Nahwu (hlm. 55)",
-    youtubeVideoId: '-nK8Mp5lLKU',
-    youtubeTitle: 'VIDEO 1 Jumlah & Syibhul Jumlah',
+    youtubeVideoId: 'HNKuOGLoeok',
+    originalYoutubeVideoId: '-nK8Mp5lLKU',
+    youtubeTitle: 'VIDEO 1 Jumlah & Syibhul Jumlah (Motion Grafis)',
     youtubeChannel: 'Tadribul Lughah',
     targetOutcome:
       "Memahami fungsi kaidah Nahwu serta mampu membedakan secara tepat antara Jumlah Ismiyyah, Jumlah Fi'liyyah, dan Syibhul Jumlah.",
