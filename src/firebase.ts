@@ -24,6 +24,8 @@ import {
   PROGRAM_TRACKS,
   TURATS_IMAGE_PATH,
   HIWAR_IMAGE_PATH,
+  LEVEL2_IMAGE_PATH,
+  LEVEL3_IMAGE_PATH,
   getStoredRegistrationOpenMap,
   getStoredAngkatanMap,
   getStoredStartDateMap
@@ -227,11 +229,13 @@ export function firestoreDocToProgram(
     image:
       order === 1
         ? HIWAR_IMAGE_PATH
-        : order === 4
-          ? TURATS_IMAGE_PATH
-          : imageKey === 'turats'
-            ? undefined
-            : undefined,
+        : order === 2
+          ? LEVEL2_IMAGE_PATH
+          : order === 3
+            ? LEVEL3_IMAGE_PATH
+            : order === 4
+              ? TURATS_IMAGE_PATH
+              : fallback.image,
     featuredSpan: Boolean(data.featured ?? fallback.featuredSpan),
     registrationOpen:
       typeof getStoredRegistrationOpenMap()[id] === 'boolean'

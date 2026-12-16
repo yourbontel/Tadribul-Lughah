@@ -1,6 +1,8 @@
 import heroLibraryAsset from '../assets/images/hero_arabic_academy_opt.jpg';
 import turatsImageAsset from '../assets/images/program_classical_turats_opt.jpg';
 import hiwarImageAsset from '../assets/images/program_modern_hiwar_opt.jpg';
+import level2ImageAsset from '../assets/images/program_level2_opt.jpg';
+import level3ImageAsset from '../assets/images/program_level3_opt.jpg';
 
 export interface ProgramTrack {
   id: string;
@@ -84,6 +86,8 @@ export interface RegistrationRecord {
 export const HERO_IMAGE_PATH = heroLibraryAsset;
 export const TURATS_IMAGE_PATH = turatsImageAsset;
 export const HIWAR_IMAGE_PATH = hiwarImageAsset;
+export const LEVEL2_IMAGE_PATH = level2ImageAsset;
+export const LEVEL3_IMAGE_PATH = level3ImageAsset;
 
 export interface Level1MateriRow {
   no: string;
@@ -460,6 +464,7 @@ export const PROGRAM_TRACKS: ProgramTrack[] = [
     targetOutcome:
       'Mampu mengidentifikasi tarkib kalimat, menerapkan hukum I’rab pada Isim dan Isim Ghairu Munsharif, serta menguasai seluruh kedudukan Isim Marfu’ beserta Tawabi’-nya.',
     kitabReference: 'Modul Tadribul Lughah Jilid 2 (Materi 1–15: I’rab, Marfu’at & Tawabi’)',
+    image: LEVEL2_IMAGE_PATH,
     featuredSpan: false,
     registrationOpen: false,
     angkatan: 'Angkatan 1',
@@ -492,6 +497,7 @@ export const PROGRAM_TRACKS: ProgramTrack[] = [
     targetOutcome:
       'Tuntas menguasai seluruh peta konsep ilmu Nahwu dan terampil meng-i’rab kalimat lengkap pada teks Arab gundul maupun ayat Al-Qur’an.',
     kitabReference: 'Modul Tadribul Lughah Jilid 3 & Matan Al-Ajurrumiyyah Tathbiqi',
+    image: LEVEL3_IMAGE_PATH,
     featuredSpan: false,
     registrationOpen: false,
     angkatan: 'Angkatan 1',
