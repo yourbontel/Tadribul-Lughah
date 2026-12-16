@@ -239,7 +239,7 @@ export default function App() {
   }, [publicRegistrations]);
 
   const handleLoginGoogle = async () => {
-    window.location.href = './login.html?role=superadmin';
+    window.location.href = '/login?role=superadmin';
   };
 
   const handleLogout = async () => {

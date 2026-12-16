@@ -720,20 +720,20 @@ export default function ModuleReaderApp() {
           </div>
           <div className="space-y-2.5">
             <a
-              href="./login.html?role=pelajar"
+              href="/login?role=pelajar"
               className="w-full h-11 inline-flex items-center justify-center gap-2 px-5 text-xs font-semibold atelier-btn-accent"
             >
               <span>Masuk Akun Pelajar →</span>
             </a>
             <a
-              href="./login.html?role=superadmin"
+              href="/login?role=superadmin"
               className="w-full h-10 inline-flex items-center justify-center gap-2 px-5 text-xs font-semibold text-[var(--color-warning)] bg-[var(--color-warning-soft)] border border-[var(--color-rule)] hover:border-[var(--color-strong)] transition-colors"
             >
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>Masuk sebagai Superadmin →</span>
             </a>
             <a
-              href="./index.html"
+              href="/"
               className="w-full h-10 inline-flex items-center justify-center px-5 text-xs font-semibold text-[var(--color-secondary)] hover:text-[var(--color-primary)] transition-colors"
             >
               Kembali ke Beranda Utama
@@ -999,7 +999,7 @@ export default function ModuleReaderApp() {
                 <span>← Buka Materi Pekan 1 (Muqaddimah)</span>
               </button>
               <a
-                href="./pelajar.html"
+                href="/pelajar"
                 className="w-full sm:w-auto h-10 inline-flex items-center justify-center gap-2 px-5 text-xs font-semibold atelier-btn-outline"
               >
                 <span>Ke Portal Pelajar →</span>
@@ -1158,7 +1158,7 @@ export default function ModuleReaderApp() {
                         <span className="hidden sm:inline">Edit Video</span>
                       </button>
                       <a
-                        href={`./superadmin.html?tab=materi&program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}`}
+                        href={`/superadmin?tab=materi&program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}`}
                         className="inline-flex items-center gap-1.5 h-8 px-3 text-xs font-semibold text-[var(--color-warning)] bg-[var(--color-warning-soft)] border border-[var(--color-rule)] hover:border-[var(--color-warning)] transition-colors whitespace-nowrap"
                         title="Edit materi dan video YouTube ini di Panel Superadmin"
                       >
@@ -1184,7 +1184,7 @@ export default function ModuleReaderApp() {
                   </div>
                 </div>
                 <a
-                  href={`./superadmin.html?tab=materi&program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}`}
+                  href={`/superadmin?tab=materi&program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}`}
                   className="inline-flex items-center gap-1.5 h-8 px-3.5 atelier-btn-obsidian font-semibold text-xs shrink-0 self-start sm:self-auto"
                 >
                   <Settings className="w-3.5 h-3.5" />
@@ -1277,7 +1277,7 @@ export default function ModuleReaderApp() {
                       <span>Edit Video</span>
                     </button>
                     <a
-                      href={`./superadmin.html?tab=materi&program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}`}
+                      href={`/superadmin?tab=materi&program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}`}
                       className="inline-flex items-center gap-1.5 h-9 px-3.5 text-xs font-semibold text-[var(--color-warning)] bg-[var(--color-warning-soft)] border border-[var(--color-rule)] hover:border-[var(--color-warning)] transition-colors"
                       title="Buka panel lengkap Superadmin"
                     >
@@ -1642,7 +1642,7 @@ export default function ModuleReaderApp() {
 
               {isSuperAdmin && (
                 <a
-                  href={`./superadmin.html?tab=materi&program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}#section-latihan`}
+                  href={`/superadmin?tab=materi&program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}#section-latihan`}
                   className="inline-flex items-center gap-1.5 h-9 px-3.5 text-xs font-semibold text-[var(--color-warning)] bg-[var(--color-warning-soft)] border border-[var(--color-rule)] hover:border-[var(--color-warning)] transition-colors shrink-0 self-start sm:self-auto"
                   title="Buat atau edit soal latihan pekan ini di panel Superadmin"
                 >
@@ -1719,7 +1719,7 @@ export default function ModuleReaderApp() {
 
                     <div>
                       <a
-                        href={`./latihan.html?program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}${activeScheduleId ? `&schedule=${encodeURIComponent(activeScheduleId)}` : ''}`}
+                        href={`/latihan?program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}${activeScheduleId ? `&schedule=${encodeURIComponent(activeScheduleId)}` : ''}`}
                         className="inline-flex items-center gap-2 h-10 px-5 bg-[#DFBE7D] hover:bg-[#E9CE99] text-[#101722] text-xs font-bold transition-colors"
                       >
                         <span>Tinjau Hasil Lengkap Latihan →</span>
@@ -1808,7 +1808,7 @@ export default function ModuleReaderApp() {
                   </p>
                 </div>
                 <a
-                  href={`./superadmin.html?tab=materi&program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}#section-latihan`}
+                  href={`/superadmin?tab=materi&program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}#section-latihan`}
                   className="inline-flex items-center gap-2 h-10 px-5 text-xs font-semibold atelier-btn-obsidian"
                 >
                   <Plus className="w-4 h-4" />
@@ -1893,7 +1893,7 @@ export default function ModuleReaderApp() {
           </div>
 
           <a
-            href="./pelajar.html"
+            href="/pelajar"
             className="text-xs font-semibold text-[var(--color-secondary)] hover:text-[var(--color-accent)] transition-colors"
           >
             ← Kembali ke Portal Pelajar
@@ -1931,11 +1931,11 @@ export default function ModuleReaderApp() {
             )}
           </p>
           <div className="flex items-center gap-4 text-[var(--color-secondary)]">
-            <a href="./pelajar.html" className="hover:text-[var(--color-accent)] font-medium transition-colors">
+            <a href="/pelajar" className="hover:text-[var(--color-accent)] font-medium transition-colors">
               Portal Pelajar
             </a>
             <span className="text-[var(--color-rule)]">·</span>
-            <a href="./index.html" className="hover:text-[var(--color-primary)] transition-colors">
+            <a href="/" className="hover:text-[var(--color-primary)] transition-colors">
               Beranda Utama
             </a>
           </div>
@@ -2052,7 +2052,7 @@ export default function ModuleReaderApp() {
 
               <div className="pt-3 border-t border-[var(--color-rule)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <a
-                  href={`./superadmin.html?tab=materi&program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}`}
+                  href={`/superadmin?tab=materi&program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}`}
                   className="text-xs text-[var(--color-accent)] hover:underline font-semibold flex items-center gap-1"
                 >
                   <ShieldCheck className="w-3.5 h-3.5" />
@@ -2133,7 +2133,7 @@ export default function ModuleReaderApp() {
               </button>
 
               <a
-                href={`./latihan.html?program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}${activeScheduleId ? `&schedule=${encodeURIComponent(activeScheduleId)}` : ''}`}
+                href={`/latihan?program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}${activeScheduleId ? `&schedule=${encodeURIComponent(activeScheduleId)}` : ''}`}
                 className="inline-flex items-center h-9 px-5 text-xs font-semibold atelier-btn-accent"
               >
                 Ya, Mulai Mengerjakan →

@@ -70,15 +70,15 @@ export function sanitizeExternalHttpUrl(rawUrl: string | undefined | null): stri
  * mempertahankan query parameter deep-link (?program=...&pekan=...) dari WhatsApp.
  */
 const ALLOWED_INTERNAL_PAGES = [
-  'pelajar.html',
-  'materi.html',
-  'ujian.html',
-  'latihan.html',
-  'mutolaah.html',
-  'tadribat.html',
-  'superadmin.html',
-  'edit-jadwal.html',
-  'index.html'
+  'pelajar',
+  'materi',
+  'ujian',
+  'latihan',
+  'mutolaah',
+  'tadribat',
+  'superadmin',
+  'edit-jadwal',
+  'index'
 ];
 
 export function resolveSafeInternalRedirect(
@@ -100,13 +100,18 @@ export function resolveSafeInternalRedirect(
   }
 
   const normalized = trimmed.replace(/^\.?\//, '');
-  const pageName = normalized.split(/[?#]/)[0].toLowerCase();
-  const whitelist = allowedPages || ALLOWED_INTERNAL_PAGES;
-  if (!whitelist.includes(pageName)) {
+  const splitIdx = normalized.search(/[?#]/);
+  const rawPage = (splitIdx === -1 ? normalized : normalized.slice(0, splitIdx)).replace(/\/+$/, '');
+  const suffix = splitIdx === -1 ? '' : normalized.slice(splitIdx);
+  const cleanPage = rawPage.replace(/\.html$/i, '').toLowerCase();
+  const whitelist = (allowedPages || ALLOWED_INTERNAL_PAGES).map((p) =>
+    p.replace(/^\.?\//, '').replace(/\.html$/i, '').toLowerCase()
+  );
+  if (!whitelist.includes(cleanPage)) {
     return fallbackPage;
   }
 
-  return `./${normalized}`;
+  return cleanPage === 'index' ? `/${suffix}` : `/${cleanPage}${suffix}`;
 }
 
 async function parsePhpJsonOrDetectDevNoPhp(res: Response): Promise<{

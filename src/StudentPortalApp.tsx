@@ -485,8 +485,8 @@ export default function StudentPortalApp() {
     if (!authChecking && !studentAccount) {
       const timer = setTimeout(() => {
         const currentSearch = typeof window !== 'undefined' ? window.location.search : '';
-        const redirectParam = currentSearch ? `&redirect=${encodeURIComponent('pelajar.html' + currentSearch)}` : '';
-        window.location.replace(`./login.html?role=pelajar${redirectParam}`);
+        const redirectParam = currentSearch ? `&redirect=${encodeURIComponent('pelajar' + currentSearch)}` : '';
+        window.location.replace(`/login?role=pelajar${redirectParam}`);
       }, 600);
       return () => clearTimeout(timer);
     }
@@ -543,7 +543,7 @@ export default function StudentPortalApp() {
     } catch {
       // Ignore
     }
-    window.location.replace('./login.html?role=pelajar');
+    window.location.replace('/login?role=pelajar');
   };
 
   const handleEnrollLevelDirectly = async (
@@ -803,14 +803,14 @@ export default function StudentPortalApp() {
           </div>
           <div className="pt-2 flex flex-col gap-2.5">
             <a
-              href="./login.html?role=pelajar"
+              href="/login?role=pelajar"
               className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-semibold atelier-btn-accent"
             >
               <Lock className="w-4 h-4" />
               <span>Masuk / Aktivasi Akun Pelajar</span>
             </a>
             <a
-              href="./index.html#/pendaftaran"
+              href="/#/pendaftaran"
               className="w-full inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold atelier-btn-outline"
             >
               Belum Memiliki Akun? Buat Akun &amp; Daftar
@@ -828,7 +828,7 @@ export default function StudentPortalApp() {
         {/* Top Navbar */}
         <header className="sticky top-0 z-30 bg-[var(--color-card)] border-b border-[var(--color-rule)]">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-            <a href="./index.html" className="shrink-0">
+            <a href="/" className="shrink-0">
               <BrandLogo size="sm" subtitle="Portal Pelajar" />
             </a>
             <div className="flex items-center gap-2.5">
@@ -893,7 +893,7 @@ export default function StudentPortalApp() {
                 </p>
               </div>
               <a
-                href="./index.html#/pendaftaran"
+                href="/#/pendaftaran"
                 className="text-xs font-semibold text-[var(--color-accent)] hover:underline inline-flex items-center gap-1 shrink-0"
               >
                 <span>Buka Formulir Pendaftaran Lengkap</span>
@@ -2625,7 +2625,7 @@ export default function StudentPortalApp() {
                     </p>
                     <nav className="divide-y divide-[var(--color-rule)]">
                       <a
-                        href={`./materi.html?program=${encodeURIComponent(enrolledProgram.id)}&pekan=1&schedule=${encodeURIComponent(enrolledSchedule.id)}`}
+                        href={`/materi?program=${encodeURIComponent(enrolledProgram.id)}&pekan=1&schedule=${encodeURIComponent(enrolledSchedule.id)}`}
                         className="py-3 flex items-center justify-between gap-2 text-xs font-semibold text-[var(--color-primary)] hover:text-[var(--color-accent)] transition-colors"
                       >
                         <span className="inline-flex items-center gap-2.5">
@@ -2635,7 +2635,7 @@ export default function StudentPortalApp() {
                         <ArrowRight className="w-3.5 h-3.5 text-[var(--color-muted)] shrink-0" />
                       </a>
                       <a
-                        href={`./ujian.html?program=${encodeURIComponent(enrolledProgram.id)}&pekan=1&schedule=${encodeURIComponent(enrolledSchedule.id)}&reg=${encodeURIComponent(currentRegistration.registrationNumber)}`}
+                        href={`/ujian?program=${encodeURIComponent(enrolledProgram.id)}&pekan=1&schedule=${encodeURIComponent(enrolledSchedule.id)}&reg=${encodeURIComponent(currentRegistration.registrationNumber)}`}
                         className="py-3 flex items-center justify-between gap-2 text-xs font-semibold text-[var(--color-primary)] hover:text-[var(--color-accent)] transition-colors"
                       >
                         <span className="inline-flex items-center gap-2.5">
@@ -2645,7 +2645,7 @@ export default function StudentPortalApp() {
                         <ArrowRight className="w-3.5 h-3.5 text-[var(--color-muted)] shrink-0" />
                       </a>
                       <a
-                        href={`./mutolaah.html?program=${encodeURIComponent(enrolledProgram.id)}`}
+                        href={`/mutolaah?program=${encodeURIComponent(enrolledProgram.id)}`}
                         className="py-3 flex items-center justify-between gap-2 text-xs font-semibold text-[var(--color-primary)] hover:text-[var(--color-accent)] transition-colors"
                       >
                         <span className="inline-flex items-center gap-2.5">
@@ -2659,8 +2659,8 @@ export default function StudentPortalApp() {
                         <a
                           href={
                             enrolledProgram.id === 'tl-level-2'
-                              ? './tadribat.html?level=2'
-                              : './tadribat.html?level=1'
+                              ? '/tadribat?level=2'
+                              : '/tadribat?level=1'
                           }
                           className="pt-3 flex items-center justify-between gap-2 text-xs font-semibold text-[var(--color-primary)] hover:text-[var(--color-accent)] transition-colors"
                         >
@@ -3707,7 +3707,7 @@ export default function StudentPortalApp() {
                               showToast(`Materi untuk ${mod.weekRange} (${enrolledSchedule.batchCode}) saat ini masih dikunci oleh Asatidz. Akses akan dibuka sesuai jadwal kelas Anda.`);
                               return;
                             }
-                            window.location.href = `./materi.html?program=${encodeURIComponent(enrolledProgram.id)}&pekan=${pekanNum}&schedule=${encodeURIComponent(enrolledSchedule.id)}`;
+                            window.location.href = `/materi?program=${encodeURIComponent(enrolledProgram.id)}&pekan=${pekanNum}&schedule=${encodeURIComponent(enrolledSchedule.id)}`;
                           }}
                         >
                           <div className="flex items-start justify-between gap-3">
@@ -3743,7 +3743,7 @@ export default function StudentPortalApp() {
                           {quizScore !== undefined ? (
                             <div className="pt-1 flex items-center gap-2 text-xs">
                               <a
-                                href={`./ujian.html?program=${encodeURIComponent(enrolledProgram.id)}&pekan=${pekanNum}&schedule=${encodeURIComponent(enrolledSchedule.id)}&reg=${encodeURIComponent(currentRegistration.registrationNumber)}`}
+                                href={`/ujian?program=${encodeURIComponent(enrolledProgram.id)}&pekan=${pekanNum}&schedule=${encodeURIComponent(enrolledSchedule.id)}&reg=${encodeURIComponent(currentRegistration.registrationNumber)}`}
                                 onClick={(e) => e.stopPropagation()}
                                 className={`px-2.5 py-1 text-[11px] font-bold inline-flex items-center gap-1.5 transition-opacity hover:opacity-85 ${
                                   quizScore >= 70
@@ -3768,7 +3768,7 @@ export default function StudentPortalApp() {
                           ) : (
                             <div className="pt-1 flex items-center gap-2 text-xs">
                               <a
-                                href={`./ujian.html?program=${encodeURIComponent(enrolledProgram.id)}&pekan=${pekanNum}&schedule=${encodeURIComponent(enrolledSchedule.id)}&reg=${encodeURIComponent(currentRegistration.registrationNumber)}`}
+                                href={`/ujian?program=${encodeURIComponent(enrolledProgram.id)}&pekan=${pekanNum}&schedule=${encodeURIComponent(enrolledSchedule.id)}&reg=${encodeURIComponent(currentRegistration.registrationNumber)}`}
                                 onClick={(e) => e.stopPropagation()}
                                 className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-bold text-[var(--color-warning)] bg-[var(--color-warning-soft)] hover:opacity-85 transition-opacity"
                                 title="Kerjakan ujian mandiri pekan ini"
@@ -3789,7 +3789,7 @@ export default function StudentPortalApp() {
                                 showToast(`Materi untuk ${mod.weekRange} (${enrolledSchedule.batchCode}) saat ini masih dikunci oleh Asatidz.`);
                                 return;
                               }
-                              window.location.href = `./materi.html?program=${encodeURIComponent(enrolledProgram.id)}&pekan=${pekanNum}&schedule=${encodeURIComponent(enrolledSchedule.id)}`;
+                              window.location.href = `/materi?program=${encodeURIComponent(enrolledProgram.id)}&pekan=${pekanNum}&schedule=${encodeURIComponent(enrolledSchedule.id)}`;
                             }}
                             className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold transition-colors ${
                               !isUnlocked

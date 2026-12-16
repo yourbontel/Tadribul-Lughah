@@ -164,9 +164,9 @@ export const TadribatBookApp: React.FC = () => {
 
         const studentSession = getActiveStudentSession();
         if (!studentSession) {
-          const returnTarget = `tadribat.html${window.location.search}`;
+          const returnTarget = `tadribat${window.location.search}`;
           window.location.replace(
-            `./login.html?role=pelajar&redirect=${encodeURIComponent(returnTarget)}`
+            `/login?role=pelajar&redirect=${encodeURIComponent(returnTarget)}`
           );
           return;
         }
@@ -228,7 +228,7 @@ export const TadribatBookApp: React.FC = () => {
         }
       } catch {
         if (mounted) {
-          window.location.replace('./login.html?role=pelajar');
+          window.location.replace('/login?role=pelajar');
         }
       }
     };
@@ -595,7 +595,7 @@ export const TadribatBookApp: React.FC = () => {
 
   const handleLogout = () => {
     clearActiveStudentSession();
-    window.location.replace('./login.html?role=pelajar');
+    window.location.replace('/login?role=pelajar');
   };
 
   // === LOADING STATE ===
@@ -651,14 +651,14 @@ export const TadribatBookApp: React.FC = () => {
             </div>
             <div className="pt-2 flex flex-wrap gap-3">
               <a
-                href="./pelajar.html"
+                href="/pelajar"
                 className="inline-flex items-center gap-2 px-4 py-2.5 bg-[var(--color-obsidian)] text-white text-xs font-bold hover:opacity-90 transition-opacity"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Kembali ke Portal Pelajar</span>
               </a>
               <a
-                href="./materi.html"
+                href="/materi"
                 className="inline-flex items-center gap-2 px-4 py-2.5 border border-[var(--color-rule)] bg-[var(--color-elevated)] text-[var(--color-primary)] text-xs font-semibold hover:border-[var(--color-accent)] transition-colors"
               >
                 <BookOpen className="w-3.5 h-3.5 text-[var(--color-accent)]" />

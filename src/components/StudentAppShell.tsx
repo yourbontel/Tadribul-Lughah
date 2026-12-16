@@ -42,35 +42,35 @@ const PRIMARY_NAV: Array<{
     key: 'portal',
     label: 'Dashboard Portal',
     shortLabel: 'Portal',
-    href: './pelajar.html',
+    href: '/pelajar',
     icon: GraduationCap
   },
   {
     key: 'materi',
     label: 'Materi & Modul PDF',
     shortLabel: 'Materi',
-    href: './materi.html',
+    href: '/materi',
     icon: BookOpen
   },
   {
     key: 'ujian',
     label: 'Ujian & Latihan',
     shortLabel: 'Ujian',
-    href: './ujian.html',
+    href: '/ujian',
     icon: ClipboardCheck
   },
   {
     key: 'mutolaah',
     label: "Muthola'ah",
     shortLabel: 'Mutholaah',
-    href: './mutolaah.html',
+    href: '/mutolaah',
     icon: BookText
   },
   {
     key: 'tadribat',
     label: 'Buku Tadribat',
     shortLabel: 'Tadribat',
-    href: './tadribat.html',
+    href: '/tadribat',
     icon: BookMarked
   }
 ];
@@ -139,7 +139,7 @@ export const StudentAppShell: React.FC<StudentAppShellProps> = ({
           }`}
         >
           <a
-            href="./pelajar.html"
+            href="/pelajar"
             className="min-w-0"
             title="Portal Pelajar Tadribul Lughah"
           >
@@ -225,7 +225,7 @@ export const StudentAppShell: React.FC<StudentAppShellProps> = ({
         <div className="p-4 border-t border-[var(--color-rule)] space-y-2">
           <ThemeToggle variant="sidebar" collapsed={collapsed} />
           <a
-            href="./index.html"
+            href="/"
             title={collapsed ? 'Beranda Website' : undefined}
             className={`w-full flex items-center ${
               collapsed ? 'justify-center px-2' : 'justify-between px-3'
@@ -258,7 +258,7 @@ export const StudentAppShell: React.FC<StudentAppShellProps> = ({
         {/* Top Architectural Bar */}
         <header className="sticky top-0 z-20 h-14 lg:h-[72px] flex items-center justify-between gap-3 px-4 lg:px-10 bg-[var(--color-card)] border-b border-[var(--color-rule)]">
           <div className="flex items-center gap-3 min-w-0">
-            <a href="./pelajar.html" className="lg:hidden shrink-0">
+            <a href="/pelajar" className="lg:hidden shrink-0">
               <BrandLogo size="sm" hideWordmark />
             </a>
             <div className="min-w-0">
@@ -386,7 +386,7 @@ export const StudentAppShell: React.FC<StudentAppShellProps> = ({
             <div className="p-4 border-t border-[var(--color-rule)] space-y-2">
               <ThemeToggle variant="sidebar" />
               <a
-                href="./index.html"
+                href="/"
                 className="w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-[var(--color-secondary)] hover:bg-[var(--color-elevated)]"
               >
                 <span className="inline-flex items-center gap-2">

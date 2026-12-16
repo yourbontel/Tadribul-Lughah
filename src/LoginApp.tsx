@@ -35,22 +35,22 @@ export { SUPERADMIN_SESSION_KEY };
 type LoginPortalRole = 'pelajar' | 'superadmin';
 
 const STUDENT_ALLOWED_REDIRECTS = [
-  'pelajar.html',
-  'materi.html',
-  'ujian.html',
-  'latihan.html',
-  'mutolaah.html',
-  'tadribat.html'
+  'pelajar',
+  'materi',
+  'ujian',
+  'latihan',
+  'mutolaah',
+  'tadribat'
 ];
 
 const SUPERADMIN_ALLOWED_REDIRECTS = [
-  'superadmin.html',
-  'edit-jadwal.html',
-  'materi.html',
-  'ujian.html',
-  'latihan.html',
-  'mutolaah.html',
-  'tadribat.html'
+  'superadmin',
+  'edit-jadwal',
+  'materi',
+  'ujian',
+  'latihan',
+  'mutolaah',
+  'tadribat'
 ];
 
 export default function LoginApp() {
@@ -84,7 +84,7 @@ export default function LoginApp() {
     const params = new URLSearchParams(window.location.search);
     const target = resolveSafeInternalRedirect(
       params.get('redirect'),
-      './superadmin.html',
+      '/superadmin',
       SUPERADMIN_ALLOWED_REDIRECTS
     );
     setRedirectTarget(target.replace(/^\.\//, ''));
@@ -99,7 +99,7 @@ export default function LoginApp() {
     const params = new URLSearchParams(window.location.search);
     const target = resolveSafeInternalRedirect(
       params.get('redirect'),
-      './pelajar.html',
+      '/pelajar',
       STUDENT_ALLOWED_REDIRECTS
     );
     setRedirectTarget(target);
@@ -224,7 +224,7 @@ export default function LoginApp() {
     <div className="min-h-screen flex flex-col bg-[var(--color-canvas)] text-[var(--color-primary)]">
       {/* Top Architectural Bar */}
       <header className="sticky top-0 z-30 h-[60px] bg-[var(--color-card)] border-b border-[var(--color-rule)] px-4 sm:px-8 lg:px-12 flex items-center justify-between gap-2 sm:gap-4">
-        <a href="./index.html" className="min-w-0 shrink">
+        <a href="/" className="min-w-0 shrink">
           <BrandLogo size="sm" />
         </a>
 
@@ -236,7 +236,7 @@ export default function LoginApp() {
             <ThemeToggle variant="compact" />
           </div>
           <a
-            href="./index.html"
+            href="/"
             className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 h-10 sm:h-9 text-xs font-semibold border border-[var(--color-rule)] bg-[var(--color-card)] text-[var(--color-primary)] hover:border-[var(--color-primary)] transition-colors whitespace-nowrap"
           >
             <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
@@ -509,7 +509,7 @@ export default function LoginApp() {
                     <div className="pt-4 border-t border-[var(--color-rule)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--color-secondary)]">
                       <span>Belum memiliki akun pelajar?</span>
                       <a
-                        href="./index.html#/pendaftaran"
+                        href="/#/pendaftaran"
                         className="font-bold text-[var(--color-accent)] hover:underline"
                       >
                         Daftar Angkatan Baru →

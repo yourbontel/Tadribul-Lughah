@@ -47,7 +47,7 @@ class LatihanErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             </div>
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-2.5">
               <a
-                href="./materi.html"
+                href="/materi"
                 className="w-full sm:w-auto h-10 inline-flex items-center justify-center px-4 text-xs font-semibold atelier-btn-outline"
               >
                 ← Kembali ke Materi

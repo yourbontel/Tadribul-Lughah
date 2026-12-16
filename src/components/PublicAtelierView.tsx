@@ -225,7 +225,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
             <p className="tabular-nums">20.00 – 22.00 WIB</p>
           </div>
           <a
-            href={isSuperAdmin ? './superadmin.html' : './login.html'}
+            href={isSuperAdmin ? '/superadmin' : '/login'}
             className="atelier-btn-obsidian w-full h-[42px] px-4 inline-flex items-center justify-between text-[13px] font-semibold tracking-wide"
           >
             <span>{isSuperAdmin ? 'Panel Superadmin' : 'Portal Pelajar'}</span>
@@ -252,7 +252,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
           <div className="flex items-center gap-1.5 shrink-0">
             <ThemeToggle variant="compact" />
             <a
-              href={isSuperAdmin ? './superadmin.html' : './login.html'}
+              href={isSuperAdmin ? '/superadmin' : '/login'}
               className="atelier-btn-obsidian h-8 px-2.5 inline-flex items-center gap-1 text-[11px] font-semibold whitespace-nowrap"
             >
               <span>{isSuperAdmin ? 'Admin' : 'Portal'}</span>
@@ -358,7 +358,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
             <div className="space-y-3 pt-6 border-t border-[var(--color-rule)]">
               <ThemeToggle variant="sidebar" />
               <a
-                href={isSuperAdmin ? './superadmin.html' : './login.html'}
+                href={isSuperAdmin ? '/superadmin' : '/login'}
                 className="atelier-btn-obsidian w-full h-11 px-4 inline-flex items-center justify-between text-xs font-semibold"
               >
                 <span>{isSuperAdmin ? 'Panel Superadmin' : 'Portal Pelajar'}</span>
@@ -655,7 +655,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                   {/* Direct Architectural Links */}
                   <div className="flex flex-wrap items-center gap-3">
                     <a
-                      href={isSuperAdmin ? './superadmin.html' : './login.html'}
+                      href={isSuperAdmin ? '/superadmin' : '/login'}
                       className="atelier-btn-obsidian h-[44px] px-6 inline-flex items-center gap-2 text-[13px] font-semibold"
                     >
                       <span>
@@ -1425,7 +1425,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                   </div>
                   <div className="flex flex-wrap items-center gap-3 pt-2">
                     <a
-                      href="./login.html?role=superadmin"
+                      href="/login?role=superadmin"
                       className="atelier-btn-obsidian h-10 px-5 inline-flex items-center gap-2 text-xs font-semibold"
                     >
                       <span>Buka Halaman Login</span>
@@ -1516,7 +1516,7 @@ export const PublicAtelierView: React.FC<PublicAtelierViewProps> = ({
                 ))}
                 <li className="pt-1">
                   <a
-                    href="./login.html"
+                    href="/login"
                     className="font-semibold text-[var(--color-primary)] hover:text-[var(--color-accent)]"
                   >
                     Portal Pelajar / Login ↗

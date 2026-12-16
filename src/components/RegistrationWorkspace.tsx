@@ -579,7 +579,7 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
 
             <div className="flex flex-wrap items-center gap-2.5 self-start lg:self-auto">
               <a
-                href="./pelajar.html"
+                href="/pelajar"
                 className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold atelier-btn-accent rounded-none transition-colors whitespace-nowrap shrink-0 "
               >
                 <span>Buka Portal Pelajar</span>
@@ -612,7 +612,7 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
 
                 <div className="flex flex-wrap items-center gap-3">
                   <a
-                    href="./pelajar.html"
+                    href="/pelajar"
                     className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold atelier-btn-accent transition-colors whitespace-nowrap shrink-0"
                   >
                     <GraduationCap className="w-4 h-4" />
@@ -1337,7 +1337,7 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
 
                     <div className="flex flex-wrap items-center gap-2.5 self-start md:self-auto pt-2 md:pt-0 border-t md:border-t-0 border-[var(--color-rule)]">
                       <a
-                        href="./pelajar.html"
+                        href="/pelajar"
                         className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold atelier-btn-accent whitespace-nowrap"
                       >
                         <GraduationCap className="w-3.5 h-3.5" />
@@ -1644,7 +1644,7 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
                                 </div>
                                 <div className="flex flex-wrap items-center gap-2">
                                   <a
-                                    href="./pelajar.html"
+                                    href="/pelajar"
                                     className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold atelier-btn-accent"
                                   >
                                     <GraduationCap className="w-3.5 h-3.5" />
@@ -1735,7 +1735,7 @@ export const RegistrationWorkspace: React.FC<RegistrationWorkspaceProps> = ({
           <EnrollmentSuccessModal
             success={enrollmentSuccessModal}
             studentName={activeAccount.fullName}
-            portalHref="./pelajar.html"
+            portalHref="/pelajar"
             primaryButtonLabel="Tutup"
             onClose={() => setEnrollmentSuccessModal(null)}
           />

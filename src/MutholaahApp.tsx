@@ -186,8 +186,8 @@ export function MutholaahApp() {
       const verifiedSuper = superFlag ? await verifySuperadminSessionOnServer() : false;
 
       if (!parsedStudent && !verifiedSuper) {
-        const ret = `mutolaah.html${window.location.search || ''}`;
-        window.location.replace(`./login.html?role=pelajar&redirect=${encodeURIComponent(ret)}`);
+        const ret = `mutolaah${window.location.search || ''}`;
+        window.location.replace(`/login?role=pelajar&redirect=${encodeURIComponent(ret)}`);
         return;
       }
 
@@ -236,7 +236,7 @@ export function MutholaahApp() {
         }
       } catch {
         if (isMounted) {
-          window.location.replace('./login.html?role=pelajar');
+          window.location.replace('/login?role=pelajar');
         }
       }
     };
@@ -667,7 +667,7 @@ export function MutholaahApp() {
                 <span>Buka {fallbackMeta.title}</span>
               </button>
               <a
-                href="./pelajar.html"
+                href="/pelajar"
                 className="h-10 px-4 inline-flex items-center gap-2 text-xs font-semibold border border-[var(--color-rule)] bg-[var(--color-card)] text-[var(--color-primary)] hover:border-[var(--color-strong)]"
               >
                 <ArrowLeft className="w-4 h-4" />
@@ -739,14 +739,14 @@ export function MutholaahApp() {
 
             <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-[var(--color-rule)]">
               <a
-                href={`./materi.html?program=${encodeURIComponent(selectedLevelId)}`}
+                href={`/materi?program=${encodeURIComponent(selectedLevelId)}`}
                 className="atelier-btn-obsidian h-10 px-5 inline-flex items-center gap-2 text-xs font-bold"
               >
                 <BookOpen className="w-4 h-4" />
                 <span>Buka Modul Materi Level {activeLevelMeta.levelNumber}</span>
               </a>
               <a
-                href="./pelajar.html"
+                href="/pelajar"
                 className="h-10 px-4 inline-flex items-center gap-2 text-xs font-semibold border border-[var(--color-rule)] bg-[var(--color-card)] text-[var(--color-primary)] hover:border-[var(--color-strong)]"
               >
                 <ArrowLeft className="w-4 h-4" />

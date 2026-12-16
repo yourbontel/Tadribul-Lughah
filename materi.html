@@ -19,8 +19,8 @@
         const isStudent = Boolean(sessionStorage.getItem('tl_student_verified_session_v1') || localStorage.getItem('tl_student_verified_session_v1'));
         const isSuper = Boolean(sessionStorage.getItem('tl_superadmin_verified_session_v1') || localStorage.getItem('tl_superadmin_verified_session_v1'));
         if (!isStudent && !isSuper) {
-          const ret = 'materi.html' + (window.location.search || '');
-          window.location.replace('./login.html?role=pelajar&redirect=' + encodeURIComponent(ret));
+          const ret = 'materi' + (window.location.search || '');
+          window.location.replace('/login?role=pelajar&redirect=' + encodeURIComponent(ret));
         }
       } catch (e) {}
     </script>

@@ -58,7 +58,7 @@ class PelajarErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
                 Muat Ulang Halaman
               </button>
               <a
-                href="./login.html?role=pelajar"
+                href="/login?role=pelajar"
                 className="w-full py-2.5 px-4 atelier-btn-outline text-xs font-semibold text-center"
               >
                 Kembali ke Halaman Login

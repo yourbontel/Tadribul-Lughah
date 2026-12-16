@@ -1,11 +1,46 @@
+import fs from 'fs';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import {defineConfig} from 'vite';
+import {defineConfig, type Plugin} from 'vite';
+
+const CLEAN_HTML_ROUTES = new Set([
+  'login',
+  'pelajar',
+  'superadmin',
+  'edit-jadwal',
+  'materi',
+  'latihan',
+  'ujian',
+  'mutolaah',
+  'tadribat',
+]);
+
+function cleanUrlRewritePlugin(): Plugin {
+  const rewriteMiddleware = (req: any, _res: any, next: any) => {
+    if (req.url) {
+      const [pathname, search = ''] = req.url.split('?');
+      const slug = pathname.replace(/^\/+|\/+$/g, '');
+      if (CLEAN_HTML_ROUTES.has(slug) && fs.existsSync(path.resolve(__dirname, `${slug}.html`))) {
+        req.url = `/${slug}.html${search ? `?${search}` : ''}`;
+      }
+    }
+    next();
+  };
+  return {
+    name: 'clean-html-url-rewrite',
+    configureServer(server) {
+      server.middlewares.use(rewriteMiddleware);
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(rewriteMiddleware);
+    },
+  };
+}
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss()],
+    plugins: [cleanUrlRewritePlugin(), react(), tailwindcss()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

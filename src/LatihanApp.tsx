@@ -163,10 +163,10 @@ export default function LatihanApp() {
 
       if (!parsedStudent && !verifiedSuper) {
         const pageFile = window.location.pathname.toLowerCase().includes('latihan')
-          ? 'latihan.html'
-          : 'ujian.html';
+          ? 'latihan'
+          : 'ujian';
         const ret = `${pageFile}${window.location.search || ''}`;
-        window.location.replace(`./login.html?role=pelajar&redirect=${encodeURIComponent(ret)}`);
+        window.location.replace(`/login?role=pelajar&redirect=${encodeURIComponent(ret)}`);
         return;
       }
 
@@ -506,7 +506,7 @@ export default function LatihanApp() {
       studentBadge={studentSession?.fullName || studentSession?.registrationNumber || 'Pelajar'}
       headerRight={
         <a
-          href={`./materi.html?program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}${activeScheduleId ? `&schedule=${encodeURIComponent(activeScheduleId)}` : ''}`}
+          href={`/materi?program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}${activeScheduleId ? `&schedule=${encodeURIComponent(activeScheduleId)}` : ''}`}
           className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3.5 bg-[var(--color-card)] hover:bg-[var(--color-elevated)] text-xs font-semibold text-[var(--color-primary)] transition-colors border border-[var(--color-strong)]"
           title="Kembali ke halaman materi pembelajaran"
         >
@@ -642,7 +642,7 @@ export default function LatihanApp() {
               </span>
             </div>
             <a
-              href={`./materi.html?program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}${activeScheduleId ? `&schedule=${encodeURIComponent(activeScheduleId)}` : ''}`}
+              href={`/materi?program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}${activeScheduleId ? `&schedule=${encodeURIComponent(activeScheduleId)}` : ''}`}
               className="font-semibold text-[var(--color-accent)] hover:underline shrink-0"
             >
               Buka Kunci di Materi →
@@ -685,7 +685,7 @@ export default function LatihanApp() {
                 <span>Buka Evaluasi Pekan 1</span>
               </button>
               <a
-                href={`./materi.html?program=${encodeURIComponent(activeProgram.id)}&pekan=1${activeScheduleId ? `&schedule=${encodeURIComponent(activeScheduleId)}` : ''}`}
+                href={`/materi?program=${encodeURIComponent(activeProgram.id)}&pekan=1${activeScheduleId ? `&schedule=${encodeURIComponent(activeScheduleId)}` : ''}`}
                 className="w-full sm:w-auto h-10 inline-flex items-center justify-center gap-2 px-5 text-xs font-semibold atelier-btn-outline"
               >
                 <span>Buka Materi Pekan 1 →</span>
@@ -722,14 +722,14 @@ export default function LatihanApp() {
 
                   <div className="flex flex-wrap items-center gap-3 pt-2">
                     <a
-                      href={`./materi.html?program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}${activeScheduleId ? `&schedule=${encodeURIComponent(activeScheduleId)}` : ''}`}
+                      href={`/materi?program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}${activeScheduleId ? `&schedule=${encodeURIComponent(activeScheduleId)}` : ''}`}
                       className="inline-flex items-center gap-2 h-10 px-4 text-xs font-semibold atelier-btn-accent"
                     >
                       <BookOpen className="w-3.5 h-3.5" />
                       <span>Kembali ke Materi Pekan {selectedPekan}</span>
                     </a>
                     <a
-                      href="./pelajar.html"
+                      href="/pelajar"
                       className="inline-flex items-center gap-2 h-10 px-4 text-xs font-semibold atelier-btn-outline"
                     >
                       <span>Portal Pelajar →</span>
@@ -947,13 +947,13 @@ export default function LatihanApp() {
             </div>
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
               <a
-                href={`./materi.html?program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}${activeScheduleId ? `&schedule=${encodeURIComponent(activeScheduleId)}` : ''}`}
+                href={`/materi?program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}${activeScheduleId ? `&schedule=${encodeURIComponent(activeScheduleId)}` : ''}`}
                 className="w-full sm:w-auto h-10 inline-flex items-center justify-center gap-2 px-5 text-xs font-semibold atelier-btn-accent"
               >
                 <span>← Buka Materi Pekan {pekanData.pekanNumber}</span>
               </a>
               <a
-                href="./pelajar.html"
+                href="/pelajar"
                 className="w-full sm:w-auto h-10 inline-flex items-center justify-center px-5 text-xs font-semibold atelier-btn-outline"
               >
                 Portal Pelajar
@@ -1055,7 +1055,7 @@ export default function LatihanApp() {
 
               <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 pt-2">
                 <a
-                  href={`./materi.html?program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}${activeScheduleId ? `&schedule=${encodeURIComponent(activeScheduleId)}` : ''}`}
+                  href={`/materi?program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}${activeScheduleId ? `&schedule=${encodeURIComponent(activeScheduleId)}` : ''}`}
                   className="w-full sm:w-auto h-11 inline-flex items-center justify-center gap-2 px-5 text-xs font-semibold atelier-btn-outline"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
@@ -1259,13 +1259,13 @@ export default function LatihanApp() {
           </p>
           <div className="flex items-center gap-4 text-[var(--color-secondary)]">
             <a
-              href={`./materi.html?program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}${activeScheduleId ? `&schedule=${encodeURIComponent(activeScheduleId)}` : ''}`}
+              href={`/materi?program=${encodeURIComponent(activeProgram.id)}&pekan=${selectedPekan}${activeScheduleId ? `&schedule=${encodeURIComponent(activeScheduleId)}` : ''}`}
               className="hover:text-[var(--color-accent)] font-medium transition-colors"
             >
               Materi Pekan {pekanData.pekanNumber}
             </a>
             <span className="text-[var(--color-rule)]">·</span>
-            <a href="./pelajar.html" className="hover:text-[var(--color-primary)] transition-colors">
+            <a href="/pelajar" className="hover:text-[var(--color-primary)] transition-colors">
               Portal Pelajar
             </a>
           </div>
