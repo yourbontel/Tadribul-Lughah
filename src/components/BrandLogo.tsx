@@ -1,5 +1,5 @@
 import React from 'react';
-import markSvg from '../assets/tadribul-lughah-mark.svg';
+import brandLogoImg from '../assets/tadribul-lughah-logo.png';
 
 interface BrandLogoProps {
   size?: 'sm' | 'md' | 'lg';
@@ -21,7 +21,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   className = '',
 }) => {
   const iconDim =
-    size === 'sm' ? 'w-7 h-7' : size === 'lg' ? 'w-10 h-10' : 'w-8 h-8';
+    size === 'sm' ? 'w-8 h-8' : size === 'lg' ? 'w-12 h-12' : 'w-9 h-9';
 
   const markFrameClass = inverted
     ? 'ring-1 ring-white/25'
@@ -31,9 +31,9 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
     return (
       <div className={`flex flex-col items-start gap-3 ${className}`}>
         <img
-          src={markSvg}
-          alt="Monogram Tadribul Lughah"
-          className={`${iconDim} ${markFrameClass} shrink-0 block`}
+          src={brandLogoImg}
+          alt="Logo Tadribul Lughah"
+          className={`${iconDim} ${markFrameClass} shrink-0 block object-cover`}
         />
         {!hideWordmark && (
           <div className="space-y-1">
@@ -79,9 +79,9 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   return (
     <span className={`inline-flex items-center gap-2.5 min-w-0 ${className}`}>
       <img
-        src={markSvg}
-        alt="Monogram Tadribul Lughah"
-        className={`${iconDim} ${markFrameClass} shrink-0 block`}
+        src={brandLogoImg}
+        alt="Logo Tadribul Lughah"
+        className={`${iconDim} ${markFrameClass} shrink-0 block object-cover`}
       />
       {!hideWordmark && (
         <span className="flex flex-col min-w-0 leading-tight">
